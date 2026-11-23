@@ -198,13 +198,13 @@ retired (05 §8): either port the scripts to call the API, or keep the models.
 
 ---
 
-## ADR-010: Java 25 LTS + Spring Boot 4.1.2 + Gradle, war, servlet stack with virtual threads {#adr-010}
+## ADR-010: Java 25 LTS + Spring Boot 4.2.0 + Gradle, war, servlet stack with virtual threads {#adr-010}
 **Status:** Proposed · 2026-11-12
 
 **Context.** 1 OCPU / 4 GB VMs; a blocking Mongo driver; request/response
 code; an expected life of many years.
 
-**Decision.** Temurin 25 LTS, Spring Boot 4.1.2 (owner's Initializr setup, 2026-11-14: Gradle – Groovy, Java, War, YAML, Java 25), Spring MVC on embedded Tomcat with
+**Decision.** Temurin 25 LTS, Spring Boot 4.2.0 (owner's Initializr setup, 2026-11-14: Gradle – Groovy, Java, War, YAML, Java 25), Spring MVC on embedded Tomcat with
 virtual threads, **Gradle 9 with the Groovy DSL** (owner's choice,
 2026-11-14): subprojects `:kernel`, `:engines`, `:app`, `:tools`, a
 convention plugin, one version catalog, dependency locking and verification. The war is run with `java -jar` (embedded Tomcat); external-container deployment is out of scope. Fallback to Boot 4.0.x only if the Stage-2 spike finds a

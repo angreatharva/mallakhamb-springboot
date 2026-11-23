@@ -58,13 +58,13 @@ approved as a separate frontend change.
 
 ## 3. Known gaps to close in the Stage-2 spike (pass/fail list)
 
-The spike is a throwaway Boot 4.1.2 app (generated with the same Initializr setup) with netty-socketio and the **real
+The spike is a throwaway Boot 4.2.0 app (generated with the same Initializr setup) with netty-socketio and the **real
 `socket.io-client` 4.7 from `Web/node_modules`**, run from Node test scripts.
 Each line must pass or have a stated workaround before Stage 5 starts.
 
 | # | Check | Expected handling |
 |---|---|---|
-| S0 | Artifact coordinates, latest release, licence, Spring Boot 4.1.2 / Netty 4.2 / Java 25 compatibility of the socketio4j fork and its starter | Recorded in `DEPENDENCIES.md`; if the starter doesn't fit Boot 4, a small `SmartLifecycle` bean starts the server |
+| S0 | Artifact coordinates, latest release, licence, Spring Boot 4.2.0 / Netty 4.2 / Java 25 compatibility of the socketio4j fork and its starter | Recorded in `DEPENDENCIES.md`; if the starter doesn't fit Boot 4, a small `SmartLifecycle` bean starts the server |
 | S1 | Polling → WebSocket upgrade with client 4.7 (EIO=4), behind Caddy, over TLS | Works natively; Caddy proxies `/socket.io/*` to the Netty port with WebSocket upgrade |
 | S2 | `withCredentials` polling from the SPA origin: `Access-Control-Allow-Origin` must echo **the request's origin from an allow-list** with `Allow-Credentials: true` | netty-socketio's `setOrigin` takes one origin. If the fork has no allow-list hook, **Caddy answers CORS for `/socket.io/*`** from the same allow-list (one place, already templated per host), and the Netty side is not exposed except through Caddy |
 | S3 | Origin check on WebSocket upgrade (the `allowRequest` equivalent) | `AuthorizationListener` reads the `Origin` header; refuse if not allowed |

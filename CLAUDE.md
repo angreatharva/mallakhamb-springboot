@@ -19,7 +19,7 @@ Nothing in this repo deploys anywhere.
 
 | Path | Role here |
 |---|---|
-| `mallakhamb-backend/` | **The product.** Gradle (Groovy) project, Spring Boot 4.1.2, Java 25, War run with `java -jar`. Group `com.mallakhamb`. |
+| `mallakhamb-backend/` | **The product.** Gradle (Groovy) project, Spring Boot 4.2.0, Java 25, War run with `java -jar`. Group `com.mallakhamb`. |
 | `mallakhamb-backend/tools/node/` | Port kit, written in Node: generators (`gen`), golden engine vectors (`golden`), the twin-run recorder and replayer (`twinrun`). It `require`s code from `Server/src`. |
 | `docs/springboot-migration/` | The plan, ADRs, API matrix, and drafts of the agent kit (skills and agents move into `.claude/` in Stage 2). |
 | `Server/` | **The reference Node backend, read-only.** It is a snapshot of old-repo `master` at `1ccade8` (2026-11-23). It is the oracle for the golden vectors and the twin-run. Do not fix bugs here. Fixes go to the old repo and are re-synced (see below). `Server/MEMORY/` is the agent map of it. |

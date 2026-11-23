@@ -1,0 +1,49 @@
+# Migration status
+
+Node reference: old-repo `master` at **`1ccade8`** (2026-11-23).
+Plan: revision 4 + [10-BRIEF-RECONCILIATION](../docs/springboot-migration/10-BRIEF-RECONCILIATION.md).
+Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
+
+## Owner decisions
+
+| # | Question | Recommendation | Status |
+|---|---|---|---|
+| O1 | COP admin inside the app (upload, review, publish, roll back; editions in MongoDB) vs rev 4's file rulebook + skill | Both, in order: runtime in Stage 3, then the skill after cutover, then the in-app admin as an additive post-cutover feature | **Approved** → D10 |
+| O2 | Deploy the war to an external servlet container? | No: `java -jar` under systemd. One CI smoke test deploys it to a throwaway Tomcat 11 | **Approved** → D11 |
+| O3 | Local, unpushed migration code before 21 Dec? | Yes, it touches nothing shared | **Approved** → D12 |
+
+## Local decisions (2026-11-24)
+
+| # | Decision |
+|---|---|
+| K1 | Spring Boot **4.2.0** (GA; the skeleton already uses it). D9 is amended from 4.1.2. |
+| K2 | Gradle wrapper 9.9.2. |
+| K3 | Engines keep `JsNumber` double semantics and match the golden vectors. No general `BigDecimal` arithmetic in scoring. |
+| K4 | Generators stay in Node (`tools/node`); `scripts/*.ps1` are thin wrappers. |
+| K5 | Skills live in the repo-root `.claude/skills/`; `mallakhamb-backend/AGENTS.md` only points to them. |
+| K6 | Standards move to `mallakhamb-backend/engineering/standards/`; each rule lives in one file only. |
+| K7 | Rev 4 stage numbering is kept; the brief's stages are mapped in 10 §5. |
+| K8 | Spring Modulith: spike only; ArchUnit by default. |
+| K9 | No OpenTelemetry. The Dockerfile is for local/CI only. Production stays on systemd. |
+| K10 | D4's parallel worktrees are superseded: one branch at a time, in this checkout. |
+
+## Findings
+
+| # | Finding |
+|---|---|
+| F1 | Plan rev 4 audited `e364596`. The snapshot is `1ccade8`: 44 commits and 74 `Server/src` files later (models, routes, `cop-rules.js`, cookie/login utilities). The audit must be refreshed before porting. |
+| F2 | `tools/node/` (gen, golden, twinrun) does not exist. The npm commands in CLAUDE.md cannot run yet. |
+| F3 | The skeleton is a single project (no `:app` yet), Boot 4.2.0, `providedRuntime spring-boot-starter-tomcat-runtime`. |
+| F4 | `./gradlew build` failed on 2026-11-24: the wrapper download timed out. The build is unverified. |
+| F5 | COP PDF sha256 `a59f1d50…2c2f`, 78 pages, English only. The cover says Nov 2022; the PDF was printed in Sep 2023 from "FINAL Aug. 2023". 32 pages (PDF pp. 33–66) are image-only element catalogue pages and need OCR. |
+
+## Drift
+
+| Where | Says | Actual |
+|---|---|---|
+| CLAUDE.md, README D9, ADR-010, 02, 03, 06 | Boot 4.1.2 | Fixed 2026-11-24 (K1) |
+| README D4 | parallel worktrees | Fixed 2026-11-24 (K10) |
+
+## Blockers
+
+- F4: network access for the Gradle distribution and Maven Central.

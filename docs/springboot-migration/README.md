@@ -12,7 +12,7 @@
 **Status:** plan only, **revision 4** (2026-11-14, against master `e364596`).
 Revision 4 is a full review (32 fixes, see [REVIEW-2026-11-14.md](REVIEW-2026-11-14.md))
 and the switch from Maven to **Gradle**. The project setup is the owner's
-Spring Initializr choice: **Gradle – Groovy, Java, Spring Boot 4.1.2, War,
+Spring Initializr choice: **Gradle – Groovy, Java, Spring Boot 4.2.0, War,
 YAML, Java 25** (group `com.mallakhamb`).
 Revision 3 adds the **COP rulebook engine** ([09](09-COP-RULEBOOK-ENGINE.md)):
 the Code of Points becomes versioned data the engines read, and a skill reads
@@ -22,7 +22,7 @@ Revision 2 makes **one definition per concept** the backbone of the design
 and frozen first (Stage 2), every generator and recipe uses them, and tests
 stop literals from coming back. Revision 1 added the port kit
 ([07](07-CODEGEN-AND-AGENT-KIT.md)).
-No migration code, CI, VM or deploy change happens before **21 Dec 2026**
+No shared change (CI, VM, deploy, old repo, real data) happens before **21 Dec 2026**; local, unpushed work in this repo is allowed (D12)
 (owner decision, 2026-11-12: the December meets on 12–13 and 19–20 Dec run on
 the Node backend, and nothing shared changes until they are over).
 
@@ -49,12 +49,15 @@ with a Spring Boot backend. These stay the same:
 | D1 | MongoDB stays. Spring Data MongoDB + `MongoTemplate`, no JPA. | Owner, 2026-09-07 |
 | D2 | No migration work touches shared things (VMs, CI, master, deploy) before 21 Dec 2026. | Owner, 2026-11-12 |
 | D3 | Render is retired. The Java backend runs on OCI only. Render keeps the last Node build as a cold fallback until Java has run one real meet cleanly. | Owner, 2026-11-12 |
-| D4 | Claude builds it full-time, with parallel agent sessions in separate worktrees. The owner approves stage gates and does the owner-only steps (secrets, Razorpay dashboard, OCI console). | Owner, 2026-11-12 |
+| D4 | Claude builds it full-time, one branch at a time in the main checkout (no worktrees, owner 2026-11-23). The owner approves stage gates and does the owner-only steps (secrets, Razorpay dashboard, OCI console). | Owner, 2026-11-12 |
 | D5 | Real-time transport: a Socket.IO-protocol Java server (`socketio4j/netty-socketio`), not STOMP. | This plan, [ADR-003](ADRS.md#adr-003) |
 | D6 | One switch-over of the whole backend, with instant rollback to Node over the same database. Not a route-by-route strangler. | This plan, [ADR-007](ADRS.md#adr-007) |
 | D7 | One definition per concept: shared kernel + generated catalogues, wire values unchanged. | This plan, [ADR-012](ADRS.md#adr-012) |
 | D8 | The COP is versioned rulebook data; engines take it as input; competitions are pinned to an edition; a reader skill proposes new editions, a person approves. | This plan, [ADR-015](ADRS.md#adr-015) |
-| D9 | Project setup: Gradle – Groovy, Java, Spring Boot 4.1.2, War (run with `java -jar`), YAML, Java 25; group `com.mallakhamb`. | Owner, 2026-11-14 |
+| D9 | Project setup: Gradle – Groovy, Java, Spring Boot 4.2.0, War (run with `java -jar`), YAML, Java 25; group `com.mallakhamb`. Boot amended from 4.1.2 to 4.2.0 (GA) on 2026-11-24. | Owner, 2026-11-14 / 2026-11-24 |
+| D10 | COP updates come in three steps: the rulebook runtime in Stage 3, the `cop-update` reader skill right after cutover, then an in-app COP admin (upload, review, publish, roll back; editions in MongoDB) as an additive post-cutover feature. | Owner, 2026-11-24 ([10](10-BRIEF-RECONCILIATION.md) O1) |
+| D11 | Production runs `java -jar` under systemd. An external servlet container is not a deployment target. One CI smoke test loads the war into a throwaway Tomcat 11, with Socket.IO off. | Owner, 2026-11-24 (O2) |
+| D12 | Local, unpushed migration work is allowed before 21 Dec. D2 still freezes everything shared: the old repo, CI, VMs, deploys, Atlas and real data. | Owner, 2026-11-24 (O3) |
 
 ## Documents
 
@@ -71,6 +74,7 @@ with a Spring Boot backend. These stay the same:
 | [07-CODEGEN-AND-AGENT-KIT.md](07-CODEGEN-AND-AGENT-KIT.md) | How the code gets written: generators, context packs, the `port-unit` skill, `portCheck`, recipes, model tiering, token budget, pilot | — |
 | [agent-kit/](agent-kit/) | Drafts of the `port-unit` and `cop-update` skills, the builder and reviewer agents, CONVENTIONS and RECIPES (moved into `.claude/` and `backend/` in Stage 2) | — |
 | [REVIEW-2026-11-14.md](REVIEW-2026-11-14.md) | The revision-4 review: every flaw found and how it was fixed, plus the Gradle changes | — |
+| [10-BRIEF-RECONCILIATION.md](10-BRIEF-RECONCILIATION.md) | The 2026-11-23 master brief compared with this plan: conflicts, local decisions K1–K11, owner questions O1–O3, COP PDF assessment, audit staleness | — |
 | [ADRS.md](ADRS.md) | Architecture Decision Records 001–015 | 14 |
 
 ## Timeline at a glance
