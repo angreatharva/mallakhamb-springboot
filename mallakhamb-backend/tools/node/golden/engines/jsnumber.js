@@ -38,6 +38,15 @@ const operations = {
       { weight: 1, arbitrary: fc.constantFrom(0, -1, 1, 8.64e15, -8.64e15, Date.UTC(10000, 0, 1), Date.UTC(-1, 0, 1), Date.UTC(0, 0, 1) - 1, 1700000000120) },
     )),
   },
+  dateParse: {
+    run: (s) => new Date(s).getTime(),
+    args: fc.tuple(fc.oneof(
+      { weight: 4, arbitrary: fc.tuple(fc.integer({ min: 1900, max: 2100 }), fc.integer({ min: 1, max: 12 }), fc.integer({ min: 1, max: 31 })).map(([y, m, d]) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`) },
+      { weight: 3, arbitrary: fc.tuple(fc.integer({ min: 1900, max: 2100 }), fc.integer({ min: 1, max: 12 }), fc.integer({ min: 1, max: 28 }), fc.integer({ min: 0, max: 24 }), fc.integer({ min: 0, max: 60 }), fc.integer({ min: 0, max: 60 }), fc.integer({ min: 0, max: 999 }), fc.constantFrom('', 'Z', '+05:30', '-08:00', '+00:00', 'z')).map(([y, mo, d, h, mi, s, ms, z]) => `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}T${String(h).padStart(2, '0')}:${String(mi).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(ms).padStart(3, '0')}${z}`) },
+      { weight: 2, arbitrary: fc.constantFrom('2014', '2014-05', '2014-05-01T10:00', '2014-05-01T10:00Z', '2014-05-01T10:00:30', '2014-05-01T24:00:00Z', '2014-05-01T24:00:01Z', '2000-02-29', '2001-02-29', '2014-04-31', '2014-13-01', '2014-00-10', '2014-05-00', '+002014-05-01', '-000001-01-01T00:00:00Z', '-000000-01-01', '2014-5-1', '2014/05/01', '01/05/2014', '31/12/2014', '', ' ', 'x', '2014-05-01 10:00', '2014-05-01T10:00:00.1Z', '2014-05-01T10:00:00.12345Z', '2014-05-01T10:00:00,5Z', '2014-05-01t10:00:00z', ' 2014-05-01', '2014-05-01 ') },
+    )),
+  },
+  parseIntAuto: { run: (s) => parseInt(s), args: fc.tuple(fc.oneof(numberString, fc.constantFrom('0x10', '0X1f', '-0x10', '+0x1F', '0x', '0xg', ' 0x1A ', '010', '0b11', '0o7', '12abc', '0x1fffffffffffff'))) },
   parseInt10: { run: (s) => parseInt(s, 10), args: fc.tuple(fc.oneof(numberString, fc.constantFrom('12abc', '  42px', '-0', '+7', '0x1A', '1e3', '3.99', '', '-', '+-1', '９', '12345678901234567890123', '0012'))) },
 };
 

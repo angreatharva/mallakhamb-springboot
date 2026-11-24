@@ -154,6 +154,37 @@ public final class JsNumber {
         return negative ? -magnitude : magnitude;
     }
 
+    /**
+     * {@code parseInt(s)} without a radix, as Node's pagination calls it: like {@link #parseInt10} except that a
+     * {@code 0x}/{@code 0X} after the sign switches to hexadecimal ({@code "0x10"} is 16, {@code "0x"} is NaN).
+     * {@code "010"} stays decimal, and {@code "0b11"} is 0.
+     */
+    public static double parseInt(String s) {
+        if (s == null) {
+            return Double.NaN;
+        }
+        String t = trim(s);
+        int i = 0;
+        boolean negative = false;
+        if (i < t.length() && (t.charAt(i) == '+' || t.charAt(i) == '-')) {
+            negative = t.charAt(i) == '-';
+            i++;
+        }
+        if (i + 1 < t.length() && t.charAt(i) == '0' && (t.charAt(i + 1) == 'x' || t.charAt(i + 1) == 'X')) {
+            int start = i + 2;
+            int end = start;
+            while (end < t.length() && Character.digit(t.charAt(end), 16) >= 0 && t.charAt(end) < 128) {
+                end++;
+            }
+            if (end == start) {
+                return Double.NaN;
+            }
+            double magnitude = new BigInteger(t.substring(start, end), 16).doubleValue();
+            return negative ? -magnitude : magnitude;
+        }
+        return parseInt10(s);
+    }
+
     /** {@code JSON.stringify(x)}: the JS rendering, or {@code null} for NaN and the infinities. */
     public static String toJson(double x) {
         return Double.isNaN(x) || Double.isInfinite(x) ? "null" : toString(x);

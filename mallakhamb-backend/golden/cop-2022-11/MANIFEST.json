@@ -233,6 +233,38 @@
     "jsnumber/dateToJson": {
       "cases": 2000,
       "sha256": "11fd9c8712f2fc1483d909a039a571d80c01d36d8371876c8ae834c8af7092c3"
+    },
+    "values/paginationMeta": {
+      "cases": 2005,
+      "sha256": "cdab77d5317f348b98c208e1a2f21292a86f3a068f3b1b2b4de6feb8ae9febe8"
+    },
+    "values/baseLoginId": {
+      "cases": 2005,
+      "sha256": "408ceeafd616e8152d9b8371d369da9390a50d6326868e81cc5b924a60d22453"
+    },
+    "values/nextFreeLoginId": {
+      "cases": 300,
+      "sha256": "a46d7b15651bdc63b30ade66f995478443791810ab9f717e0a6b784b5df09480"
+    },
+    "values/normalizeLoginId": {
+      "cases": 2000,
+      "sha256": "7a68eba012d9babc706880e9a2ade5aaa55b5ee0cdd2d140cc2d38dade5a05a0"
+    },
+    "values/loginIdPattern": {
+      "cases": 2000,
+      "sha256": "6f8118bead583ab1f63868672292d310ebd96d6cc526aa7b4416345958ec8004"
+    },
+    "values/normalizeEmail": {
+      "cases": 2000,
+      "sha256": "b1eeb24e1857eadbcdba4d5593c77ff43432fd4295de593888d68443ed1355a4"
+    },
+    "jsnumber/dateParse": {
+      "cases": 2000,
+      "sha256": "cd180aeb43387a86903e3428b111924e50619a61fe511faab730ed47bc81ce84"
+    },
+    "jsnumber/parseIntAuto": {
+      "cases": 2000,
+      "sha256": "02a5d7621f1da9abf37f42dd7fc229516ec4275c70f5871a674e4fc429a6fe9f"
     }
   },
   "full": {
@@ -467,6 +499,38 @@
     "jsnumber/dateToJson": {
       "cases": 200000,
       "sha256": "5f478ed39adbc6ce66f1bfb6af1f1978335e5a7778cb62fe4daa4b60075e43ca"
+    },
+    "values/paginationMeta": {
+      "cases": 200005,
+      "sha256": "a4b399045024ba1ab48477ba9d0ef0730cb5788a2656bc82eebbe656cfda9042"
+    },
+    "values/baseLoginId": {
+      "cases": 200005,
+      "sha256": "4c5b4881cd89f20a00aac56bc75c71f7756f75f2adfa0a6d605ea7dcebf798a6"
+    },
+    "values/nextFreeLoginId": {
+      "cases": 5000,
+      "sha256": "0532632ccf2ae30b37a8d5ad9892528f66a92445fa5c83195278817b2e1d78ce"
+    },
+    "values/normalizeLoginId": {
+      "cases": 200000,
+      "sha256": "c6aba982055199d88c68a169d8c5965ee7154ab6650e991ab1796e1949184268"
+    },
+    "values/loginIdPattern": {
+      "cases": 200000,
+      "sha256": "77e6caa0517639419ef0173ce42a0e68169a1e304f2631e87a1ede1e3ff9db98"
+    },
+    "values/normalizeEmail": {
+      "cases": 200000,
+      "sha256": "dc5bc641a7622fa7f7253ba85d59ef2d0048406179f8b870ce818547c295ad58"
+    },
+    "jsnumber/dateParse": {
+      "cases": 200000,
+      "sha256": "5ef8da0bc8c90e4bdfb7b10da9b860758cdf7a0be5b14a99c34a3f3cacd46497"
+    },
+    "jsnumber/parseIntAuto": {
+      "cases": 200000,
+      "sha256": "b3e948d2748ccd648f04a1c1b78f213341c7bf02cab9332707c35b71a51f5568"
     }
   },
   "clock": "2026-11-24T06:30:00.000Z",

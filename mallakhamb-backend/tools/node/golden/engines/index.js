@@ -10,4 +10,5 @@ module.exports = {
   eligibility: () => require('./eligibility'),
   panel: () => require('./panel'),
   runningOrder: () => require('./running-order'),
+  values: () => require('./values'),
 };

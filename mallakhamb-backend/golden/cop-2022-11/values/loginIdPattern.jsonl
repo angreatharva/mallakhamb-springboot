@@ -1,0 +1,2000 @@
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["- gk"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["R"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["o.@"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["_FwM_gOl|8"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["w0Aza$|<"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["U"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["s%I|#M"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["g>-"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["8?ct3M"],"out":false}
+{"op":"loginIdPattern","args":["/w):%b[b"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["pwm#AIKT"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["bKy"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["%YAz"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["l"],"out":false}
+{"op":"loginIdPattern","args":["\"8"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["ref"],"out":false}
+{"op":"loginIdPattern","args":["dl+'s"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["9vm5|1["],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["__"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["\"=EV"],"out":false}
+{"op":"loginIdPattern","args":["T_"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["J"],"out":false}
+{"op":"loginIdPattern","args":["RY#"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["\\W!YCM8.$U"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["i*[w[DG\\F"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["hND'OFQ N@"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["{12#E"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["Sd"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["i_r)"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["<[QC"],"out":false}
+{"op":"loginIdPattern","args":["#+(U"],"out":false}
+{"op":"loginIdPattern","args":["__"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["(=."],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["`n.W[K K"],"out":false}
+{"op":"loginIdPattern","args":["otzyUbg"],"out":false}
+{"op":"loginIdPattern","args":["F.o-4Z{R"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["r>~"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["#:['["],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["ZA[2"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["_jFvdG%9#7"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["+|?O**uU "],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["_ s"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["|;"],"out":false}
+{"op":"loginIdPattern","args":["uV"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["*B?Z"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["3taBdu/hMm"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["UsNs&"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["eX!]3^Ly3y"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["~gF<J\"RN"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["FH5"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["/'W5rJyOa"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["x@Ri(*RbK"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["GSYtYS5"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["_Mn(#W"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["y&\"\"9p /e~"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["[GE|F4V"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["$&gv-}<~["],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["{Jl5*("],"out":false}
+{"op":"loginIdPattern","args":[",R>!\"zz"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["#p"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["\"[{"],"out":false}
+{"op":"loginIdPattern","args":["/(9gzEt\"c"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["S8/8"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["m$5"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["rj^A1B/O=g"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["Man"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["A:$gb~Z7h"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["<"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["&*4="],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["#~u>h$Nv#0"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["%)>L(>"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["y3}1R!UAYs"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["wh|"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["->D"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["%s"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["U]"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[" l:2"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["\""],"out":false}
+{"op":"loginIdPattern","args":["ca"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["v"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["V5nZ%$+e"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[">HRA}|#X@2"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["JX(lz\\"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["0%bz"],"out":false}
+{"op":"loginIdPattern","args":["'P}WlM"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["H]D"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["~q"],"out":false}
+{"op":"loginIdPattern","args":["Z'^h"],"out":false}
+{"op":"loginIdPattern","args":["D9k.}Kp$}N"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[" y[I"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["Xa_H"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["MW^!QcT"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["p$XV"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["p8=@tJe {"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["ScO20zrRw>"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["ACemsOR*Ay"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["Az_"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["9&,:#.]G"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["77$<4v[Yp"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["mM6nYy~5L"],"out":false}
+{"op":"loginIdPattern","args":["7/7g[4[5H "],"out":false}
+{"op":"loginIdPattern","args":["zd0-4k"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["29,($=6"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["}8"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["bJy_U."],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["EZ<])Ji(;"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["7JA4q9&rY"],"out":false}
+{"op":"loginIdPattern","args":["&~6%"],"out":false}
+{"op":"loginIdPattern","args":["nVwB{V<"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["\"(@@HG"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["dFsr%n7Z,"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["B%"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":[";'^K9 MG"],"out":false}
+{"op":"loginIdPattern","args":["]TCg"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["}"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["gaO*"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[" 8A]"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["qIcSMS9m"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["ggf7S7%u%"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["v|"],"out":false}
+{"op":"loginIdPattern","args":["8/d6"],"out":false}
+{"op":"loginIdPattern","args":["#Vb.jH?d|"],"out":false}
+{"op":"loginIdPattern","args":["P4S)Z6"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["<(p~(B;$"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["*="],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["esX]u"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["PZ'T61c"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["{ {*o__d"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["s"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["$0prototy"],"out":false}
+{"op":"loginIdPattern","args":["[@!Txw"],"out":false}
+{"op":"loginIdPattern","args":["!uKea1aY"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["2lOIA=s3{}"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["N-%&T_ca"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["3uJJ\\>H9"],"out":false}
+{"op":"loginIdPattern","args":["$"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["$?"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["3$E{k@MPBC"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["cW3cBEDg"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["<p7 >W"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["%k!(kU"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["\\n"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[",r$c,Q"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["T'\"3l/"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["8}@=9"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":[">4)\"cZO,"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["MV"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["nOn"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aNe#XC9"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["caller"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["A<"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["?mzQfe}q"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["oACa:p"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["> \\rA!*4"],"out":false}
+{"op":"loginIdPattern","args":["7="],"out":false}
+{"op":"loginIdPattern","args":["lh^rM"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[".yU"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["g=<(#"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["21$~+N"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["Z"],"out":false}
+{"op":"loginIdPattern","args":["m?=N"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["^!CbbQb}A"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["1MLT:>"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["4x8Og'{wr"],"out":false}
+{"op":"loginIdPattern","args":[";E"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["j,g [j"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["`v"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["'x8"],"out":false}
+{"op":"loginIdPattern","args":["v{o-Gi)_b"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["wZ42*Q3"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["8wv}GbP"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["WcFY8"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["8?,jYv<wh"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["F}I"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["~rXkZ/9 "],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["UG3G"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["sLBD@"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["4&hF\\vKtT,"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[",-}"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["D01(q!EJY"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["F(8_"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["G_~/233,"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["~;mQ3w`=*5"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["HyH|.P["],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["8l}3"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["`-&3XK"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["Cz{"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["<"],"out":false}
+{"op":"loginIdPattern","args":["h^^"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["::Yzu}xbi"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["G"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["XmV=xv*yd>"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["n"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["key"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":[".s,"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["}l$\"\\"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["?pK"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["@%#Y4q$gzV"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["s.HZ#"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["^,"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[": /"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["zvl"],"out":false}
+{"op":"loginIdPattern","args":["@7/J"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["?]SxM"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["uD8jrTgX"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["-,Y#r|Oi-7"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["^"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["><q @9;"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["H6Nn`IoG"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":[" o$OTd$RzJ"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["!Vh20Oa"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["#>S"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["fxP*c)+qno"],"out":false}
+{"op":"loginIdPattern","args":["$2Cj,"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["uv&"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["#bmFRsg;d"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["[:"],"out":false}
+{"op":"loginIdPattern","args":["e~n~"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["mh.]B]3"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["!%w@ 5U"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["ltJ"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["ZiZhm"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[" &|"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[")RN7bWvn"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["A/Hs9#rAFQ"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":[">*rS\\N_*."],"out":false}
+{"op":"loginIdPattern","args":["4c"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["E9MCs{\\`"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["+ >!WhZ"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["bye,w"],"out":false}
+{"op":"loginIdPattern","args":[">~ErUr\\"],"out":false}
+{"op":"loginIdPattern","args":["i$?"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["I\"I"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["$}^$"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["QQ>SB"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["T*+"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["}fKl^RIR."],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["+TTYE~zE"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["0Nf'"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["H- />"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["uC;s"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["l'%b%R"],"out":false}
+{"op":"loginIdPattern","args":["c d -7Cy"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["L"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["6"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["ih#O\"(u="],"out":false}
+{"op":"loginIdPattern","args":["nhZ:tggDr"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":[";AjX"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[";=@`"],"out":false}
+{"op":"loginIdPattern","args":["'X-e"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["+3-,mMk"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["u^Kz*4:m"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["9'Ti"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["_XPTp"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["YS5Gg-"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["/"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["`"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["L>.J 2ueI"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["Lg?nD\\k\"!"],"out":false}
+{"op":"loginIdPattern","args":["0@w2u"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["N}8z}"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":[">bd"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["+\"mXu!Ql!"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["g$Xev"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["Ku@"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["l'QB"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["!_A."],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["xqw-U\\RcI"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":[" {"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["D3DTM!<Ty"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["OaY"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["ymDY"],"out":false}
+{"op":"loginIdPattern","args":["t%#NU"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["valueOf"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["nhW0>f`O"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["~"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["w#%cj=4d%"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["Ff"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["#H"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["!x(ZP$"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["?;K={:`<"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["N"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["*]*k?L1,T#"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["4&["],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["="],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["iw,/2Q7du"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["PAt}\\yX/h"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["wa;&C^Ngon"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["@zNRy+e"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["\\_1#vXI#"],"out":false}
+{"op":"loginIdPattern","args":["Ph1Kzv"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["vUjT%"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["2"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["R-?w>q/cXj"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["{'l}/[yr}"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["^~Dk(2"],"out":false}
+{"op":"loginIdPattern","args":["]w7"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["ZC_^{;/B%"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["}P4{*@jqDu"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["5"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["-077( 5;4a"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["oOdorh1o"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["H|r!"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["a"],"out":false}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":[">"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["Erf"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":[",!r'"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["Y"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["KBWje"],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[":\\6&De~s$"],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["  Aarav.Patil.010514  "],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["+Jx*,C"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":[".aarav"],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["\"^NY{FmiYm"],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["a.b.c.d.e"],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["gaMi/s"],"out":false}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["6"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["ab.c1"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["AARAV.PATIL"],"out":false}
+{"op":"loginIdPattern","args":["Nl|0(#()"],"out":false}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":["player.010514"],"out":true}
+{"op":"loginIdPattern","args":["aarav.patil.010514"],"out":true}
+{"op":"loginIdPattern","args":["zoe.d.311299.10"],"out":true}
+{"op":"loginIdPattern","args":["aarav."],"out":false}
+{"op":"loginIdPattern","args":[""],"out":false}
+{"op":"loginIdPattern","args":["a.b"],"out":true}
+{"op":"loginIdPattern","args":["ff"],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["A.B"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}
+{"op":"loginIdPattern","args":["SD"],"out":false}
+{"op":"loginIdPattern","args":[" "],"out":false}
+{"op":"loginIdPattern","args":["aarav.patil.010514.2"],"out":true}
+{"op":"loginIdPattern","args":["aarav@x.com"],"out":false}
+{"op":"loginIdPattern","args":["<a:z:\"pf:"],"out":false}
+{"op":"loginIdPattern","args":["aarav..patil"],"out":false}

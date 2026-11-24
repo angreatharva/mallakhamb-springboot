@@ -56,6 +56,33 @@ class JsNumberGoldenTest {
     }
 
     @Test
+    void dateParseMatchesNodeForIsoShapedStrings() {
+        List<Case> cases = GoldenVectors.read("jsnumber", "dateParse");
+        List<String> failures = new ArrayList<>();
+        List<String> unsupported = new ArrayList<>();
+        for (Case c : cases) {
+            String s = c.arg(0).asString();
+            double expected = number(c.out());
+            try {
+                double actual = com.mallakhamb.kernel.time.JsDate.parse(s, java.time.ZoneOffset.UTC);
+                if (Double.compare(actual, expected) != 0) {
+                    failures.add(c + " -> Java " + actual + ", Node " + c.out());
+                }
+            } catch (com.mallakhamb.kernel.time.JsDate.UnsupportedDateFormatException e) {
+                unsupported.add(s);
+            }
+        }
+        assertThat(failures).isEmpty();
+        // Refused on purpose: V8's legacy, non-ISO formats (decision K28).
+        assertThat(unsupported).isSubsetOf("2014/05/01", "01/05/2014", "31/12/2014", "-000000-01-01", "x");
+    }
+
+    @Test
+    void parseIntWithoutRadixMatchesNode() {
+        assertAllNumbers("parseIntAuto", c -> JsNumber.parseInt(c.arg(0).asString()));
+    }
+
+    @Test
     void numberOfMatchesNode() {
         assertAllNumbers("numberOf", c -> JsNumber.numberOf(c.arg(0).asString()));
     }
