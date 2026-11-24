@@ -15,7 +15,9 @@
     "gen:kernel:check": "node gen/kernel.js --check",
     "gen:errors": "node gen/errors.js",
     "gen:realtime": "node gen/realtime.js",
-    "gen:all:check": "node gen/kernel.js --check && node gen/errors.js --check && node gen/realtime.js --check"
+    "gen:fields": "node gen/fields.js",
+    "gen:all": "node gen/kernel.js && node gen/errors.js && node gen/realtime.js && node gen/fields.js",
+    "gen:all:check": "node gen/kernel.js --check && node gen/errors.js --check && node gen/realtime.js --check && node gen/fields.js --check"
   },
   "devDependencies": {
     "fast-check": "4.11.0"
