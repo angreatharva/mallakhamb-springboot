@@ -17,8 +17,9 @@
     "gen:realtime": "node gen/realtime.js",
     "gen:fields": "node gen/fields.js",
     "gen:access": "node gen/access.js",
-    "gen:all": "node gen/kernel.js && node gen/errors.js && node gen/realtime.js && node gen/fields.js && node gen/access.js",
-    "gen:all:check": "node gen/kernel.js --check && node gen/errors.js --check && node gen/realtime.js --check && node gen/fields.js --check && node gen/access.js --check"
+    "gen:config": "node gen/config.js",
+    "gen:all": "node gen/kernel.js && node gen/errors.js && node gen/realtime.js && node gen/fields.js && node gen/access.js && node gen/config.js",
+    "gen:all:check": "node gen/kernel.js --check && node gen/errors.js --check && node gen/realtime.js --check && node gen/fields.js --check && node gen/access.js --check && node gen/config.js --check"
   },
   "devDependencies": {
     "fast-check": "4.11.0"

@@ -1,5 +1,6 @@
 package com.mallakhamb.kernel.number;
 
+import com.mallakhamb.kernel.text.JsString;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.MathContext;
@@ -127,35 +128,38 @@ public final class JsNumber {
         return Double.NaN;
     }
 
+    /**
+     * {@code parseInt(s, 10)}: JS whitespace trimmed at the start, an optional sign, then the longest run of ASCII
+     * digits; anything after it is ignored ({@code "12abc"} is 12). No digits: NaN. {@code "-0"} is {@code -0}.
+     */
+    public static double parseInt10(String s) {
+        if (s == null) {
+            return Double.NaN;
+        }
+        String t = trim(s);
+        int i = 0;
+        boolean negative = false;
+        if (i < t.length() && (t.charAt(i) == '+' || t.charAt(i) == '-')) {
+            negative = t.charAt(i) == '-';
+            i++;
+        }
+        int start = i;
+        while (i < t.length() && t.charAt(i) >= '0' && t.charAt(i) <= '9') {
+            i++;
+        }
+        if (i == start) {
+            return Double.NaN;
+        }
+        double magnitude = new BigDecimal(t.substring(start, i)).doubleValue();
+        return negative ? -magnitude : magnitude;
+    }
+
     /** {@code parseFloat(x.toFixed(digits))}, the Node idiom for rounding a stored number. */
     public static double fixed(double x, int digits) {
         return Double.parseDouble(toFixed(x, digits));
     }
 
-    /** Trims ECMAScript WhiteSpace and LineTerminator characters (wider than {@link String#strip()}: adds U+FEFF). */
-    static String trim(String s) {
-        int start = 0;
-        int end = s.length();
-        while (start < end && isJsSpace(s.charAt(start))) {
-            start++;
-        }
-        while (end > start && isJsSpace(s.charAt(end - 1))) {
-            end--;
-        }
-        return s.substring(start, end);
-    }
-
-    private static boolean isJsSpace(char c) {
-        return c == '\t'
-                || c == '\n'
-                || c == 0x0B
-                || c == '\f'
-                || c == '\r'
-                || c == ' '
-                || c == 0xA0
-                || c == 0xFEFF
-                || c == 0x2028
-                || c == 0x2029
-                || Character.getType(c) == Character.SPACE_SEPARATOR;
+    private static String trim(String s) {
+        return JsString.trim(s);
     }
 }

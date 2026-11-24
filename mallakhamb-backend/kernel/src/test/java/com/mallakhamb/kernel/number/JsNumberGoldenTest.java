@@ -35,6 +35,11 @@ class JsNumberGoldenTest {
     }
 
     @Test
+    void parseInt10MatchesNode() {
+        assertAllNumbers("parseInt10", c -> JsNumber.parseInt10(c.arg(0).asString()));
+    }
+
+    @Test
     void numberOfMatchesNode() {
         assertAllNumbers("numberOf", c -> JsNumber.numberOf(c.arg(0).asString()));
     }

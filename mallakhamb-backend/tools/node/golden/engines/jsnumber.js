@@ -29,6 +29,7 @@ const operations = {
   toFixed: { run: (x, d) => x.toFixed(d), args: fc.tuple(double, fc.integer({ min: 0, max: 6 })) },
   round: { run: (x) => Math.round(x), args: fc.tuple(double) },
   numberOf: { run: (s) => Number(s), args: fc.tuple(numberString) },
+  parseInt10: { run: (s) => parseInt(s, 10), args: fc.tuple(fc.oneof(numberString, fc.constantFrom('12abc', '  42px', '-0', '+7', '0x1A', '1e3', '3.99', '', '-', '+-1', '９', '12345678901234567890123', '0012'))) },
 };
 
 function curated() {
