@@ -23,7 +23,7 @@ test('gen-catalogues sees the registries and the literals around them', () => {
   assert.ok(r.socketEvents.webEvents.includes('join_scoring_room'));
 });
 
-for (const gen of ['kernel', 'errors']) {
+for (const gen of ['kernel', 'errors', 'realtime']) {
   test(`the generated ${gen} files match what gen-${gen} produces from Node now`, () => {
     const { execFileSync } = require('node:child_process');
     const out = execFileSync(process.execPath, [require.resolve(`../gen/${gen}.js`), '--check'], { encoding: 'utf8' });
