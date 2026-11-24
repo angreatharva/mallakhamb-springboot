@@ -4,3 +4,12 @@ plugins {
 }
 
 // The kernel depends on the JDK only (08 §2). Do not add dependencies here.
+
+// Vocabulary enums and typed ids generated from the Node reference by tools/node/gen/kernel.js (npm run gen:kernel).
+sourceSets {
+    main {
+        java {
+            srcDir 'src/generated/java'
+        }
+    }
+}

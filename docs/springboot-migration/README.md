@@ -75,6 +75,7 @@ with a Spring Boot backend. These stay the same:
 | Agent kit (moved 2026-11-24, M6) | Standards and recipes: `mallakhamb-backend/engineering/`; skills `port-unit`, `cop-update`, `mallakhamb-backend` and agents `port-builder`, `port-reviewer`: repo-root `.claude/` | — |
 | [REVIEW-2026-11-14.md](REVIEW-2026-11-14.md) | The revision-4 review: every flaw found and how it was fixed, plus the Gradle changes | — |
 | [10-BRIEF-RECONCILIATION.md](10-BRIEF-RECONCILIATION.md) | The 2026-11-23 master brief compared with this plan: conflicts, local decisions K1–K11, owner questions O1–O3, COP PDF assessment, audit staleness | — |
+| [11-VOCABULARY-DECISIONS.md](11-VOCABULARY-DECISIONS.md) | Milestone 2a part 1: a decision for every vocabulary drift row (enums, error codes, socket events), and two corrections to 08 | — |
 | [ADRS.md](ADRS.md) | Architecture Decision Records 001–015 | 14 |
 
 ## Timeline at a glance

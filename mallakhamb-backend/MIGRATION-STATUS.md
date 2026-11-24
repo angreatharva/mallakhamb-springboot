@@ -34,6 +34,8 @@ Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
 | K17 | Golden vectors are computed at a frozen clock (`2026-11-24T06:30:00Z`) in `TZ=UTC` (`golden/env.js`, recorded in MANIFEST). Committed counts are trimmed per operation where inputs are large; the full set carries 50k–200k per operation. |
 | K18 | `stage/2-standards` continues the stack: master ← stage/2-foundation ← stage/1-kit ← stage/2-standards. Merge in that order. |
 | K19 | Agent kit: no project `code-review` skill (it would shadow the built-in one; the `port-reviewer` agent reviews diffs). The brief's `implement-feature` skill is the `mallakhamb-backend` skill. The "each rule in one file" rule is enforced by `tools/node/test/standards.test.js`. |
+| K20 | Generated Java goes in `src/generated/java` (a second source directory, excluded from Spotless); hand-written code stays in `src/main/java`. The `spotless:off` toggle didn't protect whole files in Spotless 8. |
+| K21 | `stage/2-kernel` continues the stack (after `stage/2-standards`). |
 | K10 | D4's parallel worktrees are superseded: one branch at a time, in this checkout. |
 
 ## Findings
@@ -57,6 +59,7 @@ Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
 | F17 | `localeCompare` is used at 7 sites (running order, team apparatus order, all-round fallback, admin lists). It is ICU collation, not code-point order. Java needs an ICU collator matched to V8's ICU (04 §3). |
 | F18 | Custom age-group labels: JS `s` (Unicode spaces), UTF-16 `slice`, locale-free `toLowerCase`. Java regexes need `UNICODE_CHARACTER_CLASS` (or an explicit class) to match. |
 | F19 | `scripts/seed/panel-plan.json` holds personal-looking judge e-mail addresses; the vectors use synthetic ones. Worth checking in the old repo whether those are real people. |
+| F20 | Ids: Node's `isValidObjectId` util requires 24 hex characters, but about 54 sites call Mongoose's raw `ObjectId.isValid`, which also accepts **any 12-character string**. At those routes a 12-character id reaches the database ("not found") where a strict typed id would answer "invalid id" (a different status). The kernel stays strict. Each such route is handled at port time and confirmed by the twin-run. |
 | F8 | The judge unique indexes now include `competitionTypes`. `IndexReconciler` must declare the new keys. |
 | F5 | COP PDF sha256 `a59f1d50…2c2f`, 78 pages, English only. The cover says Nov 2022; the PDF was printed in Sep 2023 from "FINAL Aug. 2023". 32 pages (PDF pp. 33–66) are image-only element catalogue pages and need OCR. |
 

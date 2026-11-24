@@ -157,6 +157,8 @@ ids use **both** forms through `Rooms` (§8).
 
 ## 5. Typed ids
 
+> **Corrected 2026-11-24 ([11](11-VOCABULARY-DECISIONS.md)):** the kernel is JDK-only, so typed ids wrap the validated, lower-case 24-hex **string**; conversion to `ObjectId` is in `platform.mongo`. And `WireEnums.parse` throws the kernel's `UnknownWireValueException`, which the platform maps to Node's validation error.
+
 ```java
 public sealed interface EntityId permits CompetitionId, TeamId, PlayerId /* … */ { ObjectId value(); }
 public record CompetitionId(ObjectId value) implements EntityId {

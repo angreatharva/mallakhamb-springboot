@@ -10,7 +10,9 @@
     "golden:gen": "node golden/generate.js --set committed",
     "golden:verify": "node golden/verify.js",
     "golden:full": "node golden/generate.js --set full",
-    "gen": "node gen/report.js"
+    "gen": "node gen/report.js",
+    "gen:kernel": "node gen/kernel.js",
+    "gen:kernel:check": "node gen/kernel.js --check"
   },
   "devDependencies": {
     "fast-check": "4.11.0"

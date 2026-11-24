@@ -41,7 +41,7 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 - [ ] Socket frame recorder for every event in 03 §5
 - [ ] Contract capture: Helmet headers, cookie attributes, CSRF format, error codes → `contract/`
 - [ ] Call tracer (Node loaded with `-r`; `Server/` unchanged)
-- [~] `gen-enums`, `gen-catalogues` report mode → `generated/VOCABULARY-DRIFT.md` (M5: written; 5 enum rows, 24 error codes, 4 event rows). Every row still needs a decision
+- [x] `gen-enums`, `gen-catalogues` report mode → `generated/VOCABULARY-DRIFT.md`; every row decided in doc 11
 - [!] Node performance baseline on the OCI VM shape: shared infrastructure, **after 21 Dec**
 
 ## Stage 2 — foundation (outline; details in 06)
@@ -51,7 +51,7 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 - [ ] `:tools` subproject for `portCheck` / `copCheck` (when the port kit needs it)
 - [x] Socket.IO spike (M4): 14/14 pass, results in 03 §3.1; branch `spike/socketio` kept, not merged
 - [ ] Re-check S1 (Caddy + TLS) on staging, and S12 stop ordering in a real shutdown (Stage 6/7)
-- [ ] Milestone 2a: kernel + catalogues generated and frozen
+- [~] Milestone 2a: kernel + catalogues generated and frozen. **Part 1 done**: drift decisions (doc 11), `:kernel` (27 generated enums, 18 typed ids, `AgeGroup`, wire core). Part 2: `ErrorCode` + `MessageKey`, `RealtimeEvent`, `*Fields`, `Capability`, `AppProperties`, `JsNumber` (`:app` platform)
 - [ ] Skeleton: config, envelope, errors, Mongo compat, security, `identity` module
 - [x] Standards (10 files) + recipes, `AGENTS.md`, skills `mallakhamb-backend` / `port-unit` / `cop-update`, agents `port-builder` / `port-reviewer` (M6); `npm test` fails on a duplicated rule
 - [ ] `portCheck`, the formatting hook, exemplar module `team`, kit pilot
@@ -70,3 +70,4 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 | 2026-11-24 | M5 | `stage/1-kit` (stacked on `stage/2-foundation`): `tools/node` with a guard that refuses `config-manager`/dotenv (and mongoose unless asked) before they load; scoring golden vectors (six operations; 12,099 committed, 1.2M full set reproducible, hashes in MANIFEST); `npm run gen` writes enums/catalogues JSON + VOCABULARY-DRIFT.md. `npm test` 7/7, `golden:verify` 0 mismatches. Next: M6 (standards + skills), or the remaining engines' vectors. |
 | 2026-11-24 | golden (rest) | Seven more engines (ranking/tie-break, team, qualification, fees, eligibility, panel, running order) on `stage/1-kit`. Frozen clock + TZ=UTC; codec carries Date/Set/typed throws; the generator refuses an operation whose every case throws. Each branch was checked for coverage and widened where thin (tie-break step 3, ties at the finals cut). Scoring vectors unchanged byte for byte. `npm test` 11/11, `golden:verify` 73,100/0. Findings F16–F19, question O4. |
 | 2026-11-24 | M6 | `stage/2-standards` (stacked on `stage/1-kit`): CONVENTIONS split into 10 standards files (each with an "Owns:" line; spike and golden-vector findings F9–F18 written in as rules), recipes moved, skills and agents installed with repo paths and "not built yet" status notes, new master skill `mallakhamb-backend` (task → standards routing, checks, report), `AGENTS.md` + `CLAUDE.md` import. `agent-kit/` removed; plan links updated. `standards.test.js` proved by planting a duplicate. `npm test` 14/14. Morning queue done. |
+| 2026-11-24 | 2a part 1 | `stage/2-kernel`: doc 11 decides E1–E5, C1–C24, S1–S4. `gen/kernel.js` + `kernel-spec.js` generate 27 `WireEnum`s (subsets, `CompetitionType.display/fromAny`, `JudgeSeat` seat numbers and roles) and 18 typed ids into `kernel/src/generated/java`; it fails on any uncovered Mongoose field. Hand-written core: `WireEnum(s)`, `UnknownWireValueException`, `DisplayForm`, `AgeGroup`, `EntityIds`. 89 kernel tests against Node's table (tamper test: an edited enum fails both the Java tests and `--check`). `clean check :app:bootWar` green; `npm test` 15/15. Finding F20. |

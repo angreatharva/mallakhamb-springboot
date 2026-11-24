@@ -31,6 +31,8 @@ adds it in the one place (usually by fixing a generator), and every module gets 
 
 ## Enums
 
+- The vocabulary enums and typed ids are generated into `kernel/src/generated/java` by `npm run gen:kernel` (from the Node reference and `tools/node/gen/kernel-spec.js`). Never edit a generated file: change the spec or the generator; `npm test` fails when the files and the generator disagree. Hand-written kernel code stays in `src/main/java`.
+
 - Enum constants are clean Java (`TIME_KEEPER`); the wire value lives only in the constructor argument and is read through `wire()`.
 - Never persist or send an ordinal, and never depend on declaration order unless the enum documents it (`rank`).
 - Persisted and wire values are copied from Node byte for byte. A Node inconsistency is a row in `generated/VOCABULARY-DRIFT.md`, decided once, not patched in a module.
