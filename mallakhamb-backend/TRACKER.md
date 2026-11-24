@@ -18,7 +18,7 @@ checkout would fight over branches and the build directory.
 | ✅ M3 | **Gradle foundation**: move the skeleton into `:app`; `settings.gradle` with `:app`, `:kernel`, `:engines` (empty); `gradle/libs.versions.toml`; war named `mallakhamb-backend.war`, `bootJar`/`war` disabled; Spotless (one formatter); ArchUnit smoke rule; dependency locking | `stage/2-foundation` | `./gradlew clean :app:check :app:bootWar` green; `app/build/libs/mallakhamb-backend.war` runs with `java -jar` | M1 |
 | ✅ M4 | **Socket.IO spike** (03 §3, S0–S14): a throwaway Boot 4.2.0 app + socketio4j netty-socketio + the real `socket.io-client` from `Web/` | `spike/socketio` (not merged) | Pass/fail written for every S-row in 03 §3; any hard fail goes to the owner | M1. Highest technical risk, so it comes early |
 | ✅ M5 | **Port kit start** (`tools/node`): `package.json`, `golden` for the scoring engine first (vectors from `Server/src`), then `gen-enums` + `gen-catalogues` in report mode → `VOCABULARY-DRIFT.md` | `stage/1-kit` | `npm test` green; scoring vectors committed; drift report written | M0 (npm), M2 (so it reads the refreshed audit) |
-| M6 | **Standards + skills skeleton**: `mallakhamb-backend/engineering/standards/` (split from `agent-kit/CONVENTIONS.md`, each rule in one file), `AGENTS.md` pointer, `port-unit` / `cop-update` / `port-reviewer` installed in the repo-root `.claude/` | `stage/2-foundation` | Files in place; no rule appears in two files | M3 |
+| ✅ M6 | **Standards + skills skeleton**: `mallakhamb-backend/engineering/standards/` (split from `agent-kit/CONVENTIONS.md`, each rule in one file), `AGENTS.md` pointer, `port-unit` / `cop-update` / `port-reviewer` installed in the repo-root `.claude/` | `stage/2-foundation` | Files in place; no rule appears in two files | M3 |
 
 **Tomorrow's realistic target:** M0 → M1 → M2 → M3. M4 is a two-day task and
 starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
@@ -53,7 +53,8 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 - [ ] Re-check S1 (Caddy + TLS) on staging, and S12 stop ordering in a real shutdown (Stage 6/7)
 - [ ] Milestone 2a: kernel + catalogues generated and frozen
 - [ ] Skeleton: config, envelope, errors, Mongo compat, security, `identity` module
-- [ ] Standards, skills, `portCheck`, exemplar module `team`, kit pilot → M6
+- [x] Standards (10 files) + recipes, `AGENTS.md`, skills `mallakhamb-backend` / `port-unit` / `cop-update`, agents `port-builder` / `port-reviewer` (M6); `npm test` fails on a duplicated rule
+- [ ] `portCheck`, the formatting hook, exemplar module `team`, kit pilot
 - [ ] Tomcat 11 smoke test for the war (D11). The CI part waits for 21 Dec; a local run is allowed now
 
 ## Log
@@ -68,3 +69,4 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 | 2026-11-24 | M4 | Spike on `spike/socketio` (`0187a6e`): socketio4j core 4.0.1 + our own lifecycle bean (the starter targets Boot 4.0) against socket.io-client 4.8.1: **14/14 pass**. Four findings fixed in the spike and carried into the design (F9–F12). Next: M5 (port kit: golden vectors). |
 | 2026-11-24 | M5 | `stage/1-kit` (stacked on `stage/2-foundation`): `tools/node` with a guard that refuses `config-manager`/dotenv (and mongoose unless asked) before they load; scoring golden vectors (six operations; 12,099 committed, 1.2M full set reproducible, hashes in MANIFEST); `npm run gen` writes enums/catalogues JSON + VOCABULARY-DRIFT.md. `npm test` 7/7, `golden:verify` 0 mismatches. Next: M6 (standards + skills), or the remaining engines' vectors. |
 | 2026-11-24 | golden (rest) | Seven more engines (ranking/tie-break, team, qualification, fees, eligibility, panel, running order) on `stage/1-kit`. Frozen clock + TZ=UTC; codec carries Date/Set/typed throws; the generator refuses an operation whose every case throws. Each branch was checked for coverage and widened where thin (tie-break step 3, ties at the finals cut). Scoring vectors unchanged byte for byte. `npm test` 11/11, `golden:verify` 73,100/0. Findings F16–F19, question O4. |
+| 2026-11-24 | M6 | `stage/2-standards` (stacked on `stage/1-kit`): CONVENTIONS split into 10 standards files (each with an "Owns:" line; spike and golden-vector findings F9–F18 written in as rules), recipes moved, skills and agents installed with repo paths and "not built yet" status notes, new master skill `mallakhamb-backend` (task → standards routing, checks, report), `AGENTS.md` + `CLAUDE.md` import. `agent-kit/` removed; plan links updated. `standards.test.js` proved by planting a duplicate. `npm test` 14/14. Morning queue done. |
