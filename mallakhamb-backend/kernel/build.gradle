@@ -1,0 +1,6 @@
+plugins {
+    id 'mallakhamb.java-conventions'
+    id 'java-library'
+}
+
+// The kernel depends on the JDK only (08 §2). Do not add dependencies here.
