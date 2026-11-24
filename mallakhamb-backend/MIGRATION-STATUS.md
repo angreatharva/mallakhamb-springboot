@@ -38,6 +38,9 @@ Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
 | K21 | `stage/2-kernel` continues the stack (after `stage/2-standards`). |
 | K22 | `JsNumber` lives in the kernel (`kernel.number`), not `engines.scoring` as 04 §3 sketched: it is JDK-only, and both the engines and the JSON layer need it. |
 | K23 | Generated `:app` catalogues go to `app/src/generated/java` (same rule as K20). `*Fields` classes sit in `platform.mongo.fields` until the documents generator places them next to their documents. |
+| K24 | Rate-limit policies, cache keys, audit actions and email templates are catalogued with the module that owns them, from the checklist in `generated/NAMES.md`; generating them now would freeze names nobody uses yet. |
+| K25 | The kit may load the real Node app only through `lib/sandbox.js` (child process, empty environment plus fake settings, `dotenv` stubbed, outbound network blocked), proven by `test/sandbox.test.js`. `requireServer` still refuses the config manager outside it. |
+| K26 | Messages are formatted by `MessageTexts` (`{n}` placeholders, `{{`/`}}` for literal braces), not `MessageFormat`, whose apostrophe rules would change Node's texts. |
 | K10 | D4's parallel worktrees are superseded: one branch at a time, in this checkout. |
 
 ## Findings
@@ -64,6 +67,9 @@ Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
 | F20 | Ids: Node's `isValidObjectId` util requires 24 hex characters, but about 54 sites call Mongoose's raw `ObjectId.isValid`, which also accepts **any 12-character string**. At those routes a 12-character id reaches the database ("not found") where a strict typed id would answer "invalid id" (a different status). The kernel stays strict. Each such route is handled at port time and confirmed by the twin-run. |
 | F21 | Error details: Node sends 14 upper-case values in `error.details.reason` (or `.code` for `EDIT_LIMIT_REACHED`) that clients branch on; they are a catalogue of their own (`ErrorDetailValue`), not error codes. The M5 scan had misfiled five of them as codes and missed `OCR_UNAVAILABLE`. |
 | F22 | Socket events: Node sends 29 outbound events, of which the Web app listens to 10. The rest go to nobody today but are kept (wire contract; a future client may listen). |
+| F23 | `NotFoundError(resource)` is given a whole sentence at about 30 sites (`new NotFoundError('Competition not found')`, `` `${userType} not found` ``), so clients receive "Competition not found not found". The port keeps it byte for byte; the fix belongs in the old repo (then re-sync). |
+| F24 | Access: 298 operations use 25 distinct guard chains = 10 role capabilities × competition scope × the after-the-meet lock. The lock (`requireUnlockedCompetition`, sometimes keyed on a path param) is an inline closure, found only by inspecting middleware source. `requireRole` admits on `userType` **or** the admin's `role` field; refusals put `requiredRoles` on `error` itself. |
+| F25 | Metrics: Node already uses Micrometer-style names (`http_server_requests_seconds`, …), so Java can keep the dashboards' 16 app series; panels on Node runtime metrics (`nodejs_*`, `process_*`) need JVM equivalents at cutover. |
 | F8 | The judge unique indexes now include `competitionTypes`. `IndexReconciler` must declare the new keys. |
 | F5 | COP PDF sha256 `a59f1d50…2c2f`, 78 pages, English only. The cover says Nov 2022; the PDF was printed in Sep 2023 from "FINAL Aug. 2023". 32 pages (PDF pp. 33–66) are image-only element catalogue pages and need OCR. |
 

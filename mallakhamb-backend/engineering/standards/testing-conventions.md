@@ -18,6 +18,11 @@ Owns: how correctness is proven. Strategy: `docs/springboot-migration/04-TESTING
 - JS `\s` matches Unicode spaces: Java patterns use `UNICODE_CHARACTER_CLASS` or an explicit class. `slice`/`substring` count UTF-16 units in both languages; keep it that way (finding F18).
 - A JS date-time string without a zone is local time; the zone is MIGRATION-STATUS O4.
 
+## Generated catalogues
+
+- Every generated catalogue has a parity test against a table its generator writes from Node (`*NodeParityTest`, `src/test/resources/node-*.tsv`), and `npm run gen:all:check` fails when a generated file differs from what Node produces now. Fix the generator or its spec, never the generated file or the table.
+- The port kit loads Node code only through `requireServer` (pure modules) or `lib/sandbox.js` (the running app, with fake settings and no network).
+
 ## Everything else
 
 - HTTP behaviour is proven by the twin-run (the same request against Node and Java, responses and database diffed), not by hand-written expectations.
