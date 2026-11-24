@@ -34,7 +34,10 @@ Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
 | F1 | Plan rev 4 audited `e364596`. The snapshot is `1ccade8`: 44 commits and 74 `Server/src` files later (models, routes, `cop-rules.js`, cookie/login utilities). The audit must be refreshed before porting. |
 | F2 | `tools/node/` (gen, golden, twinrun) does not exist. The npm commands in CLAUDE.md cannot run yet. |
 | F3 | The skeleton is a single project (no `:app` yet), Boot 4.2.0, `providedRuntime spring-boot-starter-tomcat-runtime`. |
-| F4 | `./gradlew build` failed on 2026-11-24: the wrapper download timed out. The build is unverified. |
+| F4 | ~~The build is unverified (wrapper download timed out).~~ Resolved 2026-11-24: the network works, the build is green and the war starts. |
+| F6 | The API is **298 operations**, not 220: `207bf46` documented 75 missing routes, and features added 3 more. None were removed (01 §13.1). The spec was not re-checked against the live router (that would load `Server/.env`). |
+| F7 | **Age group is open**: 10 schema fields now accept per-competition `Custom…` keys. 08's closed `AgeGroup` enum becomes a value type (01 §13.2, 08 note). |
+| F8 | The judge unique indexes now include `competitionTypes`. `IndexReconciler` must declare the new keys. |
 | F5 | COP PDF sha256 `a59f1d50…2c2f`, 78 pages, English only. The cover says Nov 2022; the PDF was printed in Sep 2023 from "FINAL Aug. 2023". 32 pages (PDF pp. 33–66) are image-only element catalogue pages and need OCR. |
 
 ## Drift
@@ -46,4 +49,4 @@ Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
 
 ## Blockers
 
-- F4: network access for the Gradle distribution and Maven Central.
+- None.

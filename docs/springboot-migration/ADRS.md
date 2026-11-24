@@ -8,7 +8,7 @@ recommendation, accepted when the owner approves the plan), **Superseded**.
 ## ADR-001: Modular monolith, not microservices {#adr-001}
 **Status:** Proposed · 2026-11-12
 
-**Context.** One Node process serves 220 operations and Socket.IO today. One
+**Context.** One Node process serves 298 operations and Socket.IO today. One
 VM is active at a time. The busiest request (a judge's slip) crosses scoring,
 panel, competition and realtime in one call.
 
@@ -226,7 +226,7 @@ nothing else changes for a `java -jar` deployment.
 ## ADR-011: Generate the mechanical code; models write only business logic, checked by tools {#adr-011}
 **Status:** Proposed · 2026-11-12
 
-**Context.** 220 operations, ~25 agent sessions, an owner who wants uniform,
+**Context.** 298 operations, ~25 agent sessions, an owner who wants uniform,
 correct code at low token cost. Prompts alone don't keep many sessions
 consistent, and reading the Node god services whole costs a lot of tokens.
 

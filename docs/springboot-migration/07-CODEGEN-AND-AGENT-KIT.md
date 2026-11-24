@@ -1,6 +1,6 @@
 # 07 — The port kit: generators, a skill, and a checked loop
 
-**Goal:** correct, clean, uniform Java for all 220 operations, using as few
+**Goal:** correct, clean, uniform Java for all 298 operations, using as few
 model tokens as possible.
 
 **Strategy in one line:** *scripts write everything mechanical, the model
@@ -63,7 +63,7 @@ source (08).
 | 3 | `gen-rule-data` | `cop-rules.js` and the rule constants in the scoring, ranking and tie-break utils; `payment.config` constants; `scripts/seed/panel-plan.json` | **`rulebooks/cop-2022-11.json` in the rulebook schema** (09), with COP section refs and verbatim checklist text; fee rule data; the seat plan | One copy of every rule table; the first rulebook edition is generated, never typed |
 | 4 | `gen-config` | `config-manager.js` (keys, env names, defaults, validations) + the 17 stray `process.env` reads | `AppProperties` records with `@Validated` constraints, `application.yaml` env mappings, `FeatureFlags` | Node's defaults and refuse-to-start rules, in one tree |
 | 5 | `gen-documents` | each model's `schema.paths`, `schema.indexes()`, defaults, `select:false`, timestamps, collection name, ref targets | `@Document` classes typed with **kernel enums, typed ids and value objects** (`@Field("sex") Gender gender`; `DisplayForm<CompetitionType>` on `scores`), `*Fields` path constants, `IndexCatalog`, `SensitiveFields` | Runtime schema introspection; refs decide the typed id |
-| 6 | `gen-access` | Express stack: the guard chain on each of the 220 routes | `Capability` (one per distinct guard set, named from the routes it covers, renamed by the lead), the initial `AccessMatrix`, `RouteSecurityManifest.json` + its test | Same middleware chain Express runs |
+| 6 | `gen-access` | Express stack: the guard chain on each of the 298 routes | `Capability` (one per distinct guard set, named from the routes it covers, renamed by the lead), the initial `AccessMatrix`, `RouteSecurityManifest.json` + its test | Same middleware chain Express runs |
 | 7 | `gen-controllers` | Express stack + `openapi.json` + outputs of 2, 5, 6 | One controller method per operation, named by `operationId`, with `ApiRoutes` constants, `@Requires(Capability)`, `@CompetitionScoped`, `@LockedAfterEndDate`, `RateLimitPolicy`, typed-id `@PathVariable`s; body: `return useCase.<method>(…)` | Same paths and guards as Node by construction |
 | 8 | `gen-requests` | OpenAPI `requestBody` (91 of 94) + runtime express-validator chains | Request records using **value objects and enums as field types** (`EmailAddress email`, `AgeGroup ageGroup`), constraint annotations whose messages are `MessageKey`s | Node's exact rules and messages |
 | 9 | `gen-responses` | OpenAPI response schemas (67) + twinrun recordings (shapes inferred across samples) | Response records (enum and id fields typed), `@JsonInclude` per field, `static from(Document)` mappers, per-persona forbidden-field lists | Inferred from what Node actually returned |
@@ -187,7 +187,7 @@ session. The per-unit pack comes after them.
 |---|---|---|
 | Generators, `portCheck`, ledger and status updates, matrix regeneration | none (scripts) | Mechanical |
 | Engines, `ScoreSheetStore`, `CompetitionEntriesStore`, security filters, realtime, exemplar module | Opus (lead) | Highest consequence; least repetitive |
-| Routine units (P1–P3, P6–P8; most of the 220) | Sonnet (`port-builder` agent) | Context pack + skeleton + recipes make it a narrow task; portCheck catches errors |
+| Routine units (P1–P3, P6–P8; most of the 298) | Sonnet (`port-builder` agent) | Context pack + skeleton + recipes make it a narrow task; portCheck catches errors |
 | Per-module review | Sonnet with a fresh context (`port-reviewer`), Opus for scoring, registration, payment and identity | Fresh eyes on a diff; the stakes decide the model |
 | Pilot calibration | both, side by side | Decide the tiering on data (§7), not on assumption |
 

@@ -81,6 +81,8 @@ Every enum stored in Mongo or sent over the API implements one interface. The
 Java constant name is clean; the **wire value** is exactly what Node stores
 and sends.
 
+> **Superseded for `AgeGroup` (2026-11-24, finding F7, 01 §13.2).** Node now accepts per-competition custom age groups (`Custom[A-Za-z0-9]{1,40}`) wherever an age group is stored. `AgeGroup` therefore becomes a **value type** (a record wrapping the wire string), with the COP brackets and `AllAges` as named constants, `isCustom()`, and validation by the same two patterns Node uses. Range, label and sort order are resolved against the competition's `customAgeGroups`. The enum below shows the original sketch; the other `WireEnum`s are unaffected.
+
 ```java
 public interface WireEnum { String wire(); }
 

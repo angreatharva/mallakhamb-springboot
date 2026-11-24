@@ -76,7 +76,7 @@ Order follows the dependencies; within a wave, modules run in parallel:
 | 4d | `results`, `qualification`, `stats`, `walkin` | Need 4c |
 | 4e | superadmin correction routes (thin controllers over the modules' APIs) | Need everything |
 
-- **Gate:** 220/220 operations `Diff-green` in `API-MATRIX.md`; the test ledger complete for those modules; the DB-diff step of `twinrun` clean.
+- **Gate:** 298/298 operations `Diff-green` in `API-MATRIX.md`; the test ledger complete for those modules; the DB-diff step of `twinrun` clean.
 
 ### Stage 5: Real-time (25 Jan → 14 Feb, overlaps Stage 4 from wave 4c)
 - [ ] `realtime` package (03 §4); `RealtimePublisher` wired into `scoring`, `runningorder`, `competition`, `team`, `registration`.
@@ -175,7 +175,7 @@ flowchart LR
 The migration is done when all of these are true, with evidence linked in
 `MIGRATION-STATUS.md`:
 
-- [ ] 220/220 operations `Diff-green` (or approved in `allowed-diffs.yml`), at `/api` and `/api/v1`.
+- [ ] 298/298 operations `Diff-green` (or approved in `allowed-diffs.yml`), at `/api` and `/api/v1`.
 - [ ] Every row of the socket event matrix green against the real client; all 9 socket screens checked in a browser.
 - [ ] Golden vectors exact for all six engines.
 - [ ] Test ledger complete; all 16 security suites ported and green; PII contract green for every persona.

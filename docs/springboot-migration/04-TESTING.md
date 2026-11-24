@@ -78,7 +78,7 @@ chain and fixtures):
 | Hand-written security cases | every `tests/security` scenario as raw requests | authz and PII |
 
 `API-MATRIX.md` *Status* turns `Diff-green` when every corpus entry for that
-operation matches. **Gate for Stage 4: 220/220 `Diff-green`.**
+operation matches. **Gate for Stage 4: 298/298 `Diff-green`.**
 
 **Spec check:** SpringDoc's generated spec is normalised and compared with
 `Server/docs/openapi.json` in CI (paths, methods, parameters, security). Any

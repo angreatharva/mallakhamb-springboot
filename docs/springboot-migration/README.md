@@ -88,7 +88,7 @@ a stage does not start until the one before it has passed its gate.
 | 1. Discovery refresh + golden recordings | 21 Dec → 27 Dec | Contract corpus recorded from Node; audit re-checked against the code at that day's master |
 | 2. Foundation | 28 Dec → 10 Jan | Milestone 2a (3 Jan): kernel + catalogues frozen, drift decided. Then skeleton passes: health, config, auth (all five roles log in from the real Web app), envelope, errors, CSRF, CORS |
 | 3. Engines + rulebook runtime | 4 Jan → 17 Jan (after milestone 2a) | Scoring, ranking/tie-break, fees, panel, eligibility: bit-identical to Node on the golden vectors |
-| 4. Business modules | 11 Jan → 21 Feb | Every one of the 220 routes is implemented and passes differential tests |
+| 4. Business modules | 11 Jan → 21 Feb | Every one of the 298 routes is implemented and passes differential tests |
 | 5. Real-time | 25 Jan → 14 Feb (overlaps 4) | Every Web socket screen works against Java; event matrix fully green |
 | 6. Integration on staging | 22 Feb → 7 Mar | Full setup chain, e2e lifecycle and a simulated meet day pass against Java on the standby VM |
 | 7. Verification | 8 Mar → 21 Mar | Load, security and failover drills pass; numbers are at least as good as the Node baseline |

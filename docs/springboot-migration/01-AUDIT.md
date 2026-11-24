@@ -39,7 +39,7 @@ flowchart LR
     Caddy[Caddy TLS<br/>api. / app. / ocr.]
     subgraph Node process
       MW[Express pipeline<br/>helmet, CORS, CSRF,<br/>sanitize, coalescing, audit]
-      R[16 routers x2 mounts<br/>220 operations]
+      R[16 routers x2 mounts<br/>298 operations]
       C[19 controllers]
       S[46 services]
       Repo[18 repositories]
@@ -93,7 +93,7 @@ master.
 | `/api/stats` | 4 | various | profile stats, fairness board |
 | `/api/desk` | 19 | admin, superadmin | walk-in desk: paper-form PDF, image upload (raw `image/*` body) → OCR → review → coach + team + players + pay |
 | `/api/webhooks` | 1 | HMAC | Razorpay webhook (HMAC-SHA256 over the **raw** body) |
-| **Total** | **220 ops on 194 paths** | | Every one is also served at `/api/v1/...` |
+| **Total** | **298 ops (rev 4 counted 220 on 194 paths; see §13)** | | Every one is also served at `/api/v1/...` |
 
 The Web app has an `/api/docs` Swagger UI (off in production) and debug routes
 (off in production). Neither is ported to production; SpringDoc replaces the UI
@@ -336,3 +336,61 @@ p99 under concurrency. **The memory budget is the real constraint** (05 §2).
 | R7 | Mixed Node/Java writes during rollback leave docs in a shape the other can't read | Low | Rollback fails | Java writes Mongoose-compatible docs (`__v`, timestamps); rollback drill in Stage 7 writes with Java, rolls back, reads with Node |
 | R8 | Long build, Node keeps changing during it | High | Port chases a moving target | **Node changes during the port are limited to bug fixes**; each one lands with a contract-corpus update, and the corpus diff tells the Java side what to re-port (06 §6) |
 | R9 | Agent-built code that isn't really understood | Medium | Maintainability | ArchUnit rules, small modules, ADRs, a review pass per module (06 §4), and the owner reads every module's README |
+
+## 13. Changes since `e364596` (refresh of 2026-11-24, against `1ccade8`)
+
+44 commits, 74 files in `Server/src` (+2650/−281). Method: `git diff e364596 1ccade8` in the old repo, read per area. **Not yet re-read line by line:** the service bodies below are summarised from their commits and diffs, and the module ports re-read them in full (06 §4).
+
+### 13.1 API: 220 → 298 operations
+
+`207bf46` documented 75 routes the spec had been missing; feature commits added the rest. **None were removed.** Added, by first-assigned module (from [API-MATRIX](API-MATRIX.md)):
+
+| Module | Added | What |
+|---|---|---|
+| qualification | 18 | Competition II **finals**: list, recompute, draw, finalize (one / all), withdraw, reinstate, reopen; admin, superadmin, coach, player and public reads |
+| identity | 19 | Coach co-coaches; coach **paper-form** drafts, scan and OCR status; superadmin **accounts** (edit, activate, reset password, sign out); player-team corrections |
+| competition | 9 | Superadmin: deleted competitions + restore, transfer fix, history + undo, player-team conflicts |
+| registration | 9 | Superadmin entry fixes (money, players, status); paper-form submit; remove entries |
+| team | 8 | Superadmin team fixes (edit, change coach, remove co-coach, delete, restore); player team by level |
+| scoring | 7 | `restore-edits` (admin, judge, superadmin); superadmin score fixes and unlock; paper-form slip |
+| walkin | 7 | Excel template and parse, unlock a paid team, team status, payment resubmit, default player password |
+| payment | 1 | Coach payment resubmit |
+
+The path-rule module assignment is wrong for some of these (paper-form routes under `identity`, the slip under `scoring`). Fix it with the generator rules when those modules are planned.
+
+The spec was **not** re-checked against the live router: `generateOpenApi.js` loads `Server/.env` (real Atlas), which tools must not use. Its own `docs:openapi:check` runs in the old repo's CI. The Stage-1 twin-run proves coverage anyway.
+
+### 13.2 Data model
+
+- **Age group is no longer a closed list.** These fields moved from `enum: AGE_GROUPS` / `CATEGORY_AGE_GROUPS` to `match: AGE_GROUP_PATTERN` / `CATEGORY_AGE_GROUP_PATTERN`, which also accept per-competition custom keys `Custom[A-Za-z0-9]{1,40}`: `Competition` (entries), `Judge`, `PerformanceOrder`, `Player` (×2), `Qualification` (×4), `Score`, `Team`, `TieBreakDraw`, `WalkInRegistration` (×2). Custom groups are defined per competition (`customAgeGroups`: key, label, minAge, maxAge; at most 20, label ≤ 40, age ≤ 99). → **08's closed `AgeGroup` enum must become a value type** (COP brackets as constants + validated custom keys resolved against the competition). Recorded as finding F7.
+- `Competition`: `allAgesFinals`, `perAgeGroupFinals` (booleans); per-entry `paidEntries[] { player, amount, paidAt }` (reopened paid teams pay only for new players).
+- `Judge`: **both unique indexes gained `competitionTypes`** (`{gender, ageGroup, apparatus, judgeNo|judgeType, competition, competitionTypes}`). Competition II panels are seated separately. → `IndexReconciler` must declare the new keys; the index migration is Node's.
+- `PerformanceOrder`: `athleteOrder[] { player, team, lotNo, position }` (player-wise running order for finals).
+- `Score`: `isAbsent` (Mark Absent → 0.00 for the whole panel).
+- `WalkInRegistration`: `source` adds `'excel'`; `excelRow`; `imports[] { kind:'excel', fileName, rows, at }`.
+- `Admin`: comment-only change.
+
+### 13.3 Engines and rules
+
+- **Eligibility** (`cop-rules.js`): `eligibleAgeGroups(age, gender, offered, custom)` now merges custom groups whose range contains the age, sorted youngest first (`ageGroupSortKey`); a negative or non-finite age returns `[]`. New helpers: `isCustomAgeGroup`, `isAgeGroup`, `isCategoryAgeGroup`, `ageGroupRange`, `ageGroupLabel`, `customAgeGroupKey`, `sortAgeGroups`. A custom name clashes with a COP bracket only for the gender that runs that bracket (`0625fa4`).
+- **Qualification / finals** (`qualification.service`, +117): Competition II is a final per gender + age group (or All ages, per competition flags); **top 10 per age group, at most 2 per team**; ties at the cut are settled by draws in rounds until none wait (`8f2120b`).
+- **Scoring** (`scoring.service`, +145): Mark Absent; execution input `220` means `2.20` (`e0f0ed3`); Senior Judge unlocks a used-up Edit My Score allowance; restore edits; unlock recorded in history.
+- **Fees** (`payment.config`, +70; `team-reopen.service`, new): reopening a paid team charges only new players; removed paid players' fees are shown as non-refundable.
+- **Panel**: a Competition II panel is seated once the finals are confirmed, and seats only the relief judges it needs.
+- **Running order**: player-wise order for finals (`performance-order.service`, +126).
+
+The golden vectors (Stage 1) are built at `1ccade8` or later, so they include all of this.
+
+### 13.4 Auth, cookies, sockets
+
+- `token.service` (+19) and `cookie.util` / `login-response.util`: Super Admin keeps the session after a token refresh (`884beba`). Re-read in full when `identity` is ported.
+- Sockets: no new `emit`/room sites appear in the diff. The event matrix (03 §5) stands until the socket recorder confirms it.
+
+### 13.5 Effect on the plan
+
+| Item | Change |
+|---|---|
+| Counts | 220 → 298 everywhere (gates in 04, 05, 06; README; ADR contexts) |
+| 08 kernel | `AgeGroup` becomes an open value type, not a `WireEnum` (F7) |
+| 09 rulebook | Custom age groups are competition data, not COP data. The rulebook keeps the COP brackets; eligibility takes both |
+| Risk R8 | Confirmed: Node moved a lot in 11 days. The re-sync rule (CLAUDE.md) applies after each December fix |

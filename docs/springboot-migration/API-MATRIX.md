@@ -1,6 +1,6 @@
 # API compatibility matrix (generated)
 
-Generated from `Server/docs/openapi.json` by `tools/gen-api-matrix.js`. **220 operations.**
+Generated from `Server/docs/openapi.json` by `tools/gen-api-matrix.js`. **298 operations.**
 Every row is also served under `/api/v1`. The Java side must answer both prefixes identically.
 
 Columns: *Java module* is the first assignment (see 02 §3). *Java handler*, *Frontend change*,
@@ -10,18 +10,19 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 
 | Module | Ops |
 |---|---|
-| competition | 32 |
-| identity | 44 |
+| competition | 41 |
+| identity | 63 |
 | panel | 22 |
-| payment | 12 |
+| payment | 13 |
 | platform | 6 |
-| registration | 29 |
+| qualification | 18 |
+| registration | 38 |
 | results | 12 |
 | runningorder | 11 |
-| scoring | 18 |
+| scoring | 25 |
 | stats | 4 |
-| team | 11 |
-| walkin | 19 |
+| team | 19 |
+| walkin | 26 |
 
 | Module | Method | Path | operationId | Summary | Auth | Java handler | Frontend change | Status | Notes |
 |---|---|---|---|---|---|---|---|---|---|
@@ -50,12 +51,21 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | competition | POST | `/api/superadmin/competition/age-group/start` | superAdminStartAgeGroupAlias | Open a category for scoring (alias) | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | GET | `/api/superadmin/competitions` | superAdminListCompetitions | All competitions | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | POST | `/api/superadmin/competitions` | superAdminCreateCompetition | Create a competition | bearerAuth, cookieAuth |  | None | Not started |  |
+| competition | GET | `/api/superadmin/competitions-deleted` | saDeletedCompetitions | Deleted competitions that can be restored | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | DELETE | `/api/superadmin/competitions/{id}` | superAdminDeleteCompetition | Delete a competition | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | GET | `/api/superadmin/competitions/{id}` | superAdminGetCompetition | Competition by id | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | PUT | `/api/superadmin/competitions/{id}` | superAdminUpdateCompetition | Update a competition | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | POST | `/api/superadmin/competitions/{id}/admins` | superAdminAssignAdmin | Assign an admin to a competition | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | DELETE | `/api/superadmin/competitions/{id}/admins/{adminId}` | superAdminRemoveAdmin | Remove an admin from a competition | bearerAuth, cookieAuth |  | None | Not started |  |
+| competition | POST | `/api/superadmin/competitions/{id}/restore` | saRestoreCompetition | Restore a deleted competition | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | GET | `/api/superadmin/dashboard` | superAdminDashboard | Platform dashboard | bearerAuth, cookieAuth |  | None | Not started |  |
+| competition | POST | `/api/superadmin/fix/transfer` | saTransfer | Move a player to another team at a level (and their entries) | bearerAuth, cookieAuth |  | None | Not started |  |
+| competition | GET | `/api/superadmin/fix/transfer/preview` | saTransferPreview | What moving a player to another team at a level would change | bearerAuth, cookieAuth |  | None | Not started |  |
+| competition | GET | `/api/superadmin/history` | saHistory | Everything on record, newest first (corrections and audited actions) | bearerAuth, cookieAuth |  | None | Not started |  |
+| competition | POST | `/api/superadmin/history/{logId}/undo` | saUndo | Undo a plain field edit (replayed through the same service) | bearerAuth, cookieAuth |  | None | Not started |  |
+| competition | GET | `/api/superadmin/player-teams/conflicts` | saPlayerTeamsConflicts | Players entered for two teams at one level (from before the rule) | bearerAuth, cookieAuth |  | None | Not started |  |
+| competition | POST | `/api/superadmin/player-teams/conflicts/{conflictId}/resolve` | saPlayerTeamsResolve | Resolve a conflict by choosing the team | bearerAuth, cookieAuth |  | None | Not started |  |
+| competition | GET | `/api/superadmin/player-teams/history` | saPlayerTeamsHistory | Changes to players’ teams per level | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | GET | `/api/superadmin/stats` | superAdminStats | Platform-wide counts | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | POST | `/api/admin/login` | loginAdmin | Admin login | none |  | None | Not started |  |
 | identity | POST | `/api/admin/register` | registerAdmin | Create an admin | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -76,7 +86,17 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | identity | GET | `/api/coaches/account-requests` | coachAccountRequests | Resets and email additions waiting for approval | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | POST | `/api/coaches/account-requests/{requestId}/approve` | coachApproveAccountRequest | Approve a request | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | POST | `/api/coaches/account-requests/{requestId}/reject` | coachRejectAccountRequest | Turn a request down | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | GET | `/api/coaches/co-coaches` | coachListCoCoaches | The team’s main coach and co-coaches | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | POST | `/api/coaches/co-coaches/{coachId}/remove` | coachRemoveCoCoach | Remove a co-coach from the team | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | POST | `/api/coaches/login` | loginCoach | Coach login | none |  | None | Not started |  |
+| identity | GET | `/api/coaches/paper-form/draft` | paperFormCurrent | The coach’s unfinished form at this meet, and whether the squad is submitted | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | POST | `/api/coaches/paper-form/draft` | paperFormOpen | Open (or resume) the coach’s form | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | DELETE | `/api/coaches/paper-form/draft/{draftId}` | paperFormCancel | Discard the form | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | GET | `/api/coaches/paper-form/draft/{draftId}` | paperFormGet | The form with each row’s checks | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | PUT | `/api/coaches/paper-form/draft/{draftId}/rows` | paperFormSaveRows | Save the review grid | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | POST | `/api/coaches/paper-form/draft/{draftId}/scan` | paperFormScan | Read one photographed page | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | GET | `/api/coaches/paper-form/form` | paperFormPdf | The printable form (A4 PDF) | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | GET | `/api/coaches/paper-form/ocr/status` | paperFormOcrStatus | Is the form reader answering? | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | GET | `/api/coaches/player-default-password` | coachGetPlayerDefaultPassword | The default password for players this coach registers | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | PUT | `/api/coaches/player-default-password` | coachSetPlayerDefaultPassword | Set or change the default player password | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | GET | `/api/coaches/profile` | coachProfile | Own profile | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -93,6 +113,12 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | identity | GET | `/api/superadmin/account-requests` | superAdminAccountRequests | Resets and email additions waiting for approval | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | POST | `/api/superadmin/account-requests/{requestId}/approve` | superAdminApproveAccountRequest | Approve a request | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | POST | `/api/superadmin/account-requests/{requestId}/reject` | superAdminRejectAccountRequest | Turn a request down | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | GET | `/api/superadmin/accounts` | saSearchAccounts | Find accounts of any role | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | GET | `/api/superadmin/accounts/{type}/{accountId}` | saGetAccount | One account in full | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | PUT | `/api/superadmin/accounts/{type}/{accountId}` | saUpdateAccount | Correct an account’s fields (name, email, phone, DOB, gender…) | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | POST | `/api/superadmin/accounts/{type}/{accountId}/active` | saSetActive | Activate or deactivate an account (coaches cannot be deactivated) | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | POST | `/api/superadmin/accounts/{type}/{accountId}/reset-password` | saResetPassword | Set a temporary password (returned once) | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | POST | `/api/superadmin/accounts/{type}/{accountId}/sign-out` | saSignOutEverywhere | End every session of the account | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | GET | `/api/superadmin/admins` | superAdminListAdmins | All admins | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | POST | `/api/superadmin/admins` | superAdminCreateAdmin | Create an admin | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | DELETE | `/api/superadmin/admins/{adminId}` | superAdminDeleteAdmin | Delete an admin | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -100,6 +126,9 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | identity | GET | `/api/superadmin/coaches` | superAdminListCoaches | All coaches | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | PUT | `/api/superadmin/coaches/{coachId}/status` | superAdminCoachStatus | Activate a coach | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | POST | `/api/superadmin/login` | loginSuperAdmin | Super admin login | none |  | None | Not started |  |
+| identity | GET | `/api/superadmin/player-teams/players` | saPlayerTeamsSearch | Find players and their team at each level | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | GET | `/api/superadmin/player-teams/players/{playerId}` | saPlayerTeamsDetail | A player’s team per level and their entries | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | POST | `/api/superadmin/player-teams/players/{playerId}/correct` | saPlayerTeamsCorrect | Correct a player’s team at a level | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | POST | `/api/superadmin/players/add` | superAdminAddPlayer | Add an athlete to an entry directly | bearerAuth, cookieAuth |  | None | Not started |  |
 | panel | GET | `/api/admin/judge-accounts` | adminSearchJudgeAccounts | Search registered judges to seat | bearerAuth, cookieAuth |  | None | Not started |  |
 | panel | GET | `/api/admin/judges` | adminGetJudges | The panel seated for a category and apparatus | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -129,6 +158,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | payment | POST | `/api/coaches/payments/create-order` | coachCreateOrder | Create the Razorpay order for a squad entry | bearerAuth, cookieAuth |  | None | Not started |  |
 | payment | POST | `/api/coaches/payments/discount/redeem` | coachRedeemDiscount | Redeem a 100%-off discount code and final-submit the squad | bearerAuth, cookieAuth |  | None | Not started |  |
 | payment | POST | `/api/coaches/payments/discount/validate` | coachValidateDiscount | Price the entry with a discount code, without submitting | bearerAuth, cookieAuth |  | None | Not started |  |
+| payment | POST | `/api/coaches/payments/resubmit` | coachResubmitPaidTeam | Submit a reopened team again when every player is already paid for | bearerAuth, cookieAuth |  | None | Not started |  |
 | payment | POST | `/api/coaches/payments/verify-and-submit` | coachVerifyAndSubmit | Verify payment and final-submit the squad | bearerAuth, cookieAuth |  | None | Not started |  |
 | payment | POST | `/api/public/payments/razorpay/webhook` | razorpayWebhookPublic | Razorpay webhook | none |  | None | Not started |  |
 | payment | POST | `/api/superadmin/players/payment/create` | superAdminCreatePlayerPayment | Create a per-athlete payment order | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -141,6 +171,24 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | platform | GET | `/api/health/live` | healthLive | Liveness probe | none |  | None | Not started |  |
 | platform | GET | `/api/health/ping` | healthPing | Uptime ping | none |  | None | Not started |  |
 | platform | GET | `/api/health/ready` | healthReady | Readiness probe | none |  | None | Not started |  |
+| qualification | GET | `/api/admin/finals` | apiadminListFinals | Every final with its qualifiers and state | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | POST | `/api/admin/finals/{finalId}/draw` | apiadminDrawFinal | Record the physical lucky draw that breaks a tie at the cut-off | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | POST | `/api/admin/finals/{finalId}/finalize` | apiadminFinalizeFinal | Finalize one final | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | POST | `/api/admin/finals/{finalId}/reinstate` | apiadminReinstateFinalist | Reinstate a withdrawn qualifier | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | POST | `/api/admin/finals/{finalId}/withdraw` | apiadminWithdrawFinalist | Withdraw a qualifier (the next one moves up) | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | POST | `/api/admin/finals/finalize-all` | apiadminFinalizeAllFinals | Finalize every final that is ready: enter the qualifiers | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | POST | `/api/admin/finals/recompute` | apiadminRecomputeFinals | Recompute qualifiers from published Competition I scores (unfinalized finals only) | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | GET | `/api/coaches/finals` | coachFinals | The coach’s players who qualified for Competition II / III | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | GET | `/api/players/finals` | playerFinals | The player’s own qualification for Competition II / III | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | GET | `/api/public/finals` | publicFinals | Who qualified for each Competition II / III final | none |  | None | Not started |  |
+| qualification | GET | `/api/superadmin/finals` | apisuperadminListFinals | Every final with its qualifiers and state | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | POST | `/api/superadmin/finals/{finalId}/draw` | apisuperadminDrawFinal | Record the physical lucky draw that breaks a tie at the cut-off | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | POST | `/api/superadmin/finals/{finalId}/finalize` | apisuperadminFinalizeFinal | Finalize one final | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | POST | `/api/superadmin/finals/{finalId}/reinstate` | apisuperadminReinstateFinalist | Reinstate a withdrawn qualifier | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | POST | `/api/superadmin/finals/{finalId}/reopen` | superadminReopenFinal | Reopen a finalized final (Super Admin only) | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | POST | `/api/superadmin/finals/{finalId}/withdraw` | apisuperadminWithdrawFinalist | Withdraw a qualifier (the next one moves up) | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | POST | `/api/superadmin/finals/finalize-all` | apisuperadminFinalizeAllFinals | Finalize every final that is ready: enter the qualifiers | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | POST | `/api/superadmin/finals/recompute` | apisuperadminRecomputeFinals | Recompute qualifiers from published Competition I scores (unfinalized finals only) | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | GET | `/api/admin/players` | adminListPlayers | Athletes entered in the competition, filtered and paginated | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | GET | `/api/admin/players/{playerId}` | adminPlayerDetails | Athlete detail with scores | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | PUT | `/api/admin/players/{playerId}/status` | adminUpdatePlayerStatus | Activate or deactivate an athlete | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -152,6 +200,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | registration | GET | `/api/admin/teams/submitted` | adminSubmittedTeams | Submitted teams with per-athlete scoring state | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | POST | `/api/coaches/add-player` | coachAddPlayer | Add an athlete to a squad place | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | GET | `/api/coaches/dashboard` | coachDashboard | Squad dashboard | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | POST | `/api/coaches/paper-form/draft/{draftId}/submit` | paperFormSubmit | Register and enter every player | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | POST | `/api/coaches/players` | coachRegisterPlayer | Register a player with no email onto this coach’s team | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | DELETE | `/api/coaches/remove-player/{playerId}` | coachRemovePlayer | Remove an athlete from the squad | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | GET | `/api/coaches/search-players` | coachSearchPlayers | Find registered athletes to add to a squad | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -166,6 +215,14 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | registration | POST | `/api/players/team/join` | playerJoinTeam | Join a team | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | GET | `/api/players/teams` | playerAvailableTeams | Teams an athlete may join | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | GET | `/api/public/submitted-teams` | publicSubmittedTeams | Submitted teams | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | GET | `/api/superadmin/fix/entries/{competitionId}` | saEntryTeams | Teams entered in a meet | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | GET | `/api/superadmin/fix/entries/{competitionId}/{teamId}` | saEntry | One team’s entry: players, payment, paid entries | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | POST | `/api/superadmin/fix/entries/{competitionId}/{teamId}/money` | saEntryMoney | Record money that moved outside the app (cash, bank, refund) | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | POST | `/api/superadmin/fix/entries/{competitionId}/{teamId}/players` | saEntryAddPlayer | Add an athlete to the squad (COP age rule and squad size apply unless overridden) | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | PUT | `/api/superadmin/fix/entries/{competitionId}/{teamId}/players/{playerId}` | saEntryUpdatePlayer | Change an athlete’s age group, gender or apparatus | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | POST | `/api/superadmin/fix/entries/{competitionId}/{teamId}/players/{playerId}/remove` | saEntryRemovePlayer | Remove an athlete from the squad (a paid entry is not refunded) | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | POST | `/api/superadmin/fix/entries/{competitionId}/{teamId}/status` | saEntryStatus | Correct submitted / payment status (unsubmitting a paid team records its players as paid) | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | POST | `/api/superadmin/player-teams/players/{playerId}/remove-entries` | saPlayerTeamsRemoveEntries | Remove a player’s entries at a level | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | GET | `/api/superadmin/submitted-teams` | superAdminSubmittedTeamsAlias | Submitted teams (alias) | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | GET | `/api/superadmin/teams/submitted` | superAdminSubmittedTeams | Submitted teams | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | DELETE | `/api/teams/{id}/players` | teamRemovePlayer | Remove an athlete from a team | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -193,6 +250,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | runningorder | POST | `/api/superadmin/lots/draw` | superAdminDrawLots | Draw lots | bearerAuth, cookieAuth |  | None | Not started |  |
 | runningorder | PUT | `/api/superadmin/lots/players` | superAdminSetPlayerOrder | Set one team's athlete order | bearerAuth, cookieAuth |  | None | Not started |  |
 | runningorder | PUT | `/api/superadmin/lots/teams` | superAdminSetTeamOrder | Set the team order | bearerAuth, cookieAuth |  | None | Not started |  |
+| scoring | PUT | `/api/admin/scores/{scoreId}/players/{playerId}/restore-edits` | apiadminRestoreSlipEdits | Give the judges their Edit My Score allowance (3) back on one athlete. No mark changes. | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | PUT | `/api/admin/scores/{scoreId}/players/{playerId}/unlock` | adminUnlockPlayerForJudges | Reopen one athlete for the judges | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | PUT | `/api/admin/scores/{scoreId}/unlock` | adminUnlockScore | Unlock one score sheet for correction | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | GET | `/api/admin/scores/individual` | adminIndividualScores | Athlete-by-athlete scores for a category | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -200,11 +258,17 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | scoring | POST | `/api/admin/scores/recalculate` | adminRecalculateScores | Recompute every score in an age group | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | POST | `/api/admin/scores/save` | adminSaveScores | Write a judge slip or a whole score sheet | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | GET | `/api/admin/scores/team` | adminTeamScores | Team-by-team scores for a category | bearerAuth, cookieAuth |  | None | Not started |  |
+| scoring | GET | `/api/coaches/paper-form/draft/{draftId}/slip` | paperFormSlip | Player IDs for the registered players | bearerAuth, cookieAuth |  | None | Not started |  |
+| scoring | PUT | `/api/judge/scores/{scoreId}/players/{playerId}/restore-edits` | judgeRestoreSlipEdits | Senior Judge gives one seat (their own included) its Edit My Score allowance (3) back on one athlete, once used up. | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | POST | `/api/judge/scores/save` | judgeSaveScores | Write a slip or a score sheet (shared handler) | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | GET | `/api/judge/scores/team` | judgeTeamScores | Team scores (Scorer interface) | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | POST | `/api/public/save-score` | publicSaveScore | Write a judge slip | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | GET | `/api/public/scores` | publicScores | Published results | none |  | None | Not started |  |
+| scoring | GET | `/api/superadmin/fix/scores` | saListScores | Score sheets to correct | bearerAuth, cookieAuth |  | None | Not started |  |
+| scoring | POST | `/api/superadmin/fix/scores/{scoreId}/players/{playerId}/unlock` | saUnlockForJudges | Unlock one athlete for the judges (clears Final Submit) | bearerAuth, cookieAuth |  | None | Not started |  |
+| scoring | POST | `/api/superadmin/fix/scores/{scoreId}/rows/{rowId}` | saCorrectScore | Correct one athlete’s marks, time or deductions (totals recomputed) | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | PUT | `/api/superadmin/scores/{scoreId}/lock` | superAdminLockScore | Lock a score sheet | bearerAuth, cookieAuth |  | None | Not started |  |
+| scoring | PUT | `/api/superadmin/scores/{scoreId}/players/{playerId}/restore-edits` | apisuperadminRestoreSlipEdits | Give the judges their Edit My Score allowance (3) back on one athlete. No mark changes. | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | PUT | `/api/superadmin/scores/{scoreId}/players/{playerId}/unlock` | superAdminUnlockPlayerForJudges | Reopen one athlete for the judges | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | PUT | `/api/superadmin/scores/{scoreId}/unlock` | superAdminUnlockScore | Unlock a score sheet | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | GET | `/api/superadmin/scores/individual` | superAdminIndividualScores | Individual scores | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -217,6 +281,14 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | stats | GET | `/api/stats/player` | statsPlayer | The signed-in player's published performances | bearerAuth, cookieAuth |  | None | Not started |  |
 | team | POST | `/api/coaches/team` | coachCreateTeam | Create a team | bearerAuth, cookieAuth |  | None | Not started |  |
 | team | GET | `/api/coaches/teams` | coachTeams | Own teams | bearerAuth, cookieAuth |  | None | Not started |  |
+| team | GET | `/api/players/team/level` | playerTeamAtLevel | The player’s team at one competition level (final per level) | bearerAuth, cookieAuth |  | None | Not started |  |
+| team | GET | `/api/superadmin/fix/teams` | saSearchTeams | Find teams by name or coach | bearerAuth, cookieAuth |  | None | Not started |  |
+| team | GET | `/api/superadmin/fix/teams/{teamId}` | saTeamDetail | A team with its coaches, players and entries | bearerAuth, cookieAuth |  | None | Not started |  |
+| team | PUT | `/api/superadmin/fix/teams/{teamId}` | saRenameTeam | Rename a team | bearerAuth, cookieAuth |  | None | Not started |  |
+| team | POST | `/api/superadmin/fix/teams/{teamId}/change-coach` | saChangeCoach | Give the team a new main coach | bearerAuth, cookieAuth |  | None | Not started |  |
+| team | POST | `/api/superadmin/fix/teams/{teamId}/co-coaches/{coachId}/remove` | saRemoveCoCoach | Remove a co-coach | bearerAuth, cookieAuth |  | None | Not started |  |
+| team | POST | `/api/superadmin/fix/teams/{teamId}/delete` | saDeleteTeam | Delete (hide) a team | bearerAuth, cookieAuth |  | None | Not started |  |
+| team | POST | `/api/superadmin/fix/teams/{teamId}/restore` | saRestoreTeam | Restore a deleted team | bearerAuth, cookieAuth |  | None | Not started |  |
 | team | GET | `/api/superadmin/teams` | superAdminListTeams | All teams | bearerAuth, cookieAuth |  | None | Not started |  |
 | team | DELETE | `/api/superadmin/teams/{teamId}` | superAdminDeleteTeam | Delete a team | bearerAuth, cookieAuth |  | None | Not started |  |
 | team | GET | `/api/superadmin/teams/{teamId}` | superAdminTeamDetails | Team detail | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -228,20 +300,27 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | team | GET | `/api/teams/{id}/stats` | teamStats | Team statistics | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | GET | `/api/desk/coaches` | deskFindCoach | Find returning coaches by name, email, phone or team name | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/coaches` | deskCreateCoach | Create a coach account at the desk | bearerAuth, cookieAuth |  | None | Not started |  |
+| walkin | GET | `/api/desk/coaches/{coachId}/player-default-password` | deskGetCoachDefaultPassword | The coach’s default player password, for the coach to read at the desk | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | PUT | `/api/desk/coaches/{coachId}/player-default-password` | deskSetCoachDefaultPassword | Set a returning coach’s default player password | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/coaches/{coachId}/team` | deskEnsureTeam | Create the coach’s team unless they have one | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | GET | `/api/desk/drafts` | deskListDrafts | Unfinished walk-in forms at a meet | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/drafts` | deskOpenDraft | Enter the coach’s team in the meet and open (or resume) a form | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | DELETE | `/api/desk/drafts/{draftId}` | deskCancelDraft | Discard a form nobody was registered from | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | GET | `/api/desk/drafts/{draftId}` | deskGetDraft | A form with each row’s age, eligible groups and issues | bearerAuth, cookieAuth |  | None | Not started |  |
+| walkin | POST | `/api/desk/drafts/{draftId}/excel` | deskImportExcel | Add a filled template’s players to the form for review | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/drafts/{draftId}/payment/discount` | deskDiscountRedeem | Submit the entry with the discount code | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/drafts/{draftId}/payment/discount/quote` | deskDiscountQuote | Price the entry with the discount code | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/drafts/{draftId}/payment/order` | deskPaymentOrder | Razorpay order for the coach’s entry | bearerAuth, cookieAuth |  | None | Not started |  |
+| walkin | POST | `/api/desk/drafts/{draftId}/payment/resubmit` | deskResubmitPaid | Submit a reopened team whose players are all paid for (nothing to charge) | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/drafts/{draftId}/payment/verify` | deskPaymentVerify | Verify the checkout and submit the team | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | PUT | `/api/desk/drafts/{draftId}/rows` | deskSaveRows | Save the review grid | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/drafts/{draftId}/scan` | deskScanPage | Read one photographed page into the form | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | GET | `/api/desk/drafts/{draftId}/slip` | deskSlip | The slip to hand the coach: Player IDs and payment | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/drafts/{draftId}/submit` | deskSubmit | Create and enter every player (resumable) | bearerAuth, cookieAuth |  | None | Not started |  |
+| walkin | GET | `/api/desk/excel-template` | deskExcelTemplate | The walk-in Excel template (.xlsx): Coach, Players and Read me sheets | bearerAuth, cookieAuth |  | None | Not started |  |
+| walkin | POST | `/api/desk/excel/parse` | deskParseExcel | Read a filled template without saving anything | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | GET | `/api/desk/form` | deskFormPdf | The printable walk-in form (A4 PDF) — one form for every competition | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | GET | `/api/desk/meets` | deskOpenMeets | Meets whose fee window is open now | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | GET | `/api/desk/ocr/status` | deskOcrStatus | Is the form reader configured and answering? | bearerAuth, cookieAuth |  | None | Not started |  |
+| walkin | GET | `/api/desk/teams/status` | deskTeamStatus | Is the coach’s team entered / submitted / paid at this meet? | bearerAuth, cookieAuth |  | None | Not started |  |
+| walkin | POST | `/api/desk/teams/unlock` | deskUnlockTeam | Unlock a submitted team so players can be added | bearerAuth, cookieAuth |  | None | Not started |  |

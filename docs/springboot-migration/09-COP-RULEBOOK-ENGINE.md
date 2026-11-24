@@ -19,7 +19,8 @@ come only from part A, which is plain, tested code reading approved data.
 
 ## 1. What exists today
 
-- `Server/src/config/cop-rules.js` (621 lines) holds the COP Nov 2022 tables **mixed with code**: point ceilings, element values (A 0.20 / B 0.40 / C 0.60), difficulty requirements per competition type, tolerance tiers, time limits and deduction tiers, combination checklists (verbatim COP §2.3.2 text), age-group ranges, apparatus by gender, and the functions that use them.
+- `Server/src/config/cop-rules.js` (757 lines at `1ccade8`; 621 at `e364596`) holds the COP Nov 2022 tables **mixed with code**: point ceilings, element values (A 0.20 / B 0.40 / C 0.60), difficulty requirements per competition type, tolerance tiers, time limits and deduction tiers, combination checklists (verbatim COP §2.3.2 text), age-group ranges, apparatus by gender, and the functions that use them.
+- **Since `e364596`:** per-competition **custom age groups** (`Custom…` keys with their own age ranges) sit beside the COP brackets, and `eligibleAgeGroups` merges both (01 §13.3). They are competition data, not COP data: the rulebook keeps only the COP brackets and ranges.
 - `Web/src/utils/scoring/copRules.js` (about 800 lines) repeats the tables **and** the calculations by hand for the judge screens, kept in step by a sync test.
 - `Competition.editionRef` already exists (default `'COP Nov 2022'`), but **nothing reads it**. There is one hard-coded edition.
 - The source PDF is in the repo: `Server/docs/COP Mallakhamb.pdf` (15 MB).

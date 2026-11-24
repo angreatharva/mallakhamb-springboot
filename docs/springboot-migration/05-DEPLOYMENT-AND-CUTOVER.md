@@ -111,7 +111,7 @@ if it is still set).
 ## 7. Cutover runbook (Stage 8)
 
 **Preconditions (all must be true; owner signs `backend/MIGRATION-STATUS.md`):**
-220/220 `Diff-green`; the event matrix all green; golden vectors exact; e2e
+298/298 `Diff-green`; the event matrix all green; golden vectors exact; e2e
 lifecycle green on Java staging for ≥ 14 consecutive days; Stage-7 load, soak,
 failover and rollback drills passed; owner device walk-through signed; **no
 real meet within ±7 days**; a fresh backup and a restore drill within 24 h.

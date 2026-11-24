@@ -12,9 +12,9 @@ checkout would fight over branches and the build directory.
 
 | # | Task | Branch | Done when | Waits for |
 |---|---|---|---|---|
-| M0 | **Unblock the network**: the Gradle wrapper (services.gradle.org), Maven Central, the npm registry | — | `./gradlew --version` prints 9.9.2; `npm ping` works | Owner: check VPN/proxy/firewall on this machine |
-| M1 | **Verify the skeleton** as it is: `./gradlew build`, then `java -jar build/libs/*.war` starts | `master` | Build green; the app starts and stops cleanly | M0 |
-| M2 | **Audit refresh** (S0.4–S0.6): regenerate API-MATRIX from `Server/docs/openapi.json`; diff `e364596..1ccade8` per area; update 01 §3–§6, 09 §1; list every behaviour change | `master` (docs only) | A "Changes since e364596" section in 01 and a regenerated matrix; new findings in MIGRATION-STATUS | Nothing (local files only). **Can run before M0** |
+| ✅ M0 | **Unblock the network**: the Gradle wrapper (services.gradle.org), Maven Central, the npm registry | — | `./gradlew --version` prints 9.9.2; `npm ping` works | Owner: check VPN/proxy/firewall on this machine |
+| ✅ M1 | **Verify the skeleton** as it is: `./gradlew build`, then `java -jar build/libs/*.war` starts | `master` | Build green; the app starts and stops cleanly | M0 |
+| ✅ M2 | **Audit refresh** (S0.4–S0.6): regenerate API-MATRIX from `Server/docs/openapi.json`; diff `e364596..1ccade8` per area; update 01 §3–§6, 09 §1; list every behaviour change | `master` (docs only) | A "Changes since e364596" section in 01 and a regenerated matrix; new findings in MIGRATION-STATUS | Nothing (local files only). **Can run before M0** |
 | M3 | **Gradle foundation**: move the skeleton into `:app`; `settings.gradle` with `:app`, `:kernel`, `:engines` (empty); `gradle/libs.versions.toml`; war named `mallakhamb-backend.war`, `bootJar`/`war` disabled; Spotless (one formatter); ArchUnit smoke rule; dependency locking | `stage/2-foundation` | `./gradlew clean :app:check :app:bootWar` green; `app/build/libs/mallakhamb-backend.war` runs with `java -jar` | M1 |
 | M4 | **Socket.IO spike** (03 §3, S0–S14): a throwaway Boot 4.2.0 app + socketio4j netty-socketio + the real `socket.io-client` from `Web/` | `spike/socketio` (not merged) | Pass/fail written for every S-row in 03 §3; any hard fail goes to the owner | M1. Highest technical risk, so it comes early |
 | M5 | **Port kit start** (`tools/node`): `package.json`, `golden` for the scoring engine first (vectors from `Server/src`), then `gen-enums` + `gen-catalogues` in report mode → `VOCABULARY-DRIFT.md` | `stage/1-kit` | `npm test` green; scoring vectors committed; drift report written | M0 (npm), M2 (so it reads the refreshed audit) |
@@ -28,10 +28,10 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 
 - [x] S0.1 Reconcile the master brief with rev 4 (doc 10, MIGRATION-STATUS)
 - [x] S0.2 Owner answers O1–O3 → D10, D11, D12 (2026-11-24)
-- [!] S0.3 Verify the skeleton builds: blocked on network (F4) → M0/M1
-- [ ] S0.4 Regenerate API-MATRIX at `1ccade8` → M2
-- [ ] S0.5 Refresh 01-AUDIT (data model, auth, sockets) for the 74 changed `Server/src` files → M2
-- [ ] S0.6 Re-check `cop-rules.js` changes since `e364596`; update 09 §1 → M2
+- [x] S0.3 Verify the skeleton builds (M0, M1)
+- [x] S0.4 Regenerate API-MATRIX at `1ccade8`: 298 ops (+78, none removed)
+- [x] S0.5 Refresh 01-AUDIT: new §13 (changes since `e364596`)
+- [x] S0.6 `cop-rules.js` changes → 09 §1, 08 `AgeGroup` note (F7)
 - [x] S0.7 Fix the 4.1.2 → 4.2.0 drift (CLAUDE.md, README, ADR-010, 02, 03, 06)
 
 ## Stage 1 — discovery and recordings (local parts only, per D12)
@@ -59,3 +59,5 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 |---|---|---|
 | 2026-11-24 | S0.1 | Doc 10 written. Boot 4.2.0 adopted. Three owner questions raised. The audit is 44 commits stale. |
 | 2026-11-24 | S0.2, S0.7 | Owner approved O1–O3 → D10–D12 in README. 4.1.2 references updated to 4.2.0. Morning queue M0–M6 planned. |
+| 2026-11-24 | M0, M1 | Network fine. `./gradlew build` green (Gradle 9.9.2, JDK 25.0.5); the boot war starts in 2.1 s. The build emits 3 artifacts (plain jar, plain war, boot war), fixed in M3. |
+| 2026-11-24 | M2 | API 220 → 298 ops (+78, none removed). Age group became an open value (F7). Judge unique indexes gained `competitionTypes`. 01 §13 written; counts updated across the docs. |
