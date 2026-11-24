@@ -23,7 +23,7 @@ test('codec records the arguments as they were before the engine ran', () => {
 });
 
 test('codec records a throw instead of an output', () => {
-  assert.equal(line('t', [], () => { throw new Error('boom'); }), '{"op":"t","args":[],"throws":"boom"}');
+  assert.equal(line('t', [], () => { throw new Error('boom'); }), '{"op":"t","args":[],"throws":{"type":"Error","message":"boom"}}');
 });
 
 test('the guard refuses Server modules that would read Server/.env, before they run', () => {
@@ -35,4 +35,16 @@ test('the guard refuses Server modules that would read Server/.env, before they 
 test('the scoring engine loads under the guard', () => {
   const { calculateIndividualScore } = requireServer('src/utils/scoring/calculation.util');
   assert.equal(calculateIndividualScore({ seniorJudge: 8.5, judge1: 8.4, judge2: 8.6 }, 3).averageMarks, 8.5);
+});
+
+test('codec keeps Dates (valid and invalid) and Sets', () => {
+  const back = decode(JSON.parse(JSON.stringify(encode([new Date('2026-12-05T23:59:59.999Z'), new Date('x'), new Set(['a', 'b'])]))));
+  assert.equal(back[0].toISOString(), '2026-12-05T23:59:59.999Z');
+  assert.ok(Number.isNaN(back[1].getTime()));
+  assert.deepEqual([...back[2]], ['a', 'b']);
+});
+
+test('a throw records its type and message', () => {
+  class ValidationError extends Error { constructor(m) { super(m); this.name = 'ValidationError'; } }
+  assert.equal(line('v', [], () => { throw new ValidationError('no'); }), '{"op":"v","args":[],"throws":{"type":"ValidationError","message":"no"}}');
 });

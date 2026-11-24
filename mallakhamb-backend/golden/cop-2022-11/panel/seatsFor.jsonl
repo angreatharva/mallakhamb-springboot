@@ -1,0 +1,100 @@
+{"op":"seatsFor","args":[5],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":["4"],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[5],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[3],"out":["Senior Judge","Judge 1","Judge 2","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[5],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[6],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":["4"],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[3],"out":["Senior Judge","Judge 1","Judge 2","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[0],"out":["Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":["4"],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[3],"out":["Senior Judge","Judge 1","Judge 2","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[5],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[0],"out":["Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[4],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":["4"],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[5],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[3],"out":["Senior Judge","Judge 1","Judge 2","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[0],"out":["Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[3],"out":["Senior Judge","Judge 1","Judge 2","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[0],"out":["Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[6],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[3],"out":["Senior Judge","Judge 1","Judge 2","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[6],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[6],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[5],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[4],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[3],"out":["Senior Judge","Judge 1","Judge 2","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[0],"out":["Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[4],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[0],"out":["Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[0],"out":["Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[4],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[4],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[0],"out":["Scorer","Time Keeper"]}
+{"op":"seatsFor","args":["4"],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[5],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[0],"out":["Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[3],"out":["Senior Judge","Judge 1","Judge 2","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[0],"out":["Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[0],"out":["Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[0],"out":["Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":["4"],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":["4"],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":["4"],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[6],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[0],"out":["Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[6],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[6],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":["4"],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":["4"],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[5],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[3],"out":["Senior Judge","Judge 1","Judge 2","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[4],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[5],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[4],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[4],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[5],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[0],"out":["Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[3],"out":["Senior Judge","Judge 1","Judge 2","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[5],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[6],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[4],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[6],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[3],"out":["Senior Judge","Judge 1","Judge 2","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":["4"],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[5],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":["4"],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[4],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[3],"out":["Senior Judge","Judge 1","Judge 2","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[4],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":["4"],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":["4"],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":["4"],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[0],"out":["Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[{"$u":1}],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[0],"out":["Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[5],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[4],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[6],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Judge 4","Scorer","Time Keeper"]}
+{"op":"seatsFor","args":[4],"out":["Senior Judge","Judge 1","Judge 2","Judge 3","Scorer","Time Keeper"]}

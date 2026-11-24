@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+require('./env'); // the same fixed clock and time zone the vectors were generated in
 /**
  * Re-runs the Node engines on every committed golden input and checks the
  * stored output still matches, byte for byte. A mismatch means the Node
@@ -12,7 +13,7 @@ const { decode, line } = require('./codec');
 
 const BACKEND = path.resolve(__dirname, '..', '..', '..');
 const ROOT = path.join(BACKEND, 'golden');
-const ENGINES = { scoring: () => require('./engines/scoring') };
+const ENGINES = require('./engines');
 
 let checked = 0;
 let mismatches = 0;

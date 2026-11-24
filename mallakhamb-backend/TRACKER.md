@@ -36,7 +36,7 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 
 ## Stage 1 — discovery and recordings (local parts only, per D12)
 
-- [~] `tools/node/golden`: vectors for all six engines. **Scoring done** (M5): 12,099 committed / 1.2M full; next ranking + tie-break, fees, panel, eligibility, running order
+- [x] `tools/node/golden`: vectors for every engine: scoring, ranking + tie-break, team, qualification, fees, eligibility, panel, running order (51 operations; 73,100 committed, 7.9M full, reproducible). Lot draw: random by design, no vectors
 - [ ] `tools/node/twinrun`: record the HTTP corpus from Node against `twin_test_*` only
 - [ ] Socket frame recorder for every event in 03 §5
 - [ ] Contract capture: Helmet headers, cookie attributes, CSRF format, error codes → `contract/`
@@ -67,3 +67,4 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 | 2026-11-24 | M3 | `stage/2-foundation`: `:kernel`, `:engines`, `:app` + `build-logic` convention plugin, version catalog, palantir via Spotless 8.12.0, ArchUnit 1.5.1 (2 rules), lockfiles, sha256 verification metadata (263 components), wrapper sha pinned, Mockito agent attached. `clean check :app:bootWar` green; the single `mallakhamb-backend.war` starts in 1.8 s. Next: M4 (Socket.IO spike). |
 | 2026-11-24 | M4 | Spike on `spike/socketio` (`0187a6e`): socketio4j core 4.0.1 + our own lifecycle bean (the starter targets Boot 4.0) against socket.io-client 4.8.1: **14/14 pass**. Four findings fixed in the spike and carried into the design (F9–F12). Next: M5 (port kit: golden vectors). |
 | 2026-11-24 | M5 | `stage/1-kit` (stacked on `stage/2-foundation`): `tools/node` with a guard that refuses `config-manager`/dotenv (and mongoose unless asked) before they load; scoring golden vectors (six operations; 12,099 committed, 1.2M full set reproducible, hashes in MANIFEST); `npm run gen` writes enums/catalogues JSON + VOCABULARY-DRIFT.md. `npm test` 7/7, `golden:verify` 0 mismatches. Next: M6 (standards + skills), or the remaining engines' vectors. |
+| 2026-11-24 | golden (rest) | Seven more engines (ranking/tie-break, team, qualification, fees, eligibility, panel, running order) on `stage/1-kit`. Frozen clock + TZ=UTC; codec carries Date/Set/typed throws; the generator refuses an operation whose every case throws. Each branch was checked for coverage and widened where thin (tie-break step 3, ties at the finals cut). Scoring vectors unchanged byte for byte. `npm test` 11/11, `golden:verify` 73,100/0. Findings F16–F19, question O4. |

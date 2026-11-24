@@ -54,7 +54,7 @@ cd Server && npm ci                                       # needed by the port k
 cd mallakhamb-backend/tools/node && npm ci && npm test    # generators + twin-run tests
 npm run gen            # vocabulary / catalogue reports -> mallakhamb-backend/generated/
 npm run golden:verify  # committed vectors still match Node
-npm run golden:full    # rebuild the 1M-case set, check hashes
+npm run golden:full    # rebuild the 7.9M-case set (~3.5 min, ~3 GB in build/golden-full), check hashes
 npm run twin:replay    # replay a recorded corpus (Stage 2: --url at Java)
 ```
 

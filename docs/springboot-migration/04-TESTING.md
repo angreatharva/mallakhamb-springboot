@@ -111,6 +111,14 @@ the Java engine on the same inputs**:
    A future edition gets its own set, generated from the Java engines once its
    rulebook is approved and its PDF worked examples pass (09 §3).
 
+**Built (M5, 2026-11-24, `mallakhamb-backend/golden/cop-2022-11/`):** 8 engines, 51 operations: scoring (6), ranking and tie-break (8), team championship (4), qualification/finals (2), fees (7), eligibility and custom age groups (12), panel (8), running order (4). Committed: 73,100 cases (28 MB, 1.7 MB compressed). Full set: 7.9M cases, rebuilt by `npm run golden:full` and checked against `MANIFEST.json`. They are computed at a frozen clock (`2026-11-24T06:30:00Z`) in `TZ=UTC`; the Java tests use the same instant and zone. The lot draw is random by design and has no vectors: Java's draw is tested as a uniform permutation.
+
+**Parity traps the vectors pin (read before porting an engine):**
+- **Tie-break sort.** `applyTieBreaker` sorts with a comparator that is **not transitive** across mixed panel sizes (a 3-judge athlete "ties" a 5-judge one at the first unavailable step). V8's TimSort gives one order; Java's `List.sort` may give another or throw "Comparison method violates its general contract". The Java engine reproduces V8's array sort on that comparator.
+- **`localeCompare` (7 sites).** This is ICU collation: `a A á Á b B`, `Team 1, Team 10, team 2, Team 9`, Latin before Devanagari. The running order of unpositioned athletes depends on it. Java uses an ICU collator matched to V8's ICU, never `String.compareTo`.
+- **Strings.** JS `s` matches Unicode spaces (NBSP, U+3000); `slice(0, 20)` cuts UTF-16 units and can split an emoji; `toLowerCase` is locale-independent.
+- **Dates.** `new Date('2026-12-12')` is UTC, but `new Date('2026-12-12T05:30:00')` is local time. See MIGRATION-STATUS O4 (production time zone).
+
 **Numeric parity rules** (in one helper, `engines.scoring.JsNumber`; nothing
 else in the codebase rounds):
 

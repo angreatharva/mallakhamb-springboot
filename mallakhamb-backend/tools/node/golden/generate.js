@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const { FIXED_NOW, TZ } = require('./env'); // first: fixed clock and time zone before any engine loads
 /**
  * Writes golden vectors from the Node engines.
  *
@@ -27,7 +28,7 @@ const BACKEND = path.resolve(__dirname, '..', '..', '..');
 const COMMITTED_DIR = path.join(BACKEND, 'golden', EDITION);
 const FULL_DIR = path.join(BACKEND, 'build', 'golden-full', EDITION);
 const MANIFEST = path.join(COMMITTED_DIR, 'MANIFEST.json');
-const ENGINES = { scoring: () => require('./engines/scoring') };
+const ENGINES = require('./engines');
 
 function args(argv) {
   const out = { set: 'committed', engine: null, writeManifest: false };
@@ -49,8 +50,12 @@ function writeOperation(file, engineName, opName, op, curated, count) {
   const fd = fs.openSync(file, 'w');
   const hash = crypto.createHash('sha256');
   let n = 0;
+  let allThrew = true;
+  let firstThrow = null;
   const emit = (a) => {
     const text = `${line(opName, a, op.run)}\n`;
+    if (text.includes('"throws":{')) firstThrow = firstThrow || JSON.parse(text).throws.message;
+    else allThrew = false;
     fs.writeSync(fd, text);
     hash.update(text);
     n += 1;
@@ -67,12 +72,16 @@ function writeOperation(file, engineName, opName, op, curated, count) {
   } finally {
     fs.closeSync(fd);
   }
+  if (allThrew && n > 0) {
+    throw new Error(`${engineName}/${opName}: every case threw (${firstThrow}). The operation is wired wrong; nothing to pin.`);
+  }
   return { cases: n, sha256: hash.digest('hex') };
 }
 
 function main() {
   const opts = args(process.argv);
   const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : { edition: EDITION, seed: SEED, committed: {}, full: {} };
+  Object.assign(manifest, { clock: FIXED_NOW, tz: TZ });
   const names = opts.engine ? [opts.engine] : Object.keys(ENGINES);
   let failures = 0;
 
@@ -81,13 +90,14 @@ function main() {
     const curated = engine.curated();
     for (const [opName, op] of Object.entries(engine.operations)) {
       const key = `${engineName}/${opName}`;
+      const count = { ...COUNTS, ...((engine.counts || {})[opName] || {}) };
       if (opts.set === 'committed') {
         const file = path.join(COMMITTED_DIR, engineName, `${opName}.jsonl`);
-        manifest.committed[key] = writeOperation(file, engineName, opName, op, curated[opName], COUNTS.committed);
+        manifest.committed[key] = writeOperation(file, engineName, opName, op, curated[opName], count.committed);
         console.log(`${key}: ${manifest.committed[key].cases} cases`);
       } else {
         const file = path.join(FULL_DIR, engineName, `${opName}.jsonl`);
-        const result = writeOperation(file, engineName, opName, op, curated[opName], COUNTS.full);
+        const result = writeOperation(file, engineName, opName, op, curated[opName], count.full);
         const expected = manifest.full[key];
         if (opts.writeManifest) {
           manifest.full[key] = result;
