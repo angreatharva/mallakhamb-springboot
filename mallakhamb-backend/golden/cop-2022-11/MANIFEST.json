@@ -265,6 +265,18 @@
     "jsnumber/parseIntAuto": {
       "cases": 2000,
       "sha256": "02a5d7621f1da9abf37f42dd7fc229516ec4275c70f5871a674e4fc429a6fe9f"
+    },
+    "rooms/scoringRoomIds": {
+      "cases": 1004,
+      "sha256": "e36b8762a90a4713f48bb888ff423ab67cd2c2f2a420314e43838e4a77913fbb"
+    },
+    "rooms/alternateRoomId": {
+      "cases": 2003,
+      "sha256": "a0a8836c731430a84cd14873f03c767185ed57904bf17d45727c9c27d3748d79"
+    },
+    "rooms/normalizeCompetitionType": {
+      "cases": 200,
+      "sha256": "ceaea192d9b8616327d4769918c62ca148112a4a3934e52f18ac02a2bf8f7147"
     }
   },
   "full": {
@@ -531,6 +543,18 @@
     "jsnumber/parseIntAuto": {
       "cases": 200000,
       "sha256": "b3e948d2748ccd648f04a1c1b78f213341c7bf02cab9332707c35b71a51f5568"
+    },
+    "rooms/scoringRoomIds": {
+      "cases": 20004,
+      "sha256": "3abf5882efadea406a0a0cedd3c09f3589abacb1f6d9f7c62414eae1cbefe194"
+    },
+    "rooms/alternateRoomId": {
+      "cases": 200003,
+      "sha256": "65aad96e116a0173c99ceee24bdb60a0093f416870a7713246816fe27f631382"
+    },
+    "rooms/normalizeCompetitionType": {
+      "cases": 2000,
+      "sha256": "a6f891c31cad233f692719c1fd75a66b62f94ce4ac4478e8eb1047c5875ae099"
     }
   },
   "clock": "2026-11-24T06:30:00.000Z",

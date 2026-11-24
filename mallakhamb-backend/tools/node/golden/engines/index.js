@@ -11,4 +11,5 @@ module.exports = {
   panel: () => require('./panel'),
   runningOrder: () => require('./running-order'),
   values: () => require('./values'),
+  rooms: () => require('./rooms'),
 };
