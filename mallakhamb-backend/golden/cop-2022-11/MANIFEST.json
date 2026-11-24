@@ -1,0 +1,56 @@
+{
+  "edition": "cop-2022-11",
+  "seed": 20261124,
+  "committed": {
+    "scoring/calculateIndividualScore": {
+      "cases": 2013,
+      "sha256": "efd567258f90d93e09136530b12ad3e33894808961574d8eec0fe9487246ce34"
+    },
+    "scoring/calculateFinalScore": {
+      "cases": 2007,
+      "sha256": "d552e852f5d833e7ceb0ec88b2126678218f197e014f42a19bd7164001448367"
+    },
+    "scoring/calculateTimeDeduction": {
+      "cases": 2031,
+      "sha256": "5688d8e66fb98894094c9ee34c5aabd335613859170df0c8f37ef18e091bfa33"
+    },
+    "scoring/calculateCompletePlayerScore": {
+      "cases": 2005,
+      "sha256": "df86406448cef41b66cffcd05294f2583bf677dc8e764ae6541bc6964d4dfd64"
+    },
+    "scoring/getTolerance": {
+      "cases": 2029,
+      "sha256": "f68ea32d2b961ad6e1a8e127a2f0f5c555173a6d433d8f753d40ae4e69eda5f1"
+    },
+    "scoring/getTimeDeduction": {
+      "cases": 2014,
+      "sha256": "e2abff217f0c59ecf0e1a0a02737e3a7c4d3a34ac199136c90f7aa24bd5da38d"
+    }
+  },
+  "full": {
+    "scoring/calculateIndividualScore": {
+      "cases": 200013,
+      "sha256": "949fc771dfae0c39c80ee36c085727a69019a4105765109780db856b514e42c3"
+    },
+    "scoring/calculateFinalScore": {
+      "cases": 200007,
+      "sha256": "0d2ad4a96f4d3528c6591888446685f2828a262d962f4b86c7bc4450a56406e1"
+    },
+    "scoring/calculateTimeDeduction": {
+      "cases": 200031,
+      "sha256": "8f53a5b37b30466959184865d42e887b9419b2e57c6671e8df1af0830692746c"
+    },
+    "scoring/calculateCompletePlayerScore": {
+      "cases": 200005,
+      "sha256": "13a84ee572f20ea35093bdd02f5a266ce550b816eba89a7f1b12b9f54768ea4f"
+    },
+    "scoring/getTolerance": {
+      "cases": 200029,
+      "sha256": "e4b9f7a0e57db8ff6c783d2d4aba45f1cfdec8575a360b59650640986f4d910e"
+    },
+    "scoring/getTimeDeduction": {
+      "cases": 200014,
+      "sha256": "1bd62b366fcd784df3ae2cc4981c5cc0f270a71c7958165f7ca13ad76bf1a628"
+    }
+  }
+}
