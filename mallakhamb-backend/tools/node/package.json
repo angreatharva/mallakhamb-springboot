@@ -12,7 +12,9 @@
     "golden:full": "node golden/generate.js --set full",
     "gen": "node gen/report.js",
     "gen:kernel": "node gen/kernel.js",
-    "gen:kernel:check": "node gen/kernel.js --check"
+    "gen:kernel:check": "node gen/kernel.js --check",
+    "gen:errors": "node gen/errors.js",
+    "gen:all:check": "node gen/kernel.js --check && node gen/errors.js --check"
   },
   "devDependencies": {
     "fast-check": "4.11.0"

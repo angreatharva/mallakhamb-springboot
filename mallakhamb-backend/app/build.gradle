@@ -38,3 +38,12 @@ tasks.named('test') {
     def agent = configurations.mockitoAgent
     jvmArgumentProviders.add({ ["-javaagent:${agent.singleFile}"] } as CommandLineArgumentProvider)
 }
+
+// Catalogues generated from the Node reference by tools/node/gen (npm run gen:errors, ...).
+sourceSets {
+    main {
+        java {
+            srcDir 'src/generated/java'
+        }
+    }
+}
