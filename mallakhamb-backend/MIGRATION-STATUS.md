@@ -28,6 +28,8 @@ Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
 | K12 | Shared Gradle setup lives in one Groovy convention plugin (`build-logic/mallakhamb.java-conventions`), loaded once by the root `build.gradle` (`apply false`) so Spotless's build service is shared. Test library versions come from the Boot BOM in every subproject. |
 | K13 | `bootWar` is the only artifact: `war` and `jar` are disabled. The executable war still deploys to a plain Tomcat 11 (lib-provided), which is what the D11 smoke test needs. |
 | K14 | Socket.IO runs `com.socketio4j:netty-socketio-core` 4.0.1 directly from a `SmartLifecycle` bean. The starter is not used: it is built for Boot 4.0.6. |
+| K15 | Golden vectors live in `mallakhamb-backend/golden/<edition>/<engine>/<op>.jsonl` (LF pinned): curated edges + 2,000 fast-check cases per operation committed. The full set (200,000 per operation) is rebuilt into `build/golden-full` and checked against the hashes in `MANIFEST.json`. A codec keeps -0, NaN, ±Infinity and `undefined` arguments. |
+| K16 | `stage/1-kit` is stacked on `stage/2-foundation`, because the Stage 0 docs and tracker live there. Merge order into master: stage/2-foundation, then stage/1-kit. |
 | K10 | D4's parallel worktrees are superseded: one branch at a time, in this checkout. |
 
 ## Findings
@@ -44,6 +46,9 @@ Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
 | F10 | Socket.IO: the connect listener fires **before** the token check. Node's `connection` work (session registry, judge auto-join) must run on auth success (S8). |
 | F11 | Socket.IO: websocket compression is on by default and lets a message over 1 MB through (the limit applies to the compressed frame). It must be **off**, matching Node's `perMessageDeflate: false` (S13). |
 | F12 | Socket.IO: the library's Jackson 2 mapper drops nulls and writes `9.0`. Payloads are converted to plain values with the app's Jackson 3 mapper; nulls are kept (S9). Minor differences: no `maxPayload` in the handshake, an extra `io` cookie (S10). |
+| F13 | gen-enums: **78** enum/pattern fields (08 said 77) in 16 of the 18 models. 5 concepts have more than one definition: ageGroup (entry vs category pattern, the AllAges split), apparatus and gender (a nullable variant), competitionType (slug, a slug subset in Qualification, display form in Score), userType (4 different lists). See `generated/VOCABULARY-DRIFT.md`. |
+| F14 | gen-catalogues: the registry has 24 error codes; the code answers with **24 more** written inline; 17 registry codes are never used. The Java `ErrorCode` catalogue must hold the union. |
+| F15 | Socket events: `edits_restored` is emitted as a literal outside the registry; the Web app listens for `scores_saved_error`, which Node **never emits** (so Java won't either); `score_saved` has two constant names. |
 | F8 | The judge unique indexes now include `competitionTypes`. `IndexReconciler` must declare the new keys. |
 | F5 | COP PDF sha256 `a59f1d50…2c2f`, 78 pages, English only. The cover says Nov 2022; the PDF was printed in Sep 2023 from "FINAL Aug. 2023". 32 pages (PDF pp. 33–66) are image-only element catalogue pages and need OCR. |
 

@@ -183,7 +183,7 @@ normalising timestamps and ids), not from this table.
 | `edits_restored` | `{ … }` | `scoring.service` | room(s) | scoring use case |
 | `time_recorded` | `{ roomId, playerId, teamId, apparatus, seconds, timeKeeperName, recordedBy, timestamp }`; `ack: true` copy to the sender | `scoring.handler` | room + alt room except sender; sender | `TimeRecordHandler` |
 | `performance_order_updated` | `{ kind: lots_drawn \| team_order \| player_order, …, actor, teamId? }` | `performance-order.service` via `emitToRooms` (**once per socket**) | both scoring room forms | `RunningOrderService` via `toRooms` |
-| `scores_saved_error` | `{ message }` | (listened for by 2 screens) | the socket | Stage 1 confirms whether Node still emits it; if not, the Java side doesn't either |
+| `scores_saved_error` | `{ message }` | (listened for by 2 screens) | the socket | **Confirmed 2026-11-24 (gen-catalogues): Node never emits it.** Java doesn't either; the Web listeners are dead code |
 | `error` | `{ message, … }` | manager catch-all, join failure | the socket | `SocketIoLifecycle` exception listener |
 | `team_created`, `team_updated`, `team_player_added`, `team_player_removed` | team summary | `team.service` → `emitToUser(coach)` | user | `team` module |
 | `player_status_updated` | | `admin.service` → `emitToUser(coach)` | user | `registration` module |

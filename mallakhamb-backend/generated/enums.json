@@ -1,0 +1,1073 @@
+{
+  "lists": {
+    "cop-rules.AGE_GROUPS": [
+      "Under10",
+      "Under12",
+      "Under14",
+      "Under16",
+      "Under18",
+      "Above16",
+      "Above18"
+    ],
+    "cop-rules.CATEGORY_AGE_GROUPS": [
+      "Under10",
+      "Under12",
+      "Under14",
+      "Under16",
+      "Under18",
+      "Above16",
+      "Above18",
+      "AllAges"
+    ],
+    "cop-rules.GENDERS": [
+      "Male",
+      "Female"
+    ],
+    "cop-rules.COMPETITION_TYPE_SLUGS": [
+      "competition_1",
+      "competition_2",
+      "competition_3"
+    ],
+    "cop-rules.COMPETITION_TYPE_DISPLAYS": [
+      "Competition III",
+      "Competition II",
+      "Competition I"
+    ],
+    "cop-rules.APPARATUS": [
+      "Pole Mallakhamb",
+      "Hanging Mallakhamb",
+      "Rope Mallakhamb"
+    ],
+    "competition-levels.COMPETITION_LEVELS": [
+      "district",
+      "zonal",
+      "state",
+      "national",
+      "international",
+      "university",
+      "dso"
+    ],
+    "judge-seats.JUDGE_SEAT_TYPES": [
+      "Senior Judge",
+      "Judge 1",
+      "Judge 2",
+      "Judge 3",
+      "Judge 4",
+      "Scorer",
+      "Time Keeper"
+    ],
+    "judge-seats.SHAREABLE_SEATS": [
+      "Scorer",
+      "Time Keeper"
+    ]
+  },
+  "patterns": {
+    "cop-rules.CUSTOM_AGE_GROUP_RE": "/^Custom[A-Za-z0-9]{1,40}$/",
+    "cop-rules.AGE_GROUP_PATTERN": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$/",
+    "cop-rules.CATEGORY_AGE_GROUP_PATTERN": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|AllAges|Custom[A-Za-z0-9]{1,40})$/"
+  },
+  "fields": [
+    {
+      "model": "AccountRequest",
+      "collection": "accountrequests",
+      "path": "kind",
+      "values": [
+        "email-change",
+        "password-reset"
+      ],
+      "pattern": null,
+      "equals": []
+    },
+    {
+      "model": "AccountRequest",
+      "collection": "accountrequests",
+      "path": "userType",
+      "values": [
+        "player",
+        "coach",
+        "admin",
+        "judge"
+      ],
+      "pattern": null,
+      "equals": []
+    },
+    {
+      "model": "AccountRequest",
+      "collection": "accountrequests",
+      "path": "status",
+      "values": [
+        "awaiting-code",
+        "awaiting-coach",
+        "approved",
+        "done",
+        "rejected",
+        "expired"
+      ],
+      "pattern": null,
+      "default": "awaiting-code",
+      "equals": []
+    },
+    {
+      "model": "AccountRequest",
+      "collection": "accountrequests",
+      "path": "newEmailType",
+      "values": [
+        "self",
+        "guardian",
+        null
+      ],
+      "pattern": null,
+      "default": null,
+      "equals": []
+    },
+    {
+      "model": "AccountRequest",
+      "collection": "accountrequests",
+      "path": "decidedBy.userType",
+      "values": [
+        "coach",
+        "superadmin",
+        null
+      ],
+      "pattern": null,
+      "default": null,
+      "equals": []
+    },
+    {
+      "model": "Admin",
+      "collection": "admins",
+      "path": "role",
+      "values": [
+        "admin",
+        "superadmin"
+      ],
+      "pattern": null,
+      "default": "admin",
+      "equals": []
+    },
+    {
+      "model": "AuditLog",
+      "collection": "auditlogs",
+      "path": "adminType",
+      "values": [
+        "admin",
+        "superadmin",
+        "coach",
+        "player"
+      ],
+      "pattern": null,
+      "equals": []
+    },
+    {
+      "model": "Competition",
+      "collection": "competitions",
+      "path": "level",
+      "values": [
+        "district",
+        "zonal",
+        "state",
+        "national",
+        "international",
+        "university",
+        "dso"
+      ],
+      "pattern": null,
+      "equals": [
+        "competition-levels.COMPETITION_LEVELS"
+      ]
+    },
+    {
+      "model": "Competition",
+      "collection": "competitions",
+      "path": "competitionTypes[]",
+      "values": [
+        "competition_1",
+        "competition_2",
+        "competition_3"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.COMPETITION_TYPE_SLUGS"
+      ]
+    },
+    {
+      "model": "Competition",
+      "collection": "competitions",
+      "path": "apparatusConfig.$*[]",
+      "values": [
+        "Pole Mallakhamb",
+        "Hanging Mallakhamb",
+        "Rope Mallakhamb"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.APPARATUS"
+      ]
+    },
+    {
+      "model": "Competition",
+      "collection": "competitions",
+      "path": "apparatusByGender.$*.Male[]",
+      "values": [
+        "Pole Mallakhamb",
+        "Hanging Mallakhamb",
+        "Rope Mallakhamb"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.APPARATUS"
+      ]
+    },
+    {
+      "model": "Competition",
+      "collection": "competitions",
+      "path": "apparatusByGender.$*.Female[]",
+      "values": [
+        "Pole Mallakhamb",
+        "Hanging Mallakhamb",
+        "Rope Mallakhamb"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.APPARATUS"
+      ]
+    },
+    {
+      "model": "Competition",
+      "collection": "competitions",
+      "path": "status",
+      "values": [
+        "upcoming",
+        "ongoing",
+        "completed"
+      ],
+      "pattern": null,
+      "default": "upcoming",
+      "equals": []
+    },
+    {
+      "model": "Competition",
+      "collection": "competitions",
+      "path": "registeredTeams[].players[].ageGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$/",
+      "equals": [
+        "cop-rules.AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "Competition",
+      "collection": "competitions",
+      "path": "registeredTeams[].players[].gender",
+      "values": [
+        "Male",
+        "Female"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.GENDERS"
+      ]
+    },
+    {
+      "model": "Competition",
+      "collection": "competitions",
+      "path": "registeredTeams[].paymentStatus",
+      "values": [
+        "pending",
+        "completed",
+        "failed"
+      ],
+      "pattern": null,
+      "default": "pending",
+      "equals": []
+    },
+    {
+      "model": "Competition",
+      "collection": "competitions",
+      "path": "registeredTeams[].paymentGateway",
+      "values": [
+        "razorpay"
+      ],
+      "pattern": null,
+      "equals": []
+    },
+    {
+      "model": "Competition",
+      "collection": "competitions",
+      "path": "ageGroups[].gender",
+      "values": [
+        "Male",
+        "Female"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.GENDERS"
+      ]
+    },
+    {
+      "model": "Competition",
+      "collection": "competitions",
+      "path": "ageGroups[].ageGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$/",
+      "equals": [
+        "cop-rules.AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "Competition",
+      "collection": "competitions",
+      "path": "customAgeGroups[].key",
+      "values": null,
+      "pattern": "/^Custom[A-Za-z0-9]{1,40}$/",
+      "equals": [
+        "cop-rules.CUSTOM_AGE_GROUP_RE"
+      ]
+    },
+    {
+      "model": "Competition",
+      "collection": "competitions",
+      "path": "startedAgeGroups[].gender",
+      "values": [
+        "Male",
+        "Female"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.GENDERS"
+      ]
+    },
+    {
+      "model": "Competition",
+      "collection": "competitions",
+      "path": "startedAgeGroups[].ageGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|AllAges|Custom[A-Za-z0-9]{1,40})$/",
+      "equals": [
+        "cop-rules.CATEGORY_AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "Competition",
+      "collection": "competitions",
+      "path": "startedAgeGroups[].competitionType",
+      "values": [
+        "competition_1",
+        "competition_2",
+        "competition_3"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.COMPETITION_TYPE_SLUGS"
+      ]
+    },
+    {
+      "model": "Competition",
+      "collection": "competitions",
+      "path": "championshipType",
+      "values": [
+        "national",
+        "khelo_india",
+        "national_games",
+        "invitational",
+        "district_state",
+        null
+      ],
+      "pattern": null,
+      "default": null,
+      "equals": []
+    },
+    {
+      "model": "Judge",
+      "collection": "judgeassignments",
+      "path": "competitionTypes[]",
+      "values": [
+        "competition_1",
+        "competition_2",
+        "competition_3"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.COMPETITION_TYPE_SLUGS"
+      ]
+    },
+    {
+      "model": "Judge",
+      "collection": "judgeassignments",
+      "path": "gender",
+      "values": [
+        "Male",
+        "Female"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.GENDERS"
+      ]
+    },
+    {
+      "model": "Judge",
+      "collection": "judgeassignments",
+      "path": "ageGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|AllAges|Custom[A-Za-z0-9]{1,40})$/",
+      "equals": [
+        "cop-rules.CATEGORY_AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "Judge",
+      "collection": "judgeassignments",
+      "path": "judgeType",
+      "values": [
+        "Senior Judge",
+        "Judge 1",
+        "Judge 2",
+        "Judge 3",
+        "Judge 4",
+        "Scorer",
+        "Time Keeper"
+      ],
+      "pattern": null,
+      "equals": [
+        "judge-seats.JUDGE_SEAT_TYPES"
+      ]
+    },
+    {
+      "model": "JudgeAccount",
+      "collection": "judges",
+      "path": "certificationLevel",
+      "values": [
+        "International",
+        "National",
+        "State",
+        "District",
+        "Club",
+        null
+      ],
+      "pattern": null,
+      "default": null,
+      "equals": []
+    },
+    {
+      "model": "PerformanceOrder",
+      "collection": "performanceorders",
+      "path": "gender",
+      "values": [
+        "Male",
+        "Female"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.GENDERS"
+      ]
+    },
+    {
+      "model": "PerformanceOrder",
+      "collection": "performanceorders",
+      "path": "ageGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|AllAges|Custom[A-Za-z0-9]{1,40})$/",
+      "equals": [
+        "cop-rules.CATEGORY_AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "PerformanceOrder",
+      "collection": "performanceorders",
+      "path": "competitionType",
+      "values": [
+        "competition_1",
+        "competition_2",
+        "competition_3"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.COMPETITION_TYPE_SLUGS"
+      ]
+    },
+    {
+      "model": "Player",
+      "collection": "players",
+      "path": "emailType",
+      "values": [
+        "self",
+        "guardian",
+        "none"
+      ],
+      "pattern": null,
+      "default": "self",
+      "equals": []
+    },
+    {
+      "model": "Player",
+      "collection": "players",
+      "path": "levelTeams[].level",
+      "values": [
+        "district",
+        "zonal",
+        "state",
+        "national",
+        "international",
+        "university",
+        "dso"
+      ],
+      "pattern": null,
+      "equals": [
+        "competition-levels.COMPETITION_LEVELS"
+      ]
+    },
+    {
+      "model": "Player",
+      "collection": "players",
+      "path": "levelTeams[].setByType",
+      "values": [
+        "player",
+        "coach",
+        "admin",
+        "superadmin",
+        "system"
+      ],
+      "pattern": null,
+      "default": "system",
+      "equals": []
+    },
+    {
+      "model": "Player",
+      "collection": "players",
+      "path": "ageGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$/",
+      "default": null,
+      "equals": [
+        "cop-rules.AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "Player",
+      "collection": "players",
+      "path": "gender",
+      "values": [
+        "Male",
+        "Female"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.GENDERS"
+      ]
+    },
+    {
+      "model": "Player",
+      "collection": "players",
+      "path": "lockedAgeGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$/",
+      "default": null,
+      "equals": [
+        "cop-rules.AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "PlayerTeamConflict",
+      "collection": "playerteamconflicts",
+      "path": "level",
+      "values": [
+        "district",
+        "zonal",
+        "state",
+        "national",
+        "international",
+        "university",
+        "dso"
+      ],
+      "pattern": null,
+      "equals": [
+        "competition-levels.COMPETITION_LEVELS"
+      ]
+    },
+    {
+      "model": "Qualification",
+      "collection": "qualifications",
+      "path": "competitionType",
+      "values": [
+        "competition_2",
+        "competition_3"
+      ],
+      "pattern": null,
+      "equals": []
+    },
+    {
+      "model": "Qualification",
+      "collection": "qualifications",
+      "path": "gender",
+      "values": [
+        "Male",
+        "Female"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.GENDERS"
+      ]
+    },
+    {
+      "model": "Qualification",
+      "collection": "qualifications",
+      "path": "ageGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|AllAges|Custom[A-Za-z0-9]{1,40})$/",
+      "equals": [
+        "cop-rules.CATEGORY_AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "Qualification",
+      "collection": "qualifications",
+      "path": "apparatus",
+      "values": [
+        "Pole Mallakhamb",
+        "Hanging Mallakhamb",
+        "Rope Mallakhamb",
+        null
+      ],
+      "pattern": null,
+      "default": null,
+      "equals": []
+    },
+    {
+      "model": "Qualification",
+      "collection": "qualifications",
+      "path": "status",
+      "values": [
+        "waiting",
+        "waiting_draw",
+        "set"
+      ],
+      "pattern": null,
+      "default": "waiting",
+      "equals": []
+    },
+    {
+      "model": "Qualification",
+      "collection": "qualifications",
+      "path": "qualifiers[].sourceAgeGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$/",
+      "default": null,
+      "equals": [
+        "cop-rules.AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "Qualification",
+      "collection": "qualifications",
+      "path": "tied[].sourceAgeGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$/",
+      "default": null,
+      "equals": [
+        "cop-rules.AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "Qualification",
+      "collection": "qualifications",
+      "path": "skipped[].sourceAgeGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$/",
+      "default": null,
+      "equals": [
+        "cop-rules.AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "Qualification",
+      "collection": "qualifications",
+      "path": "skipped[].reason",
+      "values": [
+        "team_cap",
+        "withdrawn"
+      ],
+      "pattern": null,
+      "equals": []
+    },
+    {
+      "model": "Qualification",
+      "collection": "qualifications",
+      "path": "slices[].ageGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$/",
+      "equals": [
+        "cop-rules.AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "Qualification",
+      "collection": "qualifications",
+      "path": "slices[].status",
+      "values": [
+        "waiting",
+        "waiting_draw",
+        "set"
+      ],
+      "pattern": null,
+      "default": "waiting",
+      "equals": []
+    },
+    {
+      "model": "Qualification",
+      "collection": "qualifications",
+      "path": "drawOrders[].ageGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$/",
+      "equals": [
+        "cop-rules.AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "RefreshToken",
+      "collection": "refreshtokens",
+      "path": "userType",
+      "values": [
+        "player",
+        "coach",
+        "admin",
+        "judge",
+        "superadmin"
+      ],
+      "pattern": null,
+      "equals": []
+    },
+    {
+      "model": "Score",
+      "collection": "scores",
+      "path": "gender",
+      "values": [
+        "Male",
+        "Female"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.GENDERS"
+      ]
+    },
+    {
+      "model": "Score",
+      "collection": "scores",
+      "path": "ageGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|AllAges|Custom[A-Za-z0-9]{1,40})$/",
+      "equals": [
+        "cop-rules.CATEGORY_AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "Score",
+      "collection": "scores",
+      "path": "competitionType",
+      "values": [
+        "Competition I",
+        "Competition II",
+        "Competition III"
+      ],
+      "pattern": null,
+      "default": "Competition I",
+      "equals": [
+        "cop-rules.COMPETITION_TYPE_DISPLAYS"
+      ]
+    },
+    {
+      "model": "Score",
+      "collection": "scores",
+      "path": "playerScores[].apparatus",
+      "values": [
+        "Pole Mallakhamb",
+        "Hanging Mallakhamb",
+        "Rope Mallakhamb"
+      ],
+      "pattern": null,
+      "default": "Pole Mallakhamb",
+      "equals": [
+        "cop-rules.APPARATUS"
+      ]
+    },
+    {
+      "model": "Score",
+      "collection": "scores",
+      "path": "playerScores[].judgeSlips[].judgeRole",
+      "values": [
+        "CHIEF",
+        "SR_JUDGE",
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5"
+      ],
+      "pattern": null,
+      "equals": []
+    },
+    {
+      "model": "Score",
+      "collection": "scores",
+      "path": "playerScores[].judgeSlips[].attribution",
+      "values": [
+        "recorded",
+        "inferred",
+        null
+      ],
+      "pattern": null,
+      "default": null,
+      "equals": []
+    },
+    {
+      "model": "Score",
+      "collection": "scores",
+      "path": "playerScores[].elementSelections[].apparatus",
+      "values": [
+        "Pole Mallakhamb",
+        "Hanging Mallakhamb",
+        "Rope Mallakhamb"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.APPARATUS"
+      ]
+    },
+    {
+      "model": "Score",
+      "collection": "scores",
+      "path": "playerScores[].elementSelections[].phase",
+      "values": [
+        "MOUNT",
+        "HOLD",
+        "ACROBATIC",
+        "CATCH",
+        "DISMOUNT"
+      ],
+      "pattern": null,
+      "equals": []
+    },
+    {
+      "model": "Score",
+      "collection": "scores",
+      "path": "playerScores[].elementSelections[].class",
+      "values": [
+        "A",
+        "B",
+        "C"
+      ],
+      "pattern": null,
+      "equals": []
+    },
+    {
+      "model": "Team",
+      "collection": "teams",
+      "path": "sex",
+      "values": [
+        "Male",
+        "Female"
+      ],
+      "pattern": null,
+      "default": null,
+      "equals": [
+        "cop-rules.GENDERS"
+      ]
+    },
+    {
+      "model": "Team",
+      "collection": "teams",
+      "path": "teamAgeGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$/",
+      "default": null,
+      "equals": [
+        "cop-rules.AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "TieBreakDraw",
+      "collection": "tiebreakdraws",
+      "path": "gender",
+      "values": [
+        "Male",
+        "Female"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.GENDERS"
+      ]
+    },
+    {
+      "model": "TieBreakDraw",
+      "collection": "tiebreakdraws",
+      "path": "ageGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|AllAges|Custom[A-Za-z0-9]{1,40})$/",
+      "equals": [
+        "cop-rules.CATEGORY_AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "TieBreakDraw",
+      "collection": "tiebreakdraws",
+      "path": "competitionType",
+      "values": [
+        "competition_1",
+        "competition_2",
+        "competition_3"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.COMPETITION_TYPE_SLUGS"
+      ]
+    },
+    {
+      "model": "TieBreakDraw",
+      "collection": "tiebreakdraws",
+      "path": "apparatus",
+      "values": [
+        "Pole Mallakhamb",
+        "Hanging Mallakhamb",
+        "Rope Mallakhamb"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.APPARATUS"
+      ]
+    },
+    {
+      "model": "Transaction",
+      "collection": "transactions",
+      "path": "source",
+      "values": [
+        "coach",
+        "superadmin"
+      ],
+      "pattern": null,
+      "equals": []
+    },
+    {
+      "model": "Transaction",
+      "collection": "transactions",
+      "path": "type",
+      "values": [
+        "team_submission",
+        "player_add",
+        "other"
+      ],
+      "pattern": null,
+      "equals": []
+    },
+    {
+      "model": "Transaction",
+      "collection": "transactions",
+      "path": "paymentStatus",
+      "values": [
+        "pending",
+        "completed",
+        "failed"
+      ],
+      "pattern": null,
+      "default": "completed",
+      "equals": []
+    },
+    {
+      "model": "WalkInRegistration",
+      "collection": "walkinregistrations",
+      "path": "status",
+      "values": [
+        "draft",
+        "submitted",
+        "paid",
+        "cancelled"
+      ],
+      "pattern": null,
+      "default": "draft",
+      "equals": []
+    },
+    {
+      "model": "WalkInRegistration",
+      "collection": "walkinregistrations",
+      "path": "rows[].source",
+      "values": [
+        "ocr",
+        "manual",
+        "excel"
+      ],
+      "pattern": null,
+      "default": "manual",
+      "equals": []
+    },
+    {
+      "model": "WalkInRegistration",
+      "collection": "walkinregistrations",
+      "path": "rows[].gender",
+      "values": [
+        "Male",
+        "Female",
+        null
+      ],
+      "pattern": null,
+      "default": null,
+      "equals": []
+    },
+    {
+      "model": "WalkInRegistration",
+      "collection": "walkinregistrations",
+      "path": "rows[].writtenAgeGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$/",
+      "default": null,
+      "equals": [
+        "cop-rules.AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "WalkInRegistration",
+      "collection": "walkinregistrations",
+      "path": "rows[].ageGroup",
+      "values": null,
+      "pattern": "/^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$/",
+      "default": null,
+      "equals": [
+        "cop-rules.AGE_GROUP_PATTERN"
+      ]
+    },
+    {
+      "model": "WalkInRegistration",
+      "collection": "walkinregistrations",
+      "path": "rows[].apparatus[]",
+      "values": [
+        "Pole Mallakhamb",
+        "Hanging Mallakhamb",
+        "Rope Mallakhamb"
+      ],
+      "pattern": null,
+      "equals": [
+        "cop-rules.APPARATUS"
+      ]
+    },
+    {
+      "model": "WalkInRegistration",
+      "collection": "walkinregistrations",
+      "path": "rows[].matchChoice",
+      "values": [
+        "existing",
+        "new",
+        null
+      ],
+      "pattern": null,
+      "default": null,
+      "equals": []
+    },
+    {
+      "model": "WalkInRegistration",
+      "collection": "walkinregistrations",
+      "path": "imports[].kind",
+      "values": [
+        "excel"
+      ],
+      "pattern": null,
+      "equals": []
+    }
+  ]
+}
