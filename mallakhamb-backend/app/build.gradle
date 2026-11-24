@@ -8,6 +8,7 @@ plugins {
 dependencies {
     implementation project(':engines')
     implementation libs.spring.boot.starter.webmvc
+    implementation libs.spring.boot.starter.data.mongodb
     providedRuntime libs.spring.boot.starter.tomcat.runtime
 
     testImplementation libs.spring.boot.starter.test
@@ -46,4 +47,11 @@ sourceSets {
             srcDir 'src/generated/java'
         }
     }
+}
+
+// Tests compare JSON rendering with Node's golden vectors (golden/<edition>/jsnumber).
+tasks.named('test') {
+    def golden = rootProject.file('golden')
+    inputs.dir(golden).withPropertyName('goldenVectors')
+    systemProperty 'golden.dir', golden.absolutePath
 }

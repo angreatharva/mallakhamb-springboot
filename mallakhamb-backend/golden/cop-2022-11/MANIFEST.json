@@ -225,6 +225,14 @@
     "jsnumber/parseInt10": {
       "cases": 2000,
       "sha256": "4b80b5e5dd630fafb70a6c46a6686f183c9563fae2bd1b76d65604d4fd906d84"
+    },
+    "jsnumber/jsonNumber": {
+      "cases": 2000,
+      "sha256": "538f9fc66d5f96fd6d19c15998f2609b718d2a1c9fac8844f0ecb43b8e0d83b1"
+    },
+    "jsnumber/dateToJson": {
+      "cases": 2000,
+      "sha256": "11fd9c8712f2fc1483d909a039a571d80c01d36d8371876c8ae834c8af7092c3"
     }
   },
   "full": {
@@ -451,6 +459,14 @@
     "jsnumber/parseInt10": {
       "cases": 200000,
       "sha256": "11b53d642820a50523634217a4f664c06395438942011324dd06fa48ddb79638"
+    },
+    "jsnumber/jsonNumber": {
+      "cases": 200000,
+      "sha256": "55bb9d822822c08d82eb6c3f80fa886e805abf7ab33d0a024425cf1a2ff91f7a"
+    },
+    "jsnumber/dateToJson": {
+      "cases": 200000,
+      "sha256": "5f478ed39adbc6ce66f1bfb6af1f1978335e5a7778cb62fe4daa4b60075e43ca"
     }
   },
   "clock": "2026-11-24T06:30:00.000Z",

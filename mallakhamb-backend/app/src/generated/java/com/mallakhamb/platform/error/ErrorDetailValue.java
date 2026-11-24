@@ -3,6 +3,8 @@
 package com.mallakhamb.platform.error;
 
 import com.mallakhamb.kernel.wire.WireEnum;
+import com.mallakhamb.kernel.wire.WireEnums;
+import java.util.Map;
 
 /**
  * Values Node sends inside {@code error.details} (not as {@code error.code}): the code on the wire is the error
@@ -28,6 +30,13 @@ public enum ErrorDetailValue implements WireEnum {
 
     ErrorDetailValue(String key) {
         this.key = key;
+    }
+
+    private static final Map<String, ErrorDetailValue> BY_WIRE = WireEnums.index(values());
+
+    /** The constant for an exact wire value; throws {@code UnknownWireValueException} otherwise. */
+    public static ErrorDetailValue fromWire(String value) {
+        return WireEnums.parse(BY_WIRE, value, ErrorDetailValue.class);
     }
 
     @Override

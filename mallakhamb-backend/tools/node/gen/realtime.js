@@ -83,6 +83,8 @@ function build() {
   const java = `${header}package com.mallakhamb.realtime.api;
 
 import com.mallakhamb.kernel.wire.WireEnum;
+import com.mallakhamb.kernel.wire.WireEnums;
+import java.util.Map;
 
 /**
  * Every Socket.IO event Node handles or sends (socket/events/event-types.js plus the names Node writes inline),
@@ -107,6 +109,13 @@ ${wires.map((w) => `    ${constName(w)}(${JSON.stringify(w)}, Direction.${dirOf(
     RealtimeEvent(String wire, Direction direction) {
         this.wire = wire;
         this.direction = direction;
+    }
+
+    private static final Map<String, RealtimeEvent> BY_WIRE = WireEnums.index(values());
+
+    /** The constant for an exact wire value; throws {@code UnknownWireValueException} otherwise. */
+    public static RealtimeEvent fromWire(String value) {
+        return WireEnums.parse(BY_WIRE, value, RealtimeEvent.class);
     }
 
     @Override

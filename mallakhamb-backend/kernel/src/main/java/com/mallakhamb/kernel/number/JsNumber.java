@@ -154,6 +154,11 @@ public final class JsNumber {
         return negative ? -magnitude : magnitude;
     }
 
+    /** {@code JSON.stringify(x)}: the JS rendering, or {@code null} for NaN and the infinities. */
+    public static String toJson(double x) {
+        return Double.isNaN(x) || Double.isInfinite(x) ? "null" : toString(x);
+    }
+
     /** {@code parseFloat(x.toFixed(digits))}, the Node idiom for rounding a stored number. */
     public static double fixed(double x, int digits) {
         return Double.parseDouble(toFixed(x, digits));

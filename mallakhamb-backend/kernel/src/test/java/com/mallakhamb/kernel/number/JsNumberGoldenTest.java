@@ -40,6 +40,22 @@ class JsNumberGoldenTest {
     }
 
     @Test
+    void jsonNumberMatchesNode() {
+        assertAll(
+                "jsonNumber",
+                c -> JsNumber.toJson(number(c.arg(0))),
+                c -> c.out().asString());
+    }
+
+    @Test
+    void dateToJsonMatchesNode() {
+        assertAll(
+                "dateToJson",
+                c -> com.mallakhamb.kernel.time.JsDate.toJson(c.arg(0).asLong()),
+                c -> c.out().asString());
+    }
+
+    @Test
     void numberOfMatchesNode() {
         assertAllNumbers("numberOf", c -> JsNumber.numberOf(c.arg(0).asString()));
     }

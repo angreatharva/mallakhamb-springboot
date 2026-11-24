@@ -232,6 +232,21 @@ function build() {
   const ctx = { src, ...coverage(report, values) };
   const out = {};
   for (const [name, wires] of Object.entries(values)) out[path.join(KERNEL_JAVA, 'vocabulary', `${name}.java`)] = enumSource(name, wires, ctx);
+  const names = Object.keys(values).sort();
+  out[path.join(KERNEL_JAVA, 'vocabulary', 'VocabularyTypes.java')] = `${HEADER('every vocabulary enum above')}package com.mallakhamb.kernel.vocabulary;
+
+import com.mallakhamb.kernel.wire.WireEnum;
+import java.util.List;
+
+/** Every generated vocabulary enum, for the JSON and Mongo converters (no hand-kept list to drift). */
+public final class VocabularyTypes {
+
+    public static final List<Class<? extends WireEnum>> ALL = List.of(
+${names.map((n) => `            ${n}.class`).join(',\n')});
+
+    private VocabularyTypes() {}
+}
+`;
   const list = models();
   for (const [file, text] of Object.entries(idSources(list))) out[path.join(KERNEL_JAVA, 'id', file)] = text;
   out[PARITY_FILE] = parityTsv(src, values, ctx, list);

@@ -3,6 +3,8 @@
 package com.mallakhamb.platform.error;
 
 import com.mallakhamb.kernel.wire.WireEnum;
+import com.mallakhamb.kernel.wire.WireEnums;
+import java.util.Map;
 
 /**
  * Every error code Node sends in {@code error.code}, with the HTTP status Node sends it with: the
@@ -66,6 +68,13 @@ public enum ErrorCode implements WireEnum {
     ErrorCode(int status, boolean inRegistry) {
         this.status = status;
         this.inRegistry = inRegistry;
+    }
+
+    private static final Map<String, ErrorCode> BY_WIRE = WireEnums.index(values());
+
+    /** The constant for an exact wire value; throws {@code UnknownWireValueException} otherwise. */
+    public static ErrorCode fromWire(String value) {
+        return WireEnums.parse(BY_WIRE, value, ErrorCode.class);
     }
 
     @Override

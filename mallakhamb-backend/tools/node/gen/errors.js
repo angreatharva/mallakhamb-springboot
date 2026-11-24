@@ -90,6 +90,8 @@ function build() {
   const errorCode = `${header}package com.mallakhamb.platform.error;
 
 import com.mallakhamb.kernel.wire.WireEnum;
+import com.mallakhamb.kernel.wire.WireEnums;
+import java.util.Map;
 
 /**
  * Every error code Node sends in {@code error.code}, with the HTTP status Node sends it with: the
@@ -112,6 +114,13 @@ ${names.map((n) => `    ${n}(${codes[n]}${reg[n] ? '' : ', false'})`).join(',\n'
         this.inRegistry = inRegistry;
     }
 
+    private static final Map<String, ErrorCode> BY_WIRE = WireEnums.index(values());
+
+    /** The constant for an exact wire value; throws {@code UnknownWireValueException} otherwise. */
+    public static ErrorCode fromWire(String value) {
+        return WireEnums.parse(BY_WIRE, value, ErrorCode.class);
+    }
+
     @Override
     public String wire() {
         return name();
@@ -132,6 +141,8 @@ ${names.map((n) => `    ${n}(${codes[n]}${reg[n] ? '' : ', false'})`).join(',\n'
   const detail = `${header}package com.mallakhamb.platform.error;
 
 import com.mallakhamb.kernel.wire.WireEnum;
+import com.mallakhamb.kernel.wire.WireEnums;
+import java.util.Map;
 
 /**
  * Values Node sends inside {@code error.details} (not as {@code error.code}): the code on the wire is the error
@@ -144,6 +155,13 @@ ${detailNames.map((n) => `    ${n}(${JSON.stringify(DETAIL_VALUES[n].key)})`).jo
 
     ErrorDetailValue(String key) {
         this.key = key;
+    }
+
+    private static final Map<String, ErrorDetailValue> BY_WIRE = WireEnums.index(values());
+
+    /** The constant for an exact wire value; throws {@code UnknownWireValueException} otherwise. */
+    public static ErrorDetailValue fromWire(String value) {
+        return WireEnums.parse(BY_WIRE, value, ErrorDetailValue.class);
     }
 
     @Override

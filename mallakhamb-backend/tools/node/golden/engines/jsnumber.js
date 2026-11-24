@@ -29,6 +29,15 @@ const operations = {
   toFixed: { run: (x, d) => x.toFixed(d), args: fc.tuple(double, fc.integer({ min: 0, max: 6 })) },
   round: { run: (x) => Math.round(x), args: fc.tuple(double) },
   numberOf: { run: (s) => Number(s), args: fc.tuple(numberString) },
+  jsonNumber: { run: (x) => JSON.stringify(x), args: fc.tuple(double) },
+  dateToJson: {
+    run: (ms) => new Date(ms).toJSON(),
+    args: fc.tuple(fc.oneof(
+      { weight: 6, arbitrary: fc.integer({ min: Date.UTC(1900, 0, 1), max: Date.UTC(2100, 0, 1) }) },
+      { weight: 2, arbitrary: fc.integer({ min: -8.64e15, max: 8.64e15 }) },
+      { weight: 1, arbitrary: fc.constantFrom(0, -1, 1, 8.64e15, -8.64e15, Date.UTC(10000, 0, 1), Date.UTC(-1, 0, 1), Date.UTC(0, 0, 1) - 1, 1700000000120) },
+    )),
+  },
   parseInt10: { run: (s) => parseInt(s, 10), args: fc.tuple(fc.oneof(numberString, fc.constantFrom('12abc', '  42px', '-0', '+7', '0x1A', '1e3', '3.99', '', '-', '+-1', '９', '12345678901234567890123', '0012'))) },
 };
 
