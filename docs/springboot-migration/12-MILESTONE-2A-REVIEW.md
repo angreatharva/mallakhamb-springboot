@@ -1,5 +1,7 @@
 # 12 — Milestone 2a: kernel and catalogues, review pack for the freeze
 
+> **FROZEN 2026-11-24 by the owner (D13).** Changes from here: generated pieces only through their generators and specs; hand-written kernel and platform pieces only with their parity tests in the same change. New catalogue entries come from Node through the generators, never added locally.
+
 **Date:** 2026-11-24. **Branch:** `stage/2-kernel` (stacked on `stage/2-standards` ← `stage/1-kit` ← `stage/2-foundation`).
 **Gate (06 Stage 2):** "kernel and catalogues reviewed and frozen, every drift row decided." This page is what to
 review. **Freezing means:** from now on these change only through their generators (or, for the hand-written

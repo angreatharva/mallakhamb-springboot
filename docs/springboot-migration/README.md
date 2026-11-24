@@ -58,6 +58,7 @@ with a Spring Boot backend. These stay the same:
 | D10 | COP updates come in three steps: the rulebook runtime in Stage 3, the `cop-update` reader skill right after cutover, then an in-app COP admin (upload, review, publish, roll back; editions in MongoDB) as an additive post-cutover feature. | Owner, 2026-11-24 ([10](10-BRIEF-RECONCILIATION.md) O1) |
 | D11 | Production runs `java -jar` under systemd. An external servlet container is not a deployment target. One CI smoke test loads the war into a throwaway Tomcat 11, with Socket.IO off. | Owner, 2026-11-24 (O2) |
 | D12 | Local, unpushed migration work is allowed before 21 Dec. D2 still freezes everything shared: the old repo, CI, VMs, deploys, Atlas and real data. | Owner, 2026-11-24 (O3) |
+| D13 | Milestone 2a frozen as described in [12](12-MILESTONE-2A-REVIEW.md): kernel, catalogues, conversions, value objects, `Rooms`; decisions in doc 11 and K22–K28 confirmed. | Owner, 2026-11-24 |
 
 ## Documents
 

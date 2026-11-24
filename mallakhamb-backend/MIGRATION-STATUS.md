@@ -11,6 +11,7 @@ Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
 | O1 | COP admin inside the app (upload, review, publish, roll back; editions in MongoDB) vs rev 4's file rulebook + skill | Both, in order: runtime in Stage 3, then the skill after cutover, then the in-app admin as an additive post-cutover feature | **Approved** → D10 |
 | O2 | Deploy the war to an external servlet container? | No: `java -jar` under systemd. One CI smoke test deploys it to a throwaway Tomcat 11 | **Approved** → D11 |
 | O3 | Local, unpushed migration code before 21 Dec? | Yes, it touches nothing shared | **Approved** → D12 |
+| 2a | Freeze milestone 2a (doc 12)? | Yes | **Approved** → D13 (2026-11-24) |
 | O4 | **What time zone do the production VMs (and Render) run in?** No systemd unit sets `TZ`, so Node uses the system zone. JS reads a date-time without a zone (`2026-12-12T05:30:00`) in that zone (fee windows, ages). The Java JVM must use the same one. | Check with `timedatectl` on each VM. The vectors assume UTC; if a VM says Asia/Kolkata, regenerate in that zone | Open (owner: VM access) |
 
 ## Local decisions (2026-11-24)
