@@ -250,13 +250,9 @@ builders.
 | `portCheck` Gradle task (+ Node helpers) | Stage 2 (needs the skeleton) | lead |
 | `CONVENTIONS.md`, `RECIPES.md` | Stage 2, finalised after the exemplar | lead |
 | Exemplar module `team` | end of Stage 2 | lead |
-| Skill `port-unit`, agents `port-builder` / `port-reviewer`, hooks | Stage 2 (drafts: [agent-kit/](agent-kit/)) | lead; hooks via the `update-config` skill |
+| Skill `port-unit`, agents `port-builder` / `port-reviewer`, hooks | Stage 2 (installed in `.claude/`, M6) | lead; hooks via the `update-config` skill |
 | Pilot 1 / pilot 2 | last 3 days of Stage 2 / start of wave 4c | lead + 1 builder |
 
-Draft files, to be moved into `.claude/` in Stage 2 (not before, since they
-point at `backend/`, which doesn't exist yet):
-[agent-kit/skills/port-unit/SKILL.md](agent-kit/skills/port-unit/SKILL.md),
-[agent-kit/agents/port-builder.md](agent-kit/agents/port-builder.md),
-[agent-kit/agents/port-reviewer.md](agent-kit/agents/port-reviewer.md),
-[agent-kit/CONVENTIONS.md](agent-kit/CONVENTIONS.md),
-[agent-kit/RECIPES.md](agent-kit/RECIPES.md).
+Installed 2026-11-24 (M6): standards and recipes in `mallakhamb-backend/engineering/`
+(CONVENTIONS was split into `engineering/standards/`, one rule per file), skills
+and agents in the repo-root `.claude/`. The `agent-kit/` drafts are gone.
