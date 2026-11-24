@@ -205,6 +205,22 @@
     "runningOrder/toCompetitionTypeDisplay": {
       "cases": 200,
       "sha256": "6fd76cc768215c94a6941f6fc8522ce52e1801fd5dd6ab2cdc88f36521c02062"
+    },
+    "jsnumber/toString": {
+      "cases": 2010,
+      "sha256": "60b0602271b71abfbf6271cccdeacd504376365c20f2e2e764eabbf73b00921c"
+    },
+    "jsnumber/toFixed": {
+      "cases": 2013,
+      "sha256": "1ea64c0d9c19bb638fe0eb373a89027f908a018e78be8174e6a929331d2230b1"
+    },
+    "jsnumber/round": {
+      "cases": 2009,
+      "sha256": "2e87cf5ae064df3cb1ce3ebb3e74fd9925ebcc5d1d1b27e803d744be9cb4301c"
+    },
+    "jsnumber/numberOf": {
+      "cases": 2000,
+      "sha256": "4b7d7bdc6d5b2e9627e0d5cf69d8397efbb2e5037d4c35dd7dbe0e7fdbe8360e"
     }
   },
   "full": {
@@ -411,6 +427,22 @@
     "runningOrder/toCompetitionTypeDisplay": {
       "cases": 5000,
       "sha256": "9398f705383a78ab5de49cbd4e79b2a09eca861f3b9a00fd6c30cec4bf4ed9f6"
+    },
+    "jsnumber/toString": {
+      "cases": 200010,
+      "sha256": "8e53b705989eb47f2775a714883411d642c504744e1d617b793f4f0aa4d9eeb1"
+    },
+    "jsnumber/toFixed": {
+      "cases": 200013,
+      "sha256": "8ddc528585a4fa73ac2097f821859c4033b5d19661a73a41f6f4ec0fed86cd37"
+    },
+    "jsnumber/round": {
+      "cases": 200009,
+      "sha256": "8045c5e91add19e2eed499a86885a77bf6f31d4f6db300d1a7a100aa19238aa3"
+    },
+    "jsnumber/numberOf": {
+      "cases": 200000,
+      "sha256": "fc4d007229d74c073aa4da9d0c66a6949561ef5c05b978dd011be635292ddf19"
     }
   },
   "clock": "2026-11-24T06:30:00.000Z",
