@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "name": "season",
+  "clockStart": "2026-09-19T09:00:00.000Z",
+  "seed": 20261219,
+  "steps": [
+    "superadmin",
+    "admin",
+    "competitions",
+    "coaches",
+    "players",
+    "judges",
+    "squads",
+    "walkin",
+    "desk-v2",
+    "panels",
+    "pay",
+    "order",
+    "scores",
+    "results",
+    "corrections",
+    "finals",
+    "finals-panels",
+    "finals-scores",
+    "finals-results",
+    "judge-screens"
+  ],
+  "skipped": [
+    "walkin"
+  ],
+  "database": "twin_test_season_e2e",
+  "reference": "622b3e7525f35eed3294d28adf8f28075064d1c473e10d7e2cab43f427fdcb8e",
+  "entries": 25241,
+  "sha256": "0afb73dae23f2d96943ebf9a137a9f0408d72c230b32e8b945c759af4083b956"
+}

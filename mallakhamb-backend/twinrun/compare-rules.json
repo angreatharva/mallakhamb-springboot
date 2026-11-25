@@ -1,0 +1,32 @@
+{
+  "about": "Route-specific relaxations of the twin-run comparison (tools/node/twinrun/compare.js). Each one names the MIGRATION-STATUS finding that shows Node itself is not stable there. Everything else compares strictly. Add a rule only with a finding.",
+  "rules": [
+    {
+      "method": "GET",
+      "route": "^/api/(admin|judge|public)/judges(\\?|$)",
+      "where": "^body\\.data$",
+      "compare": "multiset",
+      "finding": "F32: lists of judge seats are sorted by createdAt only; seats created in the same millisecond come back in no fixed order"
+    },
+    {
+      "method": "GET",
+      "route": "^/api/judge/assignments(\\?|$)",
+      "where": "^body\\.data$",
+      "compare": "multiset",
+      "finding": "F32: a judge's assignments are sorted by createdAt only (judge-account.service getAssignments)"
+    },
+    {
+      "route": "^/api/judge/profile(\\?|$)",
+      "where": "^body\\.data\\.assignments$",
+      "compare": "multiset",
+      "finding": "F32: the judge profile embeds the same assignments list"
+    },
+    {
+      "method": "POST",
+      "route": "^/api/(admin/(tie-break/draws|lots/draw|finals/[0-9a-f]{24}/draw)|superadmin/finals/[0-9a-f]{24}/(reopen|finalize))(\\?|$)",
+      "where": "^body\\.data$",
+      "compare": "key-order",
+      "finding": "F31: a document created by upsert takes its identity fields in an order that varies between database runs"
+    }
+  ]
+}
