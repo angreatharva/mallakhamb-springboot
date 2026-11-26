@@ -94,7 +94,7 @@ function withSockets(entry, frames) {
   if (frames.length) entry.sockets = frames;
 }
 
-async function record({ name, steps, clockStart }) {
+async function record({ name, steps, clockStart, trace = false }) {
   if (!/^[a-z0-9-]+$/.test(name)) throw new Error('twinrun: --name must be lowercase letters, digits and dashes');
   const db = `twin_test_${name.replace(/-/g, '_')}_e2e`;
   const outDir = path.join(CORPUS_ROOT, name);
@@ -109,7 +109,10 @@ async function record({ name, steps, clockStart }) {
   let observers;
   const entries = [];
   try {
-    node = await startNodeServer({ port: PORTS.node, mongoUri: mongo.uriFor(db), mongoPort: mongo.port, clockStart, seed: DEFAULT_SEED, name: `record-${name}` });
+    // --trace: the call tracer writes one line per request and socket event (K40); the wire is unchanged.
+    const traceFile = path.join(BACKEND, 'build', 'twinrun', `trace-${name}.jsonl`);
+    if (trace) fs.rmSync(traceFile, { force: true });
+    node = await startNodeServer({ port: PORTS.node, mongoUri: mongo.uriFor(db), mongoPort: mongo.port, clockStart, seed: DEFAULT_SEED, name: `record-${name}`, env: trace ? { TWINRUN_TRACE: traceFile } : {} });
     client = mongo.client(db);
     await client.connect();
     changes = await watchChanges(client, db);
@@ -202,7 +205,7 @@ async function record({ name, steps, clockStart }) {
 if (require.main === module) {
   const name = arg('name') || 'season';
   const steps = selectSteps(arg('steps'));
-  record({ name, steps, clockStart: arg('clock') || DEFAULT_CLOCK }).catch((error) => {
+  record({ name, steps, clockStart: arg('clock') || DEFAULT_CLOCK, trace: process.argv.includes('--trace') }).catch((error) => {
     console.error(error.stack || error.message);
     process.exitCode = 1;
   });

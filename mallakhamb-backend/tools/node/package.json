@@ -26,7 +26,9 @@
     "twin:record": "node --max-old-space-size=8192 twinrun/record.js",
     "twin:replay": "node --max-old-space-size=8192 twinrun/replay.js",
     "contract": "node contract/capture.js",
-    "contract:check": "node contract/capture.js --check"
+    "contract:check": "node contract/capture.js --check",
+    "twin:trace": "node --max-old-space-size=8192 twinrun/record.js --name=season-trace --trace",
+    "trace:report": "node trace/report.js --name=season-trace"
   },
   "devDependencies": {
     "@babel/parser": "7.29.0",
