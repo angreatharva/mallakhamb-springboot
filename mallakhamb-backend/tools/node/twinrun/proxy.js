@@ -59,8 +59,25 @@ const collect = (stream) =>
     stream.on('error', reject);
   });
 
-/** Send one request to `target` (http://host:port) and resolve { status, headers, body: Buffer }. */
-function send(target, { method, path, headers, body }) {
+const CONNECT_RETRIES = 3;
+const NOT_CONNECTED = new Set(['ETIMEDOUT', 'ECONNREFUSED', 'ECONNRESET']);
+
+/**
+ * Send one request to `target` (http://host:port) and resolve { status, headers, body: Buffer }. A connection that
+ * never opened is tried again (nothing reached the server): on Windows a fresh loopback connection now and then lands
+ * on a port the server still holds in TIME_WAIT and times out after 21 s (K38).
+ */
+async function send(target, request) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await sendOnce(target, request);
+    } catch (error) {
+      if (!error.twinNotConnected || attempt > CONNECT_RETRIES) throw error;
+    }
+  }
+}
+
+function sendOnce(target, { method, path, headers, body }) {
   const url = new URL(target);
   return new Promise((resolve, reject) => {
     // Host names the proxy in what the client sent, so it is not recorded; the target gets its own.
@@ -75,7 +92,12 @@ function send(target, { method, path, headers, body }) {
         reject(error);
       }
     });
-    req.on('error', reject);
+    let connected = false;
+    req.on('socket', (s) => s.once('connect', () => { connected = true; }));
+    req.on('error', (error) => {
+      if (!connected && NOT_CONNECTED.has(error.code)) error.twinNotConnected = true;
+      reject(error);
+    });
     req.end(body.length ? body : undefined);
   });
 }

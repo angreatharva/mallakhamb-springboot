@@ -9,7 +9,7 @@
  * twin_test_<name>_e2e database, puts the recording proxy in front of it, and runs Node's own season scripts
  * (Server/scripts, see steps.js) against the proxy, one step at a time, every process under the twin-run guard and
  * clock. Writes mallakhamb-backend/twinrun/corpus/<name>/{meta.json,exchanges.jsonl.gz}: each HTTP exchange in order
- * with the database changes it caused, and each bootstrap step with its direct writes.
+ * with the database changes and socket frames it caused (sockets.js), and each bootstrap step with its direct writes.
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -22,6 +22,8 @@ const { startNodeServer, twinEnv, GUARD, DEFAULT_SEED } = require('./node-server
 const { watchChanges } = require('./changes');
 const { startProxy, bodyOf } = require('./proxy');
 const { selectSteps } = require('./steps');
+const { createObservers } = require('./sockets');
+const { buildScenario, sampleIds } = require('./socket-scenario');
 
 const BACKEND = path.resolve(__dirname, '..', '..', '..');
 const CORPUS_ROOT = path.join(BACKEND, 'twinrun', 'corpus');
@@ -31,6 +33,8 @@ const CLOCK = path.join(__dirname, 'clock-preload.js');
 const DEFAULT_CLOCK = '2026-09-19T09:00:00.000Z';
 const PORTS = { node: 5100, proxy: 5101 };
 const SKIPPED = 78;
+// The scripted socket step runs after this one: judges are seated and logged in, and nothing is locked yet.
+const SOCKETS_AFTER = 'scores';
 
 const arg = (name) => {
   const hit = process.argv.slice(2).find((a) => a.startsWith(`--${name}=`));
@@ -85,6 +89,11 @@ function runScript(argv, env, logFile) {
   });
 }
 
+/** Socket frames go on the entry only when there are some. */
+function withSockets(entry, frames) {
+  if (frames.length) entry.sockets = frames;
+}
+
 async function record({ name, steps, clockStart }) {
   if (!/^[a-z0-9-]+$/.test(name)) throw new Error('twinrun: --name must be lowercase letters, digits and dashes');
   const db = `twin_test_${name.replace(/-/g, '_')}_e2e`;
@@ -97,12 +106,15 @@ async function record({ name, steps, clockStart }) {
   let client;
   let changes;
   let proxy;
+  let observers;
   const entries = [];
   try {
     node = await startNodeServer({ port: PORTS.node, mongoUri: mongo.uriFor(db), mongoPort: mongo.port, clockStart, seed: DEFAULT_SEED, name: `record-${name}` });
     client = mongo.client(db);
     await client.connect();
     changes = await watchChanges(client, db);
+    // Sockets talk to the server directly: the proxy carries the HTTP exchanges only.
+    observers = createObservers(node.url);
 
     let current = null;
     const skipped = [];
@@ -110,14 +122,16 @@ async function record({ name, steps, clockStart }) {
       port: PORTS.proxy,
       target: node.url,
       async onExchange({ request, response }) {
-        entries.push({
+        const entry = {
           seq: entries.length + 1,
           step: current,
           kind: 'http',
           request: { method: request.method, path: request.path, headers: request.headers, body: bodyOf(request.body, request.headers) },
           response: { status: response.status, headers: response.headers, body: bodyOf(response.body, response.headers) },
           db: await changes.fence(),
-        });
+        };
+        withSockets(entry, await observers.after({ method: request.method, response: entry.response, db: entry.db }));
+        entries.push(entry);
       },
     });
 
@@ -129,9 +143,24 @@ async function record({ name, steps, clockStart }) {
       const outcome = await runScript(step.argv, env, path.join(logDir, `${step.id}.log`));
       if (outcome === 'skipped') skipped.push(step.id);
       if (proxy.failure) throw proxy.failure;
-      if (step.bootstrap) entries.push({ seq: entries.length + 1, step: step.id, kind: 'bootstrap', argv: step.argv, db: await changes.fence() });
+      if (step.bootstrap) {
+        const entry = { seq: entries.length + 1, step: step.id, kind: 'bootstrap', argv: step.argv, db: await changes.fence() };
+        withSockets(entry, await observers.after({ db: entry.db }));
+        entries.push(entry);
+      }
+      if (step.id === SOCKETS_AFTER) {
+        const { actions, reason } = buildScenario(observers.known, sampleIds(entries));
+        if (!actions) throw new Error(`twinrun: the socket step cannot run: ${reason}`);
+        for (const action of actions) {
+          await observers.act(action);
+          const entry = { seq: entries.length + 1, step: 'sockets', kind: 'socket', action, db: await changes.fence() };
+          withSockets(entry, await observers.after({ method: 'SOCKET', db: entry.db }));
+          entries.push(entry);
+        }
+      }
       const writes = entries.slice(before).reduce((n, e) => n + e.db.length, 0);
-      console.log(`  ${step.id.padEnd(15)} ${String(entries.length - before).padStart(5)} entries ${String(writes).padStart(6)} db changes  ${((Date.now() - started) / 1000).toFixed(1)}s${outcome === 'skipped' ? '  (skipped by the script)' : ''}`);
+      const frames = entries.slice(before).reduce((n, e) => n + (e.sockets?.length ?? 0), 0);
+      console.log(`  ${step.id.padEnd(15)} ${String(entries.length - before).padStart(5)} entries ${String(writes).padStart(6)} db changes ${String(frames).padStart(5)} frames (${observers.size} sockets)  ${((Date.now() - started) / 1000).toFixed(1)}s${outcome === 'skipped' ? '  (skipped by the script)' : ''}`);
     }
 
     fs.rmSync(outDir, { recursive: true, force: true });
@@ -142,7 +171,7 @@ async function record({ name, steps, clockStart }) {
     const gz = zlib.gzipSync(jsonl, { level: 9 });
     fs.writeFileSync(path.join(outDir, 'exchanges.jsonl.gz'), gz);
     const meta = {
-      format: 1,
+      format: 2, // 2: entries carry `sockets`
       name,
       clockStart,
       seed: DEFAULT_SEED,
@@ -162,6 +191,7 @@ async function record({ name, steps, clockStart }) {
     throw error;
   } finally {
     if (proxy) await proxy.close();
+    if (observers) observers.close();
     if (changes) await changes.close().catch(() => {});
     if (client) await client.close().catch(() => {});
     if (node) await node.stop();
@@ -178,4 +208,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { record, clientEnv, runScript, referenceDigest, CORPUS_ROOT, PORTS, DEFAULT_CLOCK };
+module.exports = { record, withSockets, clientEnv, runScript, referenceDigest, CORPUS_ROOT, PORTS, DEFAULT_CLOCK };

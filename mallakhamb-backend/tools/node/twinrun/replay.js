@@ -9,7 +9,7 @@
  *
  * Each run starts a fresh private MongoDB and server at the corpus's clock, re-runs the bootstrap steps, then sends
  * every recorded request in order - with the identities learned so far (ids, tokens, CSRF) translated to the replay's
- * own - and compares status, headers, body and the database changes with compare.js. Differences listed in
+ * own - and compares status, headers, body, the database changes and the socket frames (sockets.js) with compare.js. Differences listed in
  * twinrun/allowed-diffs.json (by step, method, route pattern and where) are reported but do not fail the run.
  * Report: build/twinrun/replay-<name>-<run>.json.
  *
@@ -25,7 +25,8 @@ const { watchChanges } = require('./changes');
 const { send, decodeBody, bodyOf } = require('./proxy');
 const { Bindings, Comparer } = require('./compare');
 const { compareNetEffect } = require('./db-diff');
-const { clientEnv, runScript, referenceDigest, CORPUS_ROOT } = require('./record');
+const { clientEnv, runScript, referenceDigest, withSockets, CORPUS_ROOT } = require('./record');
+const { createObservers, compareSockets, SOCKET_RULES } = require('./sockets');
 
 const BACKEND = path.resolve(__dirname, '..', '..', '..');
 const ALLOWED = path.join(BACKEND, 'twinrun', 'allowed-diffs.json');
@@ -98,8 +99,10 @@ function loadRules() {
   });
 }
 
-const rulesFor = (rules, entry) =>
-  entry.kind === 'http' ? rules.filter((r) => (!r.method || r.method === entry.request.method) && r.routeRe.test(entry.request.path)) : [];
+const rulesFor = (rules, entry) => [
+  ...(entry.kind === 'http' ? rules.filter((r) => (!r.method || r.method === entry.request.method) && r.routeRe.test(entry.request.path)) : []),
+  ...SOCKET_RULES,
+];
 
 /** Compare what one entry produced on replay (`got`: { status, headers, body, db }) with what was recorded. */
 function compareEntry(cmp, entry, got) {
@@ -109,6 +112,7 @@ function compareEntry(cmp, entry, got) {
     cmp.body('body', entry.response.body, got.body);
   }
   compareNetEffect(cmp, entry.db, got.db);
+  compareSockets(cmp, entry.sockets, got.sockets);
 }
 
 /** Diffs of one entry as report rows, split into allowed and not. */
@@ -133,12 +137,14 @@ async function replayOnce({ name, run, corpus }) {
   let node;
   let client;
   let changes;
+  let observers;
   const started = Date.now();
   try {
     node = await startNodeServer({ port: PORT, mongoUri: mongo.uriFor(db), mongoPort: mongo.port, clockStart: meta.clockStart, seed: meta.seed, name: `replay-${name}-${run}` });
     client = mongo.client(db);
     await client.connect();
     changes = await watchChanges(client, db);
+    observers = createObservers(node.url);
     const env = clientEnv({ mongoUri: mongo.uriFor(db), apiUrl: node.url, clockStart: meta.clockStart });
 
     let step = null;
@@ -152,15 +158,22 @@ async function replayOnce({ name, run, corpus }) {
       if (entry.kind === 'bootstrap') {
         await runScript(entry.argv, env, path.join(logDir, `${entry.step}-${run}.log`));
         got = { db: await changes.fence() };
+        withSockets(got, await observers.after({ db: got.db }));
+      } else if (entry.kind === 'socket') {
+        await observers.act(JSON.parse(bindings.translate(JSON.stringify(entry.action))));
+        got = { db: await changes.fence() };
+        withSockets(got, await observers.after({ method: 'SOCKET', db: got.db }));
       } else {
         const response = await send(node.url, translateRequest(entry.request, bindings));
         got = { status: response.status, headers: response.headers, body: bodyOf(response.body, response.headers), db: await changes.fence() };
+        withSockets(got, await observers.after({ method: entry.request.method, response: got, db: got.db }));
       }
       received.push({ seq: entry.seq, ...got });
       compareEntry(cmp, entry, got);
       classify(report, allowed, entry, cmp.diffs);
     }
   } finally {
+    if (observers) observers.close();
     if (changes) await changes.close().catch(() => {});
     if (client) await client.close().catch(() => {});
     if (node) await node.stop();

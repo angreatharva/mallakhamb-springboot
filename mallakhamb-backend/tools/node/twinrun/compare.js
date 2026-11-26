@@ -27,7 +27,8 @@ const CLASSES = [
   { name: 'uuid', bind: true, re: String.raw`\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b` },
   { name: 'correlation', bind: false, re: String.raw`\b\d{13}-[0-9a-f]{16}\b` },
   { name: 'hex', bind: true, re: String.raw`\b(?:[0-9a-f]{80}|[0-9a-f]{64}|[0-9a-f]{40}|[0-9a-f]{32})\b` },
-  { name: 'oid', bind: true, re: String.raw`\b[0-9a-f]{24}\b` },
+  // After a word boundary, or after `_` (a room id, `competition_<id>`).
+  { name: 'oid', bind: true, re: String.raw`(?:\b|(?<=_))[0-9a-f]{24}\b` },
   { name: 'iso', bind: false, re: String.raw`\b\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z` },
   { name: 'httpdate', bind: false, re: String.raw`\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d\d (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d\d:\d\d:\d\d GMT` },
   // Express's weak ETag, length and hash of the body. The body itself is compared (zips file by file, and a zip's
@@ -116,7 +117,7 @@ const decodeJwtPart = (part) => JSON.parse(Buffer.from(part, 'base64url').toStri
  *
  * `rules` (from twinrun/compare-rules.json, already narrowed to the request's route) relax one place each, and each
  * names the finding that justifies it: `multiset` compares an array without element order, `key-order` compares an
- * object without key order.
+ * object without key order, `first-line` compares a string by its first line only.
  */
 class Comparer {
   constructor(bindings, rules = []) {
@@ -144,6 +145,10 @@ class Comparer {
   }
 
   string(where, recorded, replayed) {
+    if (this.ruleAt(where, 'first-line')) {
+      recorded = recorded.split('\n', 1)[0];
+      replayed = replayed.split('\n', 1)[0];
+    }
     if (recorded === replayed) {
       // Identical, but identity tokens inside still bind (a value both sides happen to share).
       for (const t of tokenize(recorded).tokens) {
