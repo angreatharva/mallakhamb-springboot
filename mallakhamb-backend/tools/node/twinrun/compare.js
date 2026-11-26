@@ -30,7 +30,9 @@ const CLASSES = [
   { name: 'oid', bind: true, re: String.raw`\b[0-9a-f]{24}\b` },
   { name: 'iso', bind: false, re: String.raw`\b\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z` },
   { name: 'httpdate', bind: false, re: String.raw`\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d\d (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d\d:\d\d:\d\d GMT` },
-  { name: 'etag', bind: false, re: String.raw`(?<=W/"[0-9a-f]+-)[A-Za-z0-9+/]{27}(?=")` },
+  // Express's weak ETag, length and hash of the body. The body itself is compared (zips file by file, and a zip's
+  // compressed length moves with the times inside it), so the ETag adds nothing and is noise as a whole.
+  { name: 'etag', bind: false, re: String.raw`(?<=W/")[0-9a-f]+-[A-Za-z0-9+/]{27}(?=")` },
 ];
 const TOKEN = new RegExp(CLASSES.map((c) => `(${c.re})`).join('|'), 'g');
 const TIME_CLAIMS = new Set(['iat', 'exp', 'nbf', 'auth_time']);
