@@ -77,14 +77,14 @@ async function send(target, request) {
   }
 }
 
-function sendOnce(target, { method, path, headers, body }) {
+function sendOnce(target, { method, path, headers, body, host }) {
   const url = new URL(target);
   return new Promise((resolve, reject) => {
     // Host names the proxy in what the client sent, so it is not recorded; the target gets its own.
     // Content-Length is set from the body: Node's client would otherwise send a POST chunked and a DELETE's body
     // unframed (the server then answers a bare 400).
     const length = body.length ? [['Content-Length', String(body.length)]] : [];
-    const raw = [['Host', url.host], ...headers, ...length].flat();
+    const raw = [['Host', host ?? url.host], ...headers, ...length].flat();
     const req = http.request({ host: url.hostname, port: url.port, method, path, headers: raw, agent: false }, async (res) => {
       try {
         resolve({ status: res.statusCode, headers: keepHeaders(res.rawHeaders), body: await collect(res) });

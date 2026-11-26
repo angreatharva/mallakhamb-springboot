@@ -50,20 +50,22 @@ const portOpen = (port) =>
 function twinEnv(extra) {
   const keep = ['SYSTEMROOT', 'PATH', 'TEMP', 'TMP', 'APPDATA', 'LOCALAPPDATA', 'USERPROFILE', 'HOMEDRIVE', 'HOMEPATH', 'COMSPEC'];
   const env = Object.fromEntries(keep.filter((k) => process.env[k]).map((k) => [k, process.env[k]]));
-  return { ...env, ...TWIN_SETTINGS, ...extra, NODE_OPTIONS: `--require ${JSON.stringify(GUARD)}` };
+  const all = { ...env, ...TWIN_SETTINGS, ...extra, NODE_OPTIONS: `--require ${JSON.stringify(GUARD)}` };
+  // A key set to undefined in `extra` is removed (a profile that wants Node's own default).
+  return Object.fromEntries(Object.entries(all).filter(([, v]) => v !== undefined));
 }
 
 /**
  * Start Node on `port` against `mongoUri` (a twin_test_* database on the private MongoDB; EMAIL_PROVIDER=none also
  * requires the name to end in _e2e). Resolves when it answers /api/health/live.
  */
-async function startNodeServer({ port, mongoUri, mongoPort, clockStart, seed = DEFAULT_SEED, name }) {
+async function startNodeServer({ port, mongoUri, mongoPort, clockStart, seed = DEFAULT_SEED, name, env: profile = {} }) {
   const db = assertTwinUri(mongoUri.replace(/\?.*$/, ''), mongoPort);
   if (!db.endsWith('_e2e')) throw new Error(`twinrun: ${db} must end in _e2e (Node allows EMAIL_PROVIDER=none only there)`);
   const logFile = path.join(BACKEND, 'build', 'twinrun', `node-${name}.log`);
   fs.mkdirSync(path.dirname(logFile), { recursive: true });
   const log = fs.openSync(logFile, 'w');
-  const env = twinEnv({ PORT: String(port), MONGODB_URI: mongoUri, BACKUP_URI: mongoUri, TWINRUN_CLOCK_START: clockStart, TWINRUN_SEED: String(seed), MIGRATE_ON_START: 'true' });
+  const env = twinEnv({ PORT: String(port), MONGODB_URI: mongoUri, BACKUP_URI: mongoUri, TWINRUN_CLOCK_START: clockStart, TWINRUN_SEED: String(seed), MIGRATE_ON_START: 'true', ...profile });
   const proc = spawn(process.execPath, ['--require', GUARD, '--require', CLOCK, '--require', RANDOM, 'scripts/startup.js', '--migrate'], { cwd: SERVER, env, stdio: ['ignore', log, log], windowsHide: true });
   let exited = null;
   proc.once('exit', (code) => { exited = code; });
@@ -72,7 +74,7 @@ async function startNodeServer({ port, mongoUri, mongoPort, clockStart, seed = D
     if (exited !== null) throw new Error(`twinrun: Node exited (${exited}); see ${logFile}`);
     if (await portOpen(port)) {
       try {
-        const res = await fetch(`http://127.0.0.1:${port}/api/health/live`);
+        const res = await fetch(`http://127.0.0.1:${port}/api/health/live`, { headers: { 'X-Forwarded-Proto': 'https' } });
         if (res.ok) break;
       } catch {
         /* not ready */
