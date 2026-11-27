@@ -41,6 +41,8 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 - [x] Socket frame recorder for every event in 03 §5 (K36–K38; events the season never sends: F33)
 - [x] Contract capture: Helmet headers, cookie attributes, CSRF format, error codes → `contract/` (44 cases from production-mode Node, K39; `npm run contract:check`; findings F37)
 - [x] Call tracer (Node loaded with `-r`; `Server/` unchanged): `generated/CALL-GRAPH.json` (89/298 operations reached by the season, K40)
+- [x] Context-pack builder (07 §2): `npm run context-pack -- <opId>|--all` → `build/context-packs/` (298 packs: 89 traced, 209 static; ≤ 12k tokens per file, K41)
+- [x] `--target` for `testApi.js`: not applicable here (`Server/` is read-only; `twin:replay --url` covers it, K42)
 - [x] `gen-enums`, `gen-catalogues` report mode → `generated/VOCABULARY-DRIFT.md`; every row decided in doc 11
 - [!] Node performance baseline on the OCI VM shape: shared infrastructure, **after 21 Dec**
 
@@ -80,3 +82,4 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 | 2026-11-26 | Socket recorder | Real `socket.io-client` observers (admin per room, per coach, judge probes, sentinel fence) plus a scripted 34-entry `sockets` step for client-to-server events. Corpus format 2, 25,275 entries, 33,235 frames across the HTTP steps. Two live replays: run 1 had 0 diffs; run 2 had 1 (an async `error.stack` chain, F36), and both recompare to 0. Findings F33–F36, decisions K36–K38. |
 | 2026-11-26 | Contract capture | `tools/node/contract`: Node in production mode (app.env.example settings) on accounts seeded by the season's first steps; 44 cases (health, CORS, HTTPS redirect, bad Host, CSRF missing/invalid/signed-only/Bearer, validation, bad JSON, 413, 401/403, and login/session/refresh/logout/after-logout per role) → `contract/cases.json` + `CONTRACT.md`. Second capture matched byte for byte. K39, F37. |
 | 2026-11-27 | Call tracer | `tools/node/trace`: DI-container Proxy + AsyncLocalStorage per request and socket event, loaded with `--require`. Season recorded with `--trace` (same per-step counts as untraced): 42,836 trace lines → `generated/CALL-GRAPH.json` + `.md`, 89/298 operations and 8 socket events with their reached methods. 59/59 kit tests. K40. |
+| 2026-11-27 | Context packs | `tools/node/context`: V8 function locations via an in-process inspector in the sandbox (closures read for forwarding handlers), Babel slices with util functions, static slices for the 209 unreached operations, side effects, recipe tags, single sources, corpus exchanges and DB diffs, MEMORY gotchas; 12k cap with splitting. 298 packs in ~10 s. `testApi.js --target` closed as not applicable (K42). |
