@@ -32,10 +32,19 @@ public record ErrorBody(boolean success, Failure error) {
     /** Node's {@code formatErrorResponse(err, false, correlationId, statusCode)}. */
     public static ErrorBody of(
             ErrorCode code, int status, String message, Map<String, Object> details, String correlationId) {
+        return of(code.wire(), status, message, details, correlationId);
+    }
+
+    /**
+     * The same for an error whose {@code err.code} is not one of Node's own (zlib's {@code Z_DATA_ERROR} from the body
+     * parser, for one); Node writes whatever {@code err.code} holds.
+     */
+    public static ErrorBody of(
+            String code, int status, String message, Map<String, Object> details, String correlationId) {
         boolean internal = status >= 500;
         String text = sanitize(internal ? INTERNAL_MESSAGE : message);
         Map<String, Object> shown = internal || details.isEmpty() ? null : details;
-        return new ErrorBody(false, new Failure(text, code.wire(), correlationId, shown));
+        return new ErrorBody(false, new Failure(text, code, correlationId, shown));
     }
 
     private static final Pattern FILE_PATH = Pattern.compile("/[^\\s]+\\.(js|ts|json)", Pattern.CASE_INSENSITIVE);

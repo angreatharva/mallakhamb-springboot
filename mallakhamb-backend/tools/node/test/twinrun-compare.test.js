@@ -90,6 +90,9 @@ test('sealed values, rate-limit seconds, stored key order and zips', () => {
   const sealed = (iv) => `v1:${iv}:jVVSSqd7Z0oAePgni423kA==:po20eFkFqKfuuvWGE6A=`;
   assert.equal(compare((c) => c.string('', sealed('hFv6sOAWm21WdTVj'), sealed('TsWNC+3hd8zudwn+'))).diffs.length, 0);
   assert.equal(compare((c) => c.headers('', [['RateLimit-Reset', '59']], [['RateLimit-Reset', '60']])).diffs.length, 0);
+  // Tomcat drops the space before the charset (K52); anything else in Content-Type still counts.
+  assert.equal(compare((c) => c.headers('', [['Content-Type', 'application/json; charset=utf-8']], [['Content-Type', 'application/json;charset=utf-8']])).diffs.length, 0);
+  assert.equal(compare((c) => c.headers('', [['Content-Type', 'application/json; charset=utf-8']], [['Content-Type', 'text/html;charset=utf-8']])).diffs.length, 1);
   assert.equal(compare((c) => c.json('', { a: 1, b: 2 }, { b: 2, a: 1 }, true)).diffs.length, 0);
   assert.match(compare((c) => c.json('', { a: 1 }, { a: 1, b: 2 }, true)).diffs[0].why, /keys differ/);
 });

@@ -1,6 +1,5 @@
 package com.mallakhamb.platform.mongo;
 
-import com.mallakhamb.kernel.number.JsNumber;
 import com.mongodb.MongoCommandException;
 import com.mongodb.MongoException;
 import com.mongodb.client.MongoDatabase;
@@ -246,49 +245,9 @@ public final class IndexReconciler {
             return !(v instanceof Number n) || (n.doubleValue() != 0 && !Double.isNaN(n.doubleValue()));
         }
 
+        /** Node's {@code JSON.stringify}, shared with the web layer. */
         static String stringify(@Nullable Object v) {
-            if (v == null) {
-                return "null";
-            }
-            if (v instanceof Map<?, ?> m) {
-                return m.entrySet().stream()
-                        .map(e -> stringify(String.valueOf(e.getKey())) + ":" + stringify(e.getValue()))
-                        .collect(Collectors.joining(",", "{", "}"));
-            }
-            if (v instanceof List<?> l) {
-                return l.stream().map(JsJson::stringify).collect(Collectors.joining(",", "[", "]"));
-            }
-            if (v instanceof Number n) {
-                return JsNumber.toJson(n.doubleValue());
-            }
-            if (v instanceof Boolean b) {
-                return b.toString();
-            }
-            return quote(v.toString());
-        }
-
-        private static String quote(String s) {
-            StringBuilder out = new StringBuilder("\"");
-            for (int i = 0; i < s.length(); i++) {
-                char c = s.charAt(i);
-                switch (c) {
-                    case '"' -> out.append("\\\"");
-                    case '\\' -> out.append("\\\\");
-                    case '\n' -> out.append("\\n");
-                    case '\r' -> out.append("\\r");
-                    case '\t' -> out.append("\\t");
-                    case '\b' -> out.append("\\b");
-                    case '\f' -> out.append("\\f");
-                    default -> {
-                        if (c < 0x20) {
-                            out.append(String.format("\\u%04x", (int) c));
-                        } else {
-                            out.append(c);
-                        }
-                    }
-                }
-            }
-            return out.append('"').toString();
+            return com.mallakhamb.platform.json.JsJson.stringify(v);
         }
     }
 }

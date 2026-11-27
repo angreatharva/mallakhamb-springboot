@@ -31,7 +31,9 @@
     "contract:indexes": "node contract/indexes.js",
     "twin:trace": "node --max-old-space-size=8192 twinrun/record.js --name=season-trace --trace",
     "trace:report": "node trace/report.js --name=season-trace",
-    "context-pack": "node context/pack.js"
+    "context-pack": "node context/pack.js",
+    "contract:body": "node contract/body.js",
+    "contract:body:check": "node contract/body.js --check"
   },
   "devDependencies": {
     "@babel/parser": "7.29.0",

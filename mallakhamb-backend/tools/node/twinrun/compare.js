@@ -37,6 +37,11 @@ const CLASSES = [
 ];
 const TOKEN = new RegExp(CLASSES.map((c) => `(${c.re})`).join('|'), 'g');
 const TIME_CLAIMS = new Set(['iat', 'exp', 'nbf', 'auth_time']);
+/**
+ * Content-Type is compared with the whitespace around its `;` ignored: Tomcat writes `application/json;charset=utf-8`
+ * where Express writes `application/json; charset=utf-8` (MIGRATION-STATUS drift, K52), the same media type.
+ */
+const mediaType = (v) => v.replace(/[ \t]*;[ \t]*/g, ';');
 /** Headers whose value is a time (seconds left in a rate-limit window): any number on both sides. */
 const TIME_HEADERS = new Set(['ratelimit-reset', 'x-ratelimit-reset']);
 
@@ -285,7 +290,8 @@ class Comparer {
     a.forEach(([k, v], i) => {
       if (TIME_HEADERS.has(k.toLowerCase())) {
         if (!/^\d+$/.test(v) || !/^\d+$/.test(b[i][1])) this.diff(`${where}.${k}`, v, b[i][1], 'not a number of seconds');
-      } else this.string(`${where}.${k}`, v, b[i][1]);
+      } else if (k.toLowerCase() === 'content-type') this.string(`${where}.${k}`, mediaType(v), mediaType(b[i][1]));
+      else this.string(`${where}.${k}`, v, b[i][1]);
     });
   }
 }
