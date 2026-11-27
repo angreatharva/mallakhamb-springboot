@@ -47,6 +47,9 @@ class EdgeContractHttpTest {
     private static final Pattern ETAG = Pattern.compile("^W/\"[0-9a-f]+-[A-Za-z0-9+/]{27}\"$");
     private static final Pattern CORRELATION = Pattern.compile("^\\d{13}-[0-9a-f]{16}$");
     private static final Pattern BODY_CORRELATION = Pattern.compile("\"correlationId\":\"\\d{13}-[0-9a-f]{16}\"");
+    private static final Pattern CSRF_TOKEN = Pattern.compile("[0-9a-f]{64}\\.[0-9a-z]+\\.[A-Za-z0-9_-]{43}");
+    private static final Pattern COOKIE_DATE =
+            Pattern.compile("Expires=[A-Z][a-z]{2}, \\d{2} [A-Z][a-z]{2} \\d{4} \\d{2}:\\d{2}:\\d{2} GMT");
     private static final Pattern HTTP_DATE =
             Pattern.compile("^[A-Z][a-z]{2}, \\d{2} [A-Z][a-z]{2} \\d{4} \\d{2}:\\d{2}:\\d{2} GMT$");
 
@@ -138,6 +141,11 @@ class EdgeContractHttpTest {
         if (n.equals("date") && HTTP_DATE.matcher(value).matches()) {
             return "<httpdate>";
         }
+        if (n.equals("set-cookie")) {
+            return COOKIE_DATE
+                    .matcher(CSRF_TOKEN.matcher(value).replaceAll("<csrf>"))
+                    .replaceAll("Expires=<httpdate>");
+        }
         if (n.equals("content-type")) {
             return value.replaceAll("[ \\t]*;[ \\t]*", "; "); // Tomcat drops the space (drift, K52)
         }
@@ -181,7 +189,9 @@ class EdgeContractHttpTest {
         if (nodeBody == null || nodeBody.isNull()) {
             assertThat(r.body()).as(id + " body").isEmpty();
         } else if (nodeBody.has("json")) {
-            String text = new String(r.body(), StandardCharsets.UTF_8);
+            String text = CSRF_TOKEN
+                    .matcher(new String(r.body(), StandardCharsets.UTF_8))
+                    .replaceAll("<csrf>");
             assertThat(BODY_CORRELATION.matcher(text).replaceAll("\"correlationId\":\"<correlation>\""))
                     .as(id + " body")
                     .isEqualTo(nodeBody.get("json").toString());
@@ -233,6 +243,13 @@ class EdgeContractHttpTest {
         assertMatchesNode("cors-preflight");
         assertMatchesNode("cors-preflight-denied");
         assertMatchesNode("cors-denied");
+    }
+
+    @Test
+    void csrfTokensAndRefusalsAreNodes() throws IOException {
+        assertMatchesNode("csrf-token");
+        assertMatchesNode("csrf-missing");
+        assertMatchesNode("csrf-invalid");
     }
 
     @Test

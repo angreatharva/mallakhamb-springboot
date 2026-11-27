@@ -36,7 +36,9 @@
     "contract:body:check": "node contract/body.js --check",
     "gen:headers": "node gen/headers.js",
     "contract:negotiation": "node contract/negotiation.js",
-    "contract:negotiation:check": "node contract/negotiation.js --check"
+    "contract:negotiation:check": "node contract/negotiation.js --check",
+    "contract:csrf": "node contract/csrf.js",
+    "contract:csrf:check": "node contract/csrf.js --check"
   },
   "devDependencies": {
     "@babel/parser": "7.29.0",

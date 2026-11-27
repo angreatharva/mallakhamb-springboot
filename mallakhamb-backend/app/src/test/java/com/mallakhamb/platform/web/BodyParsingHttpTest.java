@@ -61,9 +61,13 @@ class BodyParsingHttpTest {
         }
     }
 
+    /** CSRF's double submit (the same value as cookie and header), as the SPA sends it on every write. */
+    static final String[] CSRF = {"Cookie", "csrf-token=t", "X-CSRF-Token", "t"};
+
     private HttpResponse<String> post(String path, byte[] body, String... headers) throws Exception {
         HttpRequest.Builder b = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path))
-                .POST(HttpRequest.BodyPublishers.ofByteArray(body));
+                .POST(HttpRequest.BodyPublishers.ofByteArray(body))
+                .headers(CSRF);
         if (headers.length > 0) {
             b.headers(headers);
         }
@@ -139,7 +143,8 @@ class BodyParsingHttpTest {
         HttpRequest.Builder b = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/api/echo"))
                 .POST(HttpRequest.BodyPublishers.ofString(big))
                 .header("Content-Type", "application/json")
-                .header("Accept-Encoding", "gzip, deflate, br");
+                .header("Accept-Encoding", "gzip, deflate, br")
+                .headers(CSRF);
         HttpResponse<byte[]> r = HTTP.send(b.build(), HttpResponse.BodyHandlers.ofByteArray());
         assertThat(r.headers().firstValue("Content-Encoding")).hasValue("gzip"); // Node would pick br (drift, K53)
         assertThat(r.headers().firstValue("Vary").orElseThrow()).endsWith("Accept-Encoding");
@@ -156,6 +161,7 @@ class BodyParsingHttpTest {
                         .POST(HttpRequest.BodyPublishers.ofString(big))
                         .header("Content-Type", "application/json")
                         .header("Accept-Encoding", "br")
+                        .headers(CSRF)
                         .build(),
                 HttpResponse.BodyHandlers.ofString());
         assertThat(brOnly.headers().firstValue("Content-Encoding")).isEmpty();

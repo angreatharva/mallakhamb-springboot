@@ -112,6 +112,7 @@ class WebPlatformHttpTest {
         HttpResponse<String> post = HTTP.send(
                 HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/api/probe/1"))
                         .POST(HttpRequest.BodyPublishers.noBody())
+                        .headers(BodyParsingHttpTest.CSRF) // CSRF comes before routing, as in Node
                         .build(),
                 HttpResponse.BodyHandlers.ofString());
         assertThat(post.statusCode()).isEqualTo(404);
