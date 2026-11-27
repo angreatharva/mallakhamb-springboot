@@ -54,7 +54,11 @@ public class BodyParserFilter extends OncePerRequestFilter {
                 chain.doFilter(new Consumed(request, p.rawBody()), response);
             }
             case NodeBodyParser.Failed f -> {
-                log.atWarn().addKeyValue("status", f.status()).log("request body refused: {}", f.message());
+                // user text (the parser's message quotes the body) goes in a key-value, never the message line
+                log.atWarn()
+                        .addKeyValue("status", f.status())
+                        .addKeyValue("reason", f.message())
+                        .log("request body refused");
                 String code = f.code() == null ? "INTERNAL_SERVER_ERROR" : f.code();
                 writeError(
                         response,

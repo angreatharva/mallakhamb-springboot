@@ -5,6 +5,12 @@ spring:
   # address nothing listens on (twin_test_*), so a local run or a test never reaches a real database on 27017.
   mongodb:
     uri: ${MONGODB_URI:mongodb://127.0.0.1:27120/twin_test_unset}
+  mvc:
+    formcontent:
+      filter:
+        # Spring's FormContentFilter would read urlencoded PUT/PATCH/DELETE bodies itself, with no size limit. Node
+        # parses urlencoded bodies with qs under a 1 MB limit (createApp); Java's port comes with the query parser.
+        enabled: false
   web:
     resources:
       # An API: no static files, so an unknown path is a NoHandlerFoundException (Node's ROUTE_NOT_FOUND).

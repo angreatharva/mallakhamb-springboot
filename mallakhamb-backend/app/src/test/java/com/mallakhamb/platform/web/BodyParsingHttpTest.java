@@ -35,6 +35,16 @@ class BodyParsingHttpTest {
     @LocalServerPort
     int port;
 
+    @org.springframework.beans.factory.annotation.Autowired
+    org.springframework.context.ApplicationContext context;
+
+    /** Spring's own form parsing would read urlencoded bodies with no limit; Node's limit is 1 MB (K51). */
+    @Test
+    void springsFormContentFilterIsOff() {
+        assertThat(context.getBeansOfType(org.springframework.web.filter.FormContentFilter.class))
+                .isEmpty();
+    }
+
     @ApiController
     static class Echo {
         @PostMapping("/echo")

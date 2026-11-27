@@ -84,7 +84,10 @@ public class GlobalExceptionHandler {
     ResponseEntity<ErrorBody> unexpected(Exception e, HttpServletRequest request) {
         Optional<String> duplicate = duplicateKeyMessage(e);
         if (duplicate.isPresent()) {
-            log.atWarn().addKeyValue("code", ErrorCode.DUPLICATE_ENTRY.wire()).log(e.getMessage());
+            log.atWarn()
+                    .addKeyValue("code", ErrorCode.DUPLICATE_ENTRY.wire())
+                    .addKeyValue("reason", duplicate.get())
+                    .log("duplicate key"); // the server message holds the duplicated value: user data
             return body(ErrorCode.DUPLICATE_ENTRY, 409, duplicate.get(), Map.of(), request);
         }
         log.atError().setCause(e).log("unexpected error");
