@@ -54,6 +54,10 @@ tasks.named('test') {
     def golden = rootProject.file('golden')
     inputs.dir(golden).withPropertyName('goldenVectors')
     systemProperty 'golden.dir', golden.absolutePath
+    // ...and wire shapes with Node's captured contract (contract/cases.json, K39).
+    def contract = rootProject.file('contract')
+    inputs.dir(contract).withPropertyName('nodeContract')
+    systemProperty 'contract.dir', contract.absolutePath
 }
 
 // D11: one smoke test that the war deploys to a plain, throwaway Tomcat 11 (not a deployment target: production runs
