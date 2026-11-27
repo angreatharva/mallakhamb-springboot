@@ -35,8 +35,33 @@ function operations() {
   return ops;
 }
 
+/**
+ * The route's middleware in the order Express runs it (the sandbox replays the router's dispatch), as steps Java
+ * runs or hands to the module: authenticate, a role guard, competition scope, competition access, the lock, a rate
+ * limiter, request validation, or another named function. The handler (the last function) is not a step.
+ */
+const PLATFORM_STEPS = new Set(['limiter', 'featureGate', 'authenticate', 'guard', 'competitionContext', 'competitionAccess', 'lock']);
+
+function chainOf(r) {
+  if (!r.chain) fail(`${r.method} ${r.path}: no dispatch chain`);
+  return r.chain.slice(0, -1).map((s) => {
+    if (s.limiter) return { step: 'limiter', limiter: s.limiter };
+    if (s.guard === 'authenticate') return { step: 'authenticate' };
+    if (s.guard && ROLE_GUARDS[s.guard]) return { step: 'guard', guard: constName(s.guard) };
+    if (s.guard === 'validateCompetitionContext') return { step: 'competitionContext' };
+    if (s.guard && s.guard.startsWith('requireCompetitionAccess')) return { step: 'competitionAccess', ...(s.options || {}) };
+    if (s.guard && LOCK_GUARD.test(s.guard)) return { step: 'lock', ...(s.options || {}) };
+    if (s.guard) fail(`${r.method} ${r.path}: guard ${s.guard} has no chain step`);
+    if (s.feature) return { step: 'featureGate', feature: s.feature };
+    if (s.kind === 'validator') return { step: 'validator' };
+    if (s.name === 'handleValidationErrors') return { step: 'validationErrors' };
+    return { step: 'other', name: s.name };
+  });
+}
+
 function build() {
-  const routes = runInSandbox(path.join(__dirname, 'sandbox', 'routes.js'));
+  // Every limiter on, so the chains show where each would run; Java applies the same flags at run time.
+  const routes = runInSandbox(path.join(__dirname, 'sandbox', 'routes.js'), { RATE_LIMIT_ENABLED: 'true', ACCOUNT_RATE_LIMIT_ENABLED: 'true' });
   const api = routes.filter((r) => r.path.startsWith('/api/') && !r.path.startsWith('/api/v1/'));
   const v1 = new Set(routes.filter((r) => r.path.startsWith('/api/v1/')).map((r) => `${r.method} ${r.path.replace('/api/v1/', '/api/')}`));
   const ops = operations();
@@ -69,7 +94,14 @@ function build() {
     if (!operationId) fail(`${r.method} ${r.path}: not in Server/docs/openapi.json`);
     if (!v1.has(`${r.method} ${r.path}`)) fail(`${r.method} ${r.path}: not also served under /api/v1`);
     used.set(capability, (used.get(capability) || 0) + 1);
-    manifest.push({ operationId, method: r.method, path: openapiPath, capability, competitionScope: scope, lockedAfterEnd: lock });
+    const steps = chainOf(r);
+    // Java runs the platform steps before the module's own (validation, uploads): that holds only while no platform
+    // step comes after a module step.
+    const firstModule = steps.findIndex((c) => !PLATFORM_STEPS.has(c.step));
+    if (firstModule >= 0 && steps.slice(firstModule).some((c) => PLATFORM_STEPS.has(c.step))) {
+      fail(`${r.method} ${r.path}: a platform step follows a module step: ${JSON.stringify(steps)}`);
+    }
+    manifest.push({ operationId, method: r.method, path: openapiPath, capability, competitionScope: scope, lockedAfterEnd: lock, chain: steps });
   }
   const served = new Set(manifest.map((m) => m.operationId));
   const unserved = [...ops.values()].filter((id) => !served.has(id));

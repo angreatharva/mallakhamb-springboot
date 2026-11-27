@@ -10,14 +10,24 @@ import org.jspecify.annotations.Nullable;
  * with {@code currentCompetition} from the token), {@code req.userType} (the token's), {@code req.authTime}, and,
  * for a judge, the seats of {@code req.judgeAssignments}; plus the decoded token.
  *
- * @param judgeSeats the {@code judgeType} of each of the judge's assignments (empty for other users)
+ * @param judgeAssignments {@code req.judgeAssignments}: each with {@code judgeType} and {@code competition} (empty for
+ *     other users)
  */
 public record Principal(
         Map<String, Object> user,
         String userType,
         @Nullable Object authTime,
-        List<String> judgeSeats,
+        List<Map<String, Object>> judgeAssignments,
         Map<?, ?> claims) {
+
+    /** The {@code judgeType} of each assignment. */
+    public List<String> judgeSeats() {
+        return judgeAssignments.stream()
+                .map(a -> a.get("judgeType"))
+                .filter(String.class::isInstance)
+                .map(String.class::cast)
+                .toList();
+    }
 
     /** Request attribute holding the principal of an authenticated request. */
     public static final String ATTRIBUTE = Principal.class.getName();

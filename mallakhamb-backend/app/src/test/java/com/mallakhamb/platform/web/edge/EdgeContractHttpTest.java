@@ -48,6 +48,12 @@ class EdgeContractHttpTest {
             return java.util.Map.of("success", true);
         }
 
+        @org.springframework.web.bind.annotation.GetMapping("/coaches/paper-form/form")
+        @com.mallakhamb.platform.access.Requires(com.mallakhamb.platform.access.Capability.COACH)
+        java.util.Map<String, Object> paperForm() {
+            return java.util.Map.of("success", true);
+        }
+
         @org.springframework.web.bind.annotation.GetMapping("/admin/dashboard")
         @com.mallakhamb.platform.access.Requires(com.mallakhamb.platform.access.Capability.ADMIN)
         java.util.Map<String, Object> adminDashboard() {
@@ -62,15 +68,23 @@ class EdgeContractHttpTest {
     }
 
     static final String COACH_ID = "64b0000000000000000000cc";
+    static final String ADMIN_ID = "64b0000000000000000000ad";
 
     /** One coach account, in place of the identity module's stores. */
     @org.springframework.boot.test.context.TestConfiguration
     static class Accounts {
         @org.springframework.context.annotation.Bean
         com.mallakhamb.platform.security.auth.UserDirectory testAccounts() {
-            return (type, id) -> "coach".equals(type) && COACH_ID.equals(id)
-                    ? new java.util.LinkedHashMap<>(java.util.Map.of("_id", COACH_ID))
-                    : null;
+            return (type, id) -> {
+                if ("coach".equals(type) && COACH_ID.equals(id)) {
+                    return new java.util.LinkedHashMap<>(java.util.Map.of("_id", COACH_ID));
+                }
+                if ("admin".equals(type) && ADMIN_ID.equals(id)) {
+                    return new java.util.LinkedHashMap<>(
+                            java.util.Map.of("_id", ADMIN_ID, "role", "admin", "competitions", java.util.List.of()));
+                }
+                return null;
+            };
         }
     }
 
@@ -195,7 +209,15 @@ class EdgeContractHttpTest {
         JsonNode c = contractCase(id);
         JsonNode req = c.get("request");
         List<String[]> headers = new ArrayList<>();
-        String jwt = tokenService.generate(COACH_ID, "coach", null, null, null); // Node's was masked as <jwt>
+        boolean admin = false;
+        for (JsonNode h : req.get("headers")) {
+            admin |= h.get(0).asString().equalsIgnoreCase("X-User-Type")
+                    && h.get(1).asString().equals("admin");
+        }
+        // Node's session tokens were masked as <jwt>: one of ours for an account the test directory knows
+        String jwt = admin
+                ? tokenService.generate(ADMIN_ID, "admin", null, null, null)
+                : tokenService.generate(COACH_ID, "coach", null, null, null);
         req.get("headers")
                 .forEach(h -> headers.add(
                         new String[] {h.get(0).asString(), h.get(1).asString().replace("<jwt>", jwt)}));
@@ -290,6 +312,21 @@ class EdgeContractHttpTest {
         assertMatchesNode("unauthenticated");
         assertMatchesNode("superadmin-after-logout");
         assertMatchesNode("forbidden");
+        assertMatchesNode("no-competition"); // authenticate > requireAdmin > validateCompetitionContext
+    }
+
+    /** coach.routes.js gates paper-form before authenticate: off, it is a 404 even with no session. */
+    @Test
+    void aFeatureGateAnswersBeforeAuthentication() throws IOException {
+        Reply r = send(
+                "GET",
+                "/api/coaches/paper-form/form",
+                List.<String[]>of(
+                        new String[] {"Host", "api.twinrun.test"}, new String[] {"X-Forwarded-Proto", "https"}),
+                new byte[0]);
+        assertThat(r.status()).isEqualTo(404);
+        assertThat(new String(r.body(), StandardCharsets.UTF_8))
+                .isEqualTo("{\"success\":false,\"message\":\"Not found\"}");
     }
 
     @Test

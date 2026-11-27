@@ -146,13 +146,13 @@ public final class Authenticator {
         if (AccessTokens.truthy(competitionId)) {
             user.put("currentCompetition", competitionId);
         }
-        List<String> seats = List.of();
+        List<Map<String, Object>> assignments = List.of();
         SessionExtension extension = userType instanceof String t ? extensions.get(t) : null;
         if (extension != null) {
-            seats = List.copyOf(extension.extend(request, user, claims));
+            assignments = List.copyOf(extension.extend(request, user, claims));
         }
         String type = String.valueOf(userType);
-        Principal principal = new Principal(user, type, authTime, seats, claims);
+        Principal principal = new Principal(user, type, authTime, assignments, claims);
 
         String rotated = tokens.rotateIfNeeded(claims);
         if (rotated != null) {

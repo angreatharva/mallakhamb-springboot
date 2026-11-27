@@ -269,10 +269,11 @@ class AuthNodeParityTest {
             if (!v.get("userType").isNull() && !v.get("user").isNull()) {
                 @SuppressWarnings("unchecked")
                 Map<String, Object> user = (Map<String, Object>) js(v.get("user"));
-                List<String> seats = new ArrayList<>();
+                List<Map<String, Object>> seats = new ArrayList<>();
                 if (v.get("assignments").isArray()) {
                     v.get("assignments")
-                            .forEach(a -> seats.add(a.get("judgeType").asString()));
+                            .forEach(a -> seats.add(
+                                    Map.of("judgeType", a.get("judgeType").asString())));
                 }
                 p = new Principal(user, v.get("userType").asString(), null, seats, Map.of());
             }

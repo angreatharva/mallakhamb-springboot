@@ -10,9 +10,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
- * createApp's {@code mongoSanitize({ replaceWith: '_' })}, where Node mounts it (after CSRF), over {@code req.body}
- * ({@link MongoSanitize}). Node sanitises {@code req.query} and {@code req.headers} too: the query comes with the
- * query parser (qs), and no header Node reads has a {@code $} or {@code .} in its name. Too deep a body is the 500 Node's
+ * createApp's {@code mongoSanitize({ replaceWith: '_' })}, where Node mounts it (after CSRF), over {@code req.query} and
+ * {@code req.body} ({@link MongoSanitize}). Node sanitises {@code req.headers} too: no header Node reads has a
+ * {@code $} or {@code .} in its name. Too deep a body is the 500 Node's
  * stack overflow gives, with the correlation id (the correlation middleware ran by then).
  */
 public class MongoSanitizeFilter extends OncePerRequestFilter {
@@ -22,6 +22,9 @@ public class MongoSanitizeFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
+        if (MongoSanitize.sanitize(com.mallakhamb.platform.web.query.NodeQuery.of(request))) {
+            log.atWarn().addKeyValue("key", "query").log("Sanitized potentially malicious input");
+        }
         if (MongoSanitize.sanitize(request.getAttribute(BodyParserFilter.BODY))) {
             log.atWarn()
                     .addKeyValue("key", "body")

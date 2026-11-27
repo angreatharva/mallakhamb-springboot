@@ -1,6 +1,5 @@
 package com.mallakhamb.platform.security.auth;
 
-import com.mallakhamb.platform.access.AccessInterceptor;
 import com.mallakhamb.platform.config.AppProperties;
 import java.time.Clock;
 import java.util.List;
@@ -51,11 +50,57 @@ public class AuthConfig {
     }
 
     @Bean
-    WebMvcConfigurer accessInterceptor(Authenticator authenticator) {
+    com.mallakhamb.platform.access.RouteChains routeChains() {
+        return com.mallakhamb.platform.access.RouteChains.load();
+    }
+
+    /** Used only while no module provides the competitions (the competition module may). */
+    @Bean
+    @Fallback
+    com.mallakhamb.platform.access.CompetitionLock.Competitions mongoCompetitions(MongoTemplate mongo) {
+        return new com.mallakhamb.platform.access.MongoCompetitions(mongo.getDb());
+    }
+
+    /** Until the limiters are ported (slice 5e). */
+    @Bean
+    @Fallback
+    com.mallakhamb.platform.access.RateLimits noRateLimits() {
+        return com.mallakhamb.platform.access.RateLimits.NONE;
+    }
+
+    @Bean
+    WebMvcConfigurer accessInterceptor(
+            Authenticator authenticator,
+            com.mallakhamb.platform.access.RouteChains chains,
+            com.mallakhamb.platform.access.CompetitionLock.Competitions competitions,
+            com.mallakhamb.platform.access.RateLimits limits,
+            Clock clock,
+            AppProperties properties) {
+        java.util.function.Predicate<String> features = feature -> switch (feature) {
+            case "coachPaperForm" -> properties.features().coachPaperForm();
+            default -> throw new IllegalStateException("unknown feature gate " + feature);
+        };
+        // every gate Node's routes use must be known here, so a new one fails at start, not on a request
+        java.util.Set<String> known = java.util.Set.of("coachPaperForm");
+        chains.all()
+                .forEach(r -> r.steps().stream()
+                        .filter(s -> s.step().equals("featureGate"))
+                        .filter(s -> !known.contains(String.valueOf(s.option("feature"))))
+                        .findAny()
+                        .ifPresent(s -> {
+                            throw new IllegalStateException(
+                                    r.operationId() + ": unknown feature gate " + s.option("feature"));
+                        }));
+        var interceptor = new com.mallakhamb.platform.access.AccessInterceptor(
+                authenticator,
+                chains,
+                new com.mallakhamb.platform.access.CompetitionLock(competitions, clock),
+                limits,
+                features);
         return new WebMvcConfigurer() {
             @Override
             public void addInterceptors(InterceptorRegistry registry) {
-                registry.addInterceptor(new AccessInterceptor(authenticator));
+                registry.addInterceptor(interceptor);
             }
         };
     }

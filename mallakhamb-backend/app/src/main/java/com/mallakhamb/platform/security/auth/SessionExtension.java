@@ -14,9 +14,10 @@ public interface SessionExtension {
     String userType();
 
     /**
-     * Runs for a principal of {@link #userType()}; may add request attributes; returns the judge seats (the
-     * {@code judgeType} of each assignment) or an empty list.
+     * Runs for a principal of {@link #userType()}; may add request attributes; returns the judge's assignments
+     * ({@code judgeType}, {@code competition}) or an empty list.
      */
-    List<String> extend(jakarta.servlet.http.HttpServletRequest request, Map<String, Object> user, Map<?, ?> claims)
+    List<Map<String, Object>> extend(
+            jakarta.servlet.http.HttpServletRequest request, Map<String, Object> user, Map<?, ?> claims)
             throws Exception;
 }
