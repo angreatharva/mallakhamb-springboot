@@ -1,0 +1,3 @@
+# Test-only values for Node's required variables (AppPropertiesConfig reads environment-style names). Not secrets.
+MONGODB_URI: mongodb://127.0.0.1:27120/twin_test_unset
+JWT_SECRET: test-only-not-a-secret-0123456789abcdef0123456789abcdef
