@@ -31,6 +31,9 @@ const path = require('node:path');
   require('./src/infrastructure/bootstrap').bootstrap();
   const dir = path.join(process.cwd(), 'src', 'models');
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.js')).sort()) require(path.join(dir, f));
+  // Step 3 of startup.js registers the migration log model before step 4.
+  const MigrationRunner = require('./src/infrastructure/database/migration-runner');
+  new MigrationRunner({ info() {}, warn() {}, error() {}, debug() {} }).initialize();
   const { reconcileAll, formatResults } = require('./src/infrastructure/database/index-manager');
   const fresh = formatResults(await reconcileAll(mongoose, { apply: true }), true);
   const again = formatResults(await reconcileAll(mongoose, { apply: true }), true);

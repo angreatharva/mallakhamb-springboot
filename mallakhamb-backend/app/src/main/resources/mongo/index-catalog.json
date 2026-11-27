@@ -988,6 +988,24 @@
    "model": "SessionRevocation",
    "collection": "sessionrevocations",
    "indexes": []
+  },
+  {
+   "model": "Migration",
+   "collection": "migrations",
+   "indexes": [
+    {
+     "key": [
+      [
+       "name",
+       1
+      ]
+     ],
+     "options": {
+      "unique": true,
+      "background": true
+     }
+    }
+   ]
   }
  ]
 }

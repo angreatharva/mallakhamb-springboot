@@ -14,8 +14,8 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 
 /**
  * The connection as Node's DatabaseConnection makes it (infrastructure/database/connection.js), and step 4 of Node's
- * startup (scripts/startup.js): create the model collections (Mongoose {@code autoCreate}), reconcile indexes before
- * serving, and refuse to start if one could not be built.
+ * startup (scripts/startup.js): report Node's migration log (step 3; Java runs none, ADR-008), create the model
+ * collections (Mongoose {@code autoCreate}), reconcile indexes (step 4), and refuse to start if one could not be built.
  *
  * <p>{@code mallakhamb.mongo.reconcile-indexes} (default true, as {@code npm start}) is Node's {@code --no-indexes}:
  * tests and the Tomcat smoke, which have no database, turn it off.
@@ -52,6 +52,8 @@ public class MongoPlatformConfig {
             if (!enabled) {
                 return;
             }
+            List<String> migrations = MigrationLog.report(MigrationLog.read(mongo.getDb(), MigrationLog.known()));
+            log.atInfo().log("Migrations\n{}", String.join("\n", migrations));
             MongooseCollections.ensure(mongo.getDb(), catalog);
             List<IndexReconciler.Result> results = IndexReconciler.reconcileAll(mongo.getDb(), catalog, true);
             String report = String.join("\n", IndexReconciler.format(results, true));

@@ -15,9 +15,17 @@ const mongoose = require(require.resolve('mongoose', { paths: [SERVER] }));
 require(path.join(SERVER, 'src', 'infrastructure', 'bootstrap')).bootstrap();
 const dir = path.join(SERVER, 'src', 'models');
 for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.js')).sort()) require(path.join(dir, f));
+// Startup step 3 (scripts/startup.js) registers the migration log's model before step 4 reconciles indexes, so a real
+// start builds its index too. initialize() only defines the model; it does not touch the database.
+const MigrationRunner = require(path.join(SERVER, 'src', 'infrastructure', 'database', 'migration-runner.js'));
+const quiet = { info() {}, warn() {}, error() {}, debug() {} };
+new MigrationRunner(quiet).initialize();
+// The migration files Node knows (MigrationRunner.getMigrationFiles: .js, not the template, sorted).
+const migrations = fs.readdirSync(path.join(SERVER, 'src', 'migrations')).filter((f) => f.endsWith('.js') && !f.includes('template')).sort();
 
-global.sandboxEmit(
-  mongoose.modelNames().map((name) => {
+global.sandboxEmit({
+  migrations,
+  models: mongoose.modelNames().map((name) => {
     const model = mongoose.model(name);
     return {
       model: name,
@@ -25,4 +33,4 @@ global.sandboxEmit(
       indexes: model.schema.indexes().map(([key, options = {}]) => ({ key: Object.entries(key), options })),
     };
   }),
-);
+});

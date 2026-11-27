@@ -174,4 +174,31 @@ class IndexReconcilerMongoTest {
                 .into(new ArrayList<>());
         assertThat(names).contains("built_by_hand", "legacyField_1"); // never dropped, never rebuilt
     }
+
+    @Test
+    void theMigrationLogIsReadAsNodeReadsItAndNothingIsRun() {
+        MongoDatabase db = client.getDatabase("twin_test_java_migrations");
+        db.drop();
+        List<String> known = MigrationLog.known();
+        assertThat(known).first().isEqualTo("001_initial_indexes.js");
+        assertThat(MigrationLog.report(MigrationLog.read(db, known)).getFirst())
+                .isEqualTo("  " + known.size() + " pending: " + String.join(", ", known));
+
+        var log = db.getCollection(MigrationLog.COLLECTION);
+        for (int i = 0; i < known.size(); i++) {
+            log.insertOne(new Document("name", known.get(i))
+                    .append("status", i == 1 ? "failed" : "applied")
+                    .append("appliedAt", new org.bson.BsonDateTime(1_000L * (known.size() - i))));
+        }
+        MigrationLog.Status status = MigrationLog.read(db, known);
+        assertThat(status.pending()).containsExactly(known.get(1)); // a failed one is still pending
+        assertThat(status.applied().getFirst()).isEqualTo(known.getLast()); // by appliedAt
+        assertThat(MigrationLog.report(status))
+                .containsExactly(
+                        "  1 pending: " + known.get(1), "  not applied — run `npm run prepare:db` as a release step.");
+        log.updateOne(new Document("name", known.get(1)), new Document("$set", new Document("status", "applied")));
+        assertThat(MigrationLog.report(MigrationLog.read(db, known)))
+                .containsExactly("  all " + known.size() + " migration(s) applied");
+        assertThat(log.countDocuments()).isEqualTo(known.size()); // read only
+    }
 }
