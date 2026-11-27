@@ -55,3 +55,81 @@ tasks.named('test') {
     inputs.dir(golden).withPropertyName('goldenVectors')
     systemProperty 'golden.dir', golden.absolutePath
 }
+
+// D11: one smoke test that the war deploys to a plain, throwaway Tomcat 11 (not a deployment target: production runs
+// java -jar). ./gradlew :app:tomcatSmoke unpacks Tomcat into build/tomcat-smoke, deploys the war as ROOT on port
+// 18080 (shutdown port off, bundled webapps removed), waits for the deployment, and checks Spring answers an unknown
+// route. Mongo points at an address nothing listens on (twin_test_*), so the driver's monitor never reaches 27017.
+// Socket.IO: the app has no Socket.IO server yet; when it does, the smoke run turns it off.
+configurations {
+    tomcatDist {
+        canBeConsumed = false
+        transitive = false
+    }
+}
+dependencies {
+    tomcatDist(variantOf(libs.tomcat.dist) { artifactType('zip') })
+}
+tasks.register('tomcatSmoke') {
+    group = 'verification'
+    description = 'D11: deploy the war to a throwaway Tomcat 11 and check that Spring answers.'
+    notCompatibleWithConfigurationCache('starts and stops an external process with project file operations')
+    dependsOn tasks.named('bootWar')
+    def dist = configurations.tomcatDist
+    def war = tasks.named('bootWar').flatMap { it.archiveFile }
+    def work = layout.buildDirectory.dir('tomcat-smoke')
+    def launcher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+    def port = 18080
+    doLast {
+        def dir = work.get().asFile
+        project.delete(dir)
+        project.copy {
+            from project.zipTree(dist.singleFile)
+            into dir
+        }
+        def home = dir.listFiles().find { it.isDirectory() && it.name.startsWith('apache-tomcat-') }
+        def serverXml = new File(home, 'conf/server.xml')
+        serverXml.text = serverXml.text.replace('port="8080"', "port=\"${port}\"").replace('port="8005"', 'port="-1"')
+        def webapps = new File(home, 'webapps')
+        project.delete(webapps)
+        webapps.mkdirs()
+        project.copy {
+            from war
+            into webapps
+            rename { 'ROOT.war' }
+        }
+        def cp = ['bin/bootstrap.jar', 'bin/tomcat-juli.jar'].collect { new File(home, it).absolutePath }.join(File.pathSeparator)
+        def mongo = 'mongodb://127.0.0.1:27120/twin_test_smoke'
+        def cmd = [launcher.get().executablePath.asFile.absolutePath, '-cp', cp,
+                   "-Dcatalina.home=${home}", "-Dcatalina.base=${home}", "-Djava.io.tmpdir=${new File(home, 'temp')}",
+                   '-Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager',
+                   "-Djava.util.logging.config.file=${new File(home, 'conf/logging.properties')}",
+                   "-Dspring.mongodb.uri=${mongo}", "-Dspring.data.mongodb.uri=${mongo}",
+                   'org.apache.catalina.startup.Bootstrap', 'start'].collect { it.toString() }
+        def log = new File(dir, 'tomcat.log')
+        def proc = new ProcessBuilder(cmd).directory(home).redirectErrorStream(true).redirectOutput(log).start()
+        try {
+            def deadline = System.currentTimeMillis() + 180_000
+            while (!log.text.contains('ROOT.war] has finished')) {
+                if (!proc.alive) throw new GradleException("Tomcat exited with ${proc.exitValue()}; see ${log}")
+                if (System.currentTimeMillis() > deadline) throw new GradleException("ROOT.war not deployed in 180 s; see ${log}")
+                Thread.sleep(500)
+            }
+            def text = log.text
+            if (!text.contains('Started ServletInitializer')) throw new GradleException("the Spring context did not start; see ${log}")
+            def severe = text.readLines().findAll { it.contains('SEVERE') }
+            if (severe) throw new GradleException("Tomcat logged SEVERE:\n${severe.take(5).join('\n')}")
+            def c = new URI("http://127.0.0.1:${port}/smoke-not-a-route").toURL().openConnection()
+            c.setRequestProperty('Accept', 'application/json')
+            def status = c.responseCode
+            def body = (c.errorStream ?: c.inputStream)?.text ?: ''
+            if (status != 404 || !body.contains('/smoke-not-a-route')) {
+                throw new GradleException("expected Spring's 404 for an unknown route, got ${status}: ${body.take(300)}")
+            }
+            logger.lifecycle("tomcatSmoke: ${home.name} deployed ROOT.war; Spring answered ${status} ${body.take(200)}")
+        } finally {
+            proc.destroy()
+            if (!proc.waitFor(30, java.util.concurrent.TimeUnit.SECONDS)) proc.destroyForcibly()
+        }
+    }
+}

@@ -57,7 +57,7 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 - [ ] Skeleton: config, envelope, errors, Mongo compat, security, `identity` module
 - [x] Standards (10 files) + recipes, `AGENTS.md`, skills `mallakhamb-backend` / `port-unit` / `cop-update`, agents `port-builder` / `port-reviewer` (M6); `npm test` fails on a duplicated rule
 - [ ] `portCheck`, the formatting hook, exemplar module `team`, kit pilot
-- [ ] Tomcat 11 smoke test for the war (D11). The CI part waits for 21 Dec; a local run is allowed now
+- [x] Tomcat 11 smoke test for the war (D11), local: `./gradlew :app:tomcatSmoke` green (K44). The CI job waits for 21 Dec
 
 ## Log
 
@@ -84,3 +84,4 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 | 2026-11-27 | Call tracer | `tools/node/trace`: DI-container Proxy + AsyncLocalStorage per request and socket event, loaded with `--require`. Season recorded with `--trace` (same per-step counts as untraced): 42,836 trace lines → `generated/CALL-GRAPH.json` + `.md`, 89/298 operations and 8 socket events with their reached methods. 59/59 kit tests. K40. |
 | 2026-11-27 | Context packs | `tools/node/context`: V8 function locations via an in-process inspector in the sandbox (closures read for forwarding handlers), Babel slices with util functions, static slices for the 209 unreached operations, side effects, recipe tags, single sources, corpus exchanges and DB diffs, MEMORY gotchas; 12k cap with splitting. 298 packs in ~10 s. `testApi.js --target` closed as not applicable (K42). |
 | 2026-11-27 | Error Prone + NullAway | Error Prone 2.53.0, NullAway 0.14.4, JSpecify 1.0.1 via `net.ltgt.errorprone` 5.2.0. 6 nullness errors fixed (one through gen-kernel); 0 warnings; locks and verification metadata updated; probe proved the checks fail the build. `clean check :app:bootWar` green. |
+| 2026-11-27 | Tomcat smoke | `:app:tomcatSmoke`: Tomcat 11.0.29 from Maven Central (verified; sha512 equals Apache's), war deployed as ROOT on 18080, Spring context started, Spring's 404 JSON for an unknown route. Green on the first run (37 s). |

@@ -10,6 +10,7 @@ errorprone = "2.53.0"
 errorpronePlugin = "5.2.0"
 nullaway = "0.14.4"
 jspecify = "1.0.1"
+tomcat = "11.0.29"
 
 [libraries]
 spring-boot-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "springBoot" }
@@ -28,6 +29,8 @@ errorprone-gradle-plugin = { module = "net.ltgt.gradle:gradle-errorprone-plugin"
 errorprone-core = { module = "com.google.errorprone:error_prone_core", version.ref = "errorprone" }
 nullaway = { module = "com.uber.nullaway:nullaway", version.ref = "nullaway" }
 jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
+# The Tomcat 11 distribution (a zip on Maven Central), for the D11 smoke test only.
+tomcat-dist = { module = "org.apache.tomcat:tomcat", version.ref = "tomcat" }
 
 [plugins]
 spring-boot = { id = "org.springframework.boot", version.ref = "springBoot" }
