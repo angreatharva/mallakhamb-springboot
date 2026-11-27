@@ -176,6 +176,74 @@ class IndexReconcilerMongoTest {
     }
 
     @Test
+    void theAppReconcilesBeforeItListensAsNodeDoes() {
+        MongoDatabase db = client.getDatabase("twin_test_java_startup");
+        db.drop();
+        IndexCatalog catalog = IndexCatalog.load();
+        java.util.concurrent.atomic.AtomicReference<java.util.Set<String>> atListen =
+                new java.util.concurrent.atomic.AtomicReference<>();
+        try (var context = new org.springframework.boot.builder.SpringApplicationBuilder(
+                        com.mallakhamb.MallakhambBackendApplication.class)
+                .listeners((org.springframework.context.ApplicationListener<
+                                org.springframework.boot.web.server.context.WebServerInitializedEvent>)
+                        e -> atListen.set(db.listCollectionNames().into(new java.util.HashSet<>())))
+                .run(
+                        "--server.port=0",
+                        "--MONGODB_URI=mongodb://127.0.0.1:" + PORT + "/twin_test_java_startup",
+                        "--mallakhamb.mongo.reconcile-indexes=true")) {
+            assertThat(context.isRunning()).isTrue();
+        }
+        // when the server started listening, every model's collection (and so its indexes) was already there
+        assertThat(atListen.get())
+                .containsAll(catalog.models().stream()
+                        .map(IndexCatalog.ModelIndexes::collection)
+                        .toList());
+        IndexCatalog.ModelIndexes indexed = catalog.models().stream()
+                .filter(m -> !m.indexes().isEmpty())
+                .findFirst()
+                .orElseThrow();
+        assertThat(db.getCollection(indexed.collection()).listIndexes())
+                .hasSize(indexed.indexes().size() + 1); // + _id
+    }
+
+    @Test
+    void aDuplicateKeyBecomesNodesDuplicateEntryMessage() {
+        MongoDatabase db = client.getDatabase("twin_test_java_dupkey");
+        db.drop();
+        var users = db.getCollection("users");
+        users.createIndex(new Document("email", 1), new com.mongodb.client.model.IndexOptions().unique(true));
+        users.createIndex(
+                new Document("registeredTeams.team", 1).append("year", 1),
+                new com.mongodb.client.model.IndexOptions().unique(true));
+        users.insertOne(new Document("email", "a@example.com").append("registeredTeams", List.of()));
+
+        Throwable single = org.assertj.core.api.Assertions.catchThrowable(
+                () -> users.insertOne(new Document("email", "a@example.com")));
+        assertThat(com.mallakhamb.platform.web.GlobalExceptionHandler.duplicateKeyMessage(single))
+                .contains("email already exists");
+
+        var template = new org.springframework.data.mongodb.core.MongoTemplate(client, "twin_test_java_dupkey");
+        Throwable translated = org.assertj.core.api.Assertions.catchThrowable(
+                () -> template.insert(new Document("email", "a@example.com"), "users"));
+        assertThat(translated).isInstanceOf(org.springframework.dao.DuplicateKeyException.class);
+        assertThat(com.mallakhamb.platform.web.GlobalExceptionHandler.duplicateKeyMessage(translated))
+                .contains("email already exists");
+
+        users.insertOne(new Document("email", "b@example.com")
+                .append("registeredTeams", List.of(new Document("team", 7)))
+                .append("year", 2026));
+        Throwable compound = org.assertj.core.api.Assertions.catchThrowable(() ->
+                users.insertMany(List.of(new Document("email", "c@example.com")
+                        .append("registeredTeams", List.of(new Document("team", 7)))
+                        .append("year", 2026))));
+        assertThat(com.mallakhamb.platform.web.GlobalExceptionHandler.duplicateKeyMessage(compound))
+                .contains("registeredTeams.team already exists");
+        assertThat(com.mallakhamb.platform.web.GlobalExceptionHandler.duplicateKeyMessage(
+                        new IllegalStateException("x")))
+                .isEmpty();
+    }
+
+    @Test
     void theMigrationLogIsReadAsNodeReadsItAndNothingIsRun() {
         MongoDatabase db = client.getDatabase("twin_test_java_migrations");
         db.drop();

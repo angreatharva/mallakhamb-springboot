@@ -2,8 +2,13 @@ package com.mallakhamb.platform.web;
 
 import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
+import com.mongodb.MongoBulkWriteException;
+import com.mongodb.MongoServerException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Map;
+import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -45,9 +50,43 @@ public class GlobalExceptionHandler {
         return routeNotFound(request);
     }
 
+    /**
+     * A unique index refused a write and nothing caught it: Node's {@code err.code === 11000} branch, 409
+     * {@code DUPLICATE_ENTRY "<first key field> already exists"}. Node takes the field from the server's
+     * {@code keyValue}; the Java driver keeps only the server message, whose {@code dup key: { ... }} lists the same
+     * fields in the same (index) order.
+     */
+    public static Optional<String> duplicateKeyMessage(Throwable e) {
+        for (Throwable t = e; t != null; t = t.getCause()) {
+            String serverMessage = null;
+            if (t instanceof MongoServerException m && m.getCode() == DUPLICATE_KEY) {
+                serverMessage = m.getMessage();
+            } else if (t instanceof MongoBulkWriteException b) {
+                serverMessage = b.getWriteErrors().stream()
+                        .filter(w -> w.getCode() == DUPLICATE_KEY)
+                        .map(w -> w.getMessage())
+                        .findFirst()
+                        .orElse(null);
+            }
+            if (serverMessage != null) {
+                Matcher field = DUP_KEY_FIELD.matcher(serverMessage);
+                return Optional.of(field.find() ? field.group(1) + " already exists" : "Duplicate entry");
+            }
+        }
+        return Optional.empty();
+    }
+
+    private static final int DUPLICATE_KEY = 11000;
+    private static final Pattern DUP_KEY_FIELD = Pattern.compile("dup key: \\{ ([^:\\s]+):");
+
     /** Anything else is a programmer error: 500, and Node's production text (never the exception's message). */
     @ExceptionHandler(Exception.class)
     ResponseEntity<ErrorBody> unexpected(Exception e, HttpServletRequest request) {
+        Optional<String> duplicate = duplicateKeyMessage(e);
+        if (duplicate.isPresent()) {
+            log.atWarn().addKeyValue("code", ErrorCode.DUPLICATE_ENTRY.wire()).log(e.getMessage());
+            return body(ErrorCode.DUPLICATE_ENTRY, 409, duplicate.get(), Map.of(), request);
+        }
         log.atError().setCause(e).log("unexpected error");
         return body(ErrorCode.INTERNAL_SERVER_ERROR, 500, ErrorBody.INTERNAL_MESSAGE, Map.of(), request);
     }
