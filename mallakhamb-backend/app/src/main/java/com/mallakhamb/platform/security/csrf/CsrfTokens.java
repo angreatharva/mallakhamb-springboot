@@ -91,7 +91,7 @@ public final class CsrfTokens {
     /** JS {@code parseInt(s, 36)}: whitespace, a sign, then the longest run of base-36 digits; NaN if none. */
     static double parseInt36(String s) {
         int i = 0;
-        while (i < s.length() && isJsSpace(s.charAt(i))) {
+        while (i < s.length() && com.mallakhamb.platform.json.JsStrings.isSpace(s.charAt(i))) {
             i++;
         }
         boolean negative = false;
@@ -113,13 +113,5 @@ public final class CsrfTokens {
             return Double.NaN;
         }
         return negative ? -value : value;
-    }
-
-    private static boolean isJsSpace(char c) {
-        return switch (c) {
-            case '\t', '\n', 0x0B, '\f', '\r', ' ', 0xA0, 0x1680, 0x2028, 0x2029, 0x202F, 0x205F, 0x3000, 0xFEFF ->
-                true;
-            default -> c >= 0x2000 && c <= 0x200A;
-        };
     }
 }

@@ -84,6 +84,7 @@ function build() {
 import com.mallakhamb.kernel.vocabulary.JudgeSeat;
 import com.mallakhamb.kernel.vocabulary.Role;
 import com.mallakhamb.platform.error.ErrorCode;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -95,25 +96,32 @@ public enum NodeGuard {
 ${guardNames
   .map((n) => {
     const g = ROLE_GUARDS[n];
-    return `    ${constName(n)}(\n            Set.of(${g.roles.map((r) => `Role.${r.toUpperCase()}`).join(', ')}),\n            Set.of(${(g.orSeats || []).map((s) => `JudgeSeat.${s.toUpperCase().replace(/ /g, '_')}`).join(', ')}),\n            ErrorCode.${g.code},\n            ${JSON.stringify(g.message)})`;
+    return `    ${constName(n)}(\n            List.of(${g.roles.map((r) => `Role.${r.toUpperCase()}`).join(', ')}),\n            ${g.sendsRequiredRoles ? 'true' : 'false'},\n            Set.of(${(g.orSeats || []).map((s) => `JudgeSeat.${s.toUpperCase().replace(/ /g, '_')}`).join(', ')}),\n            ErrorCode.${g.code},\n            ${JSON.stringify(g.message)})`;
   })
   .join(',\n')};
 
-    private final Set<Role> roles;
+    private final List<Role> roles;
+    private final boolean sendsRequiredRoles;
     private final Set<JudgeSeat> orSeats;
     private final ErrorCode refusal;
     private final String message;
 
-    NodeGuard(Set<Role> roles, Set<JudgeSeat> orSeats, ErrorCode refusal, String message) {
+    NodeGuard(List<Role> roles, boolean sendsRequiredRoles, Set<JudgeSeat> orSeats, ErrorCode refusal, String message) {
         this.roles = roles;
+        this.sendsRequiredRoles = sendsRequiredRoles;
         this.orSeats = orSeats;
         this.refusal = refusal;
         this.message = message;
     }
 
-    /** Admitted when the principal's user type or admin role is one of these. */
-    public Set<Role> roles() {
+    /** Admitted when the principal's user type or admin role is one of these; in Node's order. */
+    public List<Role> roles() {
         return roles;
+    }
+
+    /** requireRole's refusal also sends {@code error.requiredRoles}: {@link #roles()} in this order. */
+    public boolean sendsRequiredRoles() {
+        return sendsRequiredRoles;
     }
 
     /** Also admitted: a judge holding one of these seats. */

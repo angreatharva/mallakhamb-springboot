@@ -99,7 +99,7 @@ final class MediaTypes {
             return null;
         }
         int index = header.indexOf(';');
-        String type = jsTrim(index != -1 ? header.substring(0, index) : header);
+        String type = com.mallakhamb.platform.json.JsStrings.trim(index != -1 ? header.substring(0, index) : header);
         if (!CT_TYPE.matcher(type).matches()) {
             return null;
         }
@@ -128,26 +128,5 @@ final class MediaTypes {
             }
         }
         return (charset == null ? "" : charset).toLowerCase(Locale.ROOT);
-    }
-
-    /** {@code String.prototype.trim}: ECMAScript white space and line terminators. */
-    static String jsTrim(String s) {
-        int a = 0;
-        int b = s.length();
-        while (a < b && jsSpace(s.charAt(a))) {
-            a++;
-        }
-        while (b > a && jsSpace(s.charAt(b - 1))) {
-            b--;
-        }
-        return s.substring(a, b);
-    }
-
-    private static boolean jsSpace(char c) {
-        return switch (c) {
-            case '\t', '\n', 0x0B, '\f', '\r', ' ', 0xA0, 0x1680, 0x2028, 0x2029, 0x202F, 0x205F, 0x3000, 0xFEFF ->
-                true;
-            default -> c >= 0x2000 && c <= 0x200A;
-        };
     }
 }

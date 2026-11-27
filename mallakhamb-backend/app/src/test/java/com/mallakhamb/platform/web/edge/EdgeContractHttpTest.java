@@ -36,7 +36,46 @@ import tools.jackson.databind.json.JsonMapper;
             "EMAIL_PROVIDER=none",
             "MONGODB_URI=mongodb://127.0.0.1:27120/twin_test_edge_e2e"
         })
+@org.springframework.context.annotation.Import({EdgeContractHttpTest.Probes.class, EdgeContractHttpTest.Accounts.class})
 class EdgeContractHttpTest {
+
+    /** Routes at the paths of Node's recorded auth cases, guarded as Node guards them (route-security.json). */
+    @com.mallakhamb.platform.web.ApiController
+    static class Probes {
+        @org.springframework.web.bind.annotation.GetMapping("/coaches/profile")
+        @com.mallakhamb.platform.access.Requires(com.mallakhamb.platform.access.Capability.COACH)
+        java.util.Map<String, Object> coachProfile() {
+            return java.util.Map.of("success", true);
+        }
+
+        @org.springframework.web.bind.annotation.GetMapping("/admin/dashboard")
+        @com.mallakhamb.platform.access.Requires(com.mallakhamb.platform.access.Capability.ADMIN)
+        java.util.Map<String, Object> adminDashboard() {
+            return java.util.Map.of("success", true);
+        }
+
+        @org.springframework.web.bind.annotation.GetMapping("/superadmin/dashboard")
+        @com.mallakhamb.platform.access.Requires(com.mallakhamb.platform.access.Capability.SUPERADMIN)
+        java.util.Map<String, Object> superadminDashboard() {
+            return java.util.Map.of("success", true);
+        }
+    }
+
+    static final String COACH_ID = "64b0000000000000000000cc";
+
+    /** One coach account, in place of the identity module's stores. */
+    @org.springframework.boot.test.context.TestConfiguration
+    static class Accounts {
+        @org.springframework.context.annotation.Bean
+        com.mallakhamb.platform.security.auth.UserDirectory testAccounts() {
+            return (type, id) -> "coach".equals(type) && COACH_ID.equals(id)
+                    ? new java.util.LinkedHashMap<>(java.util.Map.of("_id", COACH_ID))
+                    : null;
+        }
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    com.mallakhamb.platform.security.auth.TokenService tokenService;
 
     private static final JsonMapper JSON = JsonMapper.builder().build();
     /** Hop-by-hop and framing headers the capture does not keep; Node sends Connection/Keep-Alive, Tomcat may not. */
@@ -156,9 +195,10 @@ class EdgeContractHttpTest {
         JsonNode c = contractCase(id);
         JsonNode req = c.get("request");
         List<String[]> headers = new ArrayList<>();
+        String jwt = tokenService.generate(COACH_ID, "coach", null, null, null); // Node's was masked as <jwt>
         req.get("headers")
-                .forEach(h ->
-                        headers.add(new String[] {h.get(0).asString(), h.get(1).asString()}));
+                .forEach(h -> headers.add(
+                        new String[] {h.get(0).asString(), h.get(1).asString().replace("<jwt>", jwt)}));
         JsonNode sentBody = req.get("body");
         byte[] body = sentBody == null || sentBody.isNull()
                 ? new byte[0]
@@ -243,6 +283,13 @@ class EdgeContractHttpTest {
         assertMatchesNode("cors-preflight");
         assertMatchesNode("cors-preflight-denied");
         assertMatchesNode("cors-denied");
+    }
+
+    @Test
+    void routeGuardsRefuseAsNodesDo() throws IOException {
+        assertMatchesNode("unauthenticated");
+        assertMatchesNode("superadmin-after-logout");
+        assertMatchesNode("forbidden");
     }
 
     @Test

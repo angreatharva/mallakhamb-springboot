@@ -38,7 +38,9 @@
     "contract:negotiation": "node contract/negotiation.js",
     "contract:negotiation:check": "node contract/negotiation.js --check",
     "contract:csrf": "node contract/csrf.js",
-    "contract:csrf:check": "node contract/csrf.js --check"
+    "contract:csrf:check": "node contract/csrf.js --check",
+    "contract:auth": "node contract/auth.js",
+    "contract:auth:check": "node contract/auth.js --check"
   },
   "devDependencies": {
     "@babel/parser": "7.29.0",

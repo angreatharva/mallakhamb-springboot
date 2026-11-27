@@ -5,6 +5,7 @@ package com.mallakhamb.platform.access;
 import com.mallakhamb.kernel.vocabulary.JudgeSeat;
 import com.mallakhamb.kernel.vocabulary.Role;
 import com.mallakhamb.platform.error.ErrorCode;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -14,61 +15,76 @@ import java.util.Set;
  */
 public enum NodeGuard {
     REQUIRE_ADMIN(
-            Set.of(Role.ADMIN, Role.SUPERADMIN),
+            List.of(Role.ADMIN, Role.SUPERADMIN),
+            true,
             Set.of(),
             ErrorCode.INSUFFICIENT_PERMISSIONS,
             "Access denied. Insufficient permissions."),
     REQUIRE_ADMIN_OR_SCORER(
-            Set.of(Role.ADMIN, Role.SUPERADMIN),
+            List.of(Role.ADMIN, Role.SUPERADMIN),
+            false,
             Set.of(JudgeSeat.SCORER),
             ErrorCode.INSUFFICIENT_PERMISSIONS,
             "Access denied. Requires Admin or Scorer permissions."),
     REQUIRE_COACH(
-            Set.of(Role.COACH),
+            List.of(Role.COACH),
+            true,
             Set.of(),
             ErrorCode.INSUFFICIENT_PERMISSIONS,
             "Access denied. Insufficient permissions."),
     REQUIRE_JUDGE(
-            Set.of(Role.JUDGE),
+            List.of(Role.JUDGE),
+            true,
             Set.of(),
             ErrorCode.INSUFFICIENT_PERMISSIONS,
             "Access denied. Insufficient permissions."),
     REQUIRE_PLAYER(
-            Set.of(Role.PLAYER),
+            List.of(Role.PLAYER),
+            true,
             Set.of(),
             ErrorCode.INSUFFICIENT_PERMISSIONS,
             "Access denied. Insufficient permissions."),
     REQUIRE_ROLE_JUDGE_ADMIN_SUPERADMIN(
-            Set.of(Role.JUDGE, Role.ADMIN, Role.SUPERADMIN),
+            List.of(Role.JUDGE, Role.ADMIN, Role.SUPERADMIN),
+            true,
             Set.of(),
             ErrorCode.INSUFFICIENT_PERMISSIONS,
             "Access denied. Insufficient permissions."),
     REQUIRE_SEQUENCE_MANAGER(
-            Set.of(Role.ADMIN, Role.SUPERADMIN),
+            List.of(Role.ADMIN, Role.SUPERADMIN),
+            false,
             Set.of(JudgeSeat.SENIOR_JUDGE, JudgeSeat.SCORER),
             ErrorCode.INSUFFICIENT_PERMISSIONS,
             "Access denied. Only the Senior Judge or Scorer can set the running order."),
     REQUIRE_SUPER_ADMIN(
-            Set.of(Role.SUPERADMIN),
+            List.of(Role.SUPERADMIN),
+            false,
             Set.of(),
             ErrorCode.SUPER_ADMIN_REQUIRED,
             "Access denied. Super Admin privileges required.");
 
-    private final Set<Role> roles;
+    private final List<Role> roles;
+    private final boolean sendsRequiredRoles;
     private final Set<JudgeSeat> orSeats;
     private final ErrorCode refusal;
     private final String message;
 
-    NodeGuard(Set<Role> roles, Set<JudgeSeat> orSeats, ErrorCode refusal, String message) {
+    NodeGuard(List<Role> roles, boolean sendsRequiredRoles, Set<JudgeSeat> orSeats, ErrorCode refusal, String message) {
         this.roles = roles;
+        this.sendsRequiredRoles = sendsRequiredRoles;
         this.orSeats = orSeats;
         this.refusal = refusal;
         this.message = message;
     }
 
-    /** Admitted when the principal's user type or admin role is one of these. */
-    public Set<Role> roles() {
+    /** Admitted when the principal's user type or admin role is one of these; in Node's order. */
+    public List<Role> roles() {
         return roles;
+    }
+
+    /** requireRole's refusal also sends {@code error.requiredRoles}: {@link #roles()} in this order. */
+    public boolean sendsRequiredRoles() {
+        return sendsRequiredRoles;
     }
 
     /** Also admitted: a judge holding one of these seats. */
