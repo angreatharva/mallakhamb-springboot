@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Environment variables read with exactly Node's rules (Server/src/config/config-manager.js getString,
@@ -26,7 +27,7 @@ public final class NodeEnv {
         return new NodeEnv(System.getenv());
     }
 
-    private String raw(String key) {
+    private @Nullable String raw(String key) {
         String value = env.get(key);
         return value == null || value.isEmpty() ? null : value;
     }

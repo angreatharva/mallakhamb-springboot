@@ -113,7 +113,7 @@ function enumSource(name, wires, ctx) {
   const mySubsets = Object.entries(ctx.subsets).filter(([k]) => k.startsWith(`${name}.`));
   const imports = new Set(['com.mallakhamb.kernel.wire.WireEnum', 'com.mallakhamb.kernel.wire.WireEnums', 'java.util.Map']);
   if (mySubsets.length || def.seats) ['java.util.Collections', 'java.util.EnumSet', 'java.util.Set'].forEach((i) => imports.add(i));
-  if (def.seats) imports.add('java.util.Optional');
+  if (def.seats) ['java.util.Optional', 'org.jspecify.annotations.Nullable'].forEach((i) => imports.add(i));
   if (def.display) ['java.util.HashMap'].forEach((i) => imports.add(i));
 
   const lines = [];
@@ -152,10 +152,10 @@ function enumSource(name, wires, ctx) {
   }
   lines.push('', `    private final String wire;`);
   if (def.display) lines.push(`    private final String display;`);
-  if (def.seats) lines.push(`    private final int seatNo;`, `    private final String scoreField;`, `    private final String slipRole;`, `    private final boolean shareable;`);
+  if (def.seats) lines.push(`    private final int seatNo;`, `    private final @Nullable String scoreField;`, `    private final @Nullable String slipRole;`, `    private final boolean shareable;`);
   const ctorArgs = ['String wire'];
   if (def.display) ctorArgs.push('String display');
-  if (def.seats) ctorArgs.push('int seatNo', 'String scoreField', 'String slipRole', 'boolean shareable');
+  if (def.seats) ctorArgs.push('int seatNo', '@Nullable String scoreField', '@Nullable String slipRole', 'boolean shareable');
   lines.push('', `    ${name}(${ctorArgs.join(', ')}) {`, `        this.wire = wire;`);
   if (def.display) lines.push(`        this.display = display;`);
   if (def.seats) lines.push(`        this.seatNo = seatNo;`, `        this.scoreField = scoreField;`, `        this.slipRole = slipRole;`, `        this.shareable = shareable;`);

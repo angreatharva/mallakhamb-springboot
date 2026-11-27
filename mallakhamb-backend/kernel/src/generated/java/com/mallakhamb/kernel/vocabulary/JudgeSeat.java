@@ -9,6 +9,7 @@ import java.util.EnumSet;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Wire values from Node's config/judge-seats.js JUDGE_SEAT_TYPES.
@@ -34,11 +35,11 @@ public enum JudgeSeat implements WireEnum {
 
     private final String wire;
     private final int seatNo;
-    private final String scoreField;
-    private final String slipRole;
+    private final @Nullable String scoreField;
+    private final @Nullable String slipRole;
     private final boolean shareable;
 
-    JudgeSeat(String wire, int seatNo, String scoreField, String slipRole, boolean shareable) {
+    JudgeSeat(String wire, int seatNo, @Nullable String scoreField, @Nullable String slipRole, boolean shareable) {
         this.wire = wire;
         this.seatNo = seatNo;
         this.scoreField = scoreField;

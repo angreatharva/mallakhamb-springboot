@@ -1,7 +1,10 @@
-// Shared by every Java subproject: toolchain, formatting, tests, dependency locking.
+// Shared by every Java subproject: toolchain, formatting, static checks, tests, dependency locking.
+import net.ltgt.gradle.errorprone.CheckSeverity
+
 plugins {
     id 'java'
     id 'com.diffplug.spotless'
+    id 'net.ltgt.errorprone'
 }
 
 def libs = extensions.getByType(VersionCatalogsExtension).named('libs')
@@ -26,11 +29,36 @@ dependencies {
     testImplementation lib('junit-jupiter')
     testImplementation lib('assertj-core')
     testRuntimeOnly lib('junit-platform-launcher')
+
+    // Error Prone + NullAway (04 §6, 07 §3). JSpecify annotations are compile-time only, so :kernel stays JDK-only
+    // at runtime.
+    errorprone lib('errorprone-core')
+    errorprone lib('nullaway')
+    compileOnly lib('jspecify')
+    testCompileOnly lib('jspecify')
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.compilerArgs.add('-parameters')
+    options.errorprone {
+        disableWarningsInGeneratedCode = true
+        // Every com.mallakhamb package is null-marked: a type is non-null unless it says @Nullable (JSpecify).
+        check('NullAway', CheckSeverity.ERROR)
+        option('NullAway:AnnotatedPackages', 'com.mallakhamb')
+        option('NullAway:JSpecifyMode', 'true')
+        // A domain-enum switch must name every value (08 §11, 04 §6).
+        check('MissingCasesInEnumSwitch', CheckSeverity.ERROR)
+        check('UnnecessaryDefaultInEnumSwitch', CheckSeverity.ERROR)
+        // Generated enums hold List.of / Set.of values (unmodifiable); the checker only trusts Guava's immutable types,
+        // which this project does not use.
+        check('ImmutableEnumChecker', CheckSeverity.OFF)
+    }
+}
+
+// Tests may pass null on purpose (to prove a guard), so NullAway checks main code only.
+tasks.named('compileTestJava') {
+    options.errorprone.check('NullAway', CheckSeverity.OFF)
 }
 
 tasks.withType(Test).configureEach {

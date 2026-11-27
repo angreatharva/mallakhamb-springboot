@@ -49,7 +49,7 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 ## Stage 2 — foundation (outline; details in 06)
 
 - [x] `:app` / `:kernel` / `:engines` build, catalog, locking + verification, Spotless, ArchUnit (M3)
-- [ ] Error Prone + NullAway in the convention plugin (deferred from M3: check Java 25 support first)
+- [x] Error Prone + NullAway in the convention plugin: works on Java 25 (K43)
 - [ ] `:tools` subproject for `portCheck` / `copCheck` (when the port kit needs it)
 - [x] Socket.IO spike (M4): 14/14 pass, results in 03 §3.1; branch `spike/socketio` kept, not merged
 - [ ] Re-check S1 (Caddy + TLS) on staging, and S12 stop ordering in a real shutdown (Stage 6/7)
@@ -83,3 +83,4 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 | 2026-11-26 | Contract capture | `tools/node/contract`: Node in production mode (app.env.example settings) on accounts seeded by the season's first steps; 44 cases (health, CORS, HTTPS redirect, bad Host, CSRF missing/invalid/signed-only/Bearer, validation, bad JSON, 413, 401/403, and login/session/refresh/logout/after-logout per role) → `contract/cases.json` + `CONTRACT.md`. Second capture matched byte for byte. K39, F37. |
 | 2026-11-27 | Call tracer | `tools/node/trace`: DI-container Proxy + AsyncLocalStorage per request and socket event, loaded with `--require`. Season recorded with `--trace` (same per-step counts as untraced): 42,836 trace lines → `generated/CALL-GRAPH.json` + `.md`, 89/298 operations and 8 socket events with their reached methods. 59/59 kit tests. K40. |
 | 2026-11-27 | Context packs | `tools/node/context`: V8 function locations via an in-process inspector in the sandbox (closures read for forwarding handlers), Babel slices with util functions, static slices for the 209 unreached operations, side effects, recipe tags, single sources, corpus exchanges and DB diffs, MEMORY gotchas; 12k cap with splitting. 298 packs in ~10 s. `testApi.js --target` closed as not applicable (K42). |
+| 2026-11-27 | Error Prone + NullAway | Error Prone 2.53.0, NullAway 0.14.4, JSpecify 1.0.1 via `net.ltgt.errorprone` 5.2.0. 6 nullness errors fixed (one through gen-kernel); 0 warnings; locks and verification metadata updated; probe proved the checks fail the build. `clean check :app:bootWar` green. |

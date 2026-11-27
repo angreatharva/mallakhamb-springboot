@@ -7,6 +7,7 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Properties;
 
 /**
@@ -22,7 +23,7 @@ public final class MessageTexts {
 
     /** The raw text, placeholders and escapes included. */
     public static String template(MessageKey key) {
-        return TEXTS.get(key);
+        return text(key);
     }
 
     /** The text with its arguments in place, exactly as Node builds it from the template literal. */
@@ -30,7 +31,7 @@ public final class MessageTexts {
         if (args.length != key.args()) {
             throw new IllegalArgumentException(key + " takes " + key.args() + " argument(s), got " + args.length);
         }
-        String t = TEXTS.get(key);
+        String t = text(key);
         StringBuilder out = new StringBuilder(t.length() + 16);
         for (int i = 0; i < t.length(); i++) {
             char c = t.charAt(i);
@@ -49,6 +50,11 @@ public final class MessageTexts {
             }
         }
         return out.toString();
+    }
+
+    /** Never null: {@link #load()} refuses to start unless every key has a text. */
+    private static String text(MessageKey key) {
+        return Objects.requireNonNull(TEXTS.get(key), key.name());
     }
 
     private static Map<MessageKey, String> load() {

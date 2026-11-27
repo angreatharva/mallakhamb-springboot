@@ -6,6 +6,7 @@ Owns: language features, formatting, comments and log style.
 
 - Formatting: palantir-java-format through Spotless (`./gradlew spotlessApply`). Don't hand-format; don't argue with it.
 - Java 25 toolchain; compile with `-parameters`.
+- Error Prone + NullAway on every compile (`build-logic` convention plugin). Every `com.mallakhamb` package is null-marked: a type is non-null unless it is written `@Nullable` (`org.jspecify.annotations.Nullable`, on the type: `@Nullable String`). NullAway is off for test sources. A non-exhaustive domain-enum `switch`, or a `default` hiding enum values, fails the build.
 
 ## Language
 
