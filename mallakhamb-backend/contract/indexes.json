@@ -1,0 +1,795 @@
+{
+ "about": "Node index-manager reconcileAll on an empty database, then again (contract/indexes.js)",
+ "report": {
+  "fresh": [
+   "  0 already correct, 57 created, 0 conflict(s), 0 undeclared, 0 failed",
+   "  Player",
+   "    + created {\"team\":1}",
+   "    + created {\"levelTeams.team\":1}",
+   "    + created {\"loginId\":1}",
+   "    + created {\"email\":1}",
+   "    + created {\"email\":1,\"emailType\":1}",
+   "  Coach",
+   "    + created {\"email\":1}",
+   "    + created {\"team\":1}",
+   "  Admin",
+   "    + created {\"email\":1}",
+   "    + created {\"role\":1}",
+   "  JudgeAccount",
+   "    + created {\"email\":1}",
+   "    + created {\"firstName\":1,\"lastName\":1}",
+   "  Judge",
+   "    + created {\"judgeAccount\":1}",
+   "    + created {\"gender\":1,\"ageGroup\":1,\"apparatus\":1,\"judgeNo\":1,\"competition\":1,\"competitionTypes\":1}",
+   "    + created {\"gender\":1,\"ageGroup\":1,\"apparatus\":1,\"judgeType\":1,\"competition\":1,\"competitionTypes\":1}",
+   "    + created {\"competitionTypes\":1}",
+   "    + created {\"judgeAccount\":1,\"competition\":1}",
+   "  Competition",
+   "    + created {\"name\":1,\"year\":1,\"place\":1}",
+   "    + created {\"status\":1,\"startDate\":1}",
+   "    + created {\"isDeleted\":1}",
+   "    + created {\"year\":1}",
+   "    + created {\"admins\":1}",
+   "    + created {\"competitionTypes\":1}",
+   "    + created {\"ageGroups.gender\":1,\"ageGroups.ageGroup\":1}",
+   "    + created {\"registeredTeams.paymentOrderId\":1}",
+   "    + created {\"startedAgeGroups.gender\":1,\"startedAgeGroups.ageGroup\":1,\"startedAgeGroups.competitionType\":1}",
+   "    + created {\"registeredTeams.coach\":1}",
+   "    + created {\"registeredTeams.team\":1}",
+   "    + created {\"registeredTeams.players.player\":1}",
+   "  Team",
+   "    + created {\"name\":1,\"coach\":1}",
+   "    + created {\"coach\":1}",
+   "    + created {\"coCoaches\":1}",
+   "  Score",
+   "    + created {\"teamId\":1,\"gender\":1,\"ageGroup\":1,\"competition\":1,\"competitionType\":1}",
+   "    + created {\"createdAt\":-1}",
+   "    + created {\"competition\":1,\"gender\":1,\"ageGroup\":1,\"competitionType\":1}",
+   "    + created {\"competition\":1,\"isLocked\":1}",
+   "    + created {\"playerScores.playerId\":1}",
+   "    + created {\"playerScores.judgeSlips.judgeAccountId\":1}",
+   "  Transaction",
+   "    + created {\"competition\":1,\"createdAt\":-1}",
+   "    + created {\"competition\":1,\"source\":1,\"type\":1}",
+   "    + created {\"metadata.razorpay_payment_id\":1}",
+   "  AuditLog",
+   "    + created {\"adminId\":1}",
+   "    + created {\"action\":1}",
+   "    + created {\"resourceId\":1}",
+   "  PerformanceOrder",
+   "    + created {\"competition\":1,\"gender\":1,\"ageGroup\":1,\"competitionType\":1}",
+   "  TieBreakDraw",
+   "    + created {\"competition\":1,\"gender\":1,\"ageGroup\":1,\"competitionType\":1,\"apparatus\":1,\"groupKey\":1}",
+   "  WalkInRegistration",
+   "    + created {\"competition\":1,\"status\":1,\"updatedAt\":-1}",
+   "    + created {\"coach\":1,\"competition\":1}",
+   "  RefreshToken",
+   "    + created {\"tokenHash\":1}",
+   "    + created {\"userId\":1}",
+   "    + created {\"family\":1}",
+   "    + created {\"expiresAt\":1}",
+   "  AccountRequest",
+   "    + created {\"user\":1,\"userType\":1,\"kind\":1,\"status\":1}",
+   "    + created {\"status\":1,\"createdAt\":-1}",
+   "  Qualification",
+   "    + created {\"competition\":1,\"competitionType\":1,\"gender\":1,\"ageGroup\":1,\"apparatus\":1}",
+   "    + created {\"qualifiers.player\":1}",
+   "  PlayerTeamConflict",
+   "    + created {\"player\":1,\"level\":1}",
+   "    + created {\"resolved\":1,\"level\":1}"
+  ],
+  "again": [
+   "  57 already correct, 0 created, 0 conflict(s), 0 undeclared, 0 failed"
+  ]
+ },
+ "collections": {
+  "accountrequests": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "user": 1,
+     "userType": 1,
+     "kind": 1,
+     "status": 1
+    },
+    "name": "user_1_userType_1_kind_1_status_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "status": 1,
+     "createdAt": -1
+    },
+    "name": "status_1_createdAt_-1",
+    "background": true
+   }
+  ],
+  "admins": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "email": 1
+    },
+    "name": "email_1",
+    "background": true,
+    "unique": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "role": 1
+    },
+    "name": "admin_single_superadmin",
+    "background": true,
+    "unique": true,
+    "partialFilterExpression": {
+     "role": "superadmin"
+    }
+   }
+  ],
+  "auditlogs": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "adminId": 1
+    },
+    "name": "adminId_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "action": 1
+    },
+    "name": "action_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "resourceId": 1
+    },
+    "name": "resourceId_1",
+    "background": true
+   }
+  ],
+  "coaches": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "email": 1
+    },
+    "name": "email_1",
+    "background": true,
+    "unique": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "team": 1
+    },
+    "name": "team_1",
+    "background": true
+   }
+  ],
+  "competitions": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "name": 1,
+     "year": 1,
+     "place": 1
+    },
+    "name": "name_1_year_1_place_1",
+    "background": true,
+    "unique": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "status": 1,
+     "startDate": 1
+    },
+    "name": "status_1_startDate_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "isDeleted": 1
+    },
+    "name": "isDeleted_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "year": 1
+    },
+    "name": "year_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "admins": 1
+    },
+    "name": "admins_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "competitionTypes": 1
+    },
+    "name": "competitionTypes_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "ageGroups.gender": 1,
+     "ageGroups.ageGroup": 1
+    },
+    "name": "ageGroups.gender_1_ageGroups.ageGroup_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "registeredTeams.paymentOrderId": 1
+    },
+    "name": "registeredTeams.paymentOrderId_1",
+    "background": true,
+    "sparse": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "startedAgeGroups.gender": 1,
+     "startedAgeGroups.ageGroup": 1,
+     "startedAgeGroups.competitionType": 1
+    },
+    "name": "startedAgeGroups.gender_1_startedAgeGroups.ageGroup_1_startedAgeGroups.competitionType_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "registeredTeams.coach": 1
+    },
+    "name": "registeredTeams.coach_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "registeredTeams.team": 1
+    },
+    "name": "registeredTeams.team_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "registeredTeams.players.player": 1
+    },
+    "name": "registeredTeams.players.player_1",
+    "background": true
+   }
+  ],
+  "judgeassignments": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "judgeAccount": 1
+    },
+    "name": "judgeAccount_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "gender": 1,
+     "ageGroup": 1,
+     "apparatus": 1,
+     "judgeNo": 1,
+     "competition": 1,
+     "competitionTypes": 1
+    },
+    "name": "gender_1_ageGroup_1_apparatus_1_judgeNo_1_competition_1_competitionTypes_1",
+    "background": true,
+    "unique": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "gender": 1,
+     "ageGroup": 1,
+     "apparatus": 1,
+     "judgeType": 1,
+     "competition": 1,
+     "competitionTypes": 1
+    },
+    "name": "gender_1_ageGroup_1_apparatus_1_judgeType_1_competition_1_competitionTypes_1",
+    "background": true,
+    "unique": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "competitionTypes": 1
+    },
+    "name": "competitionTypes_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "judgeAccount": 1,
+     "competition": 1
+    },
+    "name": "judgeAccount_1_competition_1",
+    "background": true,
+    "partialFilterExpression": {
+     "judgeAccount": {
+      "$type": "objectId"
+     }
+    }
+   }
+  ],
+  "judges": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "email": 1
+    },
+    "name": "email_1",
+    "background": true,
+    "unique": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "firstName": 1,
+     "lastName": 1
+    },
+    "name": "firstName_1_lastName_1",
+    "background": true
+   }
+  ],
+  "performanceorders": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "competition": 1,
+     "gender": 1,
+     "ageGroup": 1,
+     "competitionType": 1
+    },
+    "name": "performance_order_identity_unique",
+    "background": true,
+    "unique": true
+   }
+  ],
+  "players": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "team": 1
+    },
+    "name": "team_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "levelTeams.team": 1
+    },
+    "name": "levelTeams.team_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "loginId": 1
+    },
+    "name": "player_login_id_unique",
+    "background": true,
+    "unique": true,
+    "partialFilterExpression": {
+     "loginId": {
+      "$type": "string"
+     }
+    }
+   },
+   {
+    "v": 2,
+    "key": {
+     "email": 1
+    },
+    "name": "player_self_email_unique",
+    "background": true,
+    "unique": true,
+    "partialFilterExpression": {
+     "emailType": "self",
+     "email": {
+      "$type": "string"
+     }
+    }
+   },
+   {
+    "v": 2,
+    "key": {
+     "email": 1,
+     "emailType": 1
+    },
+    "name": "email_1_emailType_1",
+    "background": true
+   }
+  ],
+  "playerteamconflicts": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "player": 1,
+     "level": 1
+    },
+    "name": "player_1_level_1",
+    "background": true,
+    "unique": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "resolved": 1,
+     "level": 1
+    },
+    "name": "resolved_1_level_1",
+    "background": true
+   }
+  ],
+  "qualifications": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "competition": 1,
+     "competitionType": 1,
+     "gender": 1,
+     "ageGroup": 1,
+     "apparatus": 1
+    },
+    "name": "competition_1_competitionType_1_gender_1_ageGroup_1_apparatus_1",
+    "background": true,
+    "unique": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "qualifiers.player": 1
+    },
+    "name": "qualifiers.player_1",
+    "background": true
+   }
+  ],
+  "refreshtokens": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "tokenHash": 1
+    },
+    "name": "tokenHash_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "userId": 1
+    },
+    "name": "userId_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "family": 1
+    },
+    "name": "family_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "expiresAt": 1
+    },
+    "name": "expiresAt_1",
+    "background": true,
+    "expireAfterSeconds": 0
+   }
+  ],
+  "scores": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "teamId": 1,
+     "gender": 1,
+     "ageGroup": 1,
+     "competition": 1,
+     "competitionType": 1
+    },
+    "name": "score_identity_unique",
+    "background": true,
+    "unique": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "createdAt": -1
+    },
+    "name": "createdAt_-1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "competition": 1,
+     "gender": 1,
+     "ageGroup": 1,
+     "competitionType": 1
+    },
+    "name": "competition_1_gender_1_ageGroup_1_competitionType_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "competition": 1,
+     "isLocked": 1
+    },
+    "name": "competition_1_isLocked_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "playerScores.playerId": 1
+    },
+    "name": "playerScores.playerId_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "playerScores.judgeSlips.judgeAccountId": 1
+    },
+    "name": "playerScores.judgeSlips.judgeAccountId_1",
+    "background": true
+   }
+  ],
+  "sessionrevocations": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   }
+  ],
+  "teams": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "name": 1,
+     "coach": 1
+    },
+    "name": "name_1_coach_1",
+    "background": true,
+    "unique": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "coach": 1
+    },
+    "name": "coach_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "coCoaches": 1
+    },
+    "name": "coCoaches_1",
+    "background": true
+   }
+  ],
+  "tiebreakdraws": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "competition": 1,
+     "gender": 1,
+     "ageGroup": 1,
+     "competitionType": 1,
+     "apparatus": 1,
+     "groupKey": 1
+    },
+    "name": "tie_break_draw_identity_unique",
+    "background": true,
+    "unique": true
+   }
+  ],
+  "transactions": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "competition": 1,
+     "createdAt": -1
+    },
+    "name": "competition_1_createdAt_-1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "competition": 1,
+     "source": 1,
+     "type": 1
+    },
+    "name": "competition_1_source_1_type_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "metadata.razorpay_payment_id": 1
+    },
+    "name": "metadata_razorpay_payment_id_unique",
+    "background": true,
+    "unique": true,
+    "sparse": true
+   }
+  ],
+  "walkinregistrations": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "competition": 1,
+     "status": 1,
+     "updatedAt": -1
+    },
+    "name": "competition_1_status_1_updatedAt_-1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "coach": 1,
+     "competition": 1
+    },
+    "name": "coach_1_competition_1",
+    "background": true
+   }
+  ]
+ }
+}

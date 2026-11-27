@@ -54,7 +54,7 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 - [x] Socket.IO spike (M4): 14/14 pass, results in 03 §3.1; branch `spike/socketio` kept, not merged
 - [ ] Re-check S1 (Caddy + TLS) on staging, and S12 stop ordering in a real shutdown (Stage 6/7)
 - [x] Milestone 2a: kernel + catalogues **frozen 2026-11-24 (D13)**; review pack [doc 12](../docs/springboot-migration/12-MILESTONE-2A-REVIEW.md). Deferred items listed there move to their stages
-- [~] Skeleton: config, envelope, errors, Mongo compat, security, `identity` module. Slices done: 1 web platform (K45), 2 configuration at startup (K46); next: body parsing, Mongo compat, security, identity
+- [~] Skeleton: config, envelope, errors, Mongo compat, security, `identity` module. Slices done: 1 web platform (K45), 2 configuration at startup (K46), 3a Mongo collections + indexes at startup (K47); next: MongooseCompat + MigrationRunner, body parsing, security, identity
 - [x] Standards (10 files) + recipes, `AGENTS.md`, skills `mallakhamb-backend` / `port-unit` / `cop-update`, agents `port-builder` / `port-reviewer` (M6); `npm test` fails on a duplicated rule
 - [ ] `portCheck`, the formatting hook, exemplar module `team`, kit pilot
 - [x] Tomcat 11 smoke test for the war (D11), local: `./gradlew :app:tomcatSmoke` green (K44). The CI job waits for 21 Dec
@@ -87,3 +87,4 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 | 2026-11-27 | Tomcat smoke | `:app:tomcatSmoke`: Tomcat 11.0.29 from Maven Central (verified; sha512 equals Apache's), war deployed as ROOT on 18080, Spring context started, Spring's 404 JSON for an unknown route. Green on the first run (37 s). |
 | 2026-11-27 | Skeleton slice 1 | Web platform: `ApiEnvelope`, `ApiException` family, `GlobalExceptionHandler` (Node's production error body, sanitizer), `CorrelationIdFilter`, `@ApiController` prefixes, case-insensitive and trailing-slash matching, container error page, `GET /`. 6 HTTP tests (one byte-equal with Node's contract); `clean check :app:bootWar :app:tomcatSmoke` green. |
 | 2026-11-27 | Skeleton slice 2 | `AppProperties` bean: generated reader + `AppPropertiesValidator` (Node's `validate()`, same messages); `NodeEnv` from env-style names in Spring's `Environment`. 7 tests; full check and Tomcat smoke green. |
+| 2026-11-27 | Skeleton slice 3a | `gen-indexes` → `index-catalog.json`; `IndexReconciler` (Node's index-manager) and `MongooseCollections` (autoCreate) at startup; Node pool/timeouts. Oracle `contract/indexes.json` from Node's own reconcile; Java matches it on a real mongod (all 18 collections, both report runs). Second traced season: call graph stable (only fire-and-forget email counts vary, K40). Kit 64/64, Gradle check + smoke green. |

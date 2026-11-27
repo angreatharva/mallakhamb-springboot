@@ -110,6 +110,7 @@ tasks.register('tomcatSmoke') {
                    "-Djava.util.logging.config.file=${new File(home, 'conf/logging.properties')}",
                    // Node's required variables (AppPropertiesConfig reads them like environment variables).
                    "-DMONGODB_URI=${mongo}", '-DJWT_SECRET=smoke-only-not-a-secret-0123456789abcdef0123456789',
+                   '-Dmallakhamb.mongo.reconcile-indexes=false', // no database here (Node's --no-indexes)
                    'org.apache.catalina.startup.Bootstrap', 'start'].collect { it.toString() }
         def log = new File(dir, 'tomcat.log')
         def proc = new ProcessBuilder(cmd).directory(home).redirectErrorStream(true).redirectOutput(log).start()
