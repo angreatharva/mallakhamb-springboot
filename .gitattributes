@@ -9,3 +9,9 @@ mallakhamb-backend/golden/** text eol=lf
 
 # Golden vectors and generated reports are compared and diffed: always LF.
 mallakhamb-backend/generated/** text eol=lf
+
+# Oracles and generated sources are checked byte for byte (npm run contract:*:check, gen:all:check): always LF.
+mallakhamb-backend/contract/** text eol=lf
+mallakhamb-backend/app/src/generated/** text eol=lf
+mallakhamb-backend/app/src/main/resources/mongo/** text eol=lf
+mallakhamb-backend/kernel/src/generated/** text eol=lf
