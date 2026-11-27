@@ -124,6 +124,35 @@ class BodyParsingHttpTest {
     }
 
     @Test
+    void aBodyFromOneKilobyteIsCompressedAsNodesCompressionDoesIt() throws Exception {
+        String big = "{\"a\":\"" + "x".repeat(2000) + "\"}";
+        HttpRequest.Builder b = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/api/echo"))
+                .POST(HttpRequest.BodyPublishers.ofString(big))
+                .header("Content-Type", "application/json")
+                .header("Accept-Encoding", "gzip, deflate, br");
+        HttpResponse<byte[]> r = HTTP.send(b.build(), HttpResponse.BodyHandlers.ofByteArray());
+        assertThat(r.headers().firstValue("Content-Encoding")).hasValue("gzip"); // Node would pick br (drift, K53)
+        assertThat(r.headers().firstValue("Vary").orElseThrow()).endsWith("Accept-Encoding");
+        String plain = new String(
+                new java.util.zip.GZIPInputStream(new java.io.ByteArrayInputStream(r.body())).readAllBytes(),
+                StandardCharsets.UTF_8);
+        assertThat(plain).startsWith("{\"success\":true,\"data\":{\"body\":{\"a\":\"xxx");
+        // the ETag is the uncompressed body's, as compression wraps res.write after res.send computed it
+        assertThat(r.headers().firstValue("ETag"))
+                .hasValue(ExpressSendFilter.etag(plain.getBytes(StandardCharsets.UTF_8)));
+
+        HttpResponse<String> brOnly = HTTP.send(
+                HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/api/echo"))
+                        .POST(HttpRequest.BodyPublishers.ofString(big))
+                        .header("Content-Type", "application/json")
+                        .header("Accept-Encoding", "br")
+                        .build(),
+                HttpResponse.BodyHandlers.ofString());
+        assertThat(brOnly.headers().firstValue("Content-Encoding")).isEmpty();
+        assertThat(brOnly.body()).startsWith("{\"success\":true");
+    }
+
+    @Test
     void aControlCharacterInTheMessageIsEscapedAsJsonStringifyEscapesIt() throws Exception {
         HttpResponse<String> r =
                 post("/api/echo", "[\u0001]".getBytes(StandardCharsets.UTF_8), "Content-Type", "application/json");

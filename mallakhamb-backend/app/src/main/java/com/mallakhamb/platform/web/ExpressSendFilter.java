@@ -36,6 +36,12 @@ public class ExpressSendFilter extends OncePerRequestFilter {
         return false;
     }
 
+    /**
+     * Request attribute: the response was ended with {@code res.end} (a redirect, for one), not {@code res.send}, so
+     * Express adds no ETag and makes no freshness check.
+     */
+    public static final String ENDED = ExpressSendFilter.class.getName() + ".ended";
+
     private static final Pattern NO_CACHE = Pattern.compile("(?:^|,)\\s*?no-cache\\s*?(?:,|$)");
 
     @Override
@@ -55,7 +61,7 @@ public class ExpressSendFilter extends OncePerRequestFilter {
             return;
         }
         byte[] body = wrapper.getContentAsByteArray();
-        if (body.length == 0) {
+        if (body.length == 0 || request.getAttribute(ENDED) != null) {
             wrapper.copyBodyToResponse(); // res.end(): no send, so no ETag and no freshness check
             return;
         }

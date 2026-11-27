@@ -15,3 +15,4 @@ mallakhamb-backend/contract/** text eol=lf
 mallakhamb-backend/app/src/generated/** text eol=lf
 mallakhamb-backend/app/src/main/resources/mongo/** text eol=lf
 mallakhamb-backend/kernel/src/generated/** text eol=lf
+mallakhamb-backend/app/src/main/resources/web/** text eol=lf

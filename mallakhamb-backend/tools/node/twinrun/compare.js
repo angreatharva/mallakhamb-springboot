@@ -285,13 +285,19 @@ class Comparer {
   }
 
   headers(where, a, b) {
+    // Content-Type is compared by value, not by place: Tomcat writes it after every header the application set,
+    // Express where res.send set it (MIGRATION-STATUS drift, K53).
+    const isType = ([k]) => k.toLowerCase() === 'content-type';
+    const typeOf = (h) => h.filter(isType).map(([, v]) => mediaType(v));
+    if (typeOf(a).join('\n') !== typeOf(b).join('\n')) this.diff(`${where}.Content-Type`, typeOf(a), typeOf(b), 'content-type differs');
+    a = a.filter((h) => !isType(h));
+    b = b.filter((h) => !isType(h));
     const names = (h) => h.map(([k]) => k.toLowerCase());
     if (names(a).join() !== names(b).join()) return this.diff(where, names(a), names(b), 'header names or order differ');
     a.forEach(([k, v], i) => {
       if (TIME_HEADERS.has(k.toLowerCase())) {
         if (!/^\d+$/.test(v) || !/^\d+$/.test(b[i][1])) this.diff(`${where}.${k}`, v, b[i][1], 'not a number of seconds');
-      } else if (k.toLowerCase() === 'content-type') this.string(`${where}.${k}`, mediaType(v), mediaType(b[i][1]));
-      else this.string(`${where}.${k}`, v, b[i][1]);
+      } else this.string(`${where}.${k}`, v, b[i][1]);
     });
   }
 }

@@ -22,8 +22,8 @@
     "gen:names": "node gen/names.js",
     "gen:routes": "node gen/routes.js",
     "gen:indexes": "node gen/indexes.js",
-    "gen:all": "node gen/kernel.js && node gen/errors.js && node gen/realtime.js && node gen/fields.js && node gen/access.js && node gen/config.js && node gen/messages.js && node gen/names.js && node gen/routes.js && node gen/indexes.js",
-    "gen:all:check": "node gen/kernel.js --check && node gen/errors.js --check && node gen/realtime.js --check && node gen/fields.js --check && node gen/access.js --check && node gen/config.js --check && node gen/messages.js --check && node gen/names.js --check && node gen/routes.js --check && node gen/indexes.js --check",
+    "gen:all": "node gen/kernel.js && node gen/errors.js && node gen/realtime.js && node gen/fields.js && node gen/access.js && node gen/config.js && node gen/messages.js && node gen/names.js && node gen/routes.js && node gen/indexes.js && node gen/headers.js",
+    "gen:all:check": "node gen/kernel.js --check && node gen/errors.js --check && node gen/realtime.js --check && node gen/fields.js --check && node gen/access.js --check && node gen/config.js --check && node gen/messages.js --check && node gen/names.js --check && node gen/routes.js --check && node gen/indexes.js --check && node gen/headers.js --check",
     "twin:record": "node --max-old-space-size=8192 twinrun/record.js",
     "twin:replay": "node --max-old-space-size=8192 twinrun/replay.js",
     "contract": "node contract/capture.js",
@@ -33,7 +33,10 @@
     "trace:report": "node trace/report.js --name=season-trace",
     "context-pack": "node context/pack.js",
     "contract:body": "node contract/body.js",
-    "contract:body:check": "node contract/body.js --check"
+    "contract:body:check": "node contract/body.js --check",
+    "gen:headers": "node gen/headers.js",
+    "contract:negotiation": "node contract/negotiation.js",
+    "contract:negotiation:check": "node contract/negotiation.js --check"
   },
   "devDependencies": {
     "@babel/parser": "7.29.0",
