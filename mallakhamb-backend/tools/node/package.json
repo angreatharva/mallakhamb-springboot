@@ -69,6 +69,8 @@
     "contract:coachteam:check": "node contract/coachteam.js --check",
     "contract:superadmins": "node contract/superadmins.js",
     "contract:superadmins:check": "node contract/superadmins.js --check",
+    "contract:accounts": "node contract/accounts.js",
+    "contract:accounts:check": "node contract/accounts.js --check",
     "gen:models": "node gen/models.js"
   },
   "devDependencies": {

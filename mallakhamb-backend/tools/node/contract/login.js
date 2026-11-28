@@ -262,6 +262,8 @@ function makeMasker() {
     .replace(/\$2[aby]\$12\$[./A-Za-z0-9]{53}/g, '<bcrypt12>')
     .replace(/[0-9a-f]{64}\.[0-9a-z]+\.[A-Za-z0-9_-]{43}/g, '<csrf>')
     .replace(/"correlationId":"[^"]*"/g, '"correlationId":"<correlation>"')
+    // accounts-admin.service.js's temporary password, shown once (ten characters, random)
+    .replace(/"temporaryPassword":"[A-Za-z0-9]{10}"/g, '"temporaryPassword":"<temp>"')
     // data-encryption.util.js's v1:iv:tag:body (a fresh IV each time)
     .replace(/v1:[A-Za-z0-9+/]+=*:[A-Za-z0-9+/]+=*:[A-Za-z0-9+/]*=*/g, '<enc v1>')
     .replace(/"code":"(\d{6})"/g, (m, c) => (codes.has(c) ? `"code":"<${codes.get(c)}>"` : m))
