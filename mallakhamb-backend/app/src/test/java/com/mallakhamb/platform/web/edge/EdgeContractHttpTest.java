@@ -75,6 +75,7 @@ class EdgeContractHttpTest {
     @org.springframework.boot.test.context.TestConfiguration
     static class Accounts {
         @org.springframework.context.annotation.Bean
+        @org.springframework.context.annotation.Primary
         com.mallakhamb.platform.security.auth.UserDirectory testAccounts() {
             return (type, id) -> {
                 if ("coach".equals(type) && COACH_ID.equals(id)) {

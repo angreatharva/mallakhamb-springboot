@@ -20,7 +20,6 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -45,7 +44,6 @@ class MongooseCompatMongoTest {
     private static final JsonMapper JSON = JsonMapper.builder().build();
     private static final JsonWriterSettings CANONICAL =
             JsonWriterSettings.builder().outputMode(JsonMode.EXTENDED).build();
-    private static final Set<String> FIXED = Set.of("64b000000000000000000001", "64c000000000000000000009");
 
     private static Process mongod;
     private static Path dbPath;
@@ -137,14 +135,17 @@ class MongooseCompatMongoTest {
 
     private static final Pattern OID = Pattern.compile("\\{\"\\$oid\":\"([0-9a-f]{24})\"\\}");
 
-    /** Compact JSON, generated ObjectIds replaced by order of first appearance (shared across cases, as Node's). */
+    /**
+     * Compact JSON, generated ObjectIds replaced by order of first appearance (shared across cases, as Node's); the
+     * cases' own ids start with 64 and are kept.
+     */
     private static String masked(String json, Map<String, String> seen) throws Exception {
         String compact = JSON.writeValueAsString(JSON.readTree(json));
         Matcher m = OID.matcher(compact);
         StringBuilder out = new StringBuilder();
         while (m.find()) {
             String id = m.group(1);
-            String shown = FIXED.contains(id) ? id : seen.computeIfAbsent(id, k -> "<oid" + (seen.size() + 1) + ">");
+            String shown = id.startsWith("64") ? id : seen.computeIfAbsent(id, k -> "<oid" + (seen.size() + 1) + ">");
             m.appendReplacement(out, Matcher.quoteReplacement("{\"$oid\":\"" + shown + "\"}"));
         }
         m.appendTail(out);
@@ -168,7 +169,22 @@ class MongooseCompatMongoTest {
             List<Document> args = new ArrayList<>();
             c.get("args").forEach(a -> args.add(Document.parse(a.asString())));
             String model = c.get("model").asString();
-            switch (c.get("op").asString()) {
+            String op = c.get("op").asString();
+            if (op.equals("findOne") || op.equals("findById")) {
+                String select = args.size() > 1 ? args.get(1).getString("select") : null;
+                Document found = op.equals("findById")
+                        ? compat.findById(db, model, args.get(0).getString("id"), select)
+                        : compat.findOne(db, model, args.get(0), select);
+                JsonNode expected = c.get("result");
+                assertThat(found == null ? null : masked(found.toJson(CANONICAL), seen))
+                        .as(name)
+                        .isEqualTo(
+                                expected.isNull() ? null : JSON.writeValueAsString(JSON.readTree(expected.asString())));
+                continue;
+            }
+            switch (op) {
+                case "seed" ->
+                    db.getCollection(compat.model(model).collection()).insertOne(args.get(0));
                 case "create" -> compat.insertOne(db, model, args.get(0));
                 case "updateOne" ->
                     compat.updateOne(
@@ -178,7 +194,7 @@ class MongooseCompatMongoTest {
                             args.get(1),
                             args.size() > 2 && Boolean.TRUE.equals(args.get(2).get("upsert")));
                 case "updateMany" -> compat.updateMany(db, model, args.get(0), args.get(1));
-                default -> throw new AssertionError("op " + c.get("op"));
+                default -> throw new AssertionError("op " + op);
             }
             assertThat(clock.now).as(name + " clock").isEqualTo(c.get("now").asLong());
             List<String> java = new ArrayList<>();

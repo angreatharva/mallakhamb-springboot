@@ -23,6 +23,12 @@ const PORT = 27124;
 const NOW = 1798000000000;
 const USER = '64b000000000000000000001';
 const COMP = '64c000000000000000000009';
+const ADMIN = '64a0000000000000000000a1';
+const COACH = '64a0000000000000000000a2';
+const P1 = '64a0000000000000000000a3';
+const P2 = '64a0000000000000000000a4';
+const P3 = '64a0000000000000000000a5';
+const JUDGE = '64a0000000000000000000a6';
 const date = (ms) => ({ $date: { $numberLong: String(ms) } });
 const oid = (hex) => ({ $oid: hex });
 const J = (v) => JSON.stringify(v);
@@ -41,6 +47,27 @@ const CASES = [
   { name: 'refresh: update matching nothing', model: 'RefreshToken', op: 'updateOne', advance: 5000, args: [J({ tokenHash: 'nope' }), J({ $set: { isUsed: true } })] },
   { name: 'revocation: logout upsert', model: 'SessionRevocation', op: 'updateOne', args: [J({ _id: USER }), J({ $max: { revokedAt: date(NOW + 20000) }, $set: { expiresAt: date(NOW + 20000 + 7 * 864e5) } }), J({ upsert: true })] },
   { name: 'revocation: logout again', model: 'SessionRevocation', op: 'updateOne', advance: 1000, args: [J({ _id: USER }), J({ $max: { revokedAt: date(NOW + 21000) }, $set: { expiresAt: date(NOW + 21000 + 7 * 864e5) } }), J({ upsert: true })] },
+  // Identity I2: accounts seeded raw (stored key order is not the schema's), then read as the repositories read them
+  // (BaseRepository.findOne/findById, always .lean()): the select:false paths stay out unless opted in with '+'.
+  { name: 'seed: admin', model: 'Admin', op: 'seed', args: [J({ _id: oid(ADMIN), email: 'admin@x.test', name: 'Ada', password: '$2a$04$hash', role: 'admin', isActive: true, competitions: [oid(COMP)], loginAttempts: 2, lockUntil: null, resetPasswordToken: 'r', resetPasswordExpires: date(NOW), resetPasswordAttempts: 1, createdAt: date(NOW - 9e6), updatedAt: date(NOW - 9e6), __v: 0 })] },
+  { name: 'seed: coach', model: 'Coach', op: 'seed', args: [J({ _id: oid(COACH), firstName: 'Cy', lastName: 'Coach', email: 'coach@x.test', password: '$2a$04$c', playerDefaultPassword: 'enc', playerDefaultPasswordSetAt: date(NOW), isActive: true, createdAt: date(NOW - 9e6), updatedAt: date(NOW - 9e6), __v: 0 })] },
+  { name: 'seed: player (own email)', model: 'Player', op: 'seed', args: [J({ _id: oid(P1), firstName: 'Pia', lastName: 'One', loginId: 'pia.one.010110', emailType: 'self', email: 'kid@x.test', password: '$2a$04$p', gender: 'Female', isActive: true, levelTeams: [], __v: 0 })] },
+  { name: 'seed: player (guardian email)', model: 'Player', op: 'seed', args: [J({ _id: oid(P2), firstName: 'Pat', lastName: 'Two', loginId: 'pat.two.020210', emailType: 'guardian', email: 'kid@x.test', password: '$2a$04$q', __v: 0 })] },
+  { name: 'seed: player (no emailType)', model: 'Player', op: 'seed', args: [J({ _id: oid(P3), firstName: 'Old', lastName: 'Three', email: 'old@x.test', password: '$2a$04$o', loginAttempts: 4, lockUntil: date(NOW + 6e5) })] },
+  { name: 'seed: judge account', model: 'JudgeAccount', op: 'seed', args: [J({ _id: oid(JUDGE), firstName: 'Jo', lastName: 'Judge', email: 'judge@x.test', isActive: true, __v: 0 })] },
+  { name: 'find: admin by id (middleware)', model: 'Admin', op: 'findById', args: [J({ id: ADMIN })] },
+  { name: 'find: admin login lookup', model: 'Admin', op: 'findOne', args: [J({ email: 'admin@x.test' }), J({ select: '+password +loginAttempts +lockUntil' })] },
+  { name: 'find: email cast by the schema (trim)', model: 'Admin', op: 'findOne', args: [J({ email: '  admin@x.test ' })] },
+  { name: 'find: coach by id hides the default player password', model: 'Coach', op: 'findById', args: [J({ id: COACH })] },
+  { name: 'find: player own email skips the guardian copy', model: 'Player', op: 'findOne', args: [J({ email: 'kid@x.test', $or: [{ emailType: 'self' }, { emailType: { $exists: false } }, { emailType: null }] }), J({ select: '+password +loginAttempts +lockUntil' })] },
+  { name: 'find: player with no emailType', model: 'Player', op: 'findOne', args: [J({ email: 'old@x.test', $or: [{ emailType: 'self' }, { emailType: { $exists: false } }, { emailType: null }] }), J({ select: '+password +loginAttempts +lockUntil' })] },
+  { name: 'find: player by login id', model: 'Player', op: 'findOne', args: [J({ loginId: 'pat.two.020210' }), J({ select: '+password +loginAttempts +lockUntil' })] },
+  { name: 'find: judge account without a password', model: 'JudgeAccount', op: 'findOne', args: [J({ email: 'judge@x.test' }), J({ select: '+password +loginAttempts +lockUntil' })] },
+  { name: 'find: nobody', model: 'Coach', op: 'findById', args: [J({ id: USER })] },
+  // persistLockoutState: Model.updateOne({ _id: user._id }, { $set: state })
+  { name: 'lockout: failed attempt', model: 'Admin', op: 'updateOne', advance: 1000, args: [J({ _id: oid(ADMIN) }), J({ $set: { loginAttempts: 3, lockUntil: null } })] },
+  { name: 'lockout: locked', model: 'Player', op: 'updateOne', advance: 1000, args: [J({ _id: oid(P1) }), J({ $set: { loginAttempts: 5, lockUntil: date(NOW + 9e5) } })] },
+  { name: 'lockout: cleared', model: 'Player', op: 'updateOne', advance: 1000, args: [J({ _id: oid(P3) }), J({ $set: { loginAttempts: 0, lockUntil: null } })] },
 ];
 
 const CHILD = `
@@ -66,26 +93,37 @@ const { EJSON } = mongoose.mongo.BSON; // the driver's own bson (the top-level o
     if (c.advance) tick(c.advance);
     const Model = mongoose.model(c.model);
     const args = c.args.map((a) => EJSON.parse(a, { relaxed: false }));
-    await Model[c.op](...args);
-    const docs = await db.collection(Model.collection.collectionName).find({}).sort({ _id: 1 }).toArray();
+    const coll = db.collection(Model.collection.collectionName);
+    if (c.op === 'seed') {
+      await coll.insertOne(args[0]);
+    } else if (c.op === 'findOne' || c.op === 'findById') {
+      let q = c.op === 'findById' ? Model.findById(String(args[0].id)) : Model.findOne(args[0]);
+      if (args[1] && args[1].select) q = q.select(args[1].select);
+      const found = await q.lean().exec();
+      out.push({ ...c, now, result: found == null ? null : EJSON.stringify(found, { relaxed: false }) });
+      continue;
+    } else {
+      await Model[c.op](...args);
+    }
+    const docs = await coll.find({}).sort({ _id: 1 }).toArray();
     out.push({ ...c, now, documents: docs.map((d) => EJSON.stringify(d, { relaxed: false })) });
   }
   process.stdout.write(JSON.stringify(out));
   await mongoose.disconnect();
 })().catch((e) => { console.error(e); process.exit(1); });`;
 
-/** Mask ObjectIds Mongoose generated (not the fixed test ones) by order of first appearance. */
+/**
+ * Mask ObjectIds Mongoose generated by order of first appearance. The cases' own ids all start with 64 (generated
+ * ones start with the pinned clock's seconds, 6b...) and are kept.
+ */
 function mask(cases) {
   const seen = new Map();
-  const fixed = new Set([USER, COMP]); // the cases' own ids
-  return cases.map((c) => ({
-    ...c,
-    documents: c.documents.map((d) => d.replace(/\{"\$oid":"([0-9a-f]{24})"\}/g, (m, id) => {
-      if (fixed.has(id)) return m;
-      if (!seen.has(id)) seen.set(id, `<oid${seen.size + 1}>`);
-      return `{"$oid":"${seen.get(id)}"}`;
-    })),
-  }));
+  const one = (d) => d.replace(/\{"\$oid":"([0-9a-f]{24})"\}/g, (m, id) => {
+    if (id.startsWith('64')) return m;
+    if (!seen.has(id)) seen.set(id, `<oid${seen.size + 1}>`);
+    return `{"$oid":"${seen.get(id)}"}`;
+  });
+  return cases.map((c) => (c.documents ? { ...c, documents: c.documents.map(one) } : { ...c, result: c.result == null ? null : one(c.result) }));
 }
 
 async function main() {

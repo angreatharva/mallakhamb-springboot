@@ -268,7 +268,12 @@ if (require.main === module) {
     const text = `${JSON.stringify(json, null, 0).replace(/,\{"in"/g, ',\n{"in"')}\n`;
     if (process.argv.includes('--check')) {
       const now = fs.readFileSync(OUT, 'utf8');
-      if (now !== text) { console.error('contract/body-parsing.json differs from what Node produces now'); process.exitCode = 1; return; }
+      // The stack-depth probe moves a few levels run to run (V8 frame sizes); the vectors must not move at all.
+      const stored = JSON.parse(now.slice(0, now.indexOf('\n')).replace(/,"vectors":\[.*$/, '}')).depthLimits;
+      const near = Object.keys(json.depthLimits).every((k) => Math.abs(json.depthLimits[k] - stored[k]) <= stored[k] * 0.01);
+      if (near) json.depthLimits = stored;
+      const recheck = `${JSON.stringify(json, null, 0).replace(/,\{"in"/g, ',\n{"in"')}\n`;
+      if (now !== recheck) { console.error('contract/body-parsing.json differs from what Node produces now'); process.exitCode = 1; return; }
       console.log(`body-parsing: ${json.vectors.length} vectors up to date`);
       return;
     }

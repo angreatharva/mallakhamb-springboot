@@ -52,6 +52,7 @@ public final class MongooseCompat {
             boolean uppercase,
             boolean trim,
             boolean required,
+            boolean hidden, // select: false
             @Nullable PathSpec items,
             List<PathSpec> children,
             boolean nested) {}
@@ -65,6 +66,8 @@ public final class MongooseCompat {
             @Nullable String versionKey,
             boolean minimize,
             List<PathSpec> paths) {}
+
+    private static final java.util.regex.Pattern WHITESPACE = java.util.regex.Pattern.compile("\\s+");
 
     private final Map<String, Model> models;
     private final Clock clock;
@@ -132,6 +135,7 @@ public final class MongooseCompat {
                 p.path("uppercase").asBoolean(false),
                 p.path("trim").asBoolean(false),
                 p.path("required").asBoolean(false),
+                p.has("select") && !p.get("select").asBoolean(true),
                 p.has("items") ? path(p.get("items")) : null,
                 children,
                 nested);
@@ -265,6 +269,19 @@ public final class MongooseCompat {
 
     /** Mongoose's cast for a path's type; null stays null. */
     @Nullable Object cast(Model model, PathSpec p, @Nullable Object value) {
+        Object out = castValue(model, p, value);
+        if (out != null
+                && !p.enumValues().isEmpty()
+                && out instanceof String s
+                && !p.enumValues().contains(s)) {
+            throw new WriteError(model.name() + " validation failed: " + p.path() + ": `" + s
+                    + "` is not a valid enum value for path `" + p.path() + "`.");
+        }
+        return out;
+    }
+
+    /** The cast alone: a query value is cast (setters included: trim, lowercase) but never validated. */
+    @Nullable Object castValue(Model model, PathSpec p, @Nullable Object value) {
         if (value == null) {
             return null;
         }
@@ -279,12 +296,6 @@ public final class MongooseCompat {
             case "Embedded" -> embedded(model, p, value);
             default -> value; // Mixed, Map
         };
-        if (!p.enumValues().isEmpty()
-                && out instanceof String s
-                && !p.enumValues().contains(s)) {
-            throw new WriteError(model.name() + " validation failed: " + p.path() + ": `" + s
-                    + "` is not a valid enum value for path `" + p.path() + "`.");
-        }
         return out;
     }
 
@@ -402,6 +413,55 @@ public final class MongooseCompat {
         return doc;
     }
 
+    // ---- find -------------------------------------------------------------------------------------------------------
+
+    /**
+     * {@code Model.findOne(filter).select(select).lean()}: the filter cast as Mongoose casts it, and Mongoose's default
+     * projection, which leaves out every {@code select: false} path unless {@code select} opts back in with
+     * {@code +path}. Only {@code +path} selects are ported; anything else is refused.
+     */
+    public @Nullable Document findOne(
+            MongoDatabase db, String modelName, Map<String, ?> filter, @Nullable String select) {
+        Model model = model(modelName);
+        return db.getCollection(model.collection())
+                .find(castFilter(model, filter))
+                .projection(projection(model, select))
+                .first();
+    }
+
+    /** {@code Model.findById(id).select(select).lean()}. */
+    public @Nullable Document findById(MongoDatabase db, String modelName, Object id, @Nullable String select) {
+        Map<String, Object> filter = new HashMap<>();
+        filter.put("_id", id);
+        return findOne(db, modelName, filter, select);
+    }
+
+    /** The exclusion projection Mongoose sends for {@code select: false} paths; null when there is none. */
+    @Nullable Document projection(Model model, @Nullable String select) {
+        java.util.Set<String> opted = new java.util.HashSet<>();
+        if (select != null) {
+            for (String token : WHITESPACE.split(select.trim())) {
+                if (token.isEmpty()) {
+                    continue;
+                }
+                if (!token.startsWith("+") || token.length() == 1) {
+                    throw new WriteError(model.name() + ": select '" + token + "' is not ported (only +path)");
+                }
+                opted.add(token.substring(1));
+            }
+        }
+        Document out = new Document();
+        for (PathSpec p : model.paths()) {
+            if (p.hidden() && !opted.contains(p.path())) {
+                out.put(p.path(), 0);
+            }
+            if (p.nested() && p.children().stream().anyMatch(PathSpec::hidden)) {
+                throw new WriteError(model.name() + ": select:false inside " + p.path() + " is not ported");
+            }
+        }
+        return out.isEmpty() ? null : out;
+    }
+
     // ---- update -----------------------------------------------------------------------------------------------------
 
     /** {@code Model.updateOne(filter, update, { upsert })}. */
@@ -427,7 +487,7 @@ public final class MongooseCompat {
         Document out = new Document();
         filter.forEach((k, v) -> {
             PathSpec p = top(model, k);
-            out.put(k, p != null && !(v instanceof Map<?, ?>) ? cast(model, p, v) : v);
+            out.put(k, p != null && !(v instanceof Map<?, ?>) ? castValue(model, p, v) : v);
         });
         return out;
     }

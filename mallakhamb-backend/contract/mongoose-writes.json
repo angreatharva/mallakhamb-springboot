@@ -133,6 +133,222 @@
    "documents": [
     "{\"_id\":\"64b000000000000000000001\",\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798604821000\"}},\"revokedAt\":{\"$date\":{\"$numberLong\":\"1798000021000\"}}}"
    ]
+  },
+  {
+   "name": "seed: admin",
+   "model": "Admin",
+   "op": "seed",
+   "args": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a1\"},\"email\":\"admin@x.test\",\"name\":\"Ada\",\"password\":\"$2a$04$hash\",\"role\":\"admin\",\"isActive\":true,\"competitions\":[{\"$oid\":\"64c000000000000000000009\"}],\"loginAttempts\":2,\"lockUntil\":null,\"resetPasswordToken\":\"r\",\"resetPasswordExpires\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"resetPasswordAttempts\":1,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"__v\":0}"
+   ],
+   "now": 1798000021000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a1\"},\"email\":\"admin@x.test\",\"name\":\"Ada\",\"password\":\"$2a$04$hash\",\"role\":\"admin\",\"isActive\":true,\"competitions\":[{\"$oid\":\"64c000000000000000000009\"}],\"loginAttempts\":{\"$numberInt\":\"2\"},\"lockUntil\":null,\"resetPasswordToken\":\"r\",\"resetPasswordExpires\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"resetPasswordAttempts\":{\"$numberInt\":\"1\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "seed: coach",
+   "model": "Coach",
+   "op": "seed",
+   "args": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a2\"},\"firstName\":\"Cy\",\"lastName\":\"Coach\",\"email\":\"coach@x.test\",\"password\":\"$2a$04$c\",\"playerDefaultPassword\":\"enc\",\"playerDefaultPasswordSetAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"isActive\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"__v\":0}"
+   ],
+   "now": 1798000021000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a2\"},\"firstName\":\"Cy\",\"lastName\":\"Coach\",\"email\":\"coach@x.test\",\"password\":\"$2a$04$c\",\"playerDefaultPassword\":\"enc\",\"playerDefaultPasswordSetAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"isActive\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "seed: player (own email)",
+   "model": "Player",
+   "op": "seed",
+   "args": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a3\"},\"firstName\":\"Pia\",\"lastName\":\"One\",\"loginId\":\"pia.one.010110\",\"emailType\":\"self\",\"email\":\"kid@x.test\",\"password\":\"$2a$04$p\",\"gender\":\"Female\",\"isActive\":true,\"levelTeams\":[],\"__v\":0}"
+   ],
+   "now": 1798000021000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a3\"},\"firstName\":\"Pia\",\"lastName\":\"One\",\"loginId\":\"pia.one.010110\",\"emailType\":\"self\",\"email\":\"kid@x.test\",\"password\":\"$2a$04$p\",\"gender\":\"Female\",\"isActive\":true,\"levelTeams\":[],\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "seed: player (guardian email)",
+   "model": "Player",
+   "op": "seed",
+   "args": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a4\"},\"firstName\":\"Pat\",\"lastName\":\"Two\",\"loginId\":\"pat.two.020210\",\"emailType\":\"guardian\",\"email\":\"kid@x.test\",\"password\":\"$2a$04$q\",\"__v\":0}"
+   ],
+   "now": 1798000021000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a3\"},\"firstName\":\"Pia\",\"lastName\":\"One\",\"loginId\":\"pia.one.010110\",\"emailType\":\"self\",\"email\":\"kid@x.test\",\"password\":\"$2a$04$p\",\"gender\":\"Female\",\"isActive\":true,\"levelTeams\":[],\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a4\"},\"firstName\":\"Pat\",\"lastName\":\"Two\",\"loginId\":\"pat.two.020210\",\"emailType\":\"guardian\",\"email\":\"kid@x.test\",\"password\":\"$2a$04$q\",\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "seed: player (no emailType)",
+   "model": "Player",
+   "op": "seed",
+   "args": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a5\"},\"firstName\":\"Old\",\"lastName\":\"Three\",\"email\":\"old@x.test\",\"password\":\"$2a$04$o\",\"loginAttempts\":4,\"lockUntil\":{\"$date\":{\"$numberLong\":\"1798000600000\"}}}"
+   ],
+   "now": 1798000021000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a3\"},\"firstName\":\"Pia\",\"lastName\":\"One\",\"loginId\":\"pia.one.010110\",\"emailType\":\"self\",\"email\":\"kid@x.test\",\"password\":\"$2a$04$p\",\"gender\":\"Female\",\"isActive\":true,\"levelTeams\":[],\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a4\"},\"firstName\":\"Pat\",\"lastName\":\"Two\",\"loginId\":\"pat.two.020210\",\"emailType\":\"guardian\",\"email\":\"kid@x.test\",\"password\":\"$2a$04$q\",\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a5\"},\"firstName\":\"Old\",\"lastName\":\"Three\",\"email\":\"old@x.test\",\"password\":\"$2a$04$o\",\"loginAttempts\":{\"$numberInt\":\"4\"},\"lockUntil\":{\"$date\":{\"$numberLong\":\"1798000600000\"}}}"
+   ]
+  },
+  {
+   "name": "seed: judge account",
+   "model": "JudgeAccount",
+   "op": "seed",
+   "args": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a6\"},\"firstName\":\"Jo\",\"lastName\":\"Judge\",\"email\":\"judge@x.test\",\"isActive\":true,\"__v\":0}"
+   ],
+   "now": 1798000021000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a6\"},\"firstName\":\"Jo\",\"lastName\":\"Judge\",\"email\":\"judge@x.test\",\"isActive\":true,\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "find: admin by id (middleware)",
+   "model": "Admin",
+   "op": "findById",
+   "args": [
+    "{\"id\":\"64a0000000000000000000a1\"}"
+   ],
+   "now": 1798000021000,
+   "result": "{\"_id\":{\"$oid\":\"64a0000000000000000000a1\"},\"email\":\"admin@x.test\",\"name\":\"Ada\",\"role\":\"admin\",\"isActive\":true,\"competitions\":[{\"$oid\":\"64c000000000000000000009\"}],\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+  },
+  {
+   "name": "find: admin login lookup",
+   "model": "Admin",
+   "op": "findOne",
+   "args": [
+    "{\"email\":\"admin@x.test\"}",
+    "{\"select\":\"+password +loginAttempts +lockUntil\"}"
+   ],
+   "now": 1798000021000,
+   "result": "{\"_id\":{\"$oid\":\"64a0000000000000000000a1\"},\"email\":\"admin@x.test\",\"name\":\"Ada\",\"password\":\"$2a$04$hash\",\"role\":\"admin\",\"isActive\":true,\"competitions\":[{\"$oid\":\"64c000000000000000000009\"}],\"loginAttempts\":{\"$numberInt\":\"2\"},\"lockUntil\":null,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+  },
+  {
+   "name": "find: email cast by the schema (trim)",
+   "model": "Admin",
+   "op": "findOne",
+   "args": [
+    "{\"email\":\"  admin@x.test \"}"
+   ],
+   "now": 1798000021000,
+   "result": "{\"_id\":{\"$oid\":\"64a0000000000000000000a1\"},\"email\":\"admin@x.test\",\"name\":\"Ada\",\"role\":\"admin\",\"isActive\":true,\"competitions\":[{\"$oid\":\"64c000000000000000000009\"}],\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+  },
+  {
+   "name": "find: coach by id hides the default player password",
+   "model": "Coach",
+   "op": "findById",
+   "args": [
+    "{\"id\":\"64a0000000000000000000a2\"}"
+   ],
+   "now": 1798000021000,
+   "result": "{\"_id\":{\"$oid\":\"64a0000000000000000000a2\"},\"firstName\":\"Cy\",\"lastName\":\"Coach\",\"email\":\"coach@x.test\",\"playerDefaultPasswordSetAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"isActive\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+  },
+  {
+   "name": "find: player own email skips the guardian copy",
+   "model": "Player",
+   "op": "findOne",
+   "args": [
+    "{\"email\":\"kid@x.test\",\"$or\":[{\"emailType\":\"self\"},{\"emailType\":{\"$exists\":false}},{\"emailType\":null}]}",
+    "{\"select\":\"+password +loginAttempts +lockUntil\"}"
+   ],
+   "now": 1798000021000,
+   "result": "{\"_id\":{\"$oid\":\"64a0000000000000000000a3\"},\"firstName\":\"Pia\",\"lastName\":\"One\",\"loginId\":\"pia.one.010110\",\"emailType\":\"self\",\"email\":\"kid@x.test\",\"password\":\"$2a$04$p\",\"gender\":\"Female\",\"isActive\":true,\"levelTeams\":[],\"__v\":{\"$numberInt\":\"0\"}}"
+  },
+  {
+   "name": "find: player with no emailType",
+   "model": "Player",
+   "op": "findOne",
+   "args": [
+    "{\"email\":\"old@x.test\",\"$or\":[{\"emailType\":\"self\"},{\"emailType\":{\"$exists\":false}},{\"emailType\":null}]}",
+    "{\"select\":\"+password +loginAttempts +lockUntil\"}"
+   ],
+   "now": 1798000021000,
+   "result": "{\"_id\":{\"$oid\":\"64a0000000000000000000a5\"},\"firstName\":\"Old\",\"lastName\":\"Three\",\"email\":\"old@x.test\",\"password\":\"$2a$04$o\",\"loginAttempts\":{\"$numberInt\":\"4\"},\"lockUntil\":{\"$date\":{\"$numberLong\":\"1798000600000\"}}}"
+  },
+  {
+   "name": "find: player by login id",
+   "model": "Player",
+   "op": "findOne",
+   "args": [
+    "{\"loginId\":\"pat.two.020210\"}",
+    "{\"select\":\"+password +loginAttempts +lockUntil\"}"
+   ],
+   "now": 1798000021000,
+   "result": "{\"_id\":{\"$oid\":\"64a0000000000000000000a4\"},\"firstName\":\"Pat\",\"lastName\":\"Two\",\"loginId\":\"pat.two.020210\",\"emailType\":\"guardian\",\"email\":\"kid@x.test\",\"password\":\"$2a$04$q\",\"__v\":{\"$numberInt\":\"0\"}}"
+  },
+  {
+   "name": "find: judge account without a password",
+   "model": "JudgeAccount",
+   "op": "findOne",
+   "args": [
+    "{\"email\":\"judge@x.test\"}",
+    "{\"select\":\"+password +loginAttempts +lockUntil\"}"
+   ],
+   "now": 1798000021000,
+   "result": "{\"_id\":{\"$oid\":\"64a0000000000000000000a6\"},\"firstName\":\"Jo\",\"lastName\":\"Judge\",\"email\":\"judge@x.test\",\"isActive\":true,\"__v\":{\"$numberInt\":\"0\"}}"
+  },
+  {
+   "name": "find: nobody",
+   "model": "Coach",
+   "op": "findById",
+   "args": [
+    "{\"id\":\"64b000000000000000000001\"}"
+   ],
+   "now": 1798000021000,
+   "result": null
+  },
+  {
+   "name": "lockout: failed attempt",
+   "model": "Admin",
+   "op": "updateOne",
+   "advance": 1000,
+   "args": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a1\"}}",
+    "{\"$set\":{\"loginAttempts\":3,\"lockUntil\":null}}"
+   ],
+   "now": 1798000022000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a1\"},\"email\":\"admin@x.test\",\"name\":\"Ada\",\"password\":\"$2a$04$hash\",\"role\":\"admin\",\"isActive\":true,\"competitions\":[{\"$oid\":\"64c000000000000000000009\"}],\"loginAttempts\":{\"$numberInt\":\"3\"},\"lockUntil\":null,\"resetPasswordToken\":\"r\",\"resetPasswordExpires\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"resetPasswordAttempts\":{\"$numberInt\":\"1\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000022000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "lockout: locked",
+   "model": "Player",
+   "op": "updateOne",
+   "advance": 1000,
+   "args": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a3\"}}",
+    "{\"$set\":{\"loginAttempts\":5,\"lockUntil\":{\"$date\":{\"$numberLong\":\"1798000900000\"}}}}"
+   ],
+   "now": 1798000023000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a3\"},\"firstName\":\"Pia\",\"lastName\":\"One\",\"loginId\":\"pia.one.010110\",\"emailType\":\"self\",\"email\":\"kid@x.test\",\"password\":\"$2a$04$p\",\"gender\":\"Female\",\"isActive\":true,\"levelTeams\":[],\"__v\":{\"$numberInt\":\"0\"},\"lockUntil\":{\"$date\":{\"$numberLong\":\"1798000900000\"}},\"loginAttempts\":{\"$numberInt\":\"5\"},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000023000\"}}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a4\"},\"firstName\":\"Pat\",\"lastName\":\"Two\",\"loginId\":\"pat.two.020210\",\"emailType\":\"guardian\",\"email\":\"kid@x.test\",\"password\":\"$2a$04$q\",\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a5\"},\"firstName\":\"Old\",\"lastName\":\"Three\",\"email\":\"old@x.test\",\"password\":\"$2a$04$o\",\"loginAttempts\":{\"$numberInt\":\"4\"},\"lockUntil\":{\"$date\":{\"$numberLong\":\"1798000600000\"}}}"
+   ]
+  },
+  {
+   "name": "lockout: cleared",
+   "model": "Player",
+   "op": "updateOne",
+   "advance": 1000,
+   "args": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a5\"}}",
+    "{\"$set\":{\"loginAttempts\":0,\"lockUntil\":null}}"
+   ],
+   "now": 1798000024000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a3\"},\"firstName\":\"Pia\",\"lastName\":\"One\",\"loginId\":\"pia.one.010110\",\"emailType\":\"self\",\"email\":\"kid@x.test\",\"password\":\"$2a$04$p\",\"gender\":\"Female\",\"isActive\":true,\"levelTeams\":[],\"__v\":{\"$numberInt\":\"0\"},\"lockUntil\":{\"$date\":{\"$numberLong\":\"1798000900000\"}},\"loginAttempts\":{\"$numberInt\":\"5\"},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000023000\"}}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a4\"},\"firstName\":\"Pat\",\"lastName\":\"Two\",\"loginId\":\"pat.two.020210\",\"emailType\":\"guardian\",\"email\":\"kid@x.test\",\"password\":\"$2a$04$q\",\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a5\"},\"firstName\":\"Old\",\"lastName\":\"Three\",\"email\":\"old@x.test\",\"password\":\"$2a$04$o\",\"loginAttempts\":{\"$numberInt\":\"0\"},\"lockUntil\":null,\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000024000\"}}}"
+   ]
   }
  ]
 }

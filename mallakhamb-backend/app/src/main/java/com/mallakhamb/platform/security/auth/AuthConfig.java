@@ -25,13 +25,6 @@ public class AuthConfig {
         return new SessionRevocations(SessionRevocations.mongo(mongo.getDb(), compat), clock);
     }
 
-    /** Used only while no other UserDirectory exists (the identity module's replaces it). */
-    @Bean
-    @Fallback
-    UserDirectory mongoUserDirectory(MongoTemplate mongo) {
-        return new MongoUserDirectory(mongo.getDb());
-    }
-
     @Bean
     Authenticator authenticator(
             TokenService tokens,

@@ -9,6 +9,7 @@ dependencies {
     implementation project(':engines')
     implementation libs.spring.boot.starter.webmvc
     implementation libs.spring.boot.starter.data.mongodb
+    implementation libs.spring.security.crypto // BCrypt for password checks (identity I2, K62)
     providedRuntime libs.spring.boot.starter.tomcat.runtime
 
     testImplementation libs.spring.boot.starter.test
