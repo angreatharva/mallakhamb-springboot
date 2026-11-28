@@ -252,6 +252,7 @@ function makeMasker() {
   const hashes = new Map();
   const uuids = new Map();
   const oids = new Map();
+  const codes = new Map(); // a recovered six-digit code -> its label, for a reply that shows it once
   const name = (map, key, label) => {
     if (!map.has(key)) map.set(key, `<${label}#${map.size + 1}>`);
     return map.get(key);
@@ -261,6 +262,7 @@ function makeMasker() {
     .replace(/\$2[aby]\$12\$[./A-Za-z0-9]{53}/g, '<bcrypt12>')
     .replace(/[0-9a-f]{64}\.[0-9a-z]+\.[A-Za-z0-9_-]{43}/g, '<csrf>')
     .replace(/"correlationId":"[^"]*"/g, '"correlationId":"<correlation>"')
+    .replace(/"code":"(\d{6})"/g, (m, c) => (codes.has(c) ? `"code":"<${codes.get(c)}>"` : m))
     .replace(/\b[0-9a-f]{80}\b/g, (t) => name(refresh, t, 'refresh'))
     .replace(/\b[0-9a-f]{64}\b/g, (h) => (hashes.has(h) ? hashes.get(h) : h))
     .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/g, (u) => name(uuids, u, 'uuid'))
@@ -276,8 +278,9 @@ function makeMasker() {
     });
   return {
     /** A stored hash whose input the oracle recovered (a reset code): shown as <sha256(label)>. */
-    knownHash(h, label) {
+    knownHash(h, label, code) {
       hashes.set(h, `<sha256(${label})>`);
+      if (code) codes.set(code, label);
     },
     /** A raw refresh token the oracle seeded (sent in a request cookie, never set by a reply). */
     known(raw, label) {

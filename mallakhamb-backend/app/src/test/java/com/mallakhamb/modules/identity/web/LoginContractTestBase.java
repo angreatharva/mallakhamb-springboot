@@ -145,6 +145,8 @@ abstract class LoginContractTestBase {
         private final Map<String, String> hashes = new LinkedHashMap<>();
         private final Map<String, String> uuids = new LinkedHashMap<>();
         private final Map<String, String> oids = new LinkedHashMap<>();
+        /** A recovered six-digit code -> its label, for a reply that shows it once. */
+        private final Map<String, String> codes = new LinkedHashMap<>();
 
         private static String name(Map<String, String> map, String key, String label) {
             return map.computeIfAbsent(key, k -> "<" + label + "#" + (map.size() + 1) + ">");
@@ -164,6 +166,10 @@ abstract class LoginContractTestBase {
             s = s.replaceAll("\\$2[aby]\\$12\\$[./A-Za-z0-9]{53}", "<bcrypt12>");
             s = s.replaceAll("[0-9a-f]{64}\\.[0-9a-z]+\\.[A-Za-z0-9_-]{43}", "<csrf>");
             s = s.replaceAll("\"correlationId\":\"[^\"]*\"", "\"correlationId\":\"<correlation>\"");
+            s = replace(
+                    s,
+                    Pattern.compile("\"code\":\"(\\d{6})\""),
+                    m -> codes.containsKey(m.group(1)) ? "\"code\":\"<" + codes.get(m.group(1)) + ">\"" : m.group());
             s = replace(s, Pattern.compile("\\b[0-9a-f]{80}\\b"), m -> name(refresh, m.group(), "refresh"));
             s = replace(s, Pattern.compile("\\b[0-9a-f]{64}\\b"), m -> hashes.getOrDefault(m.group(), m.group()));
             s = replace(
@@ -212,8 +218,9 @@ abstract class LoginContractTestBase {
 
         /** A refresh token the oracle seeded (contract/login.js masker.known). */
         /** A stored hash whose input was recovered (a reset code): shown as {@code <sha256(label)>}. */
-        void knownHash(String hash, String label) {
+        void knownHash(String hash, String label, String code) {
             hashes.put(hash, "<sha256(" + label + ")>");
+            codes.put(code, label);
         }
 
         void known(String raw, String label) throws Exception {

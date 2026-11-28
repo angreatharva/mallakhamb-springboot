@@ -63,6 +63,8 @@
     "contract:reset:check": "node contract/reset.js --check",
     "contract:email": "node contract/email.js",
     "contract:email:check": "node contract/email.js --check",
+    "contract:requests": "node contract/requests.js",
+    "contract:requests:check": "node contract/requests.js --check",
     "gen:models": "node gen/models.js"
   },
   "devDependencies": {

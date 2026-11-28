@@ -256,7 +256,7 @@ abstract class StepsContractTestBase extends LoginContractTestBase {
                     String code = recoverCode(hash);
                     if (code != null) {
                         found.put(hash, code);
-                        masker.knownHash(hash, label + "#" + found.size());
+                        masker.knownHash(hash, label + "#" + found.size(), code);
                     }
                 }
             }

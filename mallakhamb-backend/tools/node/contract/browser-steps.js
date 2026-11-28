@@ -101,7 +101,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
           const code = recoverCode(m[2]);
           if (!code) continue; // a seeded hash of something else stays as it is
           found.set(m[2], code);
-          masker.knownHash(m[2], `${LABEL[m[1]]}#${found.size}`);
+          masker.knownHash(m[2], `${LABEL[m[1]]}#${found.size}`, code);
         }
       };
       learnCodes(before);

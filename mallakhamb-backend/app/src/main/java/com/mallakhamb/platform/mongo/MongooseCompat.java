@@ -533,6 +533,19 @@ public final class MongooseCompat {
         if (value == null) {
             return null;
         }
+        if (p.nested() && value instanceof Map<?, ?> m) {
+            // a nested object set whole (an update's $set): its keys in the given order, each cast by its own path;
+            // keys the schema does not have dropped (strict)
+            Document out = new Document();
+            asStringMap(m).forEach((k, v) -> {
+                for (PathSpec c : p.children()) {
+                    if (c.path().equals(k)) {
+                        out.put(k, castValue(model, c, v));
+                    }
+                }
+            });
+            return out;
+        }
         String where = model.name() + "." + p.path();
         Object out = switch (String.valueOf(p.instance())) {
             case "ObjectId" -> objectId(value, where);
@@ -733,6 +746,22 @@ public final class MongooseCompat {
             for (Map.Entry<String, Object> e : set.entrySet()) {
                 PathSpec p = top(model, e.getKey());
                 if (p == null || e.getKey().equals(model.updatedAt())) {
+                    continue;
+                }
+                if (p.nested() && e.getValue() instanceof Document sub) {
+                    for (PathSpec c : p.children()) {
+                        if (!sub.containsKey(c.path())) {
+                            continue;
+                        }
+                        String leaf = e.getKey() + "." + c.path();
+                        for (Validator v : c.validators()) {
+                            FieldError error = check(model, c, v, leaf, true, sub.get(c.path()), new Document());
+                            if (error != null) {
+                                errors.put(leaf, error);
+                                break;
+                            }
+                        }
+                    }
                     continue;
                 }
                 for (Validator v : p.validators()) {
