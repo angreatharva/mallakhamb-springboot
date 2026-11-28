@@ -456,7 +456,16 @@ public final class MongooseCompat {
             return;
         }
         if (input.containsKey(name)) {
-            doc.put(name, cast(model, p, given));
+            Object value = cast(model, p, given);
+            if (model.minimize() && isMixed(p) && value instanceof Map<?, ?> m) {
+                // minimize: an object left empty (once its own empty objects are gone) is not stored
+                Document kept = minimized(m);
+                if (kept.isEmpty()) {
+                    return;
+                }
+                value = kept;
+            }
+            doc.put(name, value);
             return;
         }
         Object d = defaultValue(model, p);
@@ -466,6 +475,27 @@ public final class MongooseCompat {
     }
 
     private static final Object ABSENT = new Object();
+
+    /** A Mixed path (no instance Mongoose casts to): what {@code minimize} reaches into. */
+    private static boolean isMixed(PathSpec p) {
+        return p.instance() == null || "Mixed".equals(p.instance());
+    }
+
+    /** Mongoose's {@code minimize(obj)}: empty objects removed, recursively; arrays left as they are. */
+    private static Document minimized(Map<?, ?> m) {
+        Document out = new Document();
+        m.forEach((k, v) -> {
+            if (v instanceof Map<?, ?> sub) {
+                Document kept = minimized(sub);
+                if (!kept.isEmpty()) {
+                    out.put(String.valueOf(k), kept);
+                }
+            } else {
+                out.put(String.valueOf(k), v);
+            }
+        });
+        return out;
+    }
 
     private @Nullable Object defaultValue(Model model, PathSpec p) {
         JsonNode d = p.defaultSpec();

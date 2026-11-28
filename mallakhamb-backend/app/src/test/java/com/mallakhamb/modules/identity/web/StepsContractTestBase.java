@@ -206,9 +206,14 @@ abstract class StepsContractTestBase extends LoginContractTestBase {
                 step.get("setCookie").forEach(v -> nodeCookies.add(v.asString()));
                 assertThat(cookies).as(name + " Set-Cookie").isEqualTo(nodeCookies);
                 Map<String, String> javaHeaders = new LinkedHashMap<>();
+                List<String> keep = new ArrayList<>();
+                step.path("keepHeaders").forEach(h -> keep.add(h.asString()));
                 for (String[] h : reply.headers()) {
                     String k = h[0].toLowerCase(Locale.ROOT);
-                    if (k.startsWith("ratelimit") || k.startsWith("retry-after") || k.equals("x-new-token")) {
+                    if (k.startsWith("ratelimit")
+                            || k.startsWith("retry-after")
+                            || k.equals("x-new-token")
+                            || keep.contains(k)) {
                         javaHeaders.put(k, h[1]);
                     } else if (k.equals("content-type")) {
                         javaHeaders.put(k, mediaType(h[1]));

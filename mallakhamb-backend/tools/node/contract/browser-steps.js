@@ -3,7 +3,8 @@
  * Browsers against Node's real server (contract/session.js, contract/register.js): a private mongod, Node in
  * production with a frozen clock (contract/login.js's settings), seeded collections, then steps by actors with their
  * own cookie jars (cookie paths honoured, cleared cookies dropped). A step is { name, actor, method, path, userType
- * (X-User-Type), body, bearer (the actor's last login token as Authorization), prep }; prep copies another actor's jar
+ * (X-User-Type), body, bearer (the actor's last login token as Authorization), keepHeaders (more reply headers to
+ * record, lower-case), prep }; prep copies another actor's jar
  * ({ copy }) or puts a cookie in ({ cookie: [name, value] }, value '<seed:NAME>' for a seeded refresh token or
  * '<cookie:ACTOR:NAME>' for another jar's cookie). Recorded per step: status, Set-Cookie, the rate-limit headers,
  * Content-Type, body and the collections that changed, masked as contract/login.js masks.
@@ -138,7 +139,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
           if (t && /\/(login|register)$/.test(step.path)) tokens.set(step.actor, t);
         } catch { /* not JSON */ }
         const kept = {};
-        for (const [k, v] of res.headers) if (/^(ratelimit|retry-after|content-type|x-new-token)/i.test(k)) kept[k] = v;
+        for (const [k, v] of res.headers) if (/^(ratelimit|retry-after|content-type|x-new-token)/i.test(k) || (step.keepHeaders || []).includes(k)) kept[k] = v;
         const wait = settle(step);
         if (wait) await new Promise((r) => setTimeout(r, wait));
         const after = await dump();

@@ -65,6 +65,8 @@
     "contract:email:check": "node contract/email.js --check",
     "contract:requests": "node contract/requests.js",
     "contract:requests:check": "node contract/requests.js --check",
+    "contract:coachteam": "node contract/coachteam.js",
+    "contract:coachteam:check": "node contract/coachteam.js --check",
     "gen:models": "node gen/models.js"
   },
   "devDependencies": {
