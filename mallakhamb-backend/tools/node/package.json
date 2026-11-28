@@ -42,7 +42,9 @@
     "contract:auth": "node contract/auth.js",
     "contract:auth:check": "node contract/auth.js --check",
     "contract:competition": "node contract/competition.js",
-    "contract:competition:check": "node contract/competition.js --check"
+    "contract:competition:check": "node contract/competition.js --check",
+    "contract:query": "node contract/query.js",
+    "contract:query:check": "node contract/query.js --check"
   },
   "devDependencies": {
     "@babel/parser": "7.29.0",

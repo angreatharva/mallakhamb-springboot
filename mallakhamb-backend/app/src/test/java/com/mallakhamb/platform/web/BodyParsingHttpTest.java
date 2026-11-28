@@ -52,6 +52,9 @@ class BodyParsingHttpTest {
             Map<String, Object> data = new LinkedHashMap<>();
             data.put("body", request.getAttribute(BodyParserFilter.BODY));
             data.put("raw", request.getAttribute(BodyParserFilter.RAW_BODY));
+            if (request.getQueryString() != null) {
+                data.put("query", com.mallakhamb.platform.web.query.NodeQuery.of(request));
+            }
             return ApiEnvelope.ok(data);
         }
 
@@ -166,6 +169,21 @@ class BodyParsingHttpTest {
                 HttpResponse.BodyHandlers.ofString());
         assertThat(brOnly.headers().firstValue("Content-Encoding")).isEmpty();
         assertThat(brOnly.body()).startsWith("{\"success\":true");
+    }
+
+    /** axios leaves [ and ] unescaped in the query strings it builds; Tomcat must accept them as Node does. */
+    @Test
+    @SuppressWarnings("StringConcatToTextBlock") // HTTP needs CRLF line ends, which a text block would hide
+    void theQueryIsExpresssAndSanitisedLikeTheBody() throws Exception {
+        java.net.Socket s = new java.net.Socket(java.net.InetAddress.getLoopbackAddress(), port);
+        try (s) {
+            String req = "POST /api/echo?a[b]=1&a[b]=2&$x.y=1&c[]=z HTTP/1.1\r\nHost: x\r\nCookie: csrf-token=t\r\n"
+                    + "X-CSRF-Token: t\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+            s.getOutputStream().write(req.getBytes(StandardCharsets.ISO_8859_1));
+            String reply = new String(s.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+            assertThat(reply).startsWith("HTTP/1.1 200");
+            assertThat(reply).endsWith("\"query\":{\"a\":{\"b\":[\"1\",\"2\"]},\"c\":[\"z\"],\"_x_y\":\"1\"}}}");
+        }
     }
 
     @Test

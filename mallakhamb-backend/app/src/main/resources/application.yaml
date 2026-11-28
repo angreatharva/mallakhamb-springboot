@@ -15,3 +15,10 @@ spring:
     resources:
       # An API: no static files, so an unknown path is a NoHandlerFoundException (Node's ROUTE_NOT_FOUND).
       add-mappings: false
+server:
+  tomcat:
+    # Node's HTTP parser accepts these unencoded in the request target; Tomcat refuses them unless relaxed. axios
+    # leaves [ and ] raw in the query strings it builds (a[]=1), so without this the SPA's array queries would get
+    # Tomcat's own 400 (K58).
+    relaxed-query-chars: '[,],|,{,},^,\,`,",<,>'
+    relaxed-path-chars: '[,],|,{,},^,\,`,",<,>'
