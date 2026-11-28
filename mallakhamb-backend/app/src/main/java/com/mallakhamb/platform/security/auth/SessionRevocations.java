@@ -2,8 +2,6 @@ package com.mallakhamb.platform.security.auth;
 
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
-import com.mongodb.client.model.UpdateOptions;
-import com.mongodb.client.model.Updates;
 import java.time.Clock;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -31,7 +29,10 @@ public final class SessionRevocations {
     }
 
     /** The {@code sessionrevocations} collection, as Node's store reads and writes it. */
-    public static Store mongo(MongoCollection<Document> collection) {
+    public static Store mongo(
+            com.mongodb.client.MongoDatabase db, com.mallakhamb.platform.mongo.MongooseCompat compat) {
+        MongoCollection<Document> collection =
+                db.getCollection(compat.model("SessionRevocation").collection());
         return new Store() {
             @Override
             public java.util.List<Map.Entry<String, Long>> load(long nowMs) {
@@ -48,12 +49,22 @@ public final class SessionRevocations {
 
             @Override
             public void save(String userId, long revokedAtMs, long expiresAtMs) {
-                collection.updateOne(
-                        Filters.eq("_id", userId),
-                        Updates.combine(
-                                Updates.max("revokedAt", new BsonDateTime(revokedAtMs)),
-                                Updates.set("expiresAt", new BsonDateTime(expiresAtMs))),
-                        new UpdateOptions().upsert(true));
+                // bootstrap.js's store: updateOne({ _id }, { $max: { revokedAt }, $set: { expiresAt } }, { upsert })
+                compat.updateOne(
+                        db,
+                        "SessionRevocation",
+                        Map.of("_id", userId),
+                        new org.bson.Document(
+                                        "$max",
+                                        new org.bson.Document(
+                                                "revokedAt",
+                                                java.util.Date.from(java.time.Instant.ofEpochMilli(revokedAtMs))))
+                                .append(
+                                        "$set",
+                                        new org.bson.Document(
+                                                "expiresAt",
+                                                java.util.Date.from(java.time.Instant.ofEpochMilli(expiresAtMs)))),
+                        true);
             }
         };
     }

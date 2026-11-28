@@ -20,9 +20,9 @@ public class AuthConfig {
     }
 
     @Bean
-    SessionRevocations sessionRevocations(MongoTemplate mongo, Clock clock) {
-        return new SessionRevocations(
-                SessionRevocations.mongo(mongo.getDb().getCollection("sessionrevocations")), clock);
+    SessionRevocations sessionRevocations(
+            MongoTemplate mongo, com.mallakhamb.platform.mongo.MongooseCompat compat, Clock clock) {
+        return new SessionRevocations(SessionRevocations.mongo(mongo.getDb(), compat), clock);
     }
 
     /** Used only while no other UserDirectory exists (the identity module's replaces it). */

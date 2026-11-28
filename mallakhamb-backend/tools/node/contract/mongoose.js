@@ -15,11 +15,33 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { startMongo } = require('../lib/mongo');
 const { SERVER } = require('../lib/server');
+const { FAKE_ENV } = require('../lib/sandbox');
 
 const OUT = path.join(__dirname, '..', '..', '..', 'contract', 'mongoose-writes.json');
 const GUARD = path.join(__dirname, '..', 'twinrun', 'guard-preload.js');
 const PORT = 27124;
 const NOW = 1798000000000;
+const USER = '64b000000000000000000001';
+const COMP = '64c000000000000000000009';
+const date = (ms) => ({ $date: { $numberLong: String(ms) } });
+const oid = (hex) => ({ $oid: hex });
+const J = (v) => JSON.stringify(v);
+
+/**
+ * The writes, as Node's code makes them (model, Mongoose method, EJSON arguments); Java's MongooseCompatMongoTest
+ * replays the same list. `advance` moves the clock first (ms).
+ */
+const CASES = [
+  { name: 'refresh: login (no competition)', model: 'RefreshToken', op: 'create', args: [J({ tokenHash: 'h1', userId: USER, userType: 'admin', family: 'f1', expiresAt: date(NOW + 7 * 864e5), competitionId: null, authTime: date(NOW) })] },
+  { name: 'refresh: judge with a competition, no authTime', model: 'RefreshToken', op: 'create', args: [J({ tokenHash: 'h2', userId: oid(USER), userType: 'judge', family: 'f2', expiresAt: date(NOW + 7 * 864e5), competitionId: COMP, authTime: null })] },
+  { name: 'refresh: fields in another order', model: 'RefreshToken', op: 'create', args: [J({ authTime: date(NOW - 1000), family: 'f3', userType: 'coach', expiresAt: date(NOW + 1), tokenHash: 'h3', userId: USER })] },
+  { name: 'refresh: markUsed', model: 'RefreshToken', op: 'updateOne', advance: 5000, args: [J({ tokenHash: 'h1' }), J({ $set: { isUsed: true } })] },
+  { name: 'refresh: revokeFamily', model: 'RefreshToken', op: 'updateMany', advance: 5000, args: [J({ family: 'f2' }), J({ $set: { isRevoked: true } })] },
+  { name: 'refresh: revokeAllForUser (id as a string)', model: 'RefreshToken', op: 'updateMany', advance: 5000, args: [J({ userId: USER, isRevoked: false }), J({ $set: { isRevoked: true } })] },
+  { name: 'refresh: update matching nothing', model: 'RefreshToken', op: 'updateOne', advance: 5000, args: [J({ tokenHash: 'nope' }), J({ $set: { isUsed: true } })] },
+  { name: 'revocation: logout upsert', model: 'SessionRevocation', op: 'updateOne', args: [J({ _id: USER }), J({ $max: { revokedAt: date(NOW + 20000) }, $set: { expiresAt: date(NOW + 20000 + 7 * 864e5) } }), J({ upsert: true })] },
+  { name: 'revocation: logout again', model: 'SessionRevocation', op: 'updateOne', advance: 1000, args: [J({ _id: USER }), J({ $max: { revokedAt: date(NOW + 21000) }, $set: { expiresAt: date(NOW + 21000 + 7 * 864e5) } }), J({ upsert: true })] },
+];
 
 const CHILD = `
 const NOW = ${NOW};
@@ -33,23 +55,20 @@ const mongoose = require('mongoose');
 const { EJSON } = mongoose.mongo.BSON; // the driver's own bson (the top-level one is another major)
 (async () => {
   await mongoose.connect(process.env.TWIN_URI, { autoIndex: false, family: 4 });
-  const RefreshToken = require('./src/models/RefreshToken');
+  require('./src/infrastructure/bootstrap').bootstrap();
+  // then every model file (some are required lazily, SessionRevocation among them)
+  const fs = require('node:fs');
+  for (const f of fs.readdirSync('./src/models').filter((x) => x.endsWith('.js')).sort()) require('./src/models/' + f);
   const db = mongoose.connection.db;
-  const USER = '64b000000000000000000001';
-  const COMP = '64c000000000000000000009';
-  const cases = [
-    ['refresh: login (no competition)', 'refreshtokens', () => RefreshToken.create({ tokenHash: 'h1', userId: USER, userType: 'admin', family: 'f1', expiresAt: new RealDate(NOW + 7 * 864e5), competitionId: null, authTime: new RealDate(NOW) })],
-    ['refresh: judge with a competition, no authTime', 'refreshtokens', () => RefreshToken.create({ tokenHash: 'h2', userId: new mongoose.Types.ObjectId(USER), userType: 'judge', family: 'f2', expiresAt: new RealDate(NOW + 7 * 864e5), competitionId: COMP, authTime: null })],
-    ['refresh: fields in another order', 'refreshtokens', () => RefreshToken.create({ authTime: new RealDate(NOW - 1000), family: 'f3', userType: 'coach', expiresAt: new RealDate(NOW + 1), tokenHash: 'h3', userId: USER })],
-    ['refresh: markUsed', 'refreshtokens', async () => { tick(5000); await RefreshToken.updateOne({ tokenHash: 'h1' }, { $set: { isUsed: true } }); }],
-    ['refresh: revokeFamily', 'refreshtokens', async () => { tick(5000); await RefreshToken.revokeFamily('f2'); }],
-    ['refresh: revokeAllForUser', 'refreshtokens', async () => { tick(5000); await RefreshToken.revokeAllForUser(USER); }],
-  ];
+  const cases = JSON.parse(process.env.CASES);
   const out = [];
-  for (const [name, collection, write] of cases) {
-    await write();
-    const docs = await db.collection(collection).find({}).sort({ _id: 1 }).toArray();
-    out.push({ name, collection, now, documents: docs.map((d) => EJSON.stringify(d, { relaxed: false })) });
+  for (const c of cases) {
+    if (c.advance) tick(c.advance);
+    const Model = mongoose.model(c.model);
+    const args = c.args.map((a) => EJSON.parse(a, { relaxed: false }));
+    await Model[c.op](...args);
+    const docs = await db.collection(Model.collection.collectionName).find({}).sort({ _id: 1 }).toArray();
+    out.push({ ...c, now, documents: docs.map((d) => EJSON.stringify(d, { relaxed: false })) });
   }
   process.stdout.write(JSON.stringify(out));
   await mongoose.disconnect();
@@ -58,7 +77,7 @@ const { EJSON } = mongoose.mongo.BSON; // the driver's own bson (the top-level o
 /** Mask ObjectIds Mongoose generated (not the fixed test ones) by order of first appearance. */
 function mask(cases) {
   const seen = new Map();
-  const fixed = new Set(['64b000000000000000000001', '64c000000000000000000009']); // the cases' own ids
+  const fixed = new Set([USER, COMP]); // the cases' own ids
   return cases.map((c) => ({
     ...c,
     documents: c.documents.map((d) => d.replace(/\{"\$oid":"([0-9a-f]{24})"\}/g, (m, id) => {
@@ -76,7 +95,7 @@ async function main() {
     const uri = mongo.uriFor('twin_test_mongoose_e2e');
     const raw = execFileSync(process.execPath, ['--require', GUARD, '-e', CHILD], {
       cwd: SERVER,
-      env: { PATH: process.env.PATH, SYSTEMROOT: process.env.SYSTEMROOT || '', TWIN_URI: uri, TWINRUN_MONGO_PORT: String(PORT), FAKE_TIMERS: require.resolve('@sinonjs/fake-timers') },
+      env: { ...FAKE_ENV, NODE_ENV: 'production', CORS_ORIGINS: 'https://app.twinrun.test', MONGODB_URI: uri, BACKUP_URI: uri, PATH: process.env.PATH, SYSTEMROOT: process.env.SYSTEMROOT || '', TWIN_URI: uri, TWINRUN_MONGO_PORT: String(PORT), FAKE_TIMERS: require.resolve('@sinonjs/fake-timers'), CASES: JSON.stringify(CASES) },
       encoding: 'utf8',
       maxBuffer: 16 * 1024 * 1024,
     });

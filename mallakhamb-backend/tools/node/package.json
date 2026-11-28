@@ -22,8 +22,8 @@
     "gen:names": "node gen/names.js",
     "gen:routes": "node gen/routes.js",
     "gen:indexes": "node gen/indexes.js",
-    "gen:all": "node gen/kernel.js && node gen/errors.js && node gen/realtime.js && node gen/fields.js && node gen/access.js && node gen/config.js && node gen/messages.js && node gen/names.js && node gen/routes.js && node gen/indexes.js && node gen/headers.js",
-    "gen:all:check": "node gen/kernel.js --check && node gen/errors.js --check && node gen/realtime.js --check && node gen/fields.js --check && node gen/access.js --check && node gen/config.js --check && node gen/messages.js --check && node gen/names.js --check && node gen/routes.js --check && node gen/indexes.js --check && node gen/headers.js --check",
+    "gen:all": "node gen/kernel.js && node gen/errors.js && node gen/realtime.js && node gen/fields.js && node gen/access.js && node gen/config.js && node gen/messages.js && node gen/names.js && node gen/routes.js && node gen/indexes.js && node gen/headers.js && node gen/models.js",
+    "gen:all:check": "node gen/kernel.js --check && node gen/errors.js --check && node gen/realtime.js --check && node gen/fields.js --check && node gen/access.js --check && node gen/config.js --check && node gen/messages.js --check && node gen/names.js --check && node gen/routes.js --check && node gen/indexes.js --check && node gen/headers.js --check && node gen/models.js --check",
     "twin:record": "node --max-old-space-size=8192 twinrun/record.js",
     "twin:replay": "node --max-old-space-size=8192 twinrun/replay.js",
     "contract": "node contract/capture.js",
@@ -48,7 +48,8 @@
     "contract:limits": "node contract/limits.js",
     "contract:limits:check": "node contract/limits.js --check",
     "contract:mongoose": "node contract/mongoose.js",
-    "contract:mongoose:check": "node contract/mongoose.js --check"
+    "contract:mongoose:check": "node contract/mongoose.js --check",
+    "gen:models": "node gen/models.js"
   },
   "devDependencies": {
     "@babel/parser": "7.29.0",

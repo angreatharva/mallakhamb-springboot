@@ -4,7 +4,11 @@
  "cases": [
   {
    "name": "refresh: login (no competition)",
-   "collection": "refreshtokens",
+   "model": "RefreshToken",
+   "op": "create",
+   "args": [
+    "{\"tokenHash\":\"h1\",\"userId\":\"64b000000000000000000001\",\"userType\":\"admin\",\"family\":\"f1\",\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798604800000\"}},\"competitionId\":null,\"authTime\":{\"$date\":{\"$numberLong\":\"1798000000000\"}}}"
+   ],
    "now": 1798000000000,
    "documents": [
     "{\"_id\":{\"$oid\":\"<oid1>\"},\"tokenHash\":\"h1\",\"userId\":{\"$oid\":\"64b000000000000000000001\"},\"userType\":\"admin\",\"competitionId\":null,\"family\":\"f1\",\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798604800000\"}},\"isUsed\":false,\"isRevoked\":false,\"authTime\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
@@ -12,7 +16,11 @@
   },
   {
    "name": "refresh: judge with a competition, no authTime",
-   "collection": "refreshtokens",
+   "model": "RefreshToken",
+   "op": "create",
+   "args": [
+    "{\"tokenHash\":\"h2\",\"userId\":{\"$oid\":\"64b000000000000000000001\"},\"userType\":\"judge\",\"family\":\"f2\",\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798604800000\"}},\"competitionId\":\"64c000000000000000000009\",\"authTime\":null}"
+   ],
    "now": 1798000000000,
    "documents": [
     "{\"_id\":{\"$oid\":\"<oid1>\"},\"tokenHash\":\"h1\",\"userId\":{\"$oid\":\"64b000000000000000000001\"},\"userType\":\"admin\",\"competitionId\":null,\"family\":\"f1\",\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798604800000\"}},\"isUsed\":false,\"isRevoked\":false,\"authTime\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
@@ -21,7 +29,11 @@
   },
   {
    "name": "refresh: fields in another order",
-   "collection": "refreshtokens",
+   "model": "RefreshToken",
+   "op": "create",
+   "args": [
+    "{\"authTime\":{\"$date\":{\"$numberLong\":\"1797999999000\"}},\"family\":\"f3\",\"userType\":\"coach\",\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798000000001\"}},\"tokenHash\":\"h3\",\"userId\":\"64b000000000000000000001\"}"
+   ],
    "now": 1798000000000,
    "documents": [
     "{\"_id\":{\"$oid\":\"<oid1>\"},\"tokenHash\":\"h1\",\"userId\":{\"$oid\":\"64b000000000000000000001\"},\"userType\":\"admin\",\"competitionId\":null,\"family\":\"f1\",\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798604800000\"}},\"isUsed\":false,\"isRevoked\":false,\"authTime\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
@@ -31,7 +43,13 @@
   },
   {
    "name": "refresh: markUsed",
-   "collection": "refreshtokens",
+   "model": "RefreshToken",
+   "op": "updateOne",
+   "advance": 5000,
+   "args": [
+    "{\"tokenHash\":\"h1\"}",
+    "{\"$set\":{\"isUsed\":true}}"
+   ],
    "now": 1798000005000,
    "documents": [
     "{\"_id\":{\"$oid\":\"<oid1>\"},\"tokenHash\":\"h1\",\"userId\":{\"$oid\":\"64b000000000000000000001\"},\"userType\":\"admin\",\"competitionId\":null,\"family\":\"f1\",\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798604800000\"}},\"isUsed\":true,\"isRevoked\":false,\"authTime\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000005000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
@@ -41,7 +59,13 @@
   },
   {
    "name": "refresh: revokeFamily",
-   "collection": "refreshtokens",
+   "model": "RefreshToken",
+   "op": "updateMany",
+   "advance": 5000,
+   "args": [
+    "{\"family\":\"f2\"}",
+    "{\"$set\":{\"isRevoked\":true}}"
+   ],
    "now": 1798000010000,
    "documents": [
     "{\"_id\":{\"$oid\":\"<oid1>\"},\"tokenHash\":\"h1\",\"userId\":{\"$oid\":\"64b000000000000000000001\"},\"userType\":\"admin\",\"competitionId\":null,\"family\":\"f1\",\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798604800000\"}},\"isUsed\":true,\"isRevoked\":false,\"authTime\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000005000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
@@ -50,13 +74,64 @@
    ]
   },
   {
-   "name": "refresh: revokeAllForUser",
-   "collection": "refreshtokens",
+   "name": "refresh: revokeAllForUser (id as a string)",
+   "model": "RefreshToken",
+   "op": "updateMany",
+   "advance": 5000,
+   "args": [
+    "{\"userId\":\"64b000000000000000000001\",\"isRevoked\":false}",
+    "{\"$set\":{\"isRevoked\":true}}"
+   ],
    "now": 1798000015000,
    "documents": [
     "{\"_id\":{\"$oid\":\"<oid1>\"},\"tokenHash\":\"h1\",\"userId\":{\"$oid\":\"64b000000000000000000001\"},\"userType\":\"admin\",\"competitionId\":null,\"family\":\"f1\",\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798604800000\"}},\"isUsed\":true,\"isRevoked\":true,\"authTime\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000015000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
     "{\"_id\":{\"$oid\":\"<oid2>\"},\"tokenHash\":\"h2\",\"userId\":{\"$oid\":\"64b000000000000000000001\"},\"userType\":\"judge\",\"competitionId\":{\"$oid\":\"64c000000000000000000009\"},\"family\":\"f2\",\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798604800000\"}},\"isUsed\":false,\"isRevoked\":true,\"authTime\":null,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000010000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
     "{\"_id\":{\"$oid\":\"<oid3>\"},\"tokenHash\":\"h3\",\"userId\":{\"$oid\":\"64b000000000000000000001\"},\"userType\":\"coach\",\"competitionId\":null,\"family\":\"f3\",\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798000000001\"}},\"isUsed\":false,\"isRevoked\":true,\"authTime\":{\"$date\":{\"$numberLong\":\"1797999999000\"}},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000015000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "refresh: update matching nothing",
+   "model": "RefreshToken",
+   "op": "updateOne",
+   "advance": 5000,
+   "args": [
+    "{\"tokenHash\":\"nope\"}",
+    "{\"$set\":{\"isUsed\":true}}"
+   ],
+   "now": 1798000020000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"<oid1>\"},\"tokenHash\":\"h1\",\"userId\":{\"$oid\":\"64b000000000000000000001\"},\"userType\":\"admin\",\"competitionId\":null,\"family\":\"f1\",\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798604800000\"}},\"isUsed\":true,\"isRevoked\":true,\"authTime\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000015000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"<oid2>\"},\"tokenHash\":\"h2\",\"userId\":{\"$oid\":\"64b000000000000000000001\"},\"userType\":\"judge\",\"competitionId\":{\"$oid\":\"64c000000000000000000009\"},\"family\":\"f2\",\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798604800000\"}},\"isUsed\":false,\"isRevoked\":true,\"authTime\":null,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000010000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"<oid3>\"},\"tokenHash\":\"h3\",\"userId\":{\"$oid\":\"64b000000000000000000001\"},\"userType\":\"coach\",\"competitionId\":null,\"family\":\"f3\",\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798000000001\"}},\"isUsed\":false,\"isRevoked\":true,\"authTime\":{\"$date\":{\"$numberLong\":\"1797999999000\"}},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000015000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "revocation: logout upsert",
+   "model": "SessionRevocation",
+   "op": "updateOne",
+   "args": [
+    "{\"_id\":\"64b000000000000000000001\"}",
+    "{\"$max\":{\"revokedAt\":{\"$date\":{\"$numberLong\":\"1798000020000\"}}},\"$set\":{\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798604820000\"}}}}",
+    "{\"upsert\":true}"
+   ],
+   "now": 1798000020000,
+   "documents": [
+    "{\"_id\":\"64b000000000000000000001\",\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798604820000\"}},\"revokedAt\":{\"$date\":{\"$numberLong\":\"1798000020000\"}}}"
+   ]
+  },
+  {
+   "name": "revocation: logout again",
+   "model": "SessionRevocation",
+   "op": "updateOne",
+   "advance": 1000,
+   "args": [
+    "{\"_id\":\"64b000000000000000000001\"}",
+    "{\"$max\":{\"revokedAt\":{\"$date\":{\"$numberLong\":\"1798000021000\"}}},\"$set\":{\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798604821000\"}}}}",
+    "{\"upsert\":true}"
+   ],
+   "now": 1798000021000,
+   "documents": [
+    "{\"_id\":\"64b000000000000000000001\",\"expiresAt\":{\"$date\":{\"$numberLong\":\"1798604821000\"}},\"revokedAt\":{\"$date\":{\"$numberLong\":\"1798000021000\"}}}"
    ]
   }
  ]

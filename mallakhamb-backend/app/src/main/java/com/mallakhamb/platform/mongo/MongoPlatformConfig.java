@@ -42,6 +42,12 @@ public class MongoPlatformConfig {
                 .applyToServerSettings(server -> server.heartbeatFrequency(10_000, TimeUnit.MILLISECONDS));
     }
 
+    /** Every write goes through it (mongodb-conventions). */
+    @Bean
+    MongooseCompat mongooseCompat(java.time.Clock clock) {
+        return MongooseCompat.load(clock);
+    }
+
     @Bean
     IndexCatalog indexCatalog() {
         return IndexCatalog.load();
