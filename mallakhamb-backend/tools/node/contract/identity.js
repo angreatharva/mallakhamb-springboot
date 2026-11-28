@@ -122,6 +122,32 @@ function lockoutCases() {
   return out;
 }
 
+/**
+ * The schemas' email validators as Node runs them (the Coach model's: the same function as JudgeAccount's, and
+ * Player's but for null), on inputs short enough for its backtracking (F41), for Java's linear port
+ * (MongooseValidators.wordEmail). Handwritten edges, then 400 strings drawn from a seeded generator.
+ */
+function emailCases() {
+  const Coach = requireServer('src/models/Coach.js', { allowMongoose: true });
+  const validate = Coach.schema.path('email').validators.find((v) => v.type === 'user defined').validator;
+  const inputs = ['a@b.co', 'a@b.com', 'a@b.comm', 'a@b.c', 'a.b@c.de', 'a..b@c.de', '.a@b.co', 'a.@b.co', 'a-b@c-d.ef', 'a_b@c.de',
+    'a@b-.co', 'a@-b.co', 'a@b.c.de', 'a@b.co.uk', 'a@b.co-uk', 'a@b_c.de', 'a@b..de', 'a@@b.co', '@b.co', 'a@.co', 'a@b.', 'a@b.12',
+    'A@B.CO', 'a+b@c.de', 'a b@c.de', 'é@b.co', 'a@b.cö', 'a@b.co ', ' a@b.co', 'a@b.c_d'];
+  let seed = 20261128;
+  const next = () => {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return seed / 2147483648;
+  };
+  const alphabet = 'ab_9.-@+';
+  for (let i = 0; i < 400; i++) {
+    const n = 3 + Math.floor(next() * 12);
+    let t = '';
+    for (let k = 0; k < n; k++) t += alphabet[Math.floor(next() * alphabet.length)];
+    inputs.push(t);
+  }
+  return inputs.map((input) => ({ input, result: validate(input) }));
+}
+
 function messageCases() {
   return [0, 1, 2, 15, -3, 1.5, 0.5, null].map((m) => ({ remainingMinutes: m, message: lockout.lockoutMessage(m) }));
 }
@@ -135,6 +161,7 @@ async function main() {
     bcrypt: await bcryptCases(),
     lockout: lockoutCases(),
     messages: messageCases(),
+    emails: emailCases(),
   }, null, 1)}\n`;
   if (check) {
     const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : null;

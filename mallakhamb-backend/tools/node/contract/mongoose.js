@@ -68,6 +68,28 @@ const CASES = [
   { name: 'lockout: failed attempt', model: 'Admin', op: 'updateOne', advance: 1000, args: [J({ _id: oid(ADMIN) }), J({ $set: { loginAttempts: 3, lockUntil: null } })] },
   { name: 'lockout: locked', model: 'Player', op: 'updateOne', advance: 1000, args: [J({ _id: oid(P1) }), J({ $set: { loginAttempts: 5, lockUntil: date(NOW + 9e5) } })] },
   { name: 'lockout: cleared', model: 'Player', op: 'updateOne', advance: 1000, args: [J({ _id: oid(P3) }), J({ $set: { loginAttempts: 0, lockUntil: null } })] },
+  // Identity I6a: schema validation as `new Model(input).validate()` runs it (the registrations' model-level checks):
+  // the document it validates, or the ValidationError's message and each path's error in Mongoose's order.
+  ...[
+    ['coach: valid', 'Coach', { firstName: 'Cy', lastName: 'Coach', email: '  Cy.Coach@X.io ', phone: '9000000001', password: 'Coach-Pass-1' }],
+    ['coach: nothing', 'Coach', {}],
+    ['coach: short password', 'Coach', { firstName: 'Cy', email: 'cy@x.test', password: 'abc' }],
+    ['coach: email the schema refuses (+)', 'Coach', { firstName: 'Cy', email: 'a+b@x.test', password: 'Coach-Pass-1' }],
+    ['coach: four-letter TLD', 'Coach', { firstName: 'Cy', email: 'cy@x.tests', password: 'Coach-Pass-1' }],
+    ['coach: empty first name, null password', 'Coach', { firstName: '', email: 'cy@x.test', password: null }],
+    ['coach: every field wrong', 'Coach', { firstName: '', email: 'nope', password: 'short' }],
+    ['coach: every field wrong, keys reversed', 'Coach', { password: 'short', email: 'nope', firstName: '' }],
+    ['coach: one missing, two wrong', 'Coach', { password: 'short', lastName: 'C', email: 'nope' }],
+    ['coach: unknown keys dropped', 'Coach', { firstName: 'Cy', email: 'cy@x.test', password: 'Coach-Pass-1', role: 'admin', isActive: false }],
+    ['admin: valid', 'Admin', { name: 'Ada', email: 'ADA@x.test', password: 'Admin-Pass-1', role: 'admin' }],
+    ['admin: nothing', 'Admin', {}],
+    ['admin: loose email rule, bad role', 'Admin', { name: 'Ada', email: 'a+b@x', password: 'Admin-Pass-1', role: 'boss' }],
+    ['admin: a + address is fine', 'Admin', { name: 'Ada', email: 'a+b@x.io', password: 'Admin-Pass-1' }],
+    ['judge account: valid', 'JudgeAccount', { firstName: 'Jo', lastName: 'Judge', email: 'jo@x.io', phone: '9000000002', password: 'Judge-Pass-1', certificationLevel: 'National', stateUnit: ' MH ' }],
+    ['judge account: bad level', 'JudgeAccount', { firstName: 'Jo', email: 'jo@x.test', password: 'Judge-Pass-1', certificationLevel: 'Gold' }],
+    ['judge account: null level', 'JudgeAccount', { firstName: 'Jo', email: 'jo@x.test', password: 'Judge-Pass-1', certificationLevel: null }],
+    ['account request: email change needs the new email', 'AccountRequest', { kind: 'email-change' }],
+  ].map(([name, model, input]) => ({ name: `validate: ${name}`, model, op: 'validate', args: [J(input)] })),
 ];
 
 const CHILD = `
@@ -96,6 +118,17 @@ const { EJSON } = mongoose.mongo.BSON; // the driver's own bson (the top-level o
     const coll = db.collection(Model.collection.collectionName);
     if (c.op === 'seed') {
       await coll.insertOne(args[0]);
+    } else if (c.op === 'validate') {
+      const d = new Model(args[0]);
+      let result;
+      try {
+        await d.validate();
+        result = { valid: EJSON.stringify(d.toObject(), { relaxed: false }) };
+      } catch (e) {
+        result = { name: e.name, message: e.message, errors: Object.fromEntries(Object.entries(e.errors || {}).map(([k, v]) => [k, { kind: v.kind, message: v.message }])) };
+      }
+      out.push({ ...c, now, result });
+      continue;
     } else if (c.op === 'findOne' || c.op === 'findById') {
       let q = c.op === 'findById' ? Model.findById(String(args[0].id)) : Model.findOne(args[0]);
       if (args[1] && args[1].select) q = q.select(args[1].select);
@@ -123,7 +156,11 @@ function mask(cases) {
     if (!seen.has(id)) seen.set(id, `<oid${seen.size + 1}>`);
     return `{"$oid":"${seen.get(id)}"}`;
   });
-  return cases.map((c) => (c.documents ? { ...c, documents: c.documents.map(one) } : { ...c, result: c.result == null ? null : one(c.result) }));
+  return cases.map((c) => {
+    if (c.documents) return { ...c, documents: c.documents.map(one) };
+    if (c.result && typeof c.result === 'object') return { ...c, result: c.result.valid ? { valid: one(c.result.valid) } : c.result };
+    return { ...c, result: c.result == null ? null : one(c.result) };
+  });
 }
 
 async function main() {

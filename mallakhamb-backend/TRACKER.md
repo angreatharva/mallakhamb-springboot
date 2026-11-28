@@ -64,7 +64,16 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
   - [~] Identity I5 Gate: the real Web app logs in as all five roles against Java locally; identity routes diff-green in the twin-run.
     - [x] I5a The real Web app against Java (launch configs `java-identity-gate`, `web-java-gate`): all five roles sign in through their own login pages; CSRF, me, refresh and logout (the super admin through the app's Logout button) work; no server errors (K67).
     - [ ] I5b Twin-run diff-green: needs `replay.js --side=java` and the identity routes the season's accounts come from (F40).
-  - [ ] Identity I6 The other 55 identity routes (API-MATRIX: profiles, registrations, password reset and OTPs, email change, account requests, coach team and paper form, super-admin account tools), planned as slices before porting (F40).
+  - [~] Identity I6 The other 55 identity routes (F40), in slices ordered by what they unblock:
+    - [~] I6a Registrations. Foundation done: Mongoose schema validation in MongooseCompat (K68). Next: I6a-1 `registerCoach`, `registerJudge`, `registerAdmin` (password hashing, `contract:register`); I6a-2 `registerPlayer` (Player ID assignment, the rest of express-validator; the Player ID email waits for the email module).
+    - [ ] I6b Own profile and account: `coachProfile`, `playerProfile`, `judgeProfile`, `judgeUpdateProfile`, `getOwnAccount`, `updateOwnAccount`, `changeOwnPassword`, `judgeChangePassword`, `coachStatus`.
+    - [ ] I6c Password reset: `forgotPassword`, `verifyOtp`, `resetPasswordOtp`, `resetPasswordCoach` (needs the email module for delivery).
+    - [ ] I6d Email change: `requestOwnEmailChange`, `confirmOwnEmailChange`, `cancelOwnEmailChange`.
+    - [ ] I6e Account requests: coach and super-admin list, approve, reject.
+    - [ ] I6f Coach's team: `coachListCoCoaches`, `coachRemoveCoCoach`, the player default password (get, set).
+    - [ ] I6g Super-admin account tools: `saSearchAccounts`, `saGetAccount`, `saUpdateAccount`, `saSetActive`, `saResetPassword`, `saSignOutEverywhere`, admins list/create/update/delete, coaches list and status.
+    - [ ] I6h Super-admin player teams: search, detail, correct, add a player.
+    - [ ] I6i Coach paper form (8 routes, OCR sidecar).
 - [x] Standards (10 files) + recipes, `AGENTS.md`, skills `mallakhamb-backend` / `port-unit` / `cop-update`, agents `port-builder` / `port-reviewer` (M6); `npm test` fails on a duplicated rule
 - [ ] `portCheck`, the formatting hook, exemplar module `team`, kit pilot
 - [x] Tomcat 11 smoke test for the war (D11), local: `./gradlew :app:tomcatSmoke` green (K44). The CI job waits for 21 Dec

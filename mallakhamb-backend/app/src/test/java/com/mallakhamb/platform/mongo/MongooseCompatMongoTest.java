@@ -133,6 +133,14 @@ class MongooseCompatMongoTest {
         }
     }
 
+    /** JSON with every object's keys sorted, for comparing documents by content. */
+    private static String sortedJson(String json) throws Exception {
+        return JsonMapper.builder()
+                .enable(tools.jackson.databind.SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS)
+                .build()
+                .writeValueAsString(JSON.readValue(json, Object.class));
+    }
+
     private static final Pattern OID = Pattern.compile("\\{\"\\$oid\":\"([0-9a-f]{24})\"\\}");
 
     /**
@@ -170,6 +178,39 @@ class MongooseCompatMongoTest {
             c.get("args").forEach(a -> args.add(Document.parse(a.asString())));
             String model = c.get("model").asString();
             String op = c.get("op").asString();
+            if (op.equals("validate")) {
+                JsonNode expected = c.get("result");
+                try {
+                    Document doc = compat.document(model, args.get(0));
+                    assertThat(expected.has("valid")).as(name + " valid").isTrue();
+                    // toObject() of a new document: no timestamps or __v yet, and _id last; compared by content
+                    doc.remove("createdAt");
+                    doc.remove("updatedAt");
+                    doc.remove("__v");
+                    assertThat(sortedJson(masked(doc.toJson(CANONICAL), seen)))
+                            .as(name)
+                            .isEqualTo(sortedJson(JSON.writeValueAsString(
+                                    JSON.readTree(expected.get("valid").asString()))));
+                } catch (MongooseCompat.ValidationFailed e) {
+                    assertThat(expected.has("valid"))
+                            .as(name + " " + e.getMessage())
+                            .isFalse();
+                    assertThat(e.getMessage())
+                            .as(name)
+                            .isEqualTo(expected.get("message").asString());
+                    Map<String, String> got = new LinkedHashMap<>();
+                    e.errors().forEach((k, v) -> got.put(k, v.kind() + "|" + v.message()));
+                    Map<String, String> want = new LinkedHashMap<>();
+                    expected.get("errors")
+                            .properties()
+                            .forEach(en -> want.put(
+                                    en.getKey(),
+                                    en.getValue().get("kind").asString() + "|"
+                                            + en.getValue().get("message").asString()));
+                    assertThat(List.copyOf(got.entrySet())).as(name).isEqualTo(List.copyOf(want.entrySet()));
+                }
+                continue;
+            }
             if (op.equals("findOne") || op.equals("findById")) {
                 String select = args.size() > 1 ? args.get(1).getString("select") : null;
                 Document found = op.equals("findById")

@@ -349,6 +349,392 @@
     "{\"_id\":{\"$oid\":\"64a0000000000000000000a4\"},\"firstName\":\"Pat\",\"lastName\":\"Two\",\"loginId\":\"pat.two.020210\",\"emailType\":\"guardian\",\"email\":\"kid@x.test\",\"password\":\"$2a$04$q\",\"__v\":{\"$numberInt\":\"0\"}}",
     "{\"_id\":{\"$oid\":\"64a0000000000000000000a5\"},\"firstName\":\"Old\",\"lastName\":\"Three\",\"email\":\"old@x.test\",\"password\":\"$2a$04$o\",\"loginAttempts\":{\"$numberInt\":\"0\"},\"lockUntil\":null,\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000024000\"}}}"
    ]
+  },
+  {
+   "name": "validate: coach: valid",
+   "model": "Coach",
+   "op": "validate",
+   "args": [
+    "{\"firstName\":\"Cy\",\"lastName\":\"Coach\",\"email\":\"  Cy.Coach@X.io \",\"phone\":\"9000000001\",\"password\":\"Coach-Pass-1\"}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "valid": "{\"firstName\":\"Cy\",\"lastName\":\"Coach\",\"email\":\"cy.coach@x.io\",\"phone\":\"9000000001\",\"password\":\"Coach-Pass-1\",\"loginAttempts\":{\"$numberInt\":\"0\"},\"lockUntil\":null,\"team\":null,\"isActive\":true,\"resetPasswordToken\":null,\"resetPasswordExpires\":null,\"resetPasswordAttempts\":{\"$numberInt\":\"0\"},\"playerDefaultPassword\":null,\"playerDefaultPasswordSetAt\":null,\"_id\":{\"$oid\":\"<oid4>\"}}"
+   }
+  },
+  {
+   "name": "validate: coach: nothing",
+   "model": "Coach",
+   "op": "validate",
+   "args": [
+    "{}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "name": "ValidationError",
+    "message": "Coach validation failed: password: Password is required, email: Email is required, firstName: First name is required",
+    "errors": {
+     "password": {
+      "kind": "required",
+      "message": "Password is required"
+     },
+     "email": {
+      "kind": "required",
+      "message": "Email is required"
+     },
+     "firstName": {
+      "kind": "required",
+      "message": "First name is required"
+     }
+    }
+   }
+  },
+  {
+   "name": "validate: coach: short password",
+   "model": "Coach",
+   "op": "validate",
+   "args": [
+    "{\"firstName\":\"Cy\",\"email\":\"cy@x.test\",\"password\":\"abc\"}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "name": "ValidationError",
+    "message": "Coach validation failed: email: Please enter a valid email, password: Path `password` (`abc`, length 3) is shorter than the minimum allowed length (8).",
+    "errors": {
+     "email": {
+      "kind": "user defined",
+      "message": "Please enter a valid email"
+     },
+     "password": {
+      "kind": "minlength",
+      "message": "Path `password` (`abc`, length 3) is shorter than the minimum allowed length (8)."
+     }
+    }
+   }
+  },
+  {
+   "name": "validate: coach: email the schema refuses (+)",
+   "model": "Coach",
+   "op": "validate",
+   "args": [
+    "{\"firstName\":\"Cy\",\"email\":\"a+b@x.test\",\"password\":\"Coach-Pass-1\"}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "name": "ValidationError",
+    "message": "Coach validation failed: email: Please enter a valid email",
+    "errors": {
+     "email": {
+      "kind": "user defined",
+      "message": "Please enter a valid email"
+     }
+    }
+   }
+  },
+  {
+   "name": "validate: coach: four-letter TLD",
+   "model": "Coach",
+   "op": "validate",
+   "args": [
+    "{\"firstName\":\"Cy\",\"email\":\"cy@x.tests\",\"password\":\"Coach-Pass-1\"}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "name": "ValidationError",
+    "message": "Coach validation failed: email: Please enter a valid email",
+    "errors": {
+     "email": {
+      "kind": "user defined",
+      "message": "Please enter a valid email"
+     }
+    }
+   }
+  },
+  {
+   "name": "validate: coach: empty first name, null password",
+   "model": "Coach",
+   "op": "validate",
+   "args": [
+    "{\"firstName\":\"\",\"email\":\"cy@x.test\",\"password\":null}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "name": "ValidationError",
+    "message": "Coach validation failed: firstName: First name is required, email: Please enter a valid email, password: Password is required",
+    "errors": {
+     "firstName": {
+      "kind": "required",
+      "message": "First name is required"
+     },
+     "email": {
+      "kind": "user defined",
+      "message": "Please enter a valid email"
+     },
+     "password": {
+      "kind": "required",
+      "message": "Password is required"
+     }
+    }
+   }
+  },
+  {
+   "name": "validate: coach: every field wrong",
+   "model": "Coach",
+   "op": "validate",
+   "args": [
+    "{\"firstName\":\"\",\"email\":\"nope\",\"password\":\"short\"}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "name": "ValidationError",
+    "message": "Coach validation failed: firstName: First name is required, email: Please enter a valid email, password: Path `password` (`short`, length 5) is shorter than the minimum allowed length (8).",
+    "errors": {
+     "firstName": {
+      "kind": "required",
+      "message": "First name is required"
+     },
+     "email": {
+      "kind": "user defined",
+      "message": "Please enter a valid email"
+     },
+     "password": {
+      "kind": "minlength",
+      "message": "Path `password` (`short`, length 5) is shorter than the minimum allowed length (8)."
+     }
+    }
+   }
+  },
+  {
+   "name": "validate: coach: every field wrong, keys reversed",
+   "model": "Coach",
+   "op": "validate",
+   "args": [
+    "{\"password\":\"short\",\"email\":\"nope\",\"firstName\":\"\"}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "name": "ValidationError",
+    "message": "Coach validation failed: firstName: First name is required, email: Please enter a valid email, password: Path `password` (`short`, length 5) is shorter than the minimum allowed length (8).",
+    "errors": {
+     "firstName": {
+      "kind": "required",
+      "message": "First name is required"
+     },
+     "email": {
+      "kind": "user defined",
+      "message": "Please enter a valid email"
+     },
+     "password": {
+      "kind": "minlength",
+      "message": "Path `password` (`short`, length 5) is shorter than the minimum allowed length (8)."
+     }
+    }
+   }
+  },
+  {
+   "name": "validate: coach: one missing, two wrong",
+   "model": "Coach",
+   "op": "validate",
+   "args": [
+    "{\"password\":\"short\",\"lastName\":\"C\",\"email\":\"nope\"}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "name": "ValidationError",
+    "message": "Coach validation failed: firstName: First name is required, email: Please enter a valid email, password: Path `password` (`short`, length 5) is shorter than the minimum allowed length (8).",
+    "errors": {
+     "firstName": {
+      "kind": "required",
+      "message": "First name is required"
+     },
+     "email": {
+      "kind": "user defined",
+      "message": "Please enter a valid email"
+     },
+     "password": {
+      "kind": "minlength",
+      "message": "Path `password` (`short`, length 5) is shorter than the minimum allowed length (8)."
+     }
+    }
+   }
+  },
+  {
+   "name": "validate: coach: unknown keys dropped",
+   "model": "Coach",
+   "op": "validate",
+   "args": [
+    "{\"firstName\":\"Cy\",\"email\":\"cy@x.test\",\"password\":\"Coach-Pass-1\",\"role\":\"admin\",\"isActive\":false}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "name": "ValidationError",
+    "message": "Coach validation failed: email: Please enter a valid email",
+    "errors": {
+     "email": {
+      "kind": "user defined",
+      "message": "Please enter a valid email"
+     }
+    }
+   }
+  },
+  {
+   "name": "validate: admin: valid",
+   "model": "Admin",
+   "op": "validate",
+   "args": [
+    "{\"name\":\"Ada\",\"email\":\"ADA@x.test\",\"password\":\"Admin-Pass-1\",\"role\":\"admin\"}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "valid": "{\"name\":\"Ada\",\"email\":\"ada@x.test\",\"password\":\"Admin-Pass-1\",\"loginAttempts\":{\"$numberInt\":\"0\"},\"lockUntil\":null,\"role\":\"admin\",\"isActive\":true,\"competitions\":[],\"resetPasswordToken\":null,\"resetPasswordExpires\":null,\"resetPasswordAttempts\":{\"$numberInt\":\"0\"},\"_id\":{\"$oid\":\"<oid5>\"}}"
+   }
+  },
+  {
+   "name": "validate: admin: nothing",
+   "model": "Admin",
+   "op": "validate",
+   "args": [
+    "{}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "name": "ValidationError",
+    "message": "Admin validation failed: password: Password is required, email: Email is required, name: Name is required",
+    "errors": {
+     "password": {
+      "kind": "required",
+      "message": "Password is required"
+     },
+     "email": {
+      "kind": "required",
+      "message": "Email is required"
+     },
+     "name": {
+      "kind": "required",
+      "message": "Name is required"
+     }
+    }
+   }
+  },
+  {
+   "name": "validate: admin: loose email rule, bad role",
+   "model": "Admin",
+   "op": "validate",
+   "args": [
+    "{\"name\":\"Ada\",\"email\":\"a+b@x\",\"password\":\"Admin-Pass-1\",\"role\":\"boss\"}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "name": "ValidationError",
+    "message": "Admin validation failed: email: Please enter a valid email, role: `boss` is not a valid enum value for path `role`.",
+    "errors": {
+     "email": {
+      "kind": "user defined",
+      "message": "Please enter a valid email"
+     },
+     "role": {
+      "kind": "enum",
+      "message": "`boss` is not a valid enum value for path `role`."
+     }
+    }
+   }
+  },
+  {
+   "name": "validate: admin: a + address is fine",
+   "model": "Admin",
+   "op": "validate",
+   "args": [
+    "{\"name\":\"Ada\",\"email\":\"a+b@x.io\",\"password\":\"Admin-Pass-1\"}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "valid": "{\"name\":\"Ada\",\"email\":\"a+b@x.io\",\"password\":\"Admin-Pass-1\",\"loginAttempts\":{\"$numberInt\":\"0\"},\"lockUntil\":null,\"role\":\"admin\",\"isActive\":true,\"competitions\":[],\"resetPasswordToken\":null,\"resetPasswordExpires\":null,\"resetPasswordAttempts\":{\"$numberInt\":\"0\"},\"_id\":{\"$oid\":\"<oid6>\"}}"
+   }
+  },
+  {
+   "name": "validate: judge account: valid",
+   "model": "JudgeAccount",
+   "op": "validate",
+   "args": [
+    "{\"firstName\":\"Jo\",\"lastName\":\"Judge\",\"email\":\"jo@x.io\",\"phone\":\"9000000002\",\"password\":\"Judge-Pass-1\",\"certificationLevel\":\"National\",\"stateUnit\":\" MH \"}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "valid": "{\"firstName\":\"Jo\",\"lastName\":\"Judge\",\"email\":\"jo@x.io\",\"phone\":\"9000000002\",\"password\":\"Judge-Pass-1\",\"loginAttempts\":{\"$numberInt\":\"0\"},\"lockUntil\":null,\"stateUnit\":\"MH\",\"registrationNumber\":null,\"certificationLevel\":\"National\",\"photo\":null,\"isActive\":true,\"resetPasswordToken\":null,\"resetPasswordExpires\":null,\"resetPasswordAttempts\":{\"$numberInt\":\"0\"},\"_id\":{\"$oid\":\"<oid7>\"}}"
+   }
+  },
+  {
+   "name": "validate: judge account: bad level",
+   "model": "JudgeAccount",
+   "op": "validate",
+   "args": [
+    "{\"firstName\":\"Jo\",\"email\":\"jo@x.test\",\"password\":\"Judge-Pass-1\",\"certificationLevel\":\"Gold\"}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "name": "ValidationError",
+    "message": "JudgeAccount validation failed: email: Please enter a valid email, certificationLevel: `Gold` is not a valid enum value for path `certificationLevel`.",
+    "errors": {
+     "email": {
+      "kind": "user defined",
+      "message": "Please enter a valid email"
+     },
+     "certificationLevel": {
+      "kind": "enum",
+      "message": "`Gold` is not a valid enum value for path `certificationLevel`."
+     }
+    }
+   }
+  },
+  {
+   "name": "validate: judge account: null level",
+   "model": "JudgeAccount",
+   "op": "validate",
+   "args": [
+    "{\"firstName\":\"Jo\",\"email\":\"jo@x.test\",\"password\":\"Judge-Pass-1\",\"certificationLevel\":null}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "name": "ValidationError",
+    "message": "JudgeAccount validation failed: email: Please enter a valid email",
+    "errors": {
+     "email": {
+      "kind": "user defined",
+      "message": "Please enter a valid email"
+     }
+    }
+   }
+  },
+  {
+   "name": "validate: account request: email change needs the new email",
+   "model": "AccountRequest",
+   "op": "validate",
+   "args": [
+    "{\"kind\":\"email-change\"}"
+   ],
+   "now": 1798000024000,
+   "result": {
+    "name": "ValidationError",
+    "message": "AccountRequest validation failed: expiresAt: Path `expiresAt` is required., user: Path `user` is required., userType: Path `userType` is required., newEmail: newEmail is required",
+    "errors": {
+     "expiresAt": {
+      "kind": "required",
+      "message": "Path `expiresAt` is required."
+     },
+     "user": {
+      "kind": "required",
+      "message": "Path `user` is required."
+     },
+     "userType": {
+      "kind": "required",
+      "message": "Path `userType` is required."
+     },
+     "newEmail": {
+      "kind": "required",
+      "message": "newEmail is required"
+     }
+    }
+   }
   }
  ]
 }

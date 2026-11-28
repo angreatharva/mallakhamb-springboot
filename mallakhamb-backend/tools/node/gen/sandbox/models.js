@@ -36,6 +36,19 @@ function describePath(name, st) {
   else if (o.enum && Array.isArray(o.enum.values)) out.enum = o.enum.values;
   for (const k of ['lowercase', 'uppercase', 'trim', 'required', 'unique']) if (o[k] === true) out[k] = true;
   if (o.select === false) out.select = false;
+  // Mongoose's validators for the path, in the order it runs them (required first), as MongooseCompat runs them;
+  // a function's source is kept so Java's hand ports can be held to it.
+  const src = (f) => String(f).replace(/\s+/g, ' ');
+  const validators = (st.validators || []).map((v) => {
+    const d = { type: v.type };
+    if (typeof v.message === 'string') d.message = v.message;
+    for (const k of ['minlength', 'maxlength', 'min', 'max']) if (v[k] !== undefined) d.value = v[k] instanceof Date ? v[k].toISOString() : v[k];
+    if (v.regexp) d.regexp = { source: v.regexp.source, flags: v.regexp.flags };
+    if (v.type === 'user defined') d.fn = src(v.validator);
+    if (v.type === 'required' && typeof st.originalRequiredValue === 'function') d.fn = src(st.originalRequiredValue);
+    return d;
+  });
+  if (validators.length) out.validators = validators;
   if (st.instance === 'Array') {
     if (st.schema) out.items = { instance: 'Embedded', paths: describeSchema(st.schema) };
     else if (st.caster) out.items = describePath('$', st.caster);

@@ -1033,5 +1033,1727 @@
    "remainingMinutes": null,
    "message": "Account locked due to too many failed login attempts. Try again in 1 minute."
   }
+ ],
+ "emails": [
+  {
+   "input": "a@b.co",
+   "result": true
+  },
+  {
+   "input": "a@b.com",
+   "result": true
+  },
+  {
+   "input": "a@b.comm",
+   "result": false
+  },
+  {
+   "input": "a@b.c",
+   "result": false
+  },
+  {
+   "input": "a.b@c.de",
+   "result": true
+  },
+  {
+   "input": "a..b@c.de",
+   "result": false
+  },
+  {
+   "input": ".a@b.co",
+   "result": false
+  },
+  {
+   "input": "a.@b.co",
+   "result": false
+  },
+  {
+   "input": "a-b@c-d.ef",
+   "result": true
+  },
+  {
+   "input": "a_b@c.de",
+   "result": true
+  },
+  {
+   "input": "a@b-.co",
+   "result": false
+  },
+  {
+   "input": "a@-b.co",
+   "result": false
+  },
+  {
+   "input": "a@b.c.de",
+   "result": true
+  },
+  {
+   "input": "a@b.co.uk",
+   "result": true
+  },
+  {
+   "input": "a@b.co-uk",
+   "result": false
+  },
+  {
+   "input": "a@b_c.de",
+   "result": true
+  },
+  {
+   "input": "a@b..de",
+   "result": false
+  },
+  {
+   "input": "a@@b.co",
+   "result": false
+  },
+  {
+   "input": "@b.co",
+   "result": false
+  },
+  {
+   "input": "a@.co",
+   "result": false
+  },
+  {
+   "input": "a@b.",
+   "result": false
+  },
+  {
+   "input": "a@b.12",
+   "result": true
+  },
+  {
+   "input": "A@B.CO",
+   "result": true
+  },
+  {
+   "input": "a+b@c.de",
+   "result": false
+  },
+  {
+   "input": "a b@c.de",
+   "result": false
+  },
+  {
+   "input": "é@b.co",
+   "result": false
+  },
+  {
+   "input": "a@b.cö",
+   "result": false
+  },
+  {
+   "input": "a@b.co ",
+   "result": false
+  },
+  {
+   "input": " a@b.co",
+   "result": false
+  },
+  {
+   "input": "a@b.c_d",
+   "result": true
+  },
+  {
+   "input": "b+-ba---.@-b_+",
+   "result": false
+  },
+  {
+   "input": ".@ab_b",
+   "result": false
+  },
+  {
+   "input": "+_bbba9_..",
+   "result": false
+  },
+  {
+   "input": "ab-@",
+   "result": false
+  },
+  {
+   "input": "@._9-",
+   "result": false
+  },
+  {
+   "input": "9__.ba@._+.9..",
+   "result": false
+  },
+  {
+   "input": "@bb@_a-.9-a_.b",
+   "result": false
+  },
+  {
+   "input": "-@-@a@+a-",
+   "result": false
+  },
+  {
+   "input": "_@-.__99_+@@",
+   "result": false
+  },
+  {
+   "input": "9a99_9ba@-@_.",
+   "result": false
+  },
+  {
+   "input": "9b9",
+   "result": false
+  },
+  {
+   "input": "_99-.-",
+   "result": false
+  },
+  {
+   "input": "+bb99bba.@",
+   "result": false
+  },
+  {
+   "input": "_-b.",
+   "result": false
+  },
+  {
+   "input": "@@ba-",
+   "result": false
+  },
+  {
+   "input": "@@_b-@-+b",
+   "result": false
+  },
+  {
+   "input": "_ba+a.@a@_+",
+   "result": false
+  },
+  {
+   "input": "+-.+",
+   "result": false
+  },
+  {
+   "input": "abb@+.-9",
+   "result": false
+  },
+  {
+   "input": "@9_b-@",
+   "result": false
+  },
+  {
+   "input": "9bbb@a@.b+.",
+   "result": false
+  },
+  {
+   "input": "+@a9_@_+ba",
+   "result": false
+  },
+  {
+   "input": "baa_b..9.-9b",
+   "result": false
+  },
+  {
+   "input": "aabbb9.+9-9",
+   "result": false
+  },
+  {
+   "input": "a9bb-.a_b",
+   "result": false
+  },
+  {
+   "input": "_b.b_.",
+   "result": false
+  },
+  {
+   "input": "@+aa",
+   "result": false
+  },
+  {
+   "input": "b+_a--_-b..b",
+   "result": false
+  },
+  {
+   "input": "9a-9@-",
+   "result": false
+  },
+  {
+   "input": "b_b-b@-+b_@",
+   "result": false
+  },
+  {
+   "input": "ab@.@",
+   "result": false
+  },
+  {
+   "input": ".-a9@@-@+--+@",
+   "result": false
+  },
+  {
+   "input": ".b+.b9",
+   "result": false
+  },
+  {
+   "input": "+9b+_b",
+   "result": false
+  },
+  {
+   "input": "-_--.+a_+__@",
+   "result": false
+  },
+  {
+   "input": "-_-.b__9__aba",
+   "result": false
+  },
+  {
+   "input": "a.b+_a",
+   "result": false
+  },
+  {
+   "input": "+.a-9_.@-a_a",
+   "result": false
+  },
+  {
+   "input": "+.9.a@a-9b.9b",
+   "result": false
+  },
+  {
+   "input": "_@_9-a-@b9.-.+",
+   "result": false
+  },
+  {
+   "input": "b_-aa",
+   "result": false
+  },
+  {
+   "input": "b9a++@@-+b-a",
+   "result": false
+  },
+  {
+   "input": ".+aa.+--_--",
+   "result": false
+  },
+  {
+   "input": "b.+._@9",
+   "result": false
+  },
+  {
+   "input": "+.-__.@9.a-.",
+   "result": false
+  },
+  {
+   "input": "_@_.",
+   "result": false
+  },
+  {
+   "input": "+a.bb",
+   "result": false
+  },
+  {
+   "input": ".baba@",
+   "result": false
+  },
+  {
+   "input": "@bbb__+9-.",
+   "result": false
+  },
+  {
+   "input": "@+a@@@@_+.@@+",
+   "result": false
+  },
+  {
+   "input": "._@",
+   "result": false
+  },
+  {
+   "input": ".9+99@-a",
+   "result": false
+  },
+  {
+   "input": "abb+a",
+   "result": false
+  },
+  {
+   "input": "b-9@a-_b99.",
+   "result": false
+  },
+  {
+   "input": "b._",
+   "result": false
+  },
+  {
+   "input": "-_-.@+.",
+   "result": false
+  },
+  {
+   "input": "_9b_a.",
+   "result": false
+  },
+  {
+   "input": "_b_@a.9_",
+   "result": true
+  },
+  {
+   "input": "@9@9-",
+   "result": false
+  },
+  {
+   "input": ".@.b.b9-",
+   "result": false
+  },
+  {
+   "input": "9@--",
+   "result": false
+  },
+  {
+   "input": "a_ab@_",
+   "result": false
+  },
+  {
+   "input": "@.-",
+   "result": false
+  },
+  {
+   "input": "-_._",
+   "result": false
+  },
+  {
+   "input": "9+@@+_9b_.bb",
+   "result": false
+  },
+  {
+   "input": "@+a9+_b-@_9",
+   "result": false
+  },
+  {
+   "input": "b9.b+..9b_b",
+   "result": false
+  },
+  {
+   "input": "9+a.b",
+   "result": false
+  },
+  {
+   "input": ".@@b-_@",
+   "result": false
+  },
+  {
+   "input": "a9@_-@--a9a",
+   "result": false
+  },
+  {
+   "input": "b@9..-9+_b-",
+   "result": false
+  },
+  {
+   "input": "@@ba-9@b--+a9-",
+   "result": false
+  },
+  {
+   "input": "9.a._.",
+   "result": false
+  },
+  {
+   "input": "@+a9@9_.._a9@",
+   "result": false
+  },
+  {
+   "input": ".+b+9+a@@++_",
+   "result": false
+  },
+  {
+   "input": "_ab-99b-+9++@",
+   "result": false
+  },
+  {
+   "input": "b++_9@-.@-.",
+   "result": false
+  },
+  {
+   "input": "9_-",
+   "result": false
+  },
+  {
+   "input": "a@___9+@+.ab",
+   "result": false
+  },
+  {
+   "input": "-@_9.+_",
+   "result": false
+  },
+  {
+   "input": "+b+@b",
+   "result": false
+  },
+  {
+   "input": "_abb+@-bb.-_a+",
+   "result": false
+  },
+  {
+   "input": "b@.__.._a.-",
+   "result": false
+  },
+  {
+   "input": "a@+a-",
+   "result": false
+  },
+  {
+   "input": ".+a__++",
+   "result": false
+  },
+  {
+   "input": "bb+@_",
+   "result": false
+  },
+  {
+   "input": ".@+@@@9..@",
+   "result": false
+  },
+  {
+   "input": "-@..+b-_a-_.",
+   "result": false
+  },
+  {
+   "input": "9+bb-+99@ab",
+   "result": false
+  },
+  {
+   "input": "a.+b@",
+   "result": false
+  },
+  {
+   "input": "_--b9",
+   "result": false
+  },
+  {
+   "input": "-a--b@a@_",
+   "result": false
+  },
+  {
+   "input": "9-9-+__",
+   "result": false
+  },
+  {
+   "input": "-+9a9+-@b",
+   "result": false
+  },
+  {
+   "input": "a_9+a_+-@",
+   "result": false
+  },
+  {
+   "input": "+9b_@9",
+   "result": false
+  },
+  {
+   "input": "-+.9.+__b",
+   "result": false
+  },
+  {
+   "input": "a_a@+_@b-a+a",
+   "result": false
+  },
+  {
+   "input": "aa_@-9ba",
+   "result": false
+  },
+  {
+   "input": "b.@9",
+   "result": false
+  },
+  {
+   "input": "_.+",
+   "result": false
+  },
+  {
+   "input": "a99_@a.--",
+   "result": false
+  },
+  {
+   "input": "b.@@-aaa-b",
+   "result": false
+  },
+  {
+   "input": "b-@+@@__@-aa+",
+   "result": false
+  },
+  {
+   "input": "a@@_9a.@a_._",
+   "result": false
+  },
+  {
+   "input": "a9@@---_.b.ba",
+   "result": false
+  },
+  {
+   "input": "9@+b.+.b99a_a",
+   "result": false
+  },
+  {
+   "input": "a9_99-",
+   "result": false
+  },
+  {
+   "input": "_@.9@ba",
+   "result": false
+  },
+  {
+   "input": "ba...b99b",
+   "result": false
+  },
+  {
+   "input": "9-_+",
+   "result": false
+  },
+  {
+   "input": "_@a-a-@_--",
+   "result": false
+  },
+  {
+   "input": "_+++9@a@@",
+   "result": false
+  },
+  {
+   "input": "ab+a@a9@",
+   "result": false
+  },
+  {
+   "input": "a9@_+9bb+",
+   "result": false
+  },
+  {
+   "input": ".9-9+b9b",
+   "result": false
+  },
+  {
+   "input": "_a.",
+   "result": false
+  },
+  {
+   "input": "_._99_-b@9_a_",
+   "result": false
+  },
+  {
+   "input": "@-a.-b9b-+b9_.",
+   "result": false
+  },
+  {
+   "input": "9.+",
+   "result": false
+  },
+  {
+   "input": "ba_",
+   "result": false
+  },
+  {
+   "input": "-++-+99",
+   "result": false
+  },
+  {
+   "input": "@+a-b_-b@_9b9",
+   "result": false
+  },
+  {
+   "input": "-__-@bb_-99-",
+   "result": false
+  },
+  {
+   "input": "9-+.9@+@b-.@a",
+   "result": false
+  },
+  {
+   "input": "-9a",
+   "result": false
+  },
+  {
+   "input": "+-9",
+   "result": false
+  },
+  {
+   "input": "aa+@a9+",
+   "result": false
+  },
+  {
+   "input": "a+9_@9@aa@9..+",
+   "result": false
+  },
+  {
+   "input": "+a+",
+   "result": false
+  },
+  {
+   "input": "@--9b_",
+   "result": false
+  },
+  {
+   "input": "b-9..+-.+a9a__",
+   "result": false
+  },
+  {
+   "input": "-9_-++@--99",
+   "result": false
+  },
+  {
+   "input": "+a9-@",
+   "result": false
+  },
+  {
+   "input": "@@a.",
+   "result": false
+  },
+  {
+   "input": "ba.",
+   "result": false
+  },
+  {
+   "input": "@.b_9",
+   "result": false
+  },
+  {
+   "input": "b@.a",
+   "result": false
+  },
+  {
+   "input": "_9ba-.+.a",
+   "result": false
+  },
+  {
+   "input": ".....b",
+   "result": false
+  },
+  {
+   "input": "a+@..",
+   "result": false
+  },
+  {
+   "input": "b9+abb-_a@b-",
+   "result": false
+  },
+  {
+   "input": "___--",
+   "result": false
+  },
+  {
+   "input": "..aa-a.-",
+   "result": false
+  },
+  {
+   "input": "@.+-9bba-aa-",
+   "result": false
+  },
+  {
+   "input": ".@a-aa.aa",
+   "result": false
+  },
+  {
+   "input": "a9bbb.---9@9b",
+   "result": false
+  },
+  {
+   "input": "@a@_@_+@__",
+   "result": false
+  },
+  {
+   "input": "b@9",
+   "result": false
+  },
+  {
+   "input": "9-+a.-b9+__@.b",
+   "result": false
+  },
+  {
+   "input": "9+9+@-bb_",
+   "result": false
+  },
+  {
+   "input": "___.a.b_",
+   "result": false
+  },
+  {
+   "input": "aa+9@a+@ab@@9-",
+   "result": false
+  },
+  {
+   "input": "b+.@__@-+@",
+   "result": false
+  },
+  {
+   "input": "a9+9.9bb9",
+   "result": false
+  },
+  {
+   "input": "+-+++._a",
+   "result": false
+  },
+  {
+   "input": "ba-",
+   "result": false
+  },
+  {
+   "input": "+__a-baa",
+   "result": false
+  },
+  {
+   "input": "9a.",
+   "result": false
+  },
+  {
+   "input": "bb@_-.+a+b@9@",
+   "result": false
+  },
+  {
+   "input": "+b_bba.b_",
+   "result": false
+  },
+  {
+   "input": "+a-baa@a+",
+   "result": false
+  },
+  {
+   "input": "_aa.-a_.@.b+b",
+   "result": false
+  },
+  {
+   "input": ".+aba_.9",
+   "result": false
+  },
+  {
+   "input": "_-@a-",
+   "result": false
+  },
+  {
+   "input": "_@_aa-_aa9+",
+   "result": false
+  },
+  {
+   "input": "+-+9.9b@_a@",
+   "result": false
+  },
+  {
+   "input": "-+_.9",
+   "result": false
+  },
+  {
+   "input": "-.ba9+@-.",
+   "result": false
+  },
+  {
+   "input": "+@-.-+_+-a_",
+   "result": false
+  },
+  {
+   "input": "._a9_9--+9",
+   "result": false
+  },
+  {
+   "input": "+.@b-++@bb.",
+   "result": false
+  },
+  {
+   "input": "b9@9.-.--b@",
+   "result": false
+  },
+  {
+   "input": "a9+-++a@__-+@",
+   "result": false
+  },
+  {
+   "input": "+-_a_a__9@--",
+   "result": false
+  },
+  {
+   "input": "a_+9_-b++a-",
+   "result": false
+  },
+  {
+   "input": "++b-ba+_@-.",
+   "result": false
+  },
+  {
+   "input": "@9@.+_9.--@",
+   "result": false
+  },
+  {
+   "input": "9+-a",
+   "result": false
+  },
+  {
+   "input": "@a9a_b-",
+   "result": false
+  },
+  {
+   "input": "--.-._ab-._aa@",
+   "result": false
+  },
+  {
+   "input": "_-__b",
+   "result": false
+  },
+  {
+   "input": "._@bb",
+   "result": false
+  },
+  {
+   "input": "-.bb_.9",
+   "result": false
+  },
+  {
+   "input": "9b+_ba@.9+a",
+   "result": false
+  },
+  {
+   "input": "+@_9.9",
+   "result": false
+  },
+  {
+   "input": "+9ba@aa@@",
+   "result": false
+  },
+  {
+   "input": "-9.",
+   "result": false
+  },
+  {
+   "input": "9_-9-.-_.b",
+   "result": false
+  },
+  {
+   "input": "b9-_a@__+@@.",
+   "result": false
+  },
+  {
+   "input": "@9.@-@9",
+   "result": false
+  },
+  {
+   "input": "..9.-9_+.+.a",
+   "result": false
+  },
+  {
+   "input": "-.-_b_.ababb9",
+   "result": false
+  },
+  {
+   "input": "9+_",
+   "result": false
+  },
+  {
+   "input": "..9ab.9-.a9bb@",
+   "result": false
+  },
+  {
+   "input": "9a_.a@a.-b",
+   "result": false
+  },
+  {
+   "input": "-aa+9.-@a",
+   "result": false
+  },
+  {
+   "input": "+b@_",
+   "result": false
+  },
+  {
+   "input": "-@+._@.@..aaa",
+   "result": false
+  },
+  {
+   "input": "b_9",
+   "result": false
+  },
+  {
+   "input": "@.b_9",
+   "result": false
+  },
+  {
+   "input": "ab99+-.b_-@",
+   "result": false
+  },
+  {
+   "input": "+@-9a@+.+",
+   "result": false
+  },
+  {
+   "input": "_ab-@@aa@@a-b.",
+   "result": false
+  },
+  {
+   "input": "-+_@+",
+   "result": false
+  },
+  {
+   "input": "__+_b9aa",
+   "result": false
+  },
+  {
+   "input": "b+9._",
+   "result": false
+  },
+  {
+   "input": "_@_ab__",
+   "result": false
+  },
+  {
+   "input": "+.b+9-",
+   "result": false
+  },
+  {
+   "input": "--+.+_.",
+   "result": false
+  },
+  {
+   "input": "b-+a",
+   "result": false
+  },
+  {
+   "input": "9++",
+   "result": false
+  },
+  {
+   "input": "b..b@._+_9aa.",
+   "result": false
+  },
+  {
+   "input": "__b_.+_@-b9-+",
+   "result": false
+  },
+  {
+   "input": "b-b..-a.aa@b",
+   "result": false
+  },
+  {
+   "input": "-.-a",
+   "result": false
+  },
+  {
+   "input": "99-._.-.9+-9",
+   "result": false
+  },
+  {
+   "input": "__a+",
+   "result": false
+  },
+  {
+   "input": "--+b",
+   "result": false
+  },
+  {
+   "input": ".@+999_@_",
+   "result": false
+  },
+  {
+   "input": "_-ba--b9@_.b",
+   "result": false
+  },
+  {
+   "input": "-.+--@@+b.a.+_",
+   "result": false
+  },
+  {
+   "input": "._9@ab9",
+   "result": false
+  },
+  {
+   "input": "_@_9",
+   "result": false
+  },
+  {
+   "input": "__-.b+@--9a",
+   "result": false
+  },
+  {
+   "input": "9bb9b@a@",
+   "result": false
+  },
+  {
+   "input": "a__.99-999a+",
+   "result": false
+  },
+  {
+   "input": "_a@-a-.",
+   "result": false
+  },
+  {
+   "input": "@-b+a@ba_",
+   "result": false
+  },
+  {
+   "input": "9bb_",
+   "result": false
+  },
+  {
+   "input": "9@9-@9.b+-a99",
+   "result": false
+  },
+  {
+   "input": "-._",
+   "result": false
+  },
+  {
+   "input": "_a_@b",
+   "result": false
+  },
+  {
+   "input": "b@@9ba9a_",
+   "result": false
+  },
+  {
+   "input": "+b.--",
+   "result": false
+  },
+  {
+   "input": "@+aab",
+   "result": false
+  },
+  {
+   "input": "a_bb__+b-",
+   "result": false
+  },
+  {
+   "input": ".a_b-9",
+   "result": false
+  },
+  {
+   "input": "+-ab.@a9@@",
+   "result": false
+  },
+  {
+   "input": "+a-_",
+   "result": false
+  },
+  {
+   "input": "@9b.9@.@9.",
+   "result": false
+  },
+  {
+   "input": "a-b_-ba@_9+a-.",
+   "result": false
+  },
+  {
+   "input": "_@-+._@+9",
+   "result": false
+  },
+  {
+   "input": "a@@.@..",
+   "result": false
+  },
+  {
+   "input": "@9.+-@+..-b",
+   "result": false
+  },
+  {
+   "input": ".9-@9+.a-9.",
+   "result": false
+  },
+  {
+   "input": "9@a",
+   "result": false
+  },
+  {
+   "input": "_b@_+--+9@+_9",
+   "result": false
+  },
+  {
+   "input": "._-....bb@a-",
+   "result": false
+  },
+  {
+   "input": "_@.-@_a-9_._",
+   "result": false
+  },
+  {
+   "input": "bb.",
+   "result": false
+  },
+  {
+   "input": "@b+a_",
+   "result": false
+  },
+  {
+   "input": "-+9-_aaa_.b",
+   "result": false
+  },
+  {
+   "input": "b@+___-@",
+   "result": false
+  },
+  {
+   "input": "_@_a+_b",
+   "result": false
+  },
+  {
+   "input": "b_9_.bbb@_99a@",
+   "result": false
+  },
+  {
+   "input": "@@-9.@b_",
+   "result": false
+  },
+  {
+   "input": "_a_",
+   "result": false
+  },
+  {
+   "input": "+@+b9--a+9",
+   "result": false
+  },
+  {
+   "input": "@@-@-_9@9a+.a.",
+   "result": false
+  },
+  {
+   "input": "@b9.@-+",
+   "result": false
+  },
+  {
+   "input": "+ab",
+   "result": false
+  },
+  {
+   "input": "b+9@bbb+_a.",
+   "result": false
+  },
+  {
+   "input": "-+-.-b-",
+   "result": false
+  },
+  {
+   "input": "-...@",
+   "result": false
+  },
+  {
+   "input": ".-.@_.+..@+@a@",
+   "result": false
+  },
+  {
+   "input": "9a.+@.-_a-b_",
+   "result": false
+  },
+  {
+   "input": "a@_.+-_.+_9@",
+   "result": false
+  },
+  {
+   "input": "+.@@b@.a@",
+   "result": false
+  },
+  {
+   "input": "_.9.__@b+.+a_",
+   "result": false
+  },
+  {
+   "input": "+9._+._",
+   "result": false
+  },
+  {
+   "input": "-+b@b.._",
+   "result": false
+  },
+  {
+   "input": "a.bb_+_b-",
+   "result": false
+  },
+  {
+   "input": "_+@@.@+aa+a_.a",
+   "result": false
+  },
+  {
+   "input": ".ab+999++9",
+   "result": false
+  },
+  {
+   "input": "a9+.a.",
+   "result": false
+  },
+  {
+   "input": "._-.-_9aaba-_",
+   "result": false
+  },
+  {
+   "input": "a9@",
+   "result": false
+  },
+  {
+   "input": "-b@9-__+a+..",
+   "result": false
+  },
+  {
+   "input": "ab_+@_a@+",
+   "result": false
+  },
+  {
+   "input": "._@9ab-a",
+   "result": false
+  },
+  {
+   "input": "bbb-a_",
+   "result": false
+  },
+  {
+   "input": "._9+a+.@@@-+.",
+   "result": false
+  },
+  {
+   "input": "+@@b..9_a.b",
+   "result": false
+  },
+  {
+   "input": "-99_@a._@",
+   "result": false
+  },
+  {
+   "input": "+@+.b9ba.",
+   "result": false
+  },
+  {
+   "input": "+b++-",
+   "result": false
+  },
+  {
+   "input": "-aba-ba-b-",
+   "result": false
+  },
+  {
+   "input": "b_+.+-.",
+   "result": false
+  },
+  {
+   "input": "@_.-_ba+_-9a9.",
+   "result": false
+  },
+  {
+   "input": "b+a_@+9-9+a@-_",
+   "result": false
+  },
+  {
+   "input": "-aaa.9",
+   "result": false
+  },
+  {
+   "input": "-@_a@a+9b.@.",
+   "result": false
+  },
+  {
+   "input": "++@",
+   "result": false
+  },
+  {
+   "input": "9-_.9b-.b+@",
+   "result": false
+  },
+  {
+   "input": "@ba",
+   "result": false
+  },
+  {
+   "input": "-@a_+@",
+   "result": false
+  },
+  {
+   "input": "bb..a.9+.9b+@.",
+   "result": false
+  },
+  {
+   "input": "__+",
+   "result": false
+  },
+  {
+   "input": "-_.@-_",
+   "result": false
+  },
+  {
+   "input": "@+.9--.",
+   "result": false
+  },
+  {
+   "input": ".+-9-bbb-a_",
+   "result": false
+  },
+  {
+   "input": "9.9b@b@9-9",
+   "result": false
+  },
+  {
+   "input": "a-+.9_.+@+_b+@",
+   "result": false
+  },
+  {
+   "input": ".b--",
+   "result": false
+  },
+  {
+   "input": "@9._-+a.",
+   "result": false
+  },
+  {
+   "input": ".99a@@",
+   "result": false
+  },
+  {
+   "input": "+9b+a",
+   "result": false
+  },
+  {
+   "input": "_@a.",
+   "result": false
+  },
+  {
+   "input": "a99+a",
+   "result": false
+  },
+  {
+   "input": "b_+_+bbb@",
+   "result": false
+  },
+  {
+   "input": "+__.",
+   "result": false
+  },
+  {
+   "input": "-b_-a9.9@+",
+   "result": false
+  },
+  {
+   "input": "aa@b.+@9b.b++_",
+   "result": false
+  },
+  {
+   "input": "-b.aab_9@__",
+   "result": false
+  },
+  {
+   "input": "_.+-9",
+   "result": false
+  },
+  {
+   "input": "-@_b.a+_a-b",
+   "result": false
+  },
+  {
+   "input": "_+b__-a@-",
+   "result": false
+  },
+  {
+   "input": "-b--@..a@",
+   "result": false
+  },
+  {
+   "input": "a.9@@-9.b",
+   "result": false
+  },
+  {
+   "input": "b9a_b@a",
+   "result": false
+  },
+  {
+   "input": "9--b-bb+b@9_a",
+   "result": false
+  },
+  {
+   "input": "b9a9a",
+   "result": false
+  },
+  {
+   "input": "99+a_b..9a.a",
+   "result": false
+  },
+  {
+   "input": "b9@.-.+bbb9++-",
+   "result": false
+  },
+  {
+   "input": "--abab.ba",
+   "result": false
+  },
+  {
+   "input": "-_bbb9_a_+a",
+   "result": false
+  },
+  {
+   "input": "b_-",
+   "result": false
+  },
+  {
+   "input": "a+b@9-+",
+   "result": false
+  },
+  {
+   "input": ".++@+b",
+   "result": false
+  },
+  {
+   "input": "bb_._+.-@_@",
+   "result": false
+  },
+  {
+   "input": "a9a",
+   "result": false
+  },
+  {
+   "input": "_@a-+@@a9+aab+",
+   "result": false
+  },
+  {
+   "input": "-@9b9.",
+   "result": false
+  },
+  {
+   "input": "-+@-_abab.b_b.",
+   "result": false
+  },
+  {
+   "input": "@+-@a9-@.-.a",
+   "result": false
+  },
+  {
+   "input": "..-_@.-@_-",
+   "result": false
+  },
+  {
+   "input": "_-ab.",
+   "result": false
+  },
+  {
+   "input": "@-+@+aa-___",
+   "result": false
+  },
+  {
+   "input": "_-@+.++9@9.",
+   "result": false
+  },
+  {
+   "input": "._a.b-b_a",
+   "result": false
+  },
+  {
+   "input": "a-99+_b-ba",
+   "result": false
+  },
+  {
+   "input": "@_a-@",
+   "result": false
+  },
+  {
+   "input": "_bb99_9a+b@@+-",
+   "result": false
+  },
+  {
+   "input": "@-@+ab9--a",
+   "result": false
+  },
+  {
+   "input": "..+b++a@@b+",
+   "result": false
+  },
+  {
+   "input": "b+.",
+   "result": false
+  },
+  {
+   "input": "b99@a__b+.9@_",
+   "result": false
+  },
+  {
+   "input": "aba+_",
+   "result": false
+  },
+  {
+   "input": "b+a_-a9",
+   "result": false
+  },
+  {
+   "input": ".+_-+abab_.",
+   "result": false
+  },
+  {
+   "input": "--__9@",
+   "result": false
+  },
+  {
+   "input": "b9abbb+a9b@",
+   "result": false
+  },
+  {
+   "input": ".+_+@-aa",
+   "result": false
+  },
+  {
+   "input": "-.b-_+-ab",
+   "result": false
+  },
+  {
+   "input": "-a9@9",
+   "result": false
+  },
+  {
+   "input": "9-b-.-_._bb+.-",
+   "result": false
+  },
+  {
+   "input": "++@b-9b9_.b+a",
+   "result": false
+  },
+  {
+   "input": "_-+@@-@b@b",
+   "result": false
+  },
+  {
+   "input": ".bb+.b9+a@a+",
+   "result": false
+  },
+  {
+   "input": "a-_9a9-_@.@",
+   "result": false
+  },
+  {
+   "input": "9a+",
+   "result": false
+  },
+  {
+   "input": "--9a",
+   "result": false
+  },
+  {
+   "input": "9--9+",
+   "result": false
+  },
+  {
+   "input": ".ba_.a+++__",
+   "result": false
+  },
+  {
+   "input": ".-_b99a9_b+-a-",
+   "result": false
+  },
+  {
+   "input": "+._ba-@aa.b.",
+   "result": false
+  },
+  {
+   "input": "_.__99-+_",
+   "result": false
+  },
+  {
+   "input": "-b-@a..",
+   "result": false
+  },
+  {
+   "input": "abb._ba",
+   "result": false
+  },
+  {
+   "input": "_a9@@@",
+   "result": false
+  },
+  {
+   "input": "_ab-9a9@",
+   "result": false
+  },
+  {
+   "input": ".a.9",
+   "result": false
+  },
+  {
+   "input": "@b9@.__--9-9-@",
+   "result": false
+  },
+  {
+   "input": "baa99b+__+b+",
+   "result": false
+  },
+  {
+   "input": "@@.a-@",
+   "result": false
+  },
+  {
+   "input": "b_+b@b9.aba.",
+   "result": false
+  },
+  {
+   "input": "_a@.+.a9a.b",
+   "result": false
+  },
+  {
+   "input": "99a.b@9@",
+   "result": false
+  },
+  {
+   "input": "bb_-9a9",
+   "result": false
+  },
+  {
+   "input": "_.@.b.+b__9",
+   "result": false
+  },
+  {
+   "input": "-a+--a@ab9.b+",
+   "result": false
+  },
+  {
+   "input": "a_a--++_._a.a",
+   "result": false
+  },
+  {
+   "input": "+_+9.b_",
+   "result": false
+  },
+  {
+   "input": "b-b+-_@",
+   "result": false
+  },
+  {
+   "input": ".aa..a9@99_b",
+   "result": false
+  },
+  {
+   "input": "a_+._a@.@a-b",
+   "result": false
+  },
+  {
+   "input": "99.+-_@",
+   "result": false
+  },
+  {
+   "input": "@-+b.-.+",
+   "result": false
+  },
+  {
+   "input": "a9_+_.@@9",
+   "result": false
+  },
+  {
+   "input": "+-+_aab-a9.9",
+   "result": false
+  },
+  {
+   "input": "+._b@9@.-9",
+   "result": false
+  },
+  {
+   "input": "@@--",
+   "result": false
+  },
+  {
+   "input": ".ab..a",
+   "result": false
+  },
+  {
+   "input": "+99",
+   "result": false
+  },
+  {
+   "input": "+a@9.b.@.+",
+   "result": false
+  },
+  {
+   "input": "++_@@.a",
+   "result": false
+  },
+  {
+   "input": "-@+9.",
+   "result": false
+  },
+  {
+   "input": "..b.",
+   "result": false
+  },
+  {
+   "input": "@a_.",
+   "result": false
+  }
  ]
 }

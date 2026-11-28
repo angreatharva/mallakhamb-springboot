@@ -15,12 +15,24 @@
     {
      "path": "firstName",
      "instance": "String",
-     "trim": true
+     "trim": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "First name is required"
+      }
+     ]
     },
     {
      "path": "lastName",
      "instance": "String",
-     "trim": true
+     "trim": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Last name is required"
+      }
+     ]
     },
     {
      "path": "loginId",
@@ -38,13 +50,31 @@
       "self",
       "guardian",
       "none"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
      "path": "email",
      "instance": "String",
      "lowercase": true,
-     "trim": true
+     "trim": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Email is required",
+       "fn": "function() { return this.emailType !== 'none'; }"
+      },
+      {
+       "type": "user defined",
+       "message": "Please enter a valid email",
+       "fn": "function(v) { return v == null || /^\\w+([.-]?\\w+)*@\\w+([.-]?\\w+)*(\\.\\w{2,3})+$/.test(v); }"
+      }
+     ]
     },
     {
      "path": "guardian",
@@ -99,12 +129,29 @@
     },
     {
      "path": "dateOfBirth",
-     "instance": "Date"
+     "instance": "Date",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Date of birth is required"
+      }
+     ]
     },
     {
      "path": "password",
      "instance": "String",
-     "select": false
+     "select": false,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Password is required"
+      },
+      {
+       "type": "minlength",
+       "message": "Path `{PATH}` (`{VALUE}`, length {LENGTH}) is shorter than the minimum allowed length (8).",
+       "value": 8
+      }
+     ]
     },
     {
      "path": "loginAttempts",
@@ -150,12 +197,28 @@
          "university",
          "dso"
         ],
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         },
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
+        ]
        },
        {
         "path": "team",
         "instance": "ObjectId",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
        },
        {
         "path": "setAt",
@@ -183,6 +246,12 @@
          "admin",
          "superadmin",
          "system"
+        ],
+        "validators": [
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
         ]
        },
        {
@@ -200,7 +269,17 @@
      "instance": "String",
      "default": {
       "value": null
-     }
+     },
+     "validators": [
+      {
+       "type": "regexp",
+       "message": "Invalid age group",
+       "regexp": {
+        "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$",
+        "flags": ""
+       }
+      }
+     ]
     },
     {
      "path": "gender",
@@ -208,6 +287,16 @@
      "enum": [
       "Male",
       "Female"
+     ],
+     "validators": [
+      {
+       "type": "required",
+       "message": "Gender is required"
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
@@ -245,7 +334,17 @@
      "instance": "String",
      "default": {
       "value": null
-     }
+     },
+     "validators": [
+      {
+       "type": "regexp",
+       "message": "Invalid age group",
+       "regexp": {
+        "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$",
+        "flags": ""
+       }
+      }
+     ]
     },
     {
      "path": "resetPasswordToken",
@@ -305,7 +404,13 @@
     {
      "path": "firstName",
      "instance": "String",
-     "trim": true
+     "trim": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "First name is required"
+      }
+     ]
     },
     {
      "path": "lastName",
@@ -320,7 +425,18 @@
      "instance": "String",
      "lowercase": true,
      "trim": true,
-     "unique": true
+     "unique": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Email is required"
+      },
+      {
+       "type": "user defined",
+       "message": "Please enter a valid email",
+       "fn": "function(v) { return /^\\w+([.-]?\\w+)*@\\w+([.-]?\\w+)*(\\.\\w{2,3})+$/.test(v); }"
+      }
+     ]
     },
     {
      "path": "phone",
@@ -333,7 +449,18 @@
     {
      "path": "password",
      "instance": "String",
-     "select": false
+     "select": false,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Password is required"
+      },
+      {
+       "type": "minlength",
+       "message": "Path `{PATH}` (`{VALUE}`, length {LENGTH}) is shorter than the minimum allowed length (8).",
+       "value": 8
+      }
+     ]
     },
     {
      "path": "loginAttempts",
@@ -438,19 +565,47 @@
     {
      "path": "name",
      "instance": "String",
-     "trim": true
+     "trim": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Name is required"
+      }
+     ]
     },
     {
      "path": "email",
      "instance": "String",
      "lowercase": true,
      "trim": true,
-     "unique": true
+     "unique": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Email is required"
+      },
+      {
+       "type": "user defined",
+       "message": "Please enter a valid email",
+       "fn": "function(v) { return /^\\S+@\\S+\\.\\S+$/.test(v); }"
+      }
+     ]
     },
     {
      "path": "password",
      "instance": "String",
-     "select": false
+     "select": false,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Password is required"
+      },
+      {
+       "type": "minlength",
+       "message": "Path `{PATH}` (`{VALUE}`, length {LENGTH}) is shorter than the minimum allowed length (8).",
+       "value": 8
+      }
+     ]
     },
     {
      "path": "loginAttempts",
@@ -477,6 +632,12 @@
      "enum": [
       "admin",
       "superadmin"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
@@ -555,7 +716,13 @@
     {
      "path": "firstName",
      "instance": "String",
-     "trim": true
+     "trim": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "First name is required"
+      }
+     ]
     },
     {
      "path": "lastName",
@@ -570,7 +737,18 @@
      "instance": "String",
      "lowercase": true,
      "trim": true,
-     "unique": true
+     "unique": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Email is required"
+      },
+      {
+       "type": "user defined",
+       "message": "Please enter a valid email",
+       "fn": "function(v) { return /^\\w+([.-]?\\w+)*@\\w+([.-]?\\w+)*(\\.\\w{2,3})+$/.test(v); }"
+      }
+     ]
     },
     {
      "path": "phone",
@@ -583,7 +761,18 @@
     {
      "path": "password",
      "instance": "String",
-     "select": false
+     "select": false,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Password is required"
+      },
+      {
+       "type": "minlength",
+       "message": "Path `{PATH}` (`{VALUE}`, length {LENGTH}) is shorter than the minimum allowed length (8).",
+       "value": 8
+      }
+     ]
     },
     {
      "path": "loginAttempts",
@@ -630,6 +819,12 @@
       "District",
       "Club",
       null
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
@@ -637,7 +832,13 @@
      "instance": "String",
      "default": {
       "value": null
-     }
+     },
+     "validators": [
+      {
+       "type": "maxlength",
+       "value": 400000
+      }
+     ]
     },
     {
      "path": "isActive",
@@ -710,7 +911,13 @@
     },
     {
      "path": "competition",
-     "instance": "ObjectId"
+     "instance": "ObjectId",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Competition is required"
+      }
+     ]
     },
     {
      "path": "competitionTypes",
@@ -726,7 +933,17 @@
        "competition_2",
        "competition_3"
       ],
-      "required": true
+      "required": true,
+      "validators": [
+       {
+        "type": "required",
+        "message": "Path `{PATH}` is required."
+       },
+       {
+        "type": "enum",
+        "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+       }
+      ]
      }
     },
     {
@@ -735,11 +952,35 @@
      "enum": [
       "Male",
       "Female"
+     ],
+     "validators": [
+      {
+       "type": "required",
+       "message": "Gender is required"
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
      "path": "ageGroup",
-     "instance": "String"
+     "instance": "String",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Age group is required"
+      },
+      {
+       "type": "regexp",
+       "message": "Invalid age group",
+       "regexp": {
+        "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|AllAges|Custom[A-Za-z0-9]{1,40})$",
+        "flags": ""
+       }
+      }
+     ]
     },
     {
      "path": "apparatus",
@@ -751,7 +992,23 @@
     },
     {
      "path": "judgeNo",
-     "instance": "Number"
+     "instance": "Number",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Judge number is required"
+      },
+      {
+       "type": "min",
+       "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (1).",
+       "value": 1
+      },
+      {
+       "type": "max",
+       "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (7).",
+       "value": 7
+      }
+     ]
     },
     {
      "path": "judgeType",
@@ -764,6 +1021,16 @@
       "Judge 4",
       "Scorer",
       "Time Keeper"
+     ],
+     "validators": [
+      {
+       "type": "required",
+       "message": "Judge type is required"
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
@@ -807,7 +1074,13 @@
     {
      "path": "name",
      "instance": "String",
-     "trim": true
+     "trim": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Competition name is required"
+      }
+     ]
     },
     {
      "path": "level",
@@ -820,6 +1093,16 @@
       "international",
       "university",
       "dso"
+     ],
+     "validators": [
+      {
+       "type": "required",
+       "message": "Competition level is required"
+      },
+      {
+       "type": "enum",
+       "message": "Level must be district, zonal, state, national, international, university, or dso"
+      }
      ]
     },
     {
@@ -835,6 +1118,12 @@
        "competition_1",
        "competition_2",
        "competition_3"
+      ],
+      "validators": [
+       {
+        "type": "enum",
+        "message": "Competition type must be competition_1, competition_2, or competition_3"
+       }
       ]
      }
     },
@@ -861,6 +1150,12 @@
          "Pole Mallakhamb",
          "Hanging Mallakhamb",
          "Rope Mallakhamb"
+        ],
+        "validators": [
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
         ]
        }
       }
@@ -872,6 +1167,12 @@
      "enum": [
       4,
       6
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "Max team size must be one of: 4, 6"
+      }
      ]
     },
     {
@@ -898,6 +1199,12 @@
            "Pole Mallakhamb",
            "Hanging Mallakhamb",
            "Rope Mallakhamb"
+          ],
+          "validators": [
+           {
+            "type": "enum",
+            "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+           }
           ]
          }
         },
@@ -914,6 +1221,12 @@
            "Pole Mallakhamb",
            "Hanging Mallakhamb",
            "Rope Mallakhamb"
+          ],
+          "validators": [
+           {
+            "type": "enum",
+            "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+           }
           ]
          }
         }
@@ -924,19 +1237,58 @@
     {
      "path": "place",
      "instance": "String",
-     "trim": true
+     "trim": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Competition place is required"
+      }
+     ]
     },
     {
      "path": "year",
-     "instance": "Number"
+     "instance": "Number",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Competition year is required"
+      },
+      {
+       "type": "min",
+       "message": "Year must be 2000 or later",
+       "value": 2000
+      },
+      {
+       "type": "max",
+       "message": "Year must be 2100 or earlier",
+       "value": 2100
+      }
+     ]
     },
     {
      "path": "startDate",
-     "instance": "Date"
+     "instance": "Date",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Start date is required"
+      }
+     ]
     },
     {
      "path": "endDate",
-     "instance": "Date"
+     "instance": "Date",
+     "validators": [
+      {
+       "type": "required",
+       "message": "End date is required"
+      },
+      {
+       "type": "user defined",
+       "message": "End date cannot be before start date",
+       "fn": "function(value) { return !this.startDate || value >= this.startDate; }"
+      }
+     ]
     },
     {
      "path": "registrationOpenDate",
@@ -951,7 +1303,14 @@
      "instance": "Number",
      "default": {
       "value": 0
-     }
+     },
+     "validators": [
+      {
+       "type": "min",
+       "message": "Late fee cannot be negative",
+       "value": 0
+      }
+     ]
     },
     {
      "path": "legacyFinals",
@@ -989,6 +1348,12 @@
       "upcoming",
       "ongoing",
       "completed"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "Status must be upcoming, ongoing, or completed"
+      }
      ]
     },
     {
@@ -1014,12 +1379,24 @@
        {
         "path": "team",
         "instance": "ObjectId",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
        },
        {
         "path": "coach",
         "instance": "ObjectId",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
        },
        {
         "path": "players",
@@ -1036,7 +1413,17 @@
           },
           {
            "path": "ageGroup",
-           "instance": "String"
+           "instance": "String",
+           "validators": [
+            {
+             "type": "regexp",
+             "message": "Invalid age group",
+             "regexp": {
+              "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$",
+              "flags": ""
+             }
+            }
+           ]
           },
           {
            "path": "gender",
@@ -1044,6 +1431,12 @@
            "enum": [
             "Male",
             "Female"
+           ],
+           "validators": [
+            {
+             "type": "enum",
+             "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+            }
            ]
           },
           {
@@ -1111,6 +1504,12 @@
          "pending",
          "completed",
          "failed"
+        ],
+        "validators": [
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
         ]
        },
        {
@@ -1122,6 +1521,12 @@
         "instance": "String",
         "enum": [
          "razorpay"
+        ],
+        "validators": [
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
         ]
        },
        {
@@ -1187,12 +1592,36 @@
          "Male",
          "Female"
         ],
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         },
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
+        ]
        },
        {
         "path": "ageGroup",
         "instance": "String",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         },
+         {
+          "type": "regexp",
+          "message": "Invalid age group",
+          "regexp": {
+           "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$",
+           "flags": ""
+          }
+         }
+        ]
        },
        {
         "path": "_id",
@@ -1216,34 +1645,93 @@
        {
         "path": "key",
         "instance": "String",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         },
+         {
+          "type": "regexp",
+          "message": "Invalid custom age group key",
+          "regexp": {
+           "source": "^Custom[A-Za-z0-9]{1,40}$",
+           "flags": ""
+          }
+         }
+        ]
        },
        {
         "path": "label",
         "instance": "String",
         "trim": true,
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         },
+         {
+          "type": "maxlength",
+          "value": 40
+         }
+        ]
        },
        {
         "path": "minAge",
         "instance": "Number",
         "default": {
          "value": null
-        }
+        },
+        "validators": [
+         {
+          "type": "min",
+          "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+          "value": 0
+         },
+         {
+          "type": "max",
+          "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (99).",
+          "value": 99
+         }
+        ]
        },
        {
         "path": "maxAge",
         "instance": "Number",
         "default": {
          "value": null
-        }
+        },
+        "validators": [
+         {
+          "type": "min",
+          "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+          "value": 0
+         },
+         {
+          "type": "max",
+          "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (99).",
+          "value": 99
+         }
+        ]
        }
       ]
      }
     },
     {
      "path": "playerFee",
-     "instance": "Number"
+     "instance": "Number",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Player fee is required"
+      },
+      {
+       "type": "min",
+       "message": "Player fee cannot be negative",
+       "value": 0
+      }
+     ]
     },
     {
      "path": "apparatusFees",
@@ -1277,12 +1765,36 @@
          "Male",
          "Female"
         ],
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         },
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
+        ]
        },
        {
         "path": "ageGroup",
         "instance": "String",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         },
+         {
+          "type": "regexp",
+          "message": "Invalid age group",
+          "regexp": {
+           "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|AllAges|Custom[A-Za-z0-9]{1,40})$",
+           "flags": ""
+          }
+         }
+        ]
        },
        {
         "path": "competitionType",
@@ -1292,7 +1804,17 @@
          "competition_2",
          "competition_3"
         ],
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         },
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
+        ]
        },
        {
         "path": "startedAt",
@@ -1323,7 +1845,19 @@
      "instance": "Number",
      "default": {
       "value": 60
-     }
+     },
+     "validators": [
+      {
+       "type": "min",
+       "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+       "value": 0
+      },
+      {
+       "type": "max",
+       "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (100).",
+       "value": 100
+      }
+     ]
     },
     {
      "path": "championshipType",
@@ -1338,6 +1872,12 @@
       "invitational",
       "district_state",
       null
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
@@ -1374,11 +1914,23 @@
     {
      "path": "name",
      "instance": "String",
-     "trim": true
+     "trim": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Team name is required"
+      }
+     ]
     },
     {
      "path": "coach",
-     "instance": "ObjectId"
+     "instance": "ObjectId",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Team must have a coach"
+      }
+     ]
     },
     {
      "path": "coCoaches",
@@ -1420,6 +1972,12 @@
      "enum": [
       "Male",
       "Female"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
@@ -1427,7 +1985,17 @@
      "instance": "String",
      "default": {
       "value": null
-     }
+     },
+     "validators": [
+      {
+       "type": "regexp",
+       "message": "Invalid age group",
+       "regexp": {
+        "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$",
+        "flags": ""
+       }
+      }
+     ]
     },
     {
      "path": "_id",
@@ -1459,12 +2027,24 @@
    "paths": [
     {
      "path": "competition",
-     "instance": "ObjectId"
+     "instance": "ObjectId",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Competition is required"
+      }
+     ]
     },
     {
      "path": "teamId",
      "instance": "ObjectId",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "gender",
@@ -1473,12 +2053,36 @@
       "Male",
       "Female"
      ],
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
     },
     {
      "path": "ageGroup",
      "instance": "String",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      },
+      {
+       "type": "regexp",
+       "message": "Invalid age group",
+       "regexp": {
+        "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|AllAges|Custom[A-Za-z0-9]{1,40})$",
+        "flags": ""
+       }
+      }
+     ]
     },
     {
      "path": "competitionType",
@@ -1491,7 +2095,17 @@
       "Competition II",
       "Competition III"
      ],
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
     },
     {
      "path": "timeKeeper",
@@ -1520,7 +2134,13 @@
      "default": {
       "value": false
      },
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "lockedApparatus",
@@ -1594,12 +2214,24 @@
        {
         "path": "playerId",
         "instance": "ObjectId",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
        },
        {
         "path": "playerName",
         "instance": "String",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
        },
        {
         "path": "time",
@@ -1618,6 +2250,12 @@
          "Pole Mallakhamb",
          "Hanging Mallakhamb",
          "Rope Mallakhamb"
+        ],
+        "validators": [
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
         ]
        },
        {
@@ -1628,35 +2266,95 @@
           "instance": "Number",
           "default": {
            "value": 0
-          }
+          },
+          "validators": [
+           {
+            "type": "min",
+            "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+            "value": 0
+           },
+           {
+            "type": "max",
+            "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (10).",
+            "value": 10
+           }
+          ]
          },
          {
           "path": "judge1",
           "instance": "Number",
           "default": {
            "value": 0
-          }
+          },
+          "validators": [
+           {
+            "type": "min",
+            "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+            "value": 0
+           },
+           {
+            "type": "max",
+            "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (10).",
+            "value": 10
+           }
+          ]
          },
          {
           "path": "judge2",
           "instance": "Number",
           "default": {
            "value": 0
-          }
+          },
+          "validators": [
+           {
+            "type": "min",
+            "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+            "value": 0
+           },
+           {
+            "type": "max",
+            "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (10).",
+            "value": 10
+           }
+          ]
          },
          {
           "path": "judge3",
           "instance": "Number",
           "default": {
            "value": 0
-          }
+          },
+          "validators": [
+           {
+            "type": "min",
+            "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+            "value": 0
+           },
+           {
+            "type": "max",
+            "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (10).",
+            "value": 10
+           }
+          ]
          },
          {
           "path": "judge4",
           "instance": "Number",
           "default": {
            "value": 0
-          }
+          },
+          "validators": [
+           {
+            "type": "min",
+            "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+            "value": 0
+           },
+           {
+            "type": "max",
+            "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (10).",
+            "value": 10
+           }
+          ]
          }
         ]
        },
@@ -1741,7 +2439,23 @@
           "instance": "Number",
           "default": {
            "value": 0
-          }
+          },
+          "validators": [
+           {
+            "type": "min",
+            "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+            "value": 0
+           },
+           {
+            "type": "max",
+            "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (4.4).",
+            "value": 4.4
+           },
+           {
+            "type": "user defined",
+            "fn": "function(v) { // Must be a multiple of 0.05 (0.00, 0.05, 0.10, ..., 4.40) if (v === 0) return true; return Math.round(v * 20) / 20 === v; }"
+           }
+          ]
          },
          {
           "path": "originality",
@@ -1758,14 +2472,47 @@
         "default": {
          "value": 0
         },
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         },
+         {
+          "type": "min",
+          "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+          "value": 0
+         },
+         {
+          "type": "max",
+          "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (10).",
+          "value": 10
+         }
+        ]
        },
        {
         "path": "baseScore",
         "instance": "Number",
         "default": {
          "value": 0
-        }
+        },
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required.",
+          "fn": "function() { return this.baseScoreApplied === true; }"
+         },
+         {
+          "type": "min",
+          "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+          "value": 0
+         },
+         {
+          "type": "max",
+          "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (10).",
+          "value": 10
+         }
+        ]
        },
        {
         "path": "baseScoreApplied",
@@ -1773,7 +2520,13 @@
         "default": {
          "value": false
         },
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
        },
        {
         "path": "toleranceUsed",
@@ -1794,21 +2547,42 @@
         "instance": "Number",
         "default": {
          "value": 0
-        }
+        },
+        "validators": [
+         {
+          "type": "min",
+          "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+          "value": 0
+         }
+        ]
        },
        {
         "path": "otherDeduction",
         "instance": "Number",
         "default": {
          "value": 0
-        }
+        },
+        "validators": [
+         {
+          "type": "min",
+          "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+          "value": 0
+         }
+        ]
        },
        {
         "path": "finalScore",
         "instance": "Number",
         "default": {
          "value": 0
-        }
+        },
+        "validators": [
+         {
+          "type": "min",
+          "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+          "value": 0
+         }
+        ]
        },
        {
         "path": "isAbsent",
@@ -1855,6 +2629,12 @@
          3,
          4,
          5
+        ],
+        "validators": [
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
         ]
        },
        {
@@ -1878,28 +2658,78 @@
             "J4",
             "J5"
            ],
-           "required": true
+           "required": true,
+           "validators": [
+            {
+             "type": "required",
+             "message": "Path `{PATH}` is required."
+            },
+            {
+             "type": "enum",
+             "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+            }
+           ]
           },
           {
            "path": "difficultyScore",
            "instance": "Number",
            "default": {
             "value": 0
-           }
+           },
+           "validators": [
+            {
+             "type": "min",
+             "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+             "value": 0
+            },
+            {
+             "type": "max",
+             "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (3.8).",
+             "value": 3.8
+            }
+           ]
           },
           {
            "path": "combinationScore",
            "instance": "Number",
            "default": {
             "value": 0
-           }
+           },
+           "validators": [
+            {
+             "type": "min",
+             "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+             "value": 0
+            },
+            {
+             "type": "max",
+             "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (1.6).",
+             "value": 1.6
+            }
+           ]
           },
           {
            "path": "executionScore",
            "instance": "Number",
            "default": {
             "value": 0
-           }
+           },
+           "validators": [
+            {
+             "type": "min",
+             "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+             "value": 0
+            },
+            {
+             "type": "max",
+             "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (4.4).",
+             "value": 4.4
+            },
+            {
+             "type": "user defined",
+             "fn": "function(v) { // Must be a multiple of 0.05 (0.00, 0.05, 0.10, ..., 4.40) if (v === 0) return true; return Math.round(v * 20) / 20 === v; }"
+            }
+           ]
           },
           {
            "path": "bonusScore",
@@ -1910,6 +2740,12 @@
            "enum": [
             0,
             0.2
+           ],
+           "validators": [
+            {
+             "type": "enum",
+             "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+            }
            ]
           },
           {
@@ -1917,7 +2753,19 @@
            "instance": "Number",
            "default": {
             "value": 0
-           }
+           },
+           "validators": [
+            {
+             "type": "min",
+             "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+             "value": 0
+            },
+            {
+             "type": "max",
+             "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (10).",
+             "value": 10
+            }
+           ]
           },
           {
            "path": "breakdown",
@@ -1945,7 +2793,14 @@
            "instance": "Number",
            "default": {
             "value": 0
-           }
+           },
+           "validators": [
+            {
+             "type": "min",
+             "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+             "value": 0
+            }
+           ]
           },
           {
            "path": "judgeAccountId",
@@ -1964,6 +2819,12 @@
             "recorded",
             "inferred",
             null
+           ],
+           "validators": [
+            {
+             "type": "enum",
+             "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+            }
            ]
           },
           {
@@ -1992,6 +2853,12 @@
             "Pole Mallakhamb",
             "Hanging Mallakhamb",
             "Rope Mallakhamb"
+           ],
+           "validators": [
+            {
+             "type": "enum",
+             "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+            }
            ]
           },
           {
@@ -2003,6 +2870,12 @@
             "ACROBATIC",
             "CATCH",
             "DISMOUNT"
+           ],
+           "validators": [
+            {
+             "type": "enum",
+             "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+            }
            ]
           },
           {
@@ -2016,6 +2889,12 @@
             "A",
             "B",
             "C"
+           ],
+           "validators": [
+            {
+             "type": "enum",
+             "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+            }
            ]
           },
           {
@@ -2025,6 +2904,12 @@
             0.2,
             0.4,
             0.6
+           ],
+           "validators": [
+            {
+             "type": "enum",
+             "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+            }
            ]
           },
           {
@@ -2140,7 +3025,13 @@
    "paths": [
     {
      "path": "competition",
-     "instance": "ObjectId"
+     "instance": "ObjectId",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Competition reference is required"
+      }
+     ]
     },
     {
      "path": "team",
@@ -2164,6 +3055,16 @@
      "enum": [
       "coach",
       "superadmin"
+     ],
+     "validators": [
+      {
+       "type": "required",
+       "message": "Transaction source is required"
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
@@ -2173,6 +3074,16 @@
       "team_submission",
       "player_add",
       "other"
+     ],
+     "validators": [
+      {
+       "type": "required",
+       "message": "Transaction type is required"
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
@@ -2193,6 +3104,12 @@
       "pending",
       "completed",
       "failed"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
@@ -2238,7 +3155,13 @@
     {
      "path": "adminId",
      "instance": "ObjectId",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "adminType",
@@ -2249,17 +3172,39 @@
       "coach",
       "player"
      ],
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
     },
     {
      "path": "action",
      "instance": "String",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "resource",
      "instance": "String",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "resourceId",
@@ -2306,7 +3251,13 @@
    "paths": [
     {
      "path": "competition",
-     "instance": "ObjectId"
+     "instance": "ObjectId",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Competition is required"
+      }
+     ]
     },
     {
      "path": "gender",
@@ -2314,11 +3265,35 @@
      "enum": [
       "Male",
       "Female"
+     ],
+     "validators": [
+      {
+       "type": "required",
+       "message": "Gender is required"
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
      "path": "ageGroup",
-     "instance": "String"
+     "instance": "String",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Age group is required"
+      },
+      {
+       "type": "regexp",
+       "message": "Invalid age group",
+       "regexp": {
+        "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|AllAges|Custom[A-Za-z0-9]{1,40})$",
+        "flags": ""
+       }
+      }
+     ]
     },
     {
      "path": "competitionType",
@@ -2327,6 +3302,16 @@
       "competition_1",
       "competition_2",
       "competition_3"
+     ],
+     "validators": [
+      {
+       "type": "required",
+       "message": "Competition type is required"
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
@@ -2341,7 +3326,13 @@
        {
         "path": "team",
         "instance": "ObjectId",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
        },
        {
         "path": "lotNo",
@@ -2353,7 +3344,13 @@
        {
         "path": "position",
         "instance": "Number",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
        }
       ]
      }
@@ -2370,7 +3367,13 @@
        {
         "path": "team",
         "instance": "ObjectId",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
        },
        {
         "path": "players",
@@ -2384,7 +3387,13 @@
           {
            "path": "player",
            "instance": "ObjectId",
-           "required": true
+           "required": true,
+           "validators": [
+            {
+             "type": "required",
+             "message": "Path `{PATH}` is required."
+            }
+           ]
           },
           {
            "path": "lotNo",
@@ -2396,7 +3405,13 @@
           {
            "path": "position",
            "instance": "Number",
-           "required": true
+           "required": true,
+           "validators": [
+            {
+             "type": "required",
+             "message": "Path `{PATH}` is required."
+            }
+           ]
           }
          ]
         }
@@ -2416,7 +3431,13 @@
        {
         "path": "player",
         "instance": "ObjectId",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
        },
        {
         "path": "team",
@@ -2435,7 +3456,13 @@
        {
         "path": "position",
         "instance": "Number",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
        }
       ]
      }
@@ -2515,7 +3542,13 @@
    "paths": [
     {
      "path": "competition",
-     "instance": "ObjectId"
+     "instance": "ObjectId",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Competition is required"
+      }
+     ]
     },
     {
      "path": "gender",
@@ -2523,11 +3556,35 @@
      "enum": [
       "Male",
       "Female"
+     ],
+     "validators": [
+      {
+       "type": "required",
+       "message": "Gender is required"
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
      "path": "ageGroup",
-     "instance": "String"
+     "instance": "String",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Age group is required"
+      },
+      {
+       "type": "regexp",
+       "message": "Invalid age group",
+       "regexp": {
+        "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|AllAges|Custom[A-Za-z0-9]{1,40})$",
+        "flags": ""
+       }
+      }
+     ]
     },
     {
      "path": "competitionType",
@@ -2536,6 +3593,16 @@
       "competition_1",
       "competition_2",
       "competition_3"
+     ],
+     "validators": [
+      {
+       "type": "required",
+       "message": "Competition type is required"
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
@@ -2545,12 +3612,28 @@
       "Pole Mallakhamb",
       "Hanging Mallakhamb",
       "Rope Mallakhamb"
+     ],
+     "validators": [
+      {
+       "type": "required",
+       "message": "Apparatus is required"
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
      "path": "groupKey",
      "instance": "String",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "order",
@@ -2561,7 +3644,13 @@
      "items": {
       "path": "$",
       "instance": "ObjectId",
-      "required": true
+      "required": true,
+      "validators": [
+       {
+        "type": "required",
+        "message": "Path `{PATH}` is required."
+       }
+      ]
      }
     },
     {
@@ -2576,7 +3665,13 @@
      "instance": "String",
      "default": {
       "value": ""
-     }
+     },
+     "validators": [
+      {
+       "type": "maxlength",
+       "value": 500
+      }
+     ]
     },
     {
      "path": "recordedBy",
@@ -2640,22 +3735,46 @@
     {
      "path": "competition",
      "instance": "ObjectId",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "coach",
      "instance": "ObjectId",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "team",
      "instance": "ObjectId",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "createdBy",
      "instance": "ObjectId",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "status",
@@ -2668,6 +3787,12 @@
       "submitted",
       "paid",
       "cancelled"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
@@ -2696,6 +3821,12 @@
          "ocr",
          "manual",
          "excel"
+        ],
+        "validators": [
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
         ]
        },
        {
@@ -2752,6 +3883,12 @@
          "Male",
          "Female",
          null
+        ],
+        "validators": [
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
         ]
        },
        {
@@ -2759,14 +3896,34 @@
         "instance": "String",
         "default": {
          "value": null
-        }
+        },
+        "validators": [
+         {
+          "type": "regexp",
+          "message": "Invalid age group",
+          "regexp": {
+           "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$",
+           "flags": ""
+          }
+         }
+        ]
        },
        {
         "path": "ageGroup",
         "instance": "String",
         "default": {
          "value": null
-        }
+        },
+        "validators": [
+         {
+          "type": "regexp",
+          "message": "Invalid age group",
+          "regexp": {
+           "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$",
+           "flags": ""
+          }
+         }
+        ]
        },
        {
         "path": "apparatus",
@@ -2781,6 +3938,12 @@
           "Pole Mallakhamb",
           "Hanging Mallakhamb",
           "Rope Mallakhamb"
+         ],
+         "validators": [
+          {
+           "type": "enum",
+           "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+          }
          ]
         }
        },
@@ -2818,6 +3981,12 @@
          "existing",
          "new",
          null
+        ],
+        "validators": [
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
         ]
        },
        {
@@ -2903,6 +4072,12 @@
         "instance": "String",
         "enum": [
          "excel"
+        ],
+        "validators": [
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
         ]
        },
        {
@@ -2972,12 +4147,24 @@
     {
      "path": "tokenHash",
      "instance": "String",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "userId",
      "instance": "ObjectId",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "userType",
@@ -2989,7 +4176,17 @@
       "judge",
       "superadmin"
      ],
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
     },
     {
      "path": "competitionId",
@@ -3001,12 +4198,24 @@
     {
      "path": "family",
      "instance": "String",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "expiresAt",
      "instance": "Date",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "isUsed",
@@ -3067,7 +4276,17 @@
       "email-change",
       "password-reset"
      ],
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
     },
     {
      "path": "userType",
@@ -3078,12 +4297,28 @@
       "admin",
       "judge"
      ],
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
     },
     {
      "path": "user",
      "instance": "ObjectId",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "status",
@@ -3098,6 +4333,12 @@
       "done",
       "rejected",
       "expired"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
@@ -3107,7 +4348,14 @@
       "value": null
      },
      "lowercase": true,
-     "trim": true
+     "trim": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "newEmail is required",
+       "fn": "function() { return this.kind === 'email-change'; }"
+      }
+     ]
     },
     {
      "path": "newEmailType",
@@ -3119,6 +4367,12 @@
       "self",
       "guardian",
       null
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
@@ -3170,6 +4424,12 @@
         "coach",
         "superadmin",
         null
+       ],
+       "validators": [
+        {
+         "type": "enum",
+         "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+        }
        ]
       }
      ]
@@ -3184,7 +4444,13 @@
     {
      "path": "expiresAt",
      "instance": "Date",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "_id",
@@ -3220,7 +4486,13 @@
     {
      "path": "competition",
      "instance": "ObjectId",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "competitionType",
@@ -3229,7 +4501,17 @@
       "competition_2",
       "competition_3"
      ],
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
     },
     {
      "path": "gender",
@@ -3238,12 +4520,36 @@
       "Male",
       "Female"
      ],
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
     },
     {
      "path": "ageGroup",
      "instance": "String",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      },
+      {
+       "type": "regexp",
+       "message": "Invalid age group",
+       "regexp": {
+        "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|AllAges|Custom[A-Za-z0-9]{1,40})$",
+        "flags": ""
+       }
+      }
+     ]
     },
     {
      "path": "apparatus",
@@ -3256,6 +4562,12 @@
       "Hanging Mallakhamb",
       "Rope Mallakhamb",
       null
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
@@ -3268,6 +4580,12 @@
       "waiting",
       "waiting_draw",
       "set"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
@@ -3282,7 +4600,13 @@
        {
         "path": "player",
         "instance": "ObjectId",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
        },
        {
         "path": "team",
@@ -3317,7 +4641,17 @@
         "instance": "String",
         "default": {
          "value": null
-        }
+        },
+        "validators": [
+         {
+          "type": "regexp",
+          "message": "Invalid age group",
+          "regexp": {
+           "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$",
+           "flags": ""
+          }
+         }
+        ]
        },
        {
         "path": "replacement",
@@ -3341,7 +4675,13 @@
        {
         "path": "player",
         "instance": "ObjectId",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
        },
        {
         "path": "team",
@@ -3376,7 +4716,17 @@
         "instance": "String",
         "default": {
          "value": null
-        }
+        },
+        "validators": [
+         {
+          "type": "regexp",
+          "message": "Invalid age group",
+          "regexp": {
+           "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$",
+           "flags": ""
+          }
+         }
+        ]
        }
       ]
      }
@@ -3393,7 +4743,13 @@
        {
         "path": "player",
         "instance": "ObjectId",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
        },
        {
         "path": "team",
@@ -3428,7 +4784,17 @@
         "instance": "String",
         "default": {
          "value": null
-        }
+        },
+        "validators": [
+         {
+          "type": "regexp",
+          "message": "Invalid age group",
+          "regexp": {
+           "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$",
+           "flags": ""
+          }
+         }
+        ]
        },
        {
         "path": "reason",
@@ -3437,7 +4803,17 @@
          "team_cap",
          "withdrawn"
         ],
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         },
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
+        ]
        }
       ]
      }
@@ -3454,7 +4830,21 @@
        {
         "path": "ageGroup",
         "instance": "String",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         },
+         {
+          "type": "regexp",
+          "message": "Invalid age group",
+          "regexp": {
+           "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$",
+           "flags": ""
+          }
+         }
+        ]
        },
        {
         "path": "status",
@@ -3466,6 +4856,12 @@
          "waiting",
          "waiting_draw",
          "set"
+        ],
+        "validators": [
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
         ]
        },
        {
@@ -3505,7 +4901,13 @@
        {
         "path": "player",
         "instance": "ObjectId",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
        },
        {
         "path": "at",
@@ -3543,7 +4945,21 @@
        {
         "path": "ageGroup",
         "instance": "String",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         },
+         {
+          "type": "regexp",
+          "message": "Invalid age group",
+          "regexp": {
+           "source": "^(?:Under10|Under12|Under14|Under16|Under18|Above16|Above18|Custom[A-Za-z0-9]{1,40})$",
+           "flags": ""
+          }
+         }
+        ]
        },
        {
         "path": "order",
@@ -3649,7 +5065,13 @@
     {
      "path": "player",
      "instance": "ObjectId",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "level",
@@ -3663,7 +5085,17 @@
       "university",
       "dso"
      ],
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
     },
     {
      "path": "teams",
@@ -3677,7 +5109,13 @@
        {
         "path": "team",
         "instance": "ObjectId",
-        "required": true
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
        },
        {
         "path": "competitions",
@@ -3759,17 +5197,35 @@
     {
      "path": "_id",
      "instance": "String",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "revokedAt",
      "instance": "Date",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "expiresAt",
      "instance": "Date",
-     "required": true
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     }
    ]
   },
@@ -3784,7 +5240,13 @@
      "path": "name",
      "instance": "String",
      "required": true,
-     "unique": true
+     "unique": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
     },
     {
      "path": "appliedAt",
@@ -3808,6 +5270,12 @@
       "applied",
       "failed",
       "rolled_back"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
      ]
     },
     {
