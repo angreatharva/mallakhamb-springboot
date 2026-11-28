@@ -44,7 +44,9 @@
     "contract:competition": "node contract/competition.js",
     "contract:competition:check": "node contract/competition.js --check",
     "contract:query": "node contract/query.js",
-    "contract:query:check": "node contract/query.js --check"
+    "contract:query:check": "node contract/query.js --check",
+    "contract:limits": "node contract/limits.js",
+    "contract:limits:check": "node contract/limits.js --check"
   },
   "devDependencies": {
     "@babel/parser": "7.29.0",

@@ -61,11 +61,17 @@ public class AuthConfig {
         return new com.mallakhamb.platform.access.MongoCompetitions(mongo.getDb());
     }
 
-    /** Until the limiters are ported (slice 5e). */
+    /** Node's limiters, each with its own store, switched as Node switches them (K59). */
     @Bean
-    @Fallback
-    com.mallakhamb.platform.access.RateLimits noRateLimits() {
-        return com.mallakhamb.platform.access.RateLimits.NONE;
+    com.mallakhamb.platform.access.RateLimits nodeRateLimits(
+            TokenService tokens, Clock clock, AppProperties properties) {
+        return new com.mallakhamb.platform.access.limits.ServletRateLimits(
+                new com.mallakhamb.platform.access.limits.NodeLimiters(
+                        properties.server().nodeEnv(),
+                        properties.security().rateLimitEnabled(),
+                        properties.security().accountRateLimitEnabled(),
+                        clock),
+                tokens);
     }
 
     @Bean
@@ -90,6 +96,15 @@ public class AuthConfig {
                         .ifPresent(s -> {
                             throw new IllegalStateException(
                                     r.operationId() + ": unknown feature gate " + s.option("feature"));
+                        }));
+        chains.all()
+                .forEach(r -> r.steps().stream()
+                        .filter(s -> s.step().equals("limiter"))
+                        .filter(s -> !limits.knows(String.valueOf(s.option("limiter"))))
+                        .findAny()
+                        .ifPresent(s -> {
+                            throw new IllegalStateException(
+                                    r.operationId() + ": unknown limiter " + s.option("limiter"));
                         }));
         var interceptor = new com.mallakhamb.platform.access.AccessInterceptor(
                 authenticator,

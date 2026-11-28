@@ -2160,7 +2160,7 @@
         },
         {
           "step": "limiter",
-          "limiter": "user"
+          "limiter": "user@coach.routes"
         },
         {
           "step": "competitionContext"
@@ -2197,7 +2197,7 @@
         },
         {
           "step": "limiter",
-          "limiter": "user"
+          "limiter": "user@coach.routes"
         },
         {
           "step": "validator"
@@ -2431,7 +2431,7 @@
         },
         {
           "step": "limiter",
-          "limiter": "user"
+          "limiter": "user@coach.routes"
         },
         {
           "step": "validator"
@@ -2533,7 +2533,7 @@
         },
         {
           "step": "limiter",
-          "limiter": "user"
+          "limiter": "user@coach.routes"
         },
         {
           "step": "competitionContext"
@@ -3061,7 +3061,7 @@
         },
         {
           "step": "limiter",
-          "limiter": "user"
+          "limiter": "user@walk-in.routes"
         },
         {
           "step": "validator"
@@ -3103,7 +3103,7 @@
         },
         {
           "step": "limiter",
-          "limiter": "user"
+          "limiter": "user@walk-in.routes"
         },
         {
           "step": "validator"
@@ -3133,7 +3133,7 @@
         },
         {
           "step": "limiter",
-          "limiter": "user"
+          "limiter": "user@walk-in.routes"
         },
         {
           "step": "validator"
@@ -3252,7 +3252,7 @@
         },
         {
           "step": "limiter",
-          "limiter": "user"
+          "limiter": "user@walk-in.routes"
         },
         {
           "step": "validator"
@@ -3302,7 +3302,7 @@
         },
         {
           "step": "limiter",
-          "limiter": "user"
+          "limiter": "user@walk-in.routes"
         },
         {
           "step": "other",
@@ -3416,7 +3416,7 @@
         },
         {
           "step": "limiter",
-          "limiter": "user"
+          "limiter": "user@walk-in.routes"
         },
         {
           "step": "other",
@@ -3608,7 +3608,7 @@
         },
         {
           "step": "limiter",
-          "limiter": "user"
+          "limiter": "user@walk-in.routes"
         },
         {
           "step": "validator"
@@ -3713,7 +3713,7 @@
         },
         {
           "step": "limiter",
-          "limiter": "user"
+          "limiter": "user@walk-in.routes"
         },
         {
           "step": "validator"
@@ -4730,7 +4730,7 @@
         },
         {
           "step": "limiter",
-          "limiter": "user"
+          "limiter": "user@coach.routes"
         },
         {
           "step": "other",

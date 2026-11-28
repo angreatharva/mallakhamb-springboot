@@ -34,7 +34,8 @@ import tools.jackson.databind.json.JsonMapper;
             "NODE_ENV=production",
             "CORS_ORIGINS=https://app.twinrun.test",
             "EMAIL_PROVIDER=none",
-            "MONGODB_URI=mongodb://127.0.0.1:27120/twin_test_edge_e2e"
+            "MONGODB_URI=mongodb://127.0.0.1:27120/twin_test_edge_e2e",
+            "RATE_LIMIT_ENABLED=false" // as contract/capture.js ran Node
         })
 @org.springframework.context.annotation.Import({EdgeContractHttpTest.Probes.class, EdgeContractHttpTest.Accounts.class})
 class EdgeContractHttpTest {

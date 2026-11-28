@@ -14,5 +14,13 @@ public interface RateLimits {
 
     boolean allow(String limiter, HttpServletRequest request, HttpServletResponse response) throws IOException;
 
+    /** After the response: a failed-only limiter gives a successful request's hit back. */
+    default void finish(HttpServletRequest request, HttpServletResponse response) {}
+
+    /** Whether a chain's limiter name is one this knows (checked at start). */
+    default boolean knows(String limiter) {
+        return true;
+    }
+
     RateLimits NONE = (limiter, request, response) -> true;
 }

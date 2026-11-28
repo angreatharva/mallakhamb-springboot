@@ -113,6 +113,13 @@ public class AccessInterceptor implements HandlerInterceptor {
         return true;
     }
 
+    /** Node's limiters give a hit back on 'finish', when the status is known. */
+    @Override
+    public void afterCompletion(
+            HttpServletRequest request, HttpServletResponse response, Object handler, @Nullable Exception ex) {
+        limits.finish(request, response);
+    }
+
     /** A step that has already written its answer (a limiter's 429, the error handler's 400). */
     private static final int ANSWERED = 0;
 

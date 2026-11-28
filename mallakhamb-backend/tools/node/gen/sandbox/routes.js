@@ -62,8 +62,15 @@ labelModule(src('middleware', 'competition-context.middleware.js'), {
     return fn;
   };
   const wrapped = { ...sec };
+  // Each call makes its own store: a limiter made anywhere but createApp (which gates them on RATE_LIMIT_ENABLED) is
+  // named after the file that made it, so the chain tells the instances apart.
+  const site = () => {
+    const frame = new Error().stack.split('\n').slice(2).find((l) => /[\\/]src[\\/]/.test(l) && !/security\.middleware/.test(l)) || '';
+    const m = /[\\/]src[\\/](?:.*[\\/])?([^\\/]+)\.js/.exec(frame);
+    return m && m[1] !== 'createApp' ? `@${m[1]}` : '';
+  };
   for (const [prop, name] of [['createAuthRateLimitMiddleware', 'auth'], ['createUserRateLimitMiddleware', 'user'], ['createJudgeLoginRateLimitMiddleware', 'judgeLogin']]) {
-    wrapped[prop] = (...args) => mark(sec[prop](...args), name);
+    wrapped[prop] = (...args) => mark(sec[prop](...args), name + site());
   }
   wrapped.createAccountGuessLimiters = (...args) => {
     const limiters = sec.createAccountGuessLimiters(...args);
