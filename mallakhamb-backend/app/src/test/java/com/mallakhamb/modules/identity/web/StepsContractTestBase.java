@@ -119,7 +119,7 @@ abstract class StepsContractTestBase extends LoginContractTestBase {
                 return j;
             });
             Map<String, List<String>> before = dump(db, collections);
-            Map<String, String> otps = new LinkedHashMap<>();
+            Map<String, Map<String, String>> otps = new LinkedHashMap<>();
             learnCodes(before, otps, masker);
             int compared = 0;
             for (JsonNode step : root.get("steps")) {
@@ -231,27 +231,32 @@ abstract class StepsContractTestBase extends LoginContractTestBase {
     }
 
     private static final java.util.regex.Pattern OTP_HASH =
-            java.util.regex.Pattern.compile("\"resetPasswordToken\":\"([0-9a-f]{64})\"");
+            java.util.regex.Pattern.compile("\"(resetPasswordToken|codeHash)\":\"([0-9a-f]{64})\"");
 
     /**
-     * browser-steps.js's reset codes: each new stored {@code resetPasswordToken} hash recovered to its six-digit code,
-     * numbered {@code otp#n} in the order found, its hash masked as {@code <sha256(otp#n)>}.
+     * browser-steps.js's emailed codes: each new stored hash ({@code resetPasswordToken}: {@code otp}, an account
+     * request's {@code codeHash}: {@code code}) recovered to its six-digit code, numbered per label in the order
+     * found, its hash masked as {@code <sha256(otp#n)>}.
      */
     static void learnCodes(
-            Map<String, List<String>> snapshot, Map<String, String> otps, LoginContractTestBase.Masker masker)
+            Map<String, List<String>> snapshot,
+            Map<String, Map<String, String>> codes,
+            LoginContractTestBase.Masker masker)
             throws Exception {
         for (List<String> docs : snapshot.values()) {
             for (String d : docs) {
                 java.util.regex.Matcher m = OTP_HASH.matcher(d);
                 while (m.find()) {
-                    String hash = m.group(1);
-                    if (otps.containsKey(hash)) {
+                    String label = m.group(1).equals("codeHash") ? "code" : "otp";
+                    Map<String, String> found = codes.computeIfAbsent(label, k -> new LinkedHashMap<>());
+                    String hash = m.group(2);
+                    if (found.containsKey(hash)) {
                         continue;
                     }
                     String code = recoverCode(hash);
                     if (code != null) {
-                        otps.put(hash, code);
-                        masker.knownHash(hash, "otp#" + otps.size());
+                        found.put(hash, code);
+                        masker.knownHash(hash, label + "#" + found.size());
                     }
                 }
             }
@@ -269,18 +274,19 @@ abstract class StepsContractTestBase extends LoginContractTestBase {
         return null;
     }
 
-    /** {@code <otp#n>} in a request replaced by the n-th recovered code. */
-    static String withCodes(String request, Map<String, String> otps) {
+    /** {@code <otp#n>} or {@code <code#n>} in a request replaced by the n-th recovered code of that label. */
+    static String withCodes(String request, Map<String, Map<String, String>> codes) {
         java.util.regex.Matcher m =
-                java.util.regex.Pattern.compile("<otp#(\\d+)>").matcher(request);
+                java.util.regex.Pattern.compile("<(otp|code)#(\\d+)>").matcher(request);
         StringBuilder out = new StringBuilder();
-        List<String> codes = new ArrayList<>(otps.values());
         while (m.find()) {
-            int n = Integer.parseInt(m.group(1));
-            if (n > codes.size()) {
+            List<String> found =
+                    new ArrayList<>(codes.getOrDefault(m.group(1), Map.of()).values());
+            int n = Integer.parseInt(m.group(2));
+            if (n > found.size()) {
                 throw new AssertionError(m.group() + ": no such code yet");
             }
-            m.appendReplacement(out, codes.get(n - 1));
+            m.appendReplacement(out, found.get(n - 1));
         }
         m.appendTail(out);
         return out.toString();

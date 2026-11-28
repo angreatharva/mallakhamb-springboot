@@ -23,7 +23,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 
 /**
@@ -35,6 +37,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 class AccountController {
 
     private static final List<String> GENDERS = List.of("Male", "Female");
+    private static final List<String> EMAIL_TYPES = List.of("self", "guardian");
     private static final List<String> CERTIFICATION_LEVELS = List.of("International", "National", "State", "District");
 
     private final AccountService accounts;
@@ -272,5 +275,59 @@ class AccountController {
         data.put("competition", competition);
         return logins.sendLoginResponse(
                 response, data, p.userType(), "Password changed. Other devices have been signed out.");
+    }
+
+    /** account.validator.js requestEmailChange, auth.controller.js:162-165. */
+    @PostMapping(ApiRoutes.REQUEST_OWN_EMAIL_CHANGE)
+    @Requires(Capability.AUTHENTICATED)
+    Map<String, Object> requestOwnEmailChange(HttpServletRequest request) {
+        Map<String, Object> body = reqBody(request);
+        BodyChain.validate(
+                body,
+                body("newEmail")
+                        .trim()
+                        .notEmpty()
+                        .withMessage("New email is required")
+                        .isEmail()
+                        .withMessage(MessageKey.PLEASE_PROVIDE_A_VALID_EMAIL_ADDRESS)
+                        .toLowerCase(),
+                body("emailType").optional().isIn(EMAIL_TYPES).withMessage("emailType must be self or guardian"),
+                body("currentPassword").notEmpty().withMessage(MessageKey.CURRENT_PASSWORD_IS_REQUIRED));
+        Principal p = principal(request);
+        Map<String, Object> data = accounts.requestEmailChange(Objects.requireNonNull(p.id()), p.userType(), body);
+        return ok(data, "We sent a 6-digit code to " + JsValues.string(data.get("newEmail")) + ".");
+    }
+
+    /** account.validator.js confirmEmailChange, auth.controller.js:168-177. */
+    @PostMapping(ApiRoutes.CONFIRM_OWN_EMAIL_CHANGE)
+    @Requires(Capability.AUTHENTICATED)
+    Map<String, Object> confirmOwnEmailChange(HttpServletRequest request) {
+        Map<String, Object> body = reqBody(request);
+        BodyChain.validate(
+                body,
+                body("code")
+                        .trim()
+                        .notEmpty()
+                        .withMessage("Code is required")
+                        // /^\d{6}$/
+                        .matches(s -> s.matches("[0-9]{6}"))
+                        .withMessage(MessageKey.THE_CODE_IS_6_DIGITS));
+        Principal p = principal(request);
+        Map<String, Object> data =
+                accounts.confirmEmailChange(Objects.requireNonNull(p.id()), p.userType(), body.get("code"));
+        return ok(
+                data,
+                "awaiting-coach".equals(data.get("status"))
+                        ? "Address confirmed. Your coach now needs to approve it."
+                        : "Email changed.");
+    }
+
+    /** auth.controller.js:180-183. */
+    @DeleteMapping(ApiRoutes.CANCEL_OWN_EMAIL_CHANGE)
+    @Requires(Capability.AUTHENTICATED)
+    Map<String, Object> cancelOwnEmailChange(HttpServletRequest request) {
+        Principal p = principal(request);
+        accounts.cancelEmailChange(Objects.requireNonNull(p.id()), p.userType());
+        return ok(null, "Email change cancelled.");
     }
 }

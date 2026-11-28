@@ -8,11 +8,13 @@
  * '<cookie:ACTOR:NAME>' for another jar's cookie). Recorded per step: status, Set-Cookie, the rate-limit headers,
  * Content-Type, body and the collections that changed, masked as contract/login.js masks.
  *
- * Reset codes: a code goes out only by email, and only its SHA-256 is stored (`resetPasswordToken`). After each step
- * the runner finds every new stored hash, recovers its six-digit code by trying them all (otp.service.js codes are
- * 100000-999999), numbers it `otp#n` (shown as <sha256(otp#n)>) and puts it into later requests for `<otp#n>`.
+ * Emailed codes: a code goes out only by email, and only its SHA-256 is stored: a reset code in `resetPasswordToken`
+ * (labelled `otp`), an account request's code in `codeHash` (`code`). After each step the runner finds every new stored
+ * hash, recovers its six-digit code by trying them all (codes are 100000-999999), numbers it per label (`otp#n`,
+ * shown as <sha256(otp#n)>) and puts it into later requests for `<otp#n>` or `<code#n>`.
  */
-const OTP_HASH = /"resetPasswordToken":"([0-9a-f]{64})"/g;
+const CODE_HASH = /"(resetPasswordToken|codeHash)":"([0-9a-f]{64})"/g;
+const LABEL = { resetPasswordToken: 'otp', codeHash: 'code' };
 
 /** The six-digit code whose SHA-256 is `hash`, or null. */
 function recoverCode(hash) {
@@ -91,19 +93,20 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         return o;
       };
       let before = await dump();
-      const otps = new Map(); // hash -> code, in the order they were found
+      const codes = { otp: new Map(), code: new Map() }; // label -> (hash -> code), in the order found
       const learnCodes = (snapshot) => {
-        for (const docs of Object.values(snapshot)) for (const d of docs) for (const m of d.matchAll(OTP_HASH)) {
-          if (otps.has(m[1])) continue;
-          const code = recoverCode(m[1]);
+        for (const docs of Object.values(snapshot)) for (const d of docs) for (const m of d.matchAll(CODE_HASH)) {
+          const found = codes[LABEL[m[1]]];
+          if (found.has(m[2])) continue;
+          const code = recoverCode(m[2]);
           if (!code) continue; // a seeded hash of something else stays as it is
-          otps.set(m[1], code);
-          masker.knownHash(m[1], `otp#${otps.size}`);
+          found.set(m[2], code);
+          masker.knownHash(m[2], `${LABEL[m[1]]}#${found.size}`);
         }
       };
       learnCodes(before);
-      const withCodes = (s) => s.replace(/<otp#(\d+)>/g, (m, i) => {
-        const code = [...otps.values()][Number(i) - 1];
+      const withCodes = (s) => s.replace(/<(otp|code)#(\d+)>/g, (m, label, i) => {
+        const code = [...codes[label].values()][Number(i) - 1];
         if (!code) throw new Error(`${m}: no such code yet`);
         return code;
       });
