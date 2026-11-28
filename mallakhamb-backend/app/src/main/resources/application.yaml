@@ -16,6 +16,8 @@ spring:
       # An API: no static files, so an unknown path is a NoHandlerFoundException (Node's ROUTE_NOT_FOUND).
       add-mappings: false
 server:
+  # Node listens on PORT, 5000 by default (config-manager.js); so does Java (tests set their own random port).
+  port: ${PORT:5000}
   tomcat:
     # Node's HTTP parser accepts these unencoded in the request target; Tomcat refuses them unless relaxed. axios
     # leaves [ and ] raw in the query strings it builds (a[]=1), so without this the SPA's array queries would get

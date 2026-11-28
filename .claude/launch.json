@@ -254,6 +254,27 @@
       "cwd": "Server",
       "port": 5000,
       "//": "Throwaway LOCAL copy of mallakhamb_local_e2e for the Scorer view-only / time-lock / tolerance and Senior Judge mismatch-detail browser check."
+    },
+    {
+      "name": "java-identity-gate",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "tools/node/gate/identity-gate.js"
+      ],
+      "cwd": "mallakhamb-backend",
+      "port": 5010,
+      "//": "Identity gate (I5): the Spring Boot war (./gradlew :app:bootWar first) on a private mongod 127.0.0.1:27140 (twin_test_gate_e2e), seeded with one account per role. Never 27017."
+    },
+    {
+      "name": "web-java-gate",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "process.env.VITE_API_URL='http://localhost:5010/api';require('child_process').spawn('npx',['vite','--port','5179','--strictPort'],{stdio:'inherit',shell:true}).on('exit',c=>process.exit(c))"
+      ],
+      "cwd": "Web",
+      "port": 5179,
+      "//": "The SPA against java-identity-gate (:5010)."
     }
   ]
 }
