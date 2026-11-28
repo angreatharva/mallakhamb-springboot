@@ -130,6 +130,11 @@ public final class BodyChain {
         });
     }
 
+    /** {@code .isObject()} (strict): a plain object, not null, not an array. */
+    public BodyChain isObject() {
+        return custom(v -> v instanceof Map<?, ?>);
+    }
+
     /** {@code .isString()}: a custom check on the raw value. */
     public BodyChain isString() {
         return custom(v -> v instanceof String);

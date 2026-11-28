@@ -860,15 +860,19 @@ public final class MongooseCompat {
     Document castFilter(Model model, Map<String, ?> filter) {
         Document out = new Document();
         filter.forEach((k, v) -> {
-            PathSpec p = top(model, k);
+            PathSpec p = k.contains(".") ? dotted(model, k) : top(model, k);
             if (p == null) {
                 out.put(k, v);
             } else if (v instanceof Map<?, ?> ops
                     && !ops.isEmpty()
                     && ops.keySet().stream().allMatch(o -> String.valueOf(o).startsWith("$"))) {
                 out.put(k, castOperators(model, p, asStringMap(ops)));
+            } else if (v instanceof Map<?, ?>) {
+                out.put(k, v);
+            } else if ("Array".equals(p.instance()) && p.items() != null && !(v instanceof List<?>)) {
+                out.put(k, castValue(model, p.items(), v)); // an array path queried with one element
             } else {
-                out.put(k, v instanceof Map<?, ?> ? v : castValue(model, p, v));
+                out.put(k, castValue(model, p, v));
             }
         });
         return out;
@@ -902,6 +906,30 @@ public final class MongooseCompat {
             out.put("isDeleted", Map.of("$ne", true));
         }
         return out;
+    }
+
+    /**
+     * A dotted query path through nested objects and document arrays ({@code registeredTeams.players.player}): the
+     * leaf's spec, so the value is cast as Mongoose casts it; null when the schema has no such path.
+     */
+    private static @Nullable PathSpec dotted(Model model, String path) {
+        List<PathSpec> level = model.paths();
+        PathSpec found = null;
+        for (String part : path.split("\\.", -1)) {
+            found = null;
+            for (PathSpec p : level) {
+                if (p.path().equals(part)) {
+                    found = p;
+                    break;
+                }
+            }
+            if (found == null) {
+                return null;
+            }
+            PathSpec into = "Array".equals(found.instance()) && found.items() != null ? found.items() : found;
+            level = into.children();
+        }
+        return found;
     }
 
     /** The update as Mongoose sends it: values cast, {@code updatedAt} added to {@code $set}. */

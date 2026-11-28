@@ -40,15 +40,12 @@ import tools.jackson.databind.json.JsonMapper;
 @org.springframework.context.annotation.Import({EdgeContractHttpTest.Probes.class, EdgeContractHttpTest.Accounts.class})
 class EdgeContractHttpTest {
 
-    /** Routes at the paths of Node's recorded auth cases, guarded as Node guards them (route-security.json). */
+    /**
+     * Routes at the paths of Node's recorded auth cases, guarded as Node guards them (route-security.json); the coach
+     * profile is the real one now (I6b), its only case here refused before the controller.
+     */
     @com.mallakhamb.platform.web.ApiController
     static class Probes {
-        @org.springframework.web.bind.annotation.GetMapping("/coaches/profile")
-        @com.mallakhamb.platform.access.Requires(com.mallakhamb.platform.access.Capability.COACH)
-        java.util.Map<String, Object> coachProfile() {
-            return java.util.Map.of("success", true);
-        }
-
         @org.springframework.web.bind.annotation.GetMapping("/coaches/paper-form/form")
         @com.mallakhamb.platform.access.Requires(com.mallakhamb.platform.access.Capability.COACH)
         java.util.Map<String, Object> paperForm() {
