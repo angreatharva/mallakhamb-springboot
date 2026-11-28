@@ -434,6 +434,29 @@ public final class MongooseCompat {
         return new LinkedHashMap<>(doc); // document() builds Mongoose's own order
     }
 
+    /**
+     * {@code doc.toObject()} of a document loaded with every path (a hydrated document, not {@code .lean()}): the
+     * schema's top-level paths in schema order, a missing one given its default as Mongoose's init does; keys the
+     * schema does not have after them, as stored.
+     */
+    public Map<String, Object> hydrated(String modelName, Map<String, Object> doc) {
+        Model model = model(modelName);
+        Map<String, Object> out = new LinkedHashMap<>();
+        for (PathSpec p : model.paths()) {
+            String name = p.path();
+            if (doc.containsKey(name)) {
+                out.put(name, doc.get(name));
+            } else if (!p.nested()) {
+                Object d = defaultValue(model, p);
+                if (d != ABSENT) {
+                    out.put(name, d);
+                }
+            }
+        }
+        doc.forEach(out::putIfAbsent);
+        return out;
+    }
+
     /** {@code Model.create(input)} into the model's collection; returns the document saved. */
     public Document insertOne(MongoDatabase db, String modelName, Map<String, ?> input) {
         Document doc = document(modelName, input);
