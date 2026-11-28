@@ -46,7 +46,9 @@
     "contract:query": "node contract/query.js",
     "contract:query:check": "node contract/query.js --check",
     "contract:limits": "node contract/limits.js",
-    "contract:limits:check": "node contract/limits.js --check"
+    "contract:limits:check": "node contract/limits.js --check",
+    "contract:mongoose": "node contract/mongoose.js",
+    "contract:mongoose:check": "node contract/mongoose.js --check"
   },
   "devDependencies": {
     "@babel/parser": "7.29.0",
