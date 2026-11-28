@@ -74,7 +74,7 @@ final class LoginValidators {
      * accountIdentifier's custom check, with the TypeErrors V8 throws when the value is not a string or an array
      * ({@code value.includes(...)}).
      */
-    private static boolean identifierShape(Object value) {
+    private static boolean identifierShape(@org.jspecify.annotations.Nullable Object value) {
         boolean hasAt;
         if (value instanceof String s) {
             hasAt = s.contains("@");

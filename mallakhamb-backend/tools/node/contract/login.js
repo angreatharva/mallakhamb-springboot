@@ -270,7 +270,9 @@ function makeMasker() {
     .replace(/eyJ[\w-]+\.(eyJ[\w-]+)\.[\w-]+/g, (t, payload) => {
       const claims = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
       if (typeof claims.userId !== 'string' || claims.userId.startsWith('64')) return t;
-      return `<jwt ${JSON.stringify({ ...claims, userId: name(oids, claims.userId, 'oid') })}>`;
+      // key=value pairs, no quotes: the token sits inside JSON strings
+      const shown = { ...claims, userId: name(oids, claims.userId, 'oid') };
+      return `<jwt ${Object.entries(shown).map(([k, v]) => `${k}=${v}`).join(',')}>`;
     });
   return {
     /** A raw refresh token the oracle seeded (sent in a request cookie, never set by a reply). */

@@ -38,7 +38,7 @@ public final class BodyChain {
     /** A custom validator: true passes; a thrown {@link JsError} is reported with its message. */
     @FunctionalInterface
     public interface Custom {
-        boolean test(Object value);
+        boolean test(@Nullable Object value);
     }
 
     /** An error thrown inside a custom validator: {@code err.message} becomes the field's message. */
@@ -62,7 +62,14 @@ public final class BodyChain {
 
     private record Sanitizer(java.util.function.UnaryOperator<String> sanitizer) implements Item {}
 
+    /** A standard sanitizer whose result is not a string ({@code toDate}). */
+    private record ValueSanitizer(java.util.function.Function<String, @Nullable Object> sanitizer) implements Item {}
+
     private record CustomSanitizer(BiFunction<Object, Map<String, Object>, Object> sanitizer) implements Item {}
+
+    private record Condition(CustomWithBody condition) implements Item {}
+
+    private record Bail() implements Item {}
 
     private final String path;
     private final List<Item> items = new ArrayList<>();
@@ -142,7 +149,7 @@ public final class BodyChain {
     /** A custom validator that reads the rest of {@code req.body} too: {@code .custom((value, { req }) => ...)}. */
     @FunctionalInterface
     public interface CustomWithBody {
-        boolean test(Object value, Map<String, Object> body);
+        boolean test(@Nullable Object value, Map<String, Object> body);
     }
 
     /** {@code .custom((value, { req }) => ...)}. */
@@ -195,6 +202,49 @@ public final class BodyChain {
         return this;
     }
 
+    /**
+     * {@code .if(condition)}: the rest of the chain runs only when the condition (a custom validator) passes; a falsy
+     * answer or a throw stops it, adding no error.
+     */
+    public BodyChain onlyIf(CustomWithBody condition) {
+        items.add(new Condition(condition));
+        return this;
+    }
+
+    /** {@code .bail()}: the rest of the chain stops once this field has an error. */
+    public BodyChain bail() {
+        items.add(new Bail());
+        return this;
+    }
+
+    /** {@code .escape()}: validator.js's HTML escape. */
+    public BodyChain escape() {
+        items.add(new Sanitizer(BodyChain::escapeHtml));
+        return this;
+    }
+
+    /** {@code .isISO8601()} (validator.js, default options). */
+    public BodyChain isISO8601() {
+        return standard(s -> ISO8601.matcher(s).matches());
+    }
+
+    /**
+     * {@code .toDate()}: {@code Date.parse(str)}, a Date, or null when JS cannot read it. V8's non-ISO legacy formats
+     * read as NaN here (JsDate refuses them): K70.
+     */
+    public BodyChain toDate() {
+        items.add(new ValueSanitizer(v -> {
+            double ms;
+            try {
+                ms = com.mallakhamb.kernel.time.JsDate.parse(v, java.time.ZoneId.systemDefault());
+            } catch (com.mallakhamb.kernel.time.JsDate.UnsupportedDateFormatException e) {
+                ms = Double.NaN;
+            }
+            return Double.isNaN(ms) ? null : new java.util.Date((long) ms);
+        }));
+        return this;
+    }
+
     /** {@code .trim()}. */
     public BodyChain trim() {
         items.add(new Sanitizer(JsStrings::trim));
@@ -209,11 +259,30 @@ public final class BodyChain {
 
     /** Runs the chain on {@code body}, which it may change, adding failures to {@code errors}. */
     public void run(Map<String, Object> body, List<FieldError> errors) {
-        Object value = body.containsKey(path) ? body.get(path) : UNDEFINED;
+        Object value = get(body, path);
         if (optional != null && skips(optional, value)) {
             return;
         }
+        int errorsBefore = errors.size();
         for (Item item : items) {
+            if (item instanceof Condition c) {
+                boolean go;
+                try {
+                    go = c.condition().test(value, body);
+                } catch (JsError e) {
+                    go = false;
+                }
+                if (!go) {
+                    return;
+                }
+                continue;
+            }
+            if (item instanceof Bail) {
+                if (errors.size() > errorsBefore) {
+                    return;
+                }
+                continue;
+            }
             switch (item) {
                 case Standard s -> {
                     for (Object v : elements(value)) {
@@ -245,15 +314,85 @@ public final class BodyChain {
                     }
                 }
                 case CustomSanitizer s -> value = s.sanitizer().apply(value, body);
+                case ValueSanitizer s -> {
+                    if (value instanceof List<?> list) {
+                        List<Object> out = new ArrayList<>();
+                        for (Object v : list) {
+                            out.add(s.sanitizer().apply(stringify(v)));
+                        }
+                        value = out;
+                    } else {
+                        value = s.sanitizer().apply(stringify(value));
+                    }
+                }
                 default -> throw new IllegalStateException();
             }
-            // written back when it changed (JS !==: strings by value)
-            Object current = body.containsKey(path) ? body.get(path) : UNDEFINED;
+            // written back when it changed (JS !==: strings by value), lodash _.set creating the objects on the way
+            Object current = get(body, path);
             if (!strictEquals(current, value)) {
-                body.put(path, value == UNDEFINED ? null : value);
+                set(body, path, value == UNDEFINED ? null : value);
             }
         }
     }
+
+    /** lodash {@code _.get(req.body, path)}: undefined when any step is missing or not an object. */
+    static @Nullable Object get(Map<String, Object> body, String path) {
+        Object at = body;
+        for (String part : path.split("\\.", -1)) {
+            if (!(at instanceof Map<?, ?> m) || !m.containsKey(part)) {
+                return UNDEFINED;
+            }
+            at = m.get(part);
+        }
+        return at;
+    }
+
+    /** lodash {@code _.set(req.body, path, value)}: missing (or non-object) steps become new objects. */
+    @SuppressWarnings("unchecked")
+    static void set(Map<String, Object> body, String path, @Nullable Object value) {
+        String[] parts = path.split("\\.", -1);
+        Map<String, Object> at = body;
+        for (int i = 0; i < parts.length - 1; i++) {
+            Object next = at.get(parts[i]);
+            if (!(next instanceof Map<?, ?>)) {
+                next = new com.mallakhamb.platform.web.body.V8Json.JsObject();
+                at.put(parts[i], next);
+            }
+            at = (Map<String, Object>) next;
+        }
+        at.put(parts[parts.length - 1], value);
+    }
+
+    /** validator.js {@code escape}. */
+    static String escapeHtml(String s) {
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            switch (c) {
+                case '&' -> out.append("&amp;");
+                case '"' -> out.append("&quot;");
+                case '\'' -> out.append("&#x27;");
+                case '<' -> out.append("&lt;");
+                case '>' -> out.append("&gt;");
+                case '/' -> out.append("&#x2F;");
+                case '\\' -> out.append("&#x5C;");
+                case '`' -> out.append("&#96;");
+                default -> out.append(c);
+            }
+        }
+        return out.toString();
+    }
+
+    /** JS's {@code \\s} as a character class body. */
+    private static final String JS_SPACE =
+            "\\t\\n\\u000B\\f\\r \\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff";
+
+    /** validator.js isISO8601's {@code iso8601}, with JS's {@code \\s}. */
+    private static final java.util.regex.Pattern ISO8601 = java.util.regex.Pattern.compile(
+            "^([\\+-]?\\d{4}(?!\\d{2}\\b))((-?)((0[1-9]|1[0-2])(\\3([12]\\d|0[1-9]|3[01]))?|W([0-4]\\d|5[0-3])(-?[1-7])?"
+                    + "|(00[1-9]|0[1-9]\\d|[12]\\d{2}|3([0-5]\\d|6[1-6])))([T" + JS_SPACE
+                    + "]((([01]\\d|2[0-3])((:?)[0-5]\\d)?|24:?00)([\\.,]\\d+(?!:))?)?(\\17[0-5]\\d([\\.,]\\d+)?)?"
+                    + "([zZ]|([\\+-])([01]\\d|2[0-3]):?([0-5]\\d)?)?)?)?$");
 
     private static boolean skips(Optional mode, @Nullable Object value) {
         return switch (mode) {
@@ -267,7 +406,7 @@ public final class BodyChain {
         return message != null ? message : "Invalid value";
     }
 
-    private static List<?> elements(Object value) {
+    private static List<?> elements(@Nullable Object value) {
         return value instanceof List<?> l ? l : java.util.Collections.singletonList(value);
     }
 

@@ -40,21 +40,28 @@ public class RegistrationService {
     private final MongoTemplate mongo;
     private final MongooseCompat compat;
     private final TokenService tokens;
+    private final java.time.Clock clock;
 
-    public RegistrationService(MongoTemplate mongo, MongooseCompat compat, TokenService tokens) {
+    public RegistrationService(MongoTemplate mongo, MongooseCompat compat, TokenService tokens, java.time.Clock clock) {
         this.mongo = mongo;
         this.compat = compat;
         this.tokens = tokens;
+        this.clock = clock;
     }
 
     /** {@code authenticationService.register(userData, userType)} for 'coach' and 'admin': {@code { user, token }}. */
     public Map<String, Object> register(Map<String, Object> userData, String userType) {
         Map<String, Object> sanitized = sanitizeUserData(userData);
+        if (userType.equals("player")) {
+            preparePlayerRegistration(sanitized);
+        }
         if (userType.equals("admin")) {
             sanitized.put("role", "admin"); // the one Super Admin is created on the server only
         }
         Object email = JsValues.or(sanitized.get("email"), normalizeEmail(userData.get("email")));
-        if (isEmailTaken(email, userType)) {
+        // only an address that signs in is unique: a guardian's is shared by siblings, and 'none' has none
+        boolean emailSignsIn = !userType.equals("player") || "self".equals(sanitized.get("emailType"));
+        if (emailSignsIn && isEmailTaken(email, userType)) {
             log.warn("Registration failed: email already registered (userType={})", userType);
             throw new com.mallakhamb.platform.error.ConflictException(MessageKey.EMAIL_ALREADY_REGISTERED);
         }
@@ -63,8 +70,12 @@ public class RegistrationService {
             data.put("email", email);
         }
         String model = UserAccounts.modelFor(userType);
-        Document saved = create(model, data);
+        Document saved = userType.equals("player") ? createPlayer(data) : create(model, data, Map.of());
         String token = tokens.generate(String.valueOf(saved.get("_id")), userType, null, null, null);
+        if (userType.equals("player") && saved.get("loginId") != null && saved.get("email") != null) {
+            // otpService.notifyPlayerLoginIds(email, [player], 'registered'): the email module is not ported yet
+            log.warn("Player ID email not sent: the email module is not ported yet (K70)");
+        }
         log.info("Registration successful (userId={}, userType={})", saved.get("_id"), userType);
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("user", LoginService.stripSensitiveFields(compat.toObject(model, saved)));
@@ -93,7 +104,7 @@ public class RegistrationService {
         data.put("registrationNumber", JsValues.or(sanitized.get("registrationNumber"), null));
         data.put("certificationLevel", JsValues.or(payload.get("certificationLevel"), null));
         data.put("isActive", true);
-        Document saved = create("JudgeAccount", data);
+        Document saved = create("JudgeAccount", data, Map.of());
         String token = tokens.generate(String.valueOf(saved.get("_id")), "judge", null, null, null);
         log.info("Judge account registered (judgeAccountId={})", saved.get("_id"));
         Map<String, Object> user = LoginService.stripSensitiveFields(compat.toObject("JudgeAccount", saved));
@@ -108,12 +119,93 @@ public class RegistrationService {
      * {@code repository.create(data)}: {@code Model.create} builds and validates the document (a ValidationError
      * answers 400), the save hook hashes the password, then it is inserted.
      */
-    private Document create(String model, Map<String, Object> data) {
-        Document doc = compat.document(model, data);
+    private Document create(String model, Map<String, Object> data, Map<String, Object> setByHooks) {
+        Document doc = compat.document(model, data, setByHooks);
         if (doc.get("password") instanceof String password) {
             doc.put("password", BcryptJs.hash(password, SAVE_HOOK_ROUNDS));
         }
         return compat.insertDocument(mongo.getDb(), model, doc);
+    }
+
+    /** Attempts at a fresh Player ID when a concurrent registration took ours (player.repository.js). */
+    private static final int LOGIN_ID_RETRIES = 5;
+
+    /**
+     * {@code playerRepository.create(data)}: the Player model's pre-validate hook (a guardian-less 'none' player has
+     * no email; a Player ID from the name and birthday, the next free one of its siblings), then {@code create},
+     * retried when a concurrent registration took the same Player ID.
+     */
+    private Document createPlayer(Map<String, Object> input) {
+        Map<String, Object> data = new LinkedHashMap<>(input);
+        if ("none".equals(data.get("emailType"))) {
+            data.remove("email"); // this.email = undefined
+        }
+        for (int attempt = 1; ; attempt++) {
+            Map<String, Object> hooks = new LinkedHashMap<>();
+            String loginId = nextLoginId(data);
+            if (loginId != null) {
+                hooks.put("loginId", loginId);
+            }
+            try {
+                return create("Player", data, hooks);
+            } catch (com.mongodb.MongoWriteException e) {
+                boolean collision = e.getError().getCode() == 11000
+                        && Pattern.compile("loginId|player_login_id_unique")
+                                .matcher(String.valueOf(e.getMessage()))
+                                .find();
+                if (!collision || attempt >= LOGIN_ID_RETRIES) {
+                    throw e;
+                }
+                log.warn("Player ID taken concurrently, retrying (attempt={})", attempt);
+            }
+        }
+    }
+
+    /** The hook's {@code baseLoginId} and {@code nextFreeLoginId} against the Player IDs already stored. */
+    private @Nullable String nextLoginId(Map<String, Object> data) {
+        if (!(data.get("dateOfBirth") instanceof java.util.Date born)) {
+            return null;
+        }
+        String first = data.get("firstName") instanceof String f ? JsStrings.trim(f) : "";
+        String last = data.get("lastName") instanceof String l ? JsStrings.trim(l) : "";
+        String base = com.mallakhamb.kernel.value.PlayerLoginId.base(first, last, born.toInstant())
+                .orElse(null);
+        if (base == null) {
+            return null;
+        }
+        List<String> taken = new java.util.ArrayList<>();
+        Pattern siblings = Pattern.compile("^" + Pattern.quote(base) + "(\\.\\d+)?$");
+        for (Document d : mongo.getDb()
+                .getCollection(compat.model("Player").collection())
+                .find(com.mongodb.client.model.Filters.regex("loginId", siblings))
+                .projection(new Document("loginId", 1))) {
+            if (d.get("loginId") instanceof String id) {
+                taken.add(id);
+            }
+        }
+        return com.mallakhamb.kernel.value.PlayerLoginId.nextFree(base, taken);
+    }
+
+    /**
+     * {@code preparePlayerRegistration(data)}: the Player ID and consent time are the server's; the email type decides
+     * what is kept; consent becomes {@code consentAt}.
+     */
+    void preparePlayerRegistration(Map<String, Object> data) {
+        data.remove("loginId");
+        data.remove("consentAt");
+        Object type = JsValues.or(data.get("emailType"), "self");
+        data.put("emailType", type);
+        if ("none".equals(type)) {
+            data.remove("email");
+        }
+        if ("self".equals(type)) {
+            data.remove("guardian");
+        }
+        Object consent = data.get("guardianConsent");
+        if (Boolean.TRUE.equals(consent) || "true".equals(consent)) {
+            data.put("consentAt", new java.util.Date(clock.millis()));
+        }
+        data.remove("guardianConsent");
     }
 
     /** {@code authenticationService.isEmailTaken}: any failure (an email that is not a string) is "not taken". */
@@ -133,6 +225,9 @@ public class RegistrationService {
     private boolean isTaken(String model, String email) {
         Map<String, Object> filter = new LinkedHashMap<>();
         filter.put("email", email.toLowerCase(Locale.ROOT));
+        if (model.equals("Player")) {
+            filter.put("$or", UserAccounts.OWN_EMAIL_CLAUSE); // only a player's own address
+        }
         return compat.findOne(mongo.getDb(), model, compat.notDeleted(model, filter), null) != null;
     }
 

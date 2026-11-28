@@ -193,7 +193,16 @@ abstract class LoginContractTestBase {
                         return m.group();
                     }
                     ((tools.jackson.databind.node.ObjectNode) claims).put("userId", name(oids, userId, "oid"));
-                    return "<jwt " + JSON.writeValueAsString(claims) + ">";
+                    // key=value pairs, no quotes (contract/login.js): the token sits inside JSON strings
+                    List<String> pairs = new ArrayList<>();
+                    for (Map.Entry<String, JsonNode> e : claims.properties()) {
+                        JsonNode v = e.getValue();
+                        pairs.add(e.getKey() + "="
+                                + (v.isNumber()
+                                        ? com.mallakhamb.kernel.number.JsNumber.toString(v.asDouble())
+                                        : v.asString()));
+                    }
+                    return "<jwt " + String.join(",", pairs) + ">";
                 } catch (RuntimeException e) {
                     return m.group();
                 }

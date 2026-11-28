@@ -33,7 +33,7 @@ public class UserAccounts {
     private static final Logger log = LoggerFactory.getLogger(UserAccounts.class);
 
     /** player-login-id.util.js OWN_EMAIL_CLAUSE: the account whose own address it is (not a guardian's). */
-    static final List<Map<String, Object>> OWN_EMAIL_CLAUSE =
+    public static final List<Map<String, Object>> OWN_EMAIL_CLAUSE =
             List.of(Map.of("emailType", "self"), Map.of("emailType", Map.of("$exists", false)), mapOfNull("emailType"));
 
     private final MongoDatabase db;

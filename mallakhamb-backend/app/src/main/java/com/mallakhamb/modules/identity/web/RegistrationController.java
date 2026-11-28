@@ -33,10 +33,12 @@ class RegistrationController {
 
     private final RegistrationService registrations;
     private final LoginService logins;
+    private final java.time.Clock clock;
 
-    RegistrationController(RegistrationService registrations, LoginService logins) {
+    RegistrationController(RegistrationService registrations, LoginService logins, java.time.Clock clock) {
         this.registrations = registrations;
         this.logins = logins;
+        this.clock = clock;
     }
 
     @SuppressWarnings("unchecked")
@@ -115,5 +117,203 @@ class RegistrationController {
     @Requires(Capability.PUBLIC)
     ResponseEntity<Map<String, Object>> registerAdmin(HttpServletRequest request, HttpServletResponse response) {
         return created(response, registrations.register(reqBody(request), "admin"), "admin", null);
+    }
+
+    /** player.validator.js EMAIL_TYPES and cop-rules.js GENDERS. */
+    private static final List<String> EMAIL_TYPES = List.of("self", "guardian", "none");
+
+    private static final List<String> GENDERS = List.of("Male", "Female");
+
+    /** {@code emailTypeOfBody(req)}: {@code req.body.emailType || 'self'}. */
+    private static @org.jspecify.annotations.Nullable Object emailTypeOf(Map<String, Object> body) {
+        return com.mallakhamb.platform.json.JsValues.or(body.get("emailType"), "self");
+    }
+
+    /** player.validator.js phoneDigits. */
+    private static boolean phoneDigits(@org.jspecify.annotations.Nullable Object value) {
+        int digits = 0;
+        for (char c : com.mallakhamb.platform.json.JsValues.string(value == BodyChain.UNDEFINED ? "undefined" : value)
+                .toCharArray()) {
+            if (c >= '0' && c <= '9') {
+                digits++;
+            }
+        }
+        if (digits < 10 || digits > 15) {
+            throw new BodyChain.JsError("Phone number must contain between 10 and 15 digits");
+        }
+        return true;
+    }
+
+    /** {@code new Date(value).getTime()} for a body value: NaN where JS (or Java's JsDate) cannot read it. */
+    private static double jsTime(@org.jspecify.annotations.Nullable Object value) {
+        if (value instanceof Double d) {
+            return d;
+        }
+        if (value instanceof java.util.Date d) {
+            return d.getTime();
+        }
+        if (value instanceof String str) {
+            try {
+                return com.mallakhamb.kernel.time.JsDate.parse(str, java.time.ZoneId.systemDefault());
+            } catch (com.mallakhamb.kernel.time.JsDate.UnsupportedDateFormatException e) {
+                return Double.NaN; // V8's legacy formats: K70
+            }
+        }
+        return value == null ? 0 : Double.NaN; // new Date(null) is the epoch
+    }
+
+    /** player.validator.js ageOn(dateOfBirth, now): whole years, by UTC fields. */
+    private int ageOn(double born) {
+        java.time.ZonedDateTime b = java.time.Instant.ofEpochMilli((long) born).atZone(java.time.ZoneOffset.UTC);
+        java.time.ZonedDateTime n =
+                java.time.Instant.ofEpochMilli(clock.millis()).atZone(java.time.ZoneOffset.UTC);
+        int age = n.getYear() - b.getYear();
+        boolean beforeBirthday = n.getMonthValue() < b.getMonthValue()
+                || (n.getMonthValue() == b.getMonthValue() && n.getDayOfMonth() < b.getDayOfMonth());
+        return beforeBirthday ? age - 1 : age;
+    }
+
+    private static boolean needsGuardian(@org.jspecify.annotations.Nullable Object value, Map<String, Object> body) {
+        return !"self".equals(emailTypeOf(body));
+    }
+
+    /** player.validator.js createPlayer. */
+    private BodyChain[] playerRules() {
+        return new BodyChain[] {
+            body("firstName")
+                    .trim()
+                    .notEmpty()
+                    .withMessage(MessageKey.FIRST_NAME_IS_REQUIRED)
+                    .isLength(2, 50)
+                    .withMessage(MessageKey.FIRST_NAME_MUST_BE_BETWEEN_2_AND)
+                    .escape(),
+            body("lastName")
+                    .trim()
+                    .notEmpty()
+                    .withMessage(MessageKey.LAST_NAME_IS_REQUIRED)
+                    .isLength(2, 50)
+                    .withMessage(MessageKey.LAST_NAME_MUST_BE_BETWEEN_2_AND)
+                    .escape(),
+            body("emailType")
+                    .optional()
+                    .isIn(EMAIL_TYPES)
+                    .withMessage(
+                            MessageTexts.format(MessageKey.EMAILTYPE_MUST_BE_ONE_OF, String.join(", ", EMAIL_TYPES))),
+            body("email")
+                    .onlyIf((v, b) -> !"none".equals(emailTypeOf(b)))
+                    .trim()
+                    .notEmpty()
+                    .withMessage(MessageKey.EMAIL_IS_REQUIRED)
+                    .isEmail()
+                    .withMessage(MessageKey.PLEASE_PROVIDE_A_VALID_EMAIL_ADDRESS)
+                    .toLowerCase(),
+            body("phone")
+                    .onlyIf((v, b) -> "self".equals(emailTypeOf(b))
+                            || com.mallakhamb.platform.json.JsValues.truthy(v == BodyChain.UNDEFINED ? null : v))
+                    .trim()
+                    .notEmpty()
+                    .withMessage(MessageKey.PHONE_NUMBER_IS_REQUIRED)
+                    .custom(RegistrationController::phoneDigits),
+            body("guardian.name")
+                    .onlyIf(RegistrationController::needsGuardian)
+                    .trim()
+                    .notEmpty()
+                    .withMessage(MessageKey.PARENT_GUARDIAN_NAME_IS_REQUIRED)
+                    .isLength(2, 100)
+                    .withMessage(MessageKey.PARENT_GUARDIAN_NAME_MUST_BE_BETWEEN_2)
+                    .escape(),
+            body("guardian.relation")
+                    .onlyIf(RegistrationController::needsGuardian)
+                    .trim()
+                    .notEmpty()
+                    .withMessage(MessageKey.RELATION_TO_THE_PLAYER_IS_REQUIRED)
+                    .isLength(0, 40)
+                    .withMessage(MessageKey.RELATION_MUST_BE_AT_MOST_40_CHARACTERS)
+                    .escape(),
+            body("guardian.phone")
+                    .onlyIf(RegistrationController::needsGuardian)
+                    .trim()
+                    .notEmpty()
+                    .withMessage(MessageKey.PARENT_GUARDIAN_PHONE_NUMBER_IS_REQUIRED)
+                    .custom(RegistrationController::phoneDigits),
+            body("guardianConsent").customWithBody((value, b) -> {
+                Object born = b.get("dateOfBirth");
+                double t = jsTime(born);
+                if (!com.mallakhamb.platform.json.JsValues.truthy(born) || Double.isNaN(t)) {
+                    return true; // reported by dateOfBirth
+                }
+                if (ageOn(t) < 18 && !(Boolean.TRUE.equals(value) || "true".equals(value))) {
+                    throw new BodyChain.JsError("A parent or guardian must consent to registering a player under 18");
+                }
+                return true;
+            }),
+            body("dateOfBirth")
+                    .trim()
+                    .notEmpty()
+                    .withMessage(MessageKey.DATE_OF_BIRTH_IS_REQUIRED)
+                    .isISO8601()
+                    .withMessage(MessageKey.DATE_OF_BIRTH_MUST_BE_A_VALID)
+                    .toDate()
+                    .custom(value -> {
+                        double years = (clock.millis() - jsTime(value)) / (365.25 * 24 * 60 * 60 * 1000);
+                        int age = (int) Math.floor(years);
+                        if (age < 5 || age > 100) {
+                            throw new BodyChain.JsError("Age must be between 5 and 100 years");
+                        }
+                        return true;
+                    }),
+            CommonRules.password("password"),
+            body("gender")
+                    .trim()
+                    .notEmpty()
+                    .withMessage("gender is required")
+                    .isIn(GENDERS)
+                    .withMessage(MessageTexts.format(MessageKey.GENDER_MUST_BE_ONE_OF, String.join(", ", GENDERS))),
+            body("ageGroup")
+                    .optional()
+                    .trim()
+                    .matches(v -> {
+                        try {
+                            com.mallakhamb.kernel.vocabulary.AgeGroup.entry(v);
+                            return true;
+                        } catch (com.mallakhamb.kernel.wire.UnknownWireValueException e) {
+                            return false;
+                        }
+                    })
+                    .withMessage(MessageKey.INVALID_AGE_GROUP)
+                    .bail()
+                    .customWithBody((value, b) -> {
+                        // ownAgeGroupAllowed: the eligibility engine is Stage 3 (K70); the SPA never sends it here
+                        if (!com.mallakhamb.platform.json.JsValues.truthy(value)
+                                || !com.mallakhamb.platform.json.JsValues.truthy(b.get("dateOfBirth"))
+                                || !com.mallakhamb.platform.json.JsValues.truthy(b.get("gender"))
+                                || com.mallakhamb.kernel.vocabulary.AgeGroup.entry(String.valueOf(value))
+                                        .isCustom()) {
+                            return true;
+                        }
+                        throw com.mallakhamb.platform.error.ApiException.of(
+                                com.mallakhamb.platform.error.ErrorCode.INTERNAL_SERVER_ERROR,
+                                "Age-group eligibility at registration is not ported yet",
+                                Map.of());
+                    }),
+            body("team").optional().custom(value -> {
+                // mongoose.Types.ObjectId.isValid: a 24-hex string (other shapes: K70)
+                if (com.mallakhamb.platform.json.JsValues.truthy(value)
+                        && !(value instanceof String t && t.length() == 24 && org.bson.types.ObjectId.isValid(t))) {
+                    throw new BodyChain.JsError("Invalid team ID format");
+                }
+                return true;
+            })
+        };
+    }
+
+    /** player.routes.js, player.controller.js:25-32. */
+    @PostMapping(ApiRoutes.REGISTER_PLAYER)
+    @Requires(Capability.PUBLIC)
+    ResponseEntity<Map<String, Object>> registerPlayer(HttpServletRequest request, HttpServletResponse response) {
+        Map<String, Object> body = reqBody(request);
+        BodyChain.validate(body, playerRules());
+        return created(
+                response, registrations.register(body, "player"), "player", MessageKey.PLAYER_REGISTERED_SUCCESSFULLY);
     }
 }

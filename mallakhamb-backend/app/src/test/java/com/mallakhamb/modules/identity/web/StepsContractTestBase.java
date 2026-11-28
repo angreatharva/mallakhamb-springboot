@@ -189,6 +189,13 @@ abstract class StepsContractTestBase extends LoginContractTestBase {
                 List<String> cookies = setCookie.stream().map(masker::text).toList();
                 String text = masker.text(reply.body());
 
+                Map<String, List<String>> nodeDb = new LinkedHashMap<>();
+                for (Map.Entry<String, JsonNode> e : step.get("db").properties()) {
+                    List<String> docs = new ArrayList<>();
+                    e.getValue().forEach(d -> docs.add(JSON.writeValueAsString(JSON.readTree(d.asString()))));
+                    nodeDb.put(e.getKey(), docs);
+                }
+                assertThat(changed).as(name + " database").isEqualTo(nodeDb);
                 assertThat(reply.status())
                         .as(name + " status")
                         .isEqualTo(step.get("status").asInt());
@@ -214,13 +221,6 @@ abstract class StepsContractTestBase extends LoginContractTestBase {
                 }
                 assertThat(javaHeaders).as(name + " headers").isEqualTo(nodeHeaders);
                 assertThat(text).as(name + " body").isEqualTo(step.get("body").asString());
-                Map<String, List<String>> nodeDb = new LinkedHashMap<>();
-                for (Map.Entry<String, JsonNode> e : step.get("db").properties()) {
-                    List<String> docs = new ArrayList<>();
-                    e.getValue().forEach(d -> docs.add(JSON.writeValueAsString(JSON.readTree(d.asString()))));
-                    nodeDb.put(e.getKey(), docs);
-                }
-                assertThat(changed).as(name + " database").isEqualTo(nodeDb);
                 compared++;
             }
             assertThat(compared).isEqualTo(root.get("steps").size());
