@@ -55,6 +55,8 @@
     "contract:login:check": "node contract/login.js --check",
     "contract:session": "node contract/session.js",
     "contract:session:check": "node contract/session.js --check",
+    "contract:register": "node contract/register.js",
+    "contract:register:check": "node contract/register.js --check",
     "gen:models": "node gen/models.js"
   },
   "devDependencies": {

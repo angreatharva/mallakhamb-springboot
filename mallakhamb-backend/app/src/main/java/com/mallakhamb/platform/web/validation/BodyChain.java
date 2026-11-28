@@ -68,6 +68,18 @@ public final class BodyChain {
     private final List<Item> items = new ArrayList<>();
     private boolean negateNext;
 
+    /** {@code .optional(...)}: which values skip the whole chain. */
+    public enum Optional {
+        /** {@code .optional()}: the field is absent. */
+        UNDEFINED,
+        /** {@code .optional({ nullable: true })}: absent or null. */
+        NULLABLE,
+        /** {@code .optional({ values: 'falsy' })}: absent, null, '', 0, false. */
+        FALSY
+    }
+
+    private @Nullable Optional optional;
+
     private BodyChain(String path) {
         this.path = path;
     }
@@ -156,6 +168,33 @@ public final class BodyChain {
         return withMessage(MessageTexts.format(key));
     }
 
+    /** {@code .optional()} and its modes: a value they cover skips the chain, sanitizers included. */
+    public BodyChain optional(Optional mode) {
+        this.optional = mode;
+        return this;
+    }
+
+    /** {@code .optional()}. */
+    public BodyChain optional() {
+        return optional(Optional.UNDEFINED);
+    }
+
+    /** {@code .isIn(values)}: the stringified value is one of them. */
+    public BodyChain isIn(List<String> values) {
+        return standard(values::contains);
+    }
+
+    /** {@code .matches(regex)}, given as the predicate that regex is on a string (ported by hand). */
+    public BodyChain matches(java.util.function.Predicate<String> regex) {
+        return standard(regex);
+    }
+
+    /** {@code .toLowerCase()}. */
+    public BodyChain toLowerCase() {
+        items.add(new Sanitizer(v -> v.toLowerCase(java.util.Locale.ROOT)));
+        return this;
+    }
+
     /** {@code .trim()}. */
     public BodyChain trim() {
         items.add(new Sanitizer(JsStrings::trim));
@@ -171,6 +210,9 @@ public final class BodyChain {
     /** Runs the chain on {@code body}, which it may change, adding failures to {@code errors}. */
     public void run(Map<String, Object> body, List<FieldError> errors) {
         Object value = body.containsKey(path) ? body.get(path) : UNDEFINED;
+        if (optional != null && skips(optional, value)) {
+            return;
+        }
         for (Item item : items) {
             switch (item) {
                 case Standard s -> {
@@ -211,6 +253,14 @@ public final class BodyChain {
                 body.put(path, value == UNDEFINED ? null : value);
             }
         }
+    }
+
+    private static boolean skips(Optional mode, @Nullable Object value) {
+        return switch (mode) {
+            case UNDEFINED -> value == UNDEFINED;
+            case NULLABLE -> value == UNDEFINED || value == null;
+            case FALSY -> value == UNDEFINED || !JsValues.truthy(value);
+        };
     }
 
     private static String messageOr(@Nullable String message) {

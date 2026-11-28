@@ -38,6 +38,24 @@ public class GlobalExceptionHandler {
     }
 
     /**
+     * A Mongoose ValidationError: 400 VALIDATION_ERROR with its own message and each path's message as
+     * {@code details} (errorHandler). Logged by code only: the message can quote the value, a password included.
+     */
+    @ExceptionHandler(com.mallakhamb.platform.mongo.MongooseCompat.ValidationFailed.class)
+    ResponseEntity<ErrorBody> mongooseValidation(
+            com.mallakhamb.platform.mongo.MongooseCompat.ValidationFailed e, HttpServletRequest request) {
+        java.util.Map<String, Object> details = new java.util.LinkedHashMap<>();
+        e.errors().forEach((path, error) -> details.put(path, error.message()));
+        log.atWarn().addKeyValue("code", ErrorCode.VALIDATION_ERROR.wire()).log("schema validation failed");
+        return body(
+                ErrorCode.VALIDATION_ERROR,
+                ErrorCode.VALIDATION_ERROR.status(),
+                String.valueOf(e.getMessage()),
+                details,
+                request);
+    }
+
+    /**
      * No route: Node's {@code notFoundHandler}. Express answers an unknown method on a known path the same way (it
      * has no 405).
      */

@@ -257,13 +257,21 @@ function makeMasker() {
     return map.get(key);
   };
   const text = (s) => s
+    // a password the model's save hook hashed (cost 12, a random salt); the seeds' own hashes are cost 4 or 10
+    .replace(/\$2[aby]\$12\$[./A-Za-z0-9]{53}/g, '<bcrypt12>')
     .replace(/[0-9a-f]{64}\.[0-9a-z]+\.[A-Za-z0-9_-]{43}/g, '<csrf>')
     .replace(/"correlationId":"[^"]*"/g, '"correlationId":"<correlation>"')
     .replace(/\b[0-9a-f]{80}\b/g, (t) => name(refresh, t, 'refresh'))
     .replace(/\b[0-9a-f]{64}\b/g, (h) => (hashes.has(h) ? hashes.get(h) : h))
     .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/g, (u) => name(uuids, u, 'uuid'))
     .replace(/\{"\$oid":"([0-9a-f]{24})"\}/g, (m, id) => (id.startsWith('64') ? m : `{"$oid":"${name(oids, id, 'oid')}"}`))
-    .replace(/"([0-9a-f]{24})"/g, (m, id) => (id.startsWith('64') || !oids.has(id) ? m : `"${oids.get(id)}"`));
+    .replace(/"([0-9a-f]{24})"/g, (m, id) => (id.startsWith('64') || !oids.has(id) ? m : `"${oids.get(id)}"`))
+    // a token for an account the run created: its userId is a generated id, so its claims are shown, id masked
+    .replace(/eyJ[\w-]+\.(eyJ[\w-]+)\.[\w-]+/g, (t, payload) => {
+      const claims = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+      if (typeof claims.userId !== 'string' || claims.userId.startsWith('64')) return t;
+      return `<jwt ${JSON.stringify({ ...claims, userId: name(oids, claims.userId, 'oid') })}>`;
+    });
   return {
     /** A raw refresh token the oracle seeded (sent in a request cookie, never set by a reply). */
     known(raw, label) {

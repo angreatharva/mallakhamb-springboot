@@ -14,12 +14,10 @@
  *
  *   node contract/session.js [--check]
  */
-const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { MongoClient, BSON } = require('mongodb');
-const { startMongo } = require('../lib/mongo');
-const { startNodeServer, DEFAULT_SEED, TWIN_SETTINGS } = require('../twinrun/node-server');
+const { TWIN_SETTINGS } = require('../twinrun/node-server');
+const { recordSteps } = require('./browser-steps');
 const { requireServer } = require('../lib/server');
 const L = require('./login');
 
@@ -107,134 +105,20 @@ const STEPS = [
   { name: 'logout: admin, no X-User-Type', actor: 'admin', method: 'POST', path: `${A}/logout` },
 ];
 
-/** A browser's cookie jar: name -> { value, path }; a cleared cookie is dropped. */
-class Jar {
-  constructor() {
-    this.cookies = new Map();
-  }
-
-  take(setCookies) {
-    for (const c of setCookies) {
-      const [pair, ...attrs] = c.split(';').map((x) => x.trim());
-      const i = pair.indexOf('=');
-      const name = pair.slice(0, i);
-      const value = pair.slice(i + 1);
-      const p = (attrs.find((a) => /^path=/i.test(a)) || 'Path=/').slice(5);
-      const expires = attrs.find((a) => /^expires=/i.test(a));
-      if (value === '' || (expires && Date.parse(expires.slice(8)) <= 1000)) this.cookies.delete(name);
-      else this.cookies.set(name, { value, path: p });
-    }
-  }
-
-  header(pathname) {
-    const bare = pathname.split('?')[0];
-    return [...this.cookies]
-      .filter(([, c]) => c.path === '/' || bare === c.path || bare.startsWith(`${c.path}/`))
-      .map(([n, c]) => `${n}=${c.value}`)
-      .join('; ');
-  }
-}
-
-async function main() {
-  const check = process.argv.includes('--check');
-  const mongo = await startMongo({ port: MONGO_PORT, name: 'session' });
-  let json;
-  try {
-    const client = new MongoClient(mongo.uriFor(DB), { directConnection: true });
-    await client.connect();
-    const db = client.db(DB);
-    await db.dropDatabase();
-    const node = await startNodeServer({ port: NODE_PORT, mongoUri: mongo.uriFor(DB), mongoPort: mongo.port, clockStart: L.CLOCK, seed: DEFAULT_SEED, name: 'contract-session', env: L.PRODUCTION });
-    try {
-      const seeded = seed();
-      for (const [coll, docs] of Object.entries(seeded)) {
-        await db.collection(coll).insertMany(docs.map((d) => BSON.EJSON.parse(JSON.stringify(d), { relaxed: false })));
-      }
-      const csrf = await L.csrfToken(node.url);
-      const masker = L.makeMasker();
-      for (const [label, raw] of Object.entries(SEEDED)) masker.known(raw, `seed:${label}`);
-      const jars = new Map();
-      const tokens = new Map();
-      const jarOf = (actor) => {
-        if (!jars.has(actor)) {
-          const j = new Jar();
-          j.cookies.set('csrf-token', { value: encodeURIComponent(csrf.cookie), path: '/' });
-          jars.set(actor, j);
-        }
-        return jars.get(actor);
-      };
-      const dump = async () => {
-        const out = {};
-        for (const c of COLLECTIONS) out[c] = (await db.collection(c).find({}).sort({ _id: 1 }).toArray()).map((d) => BSON.EJSON.stringify(d, { relaxed: false }));
-        return out;
-      };
-      let before = await dump();
-      const out = [];
-      for (const step of STEPS) {
-        const jar = jarOf(step.actor);
-        if (step.prep?.copy) {
-          for (const [n, c] of jarOf(step.prep.copy).cookies) jar.cookies.set(n, { ...c });
-        }
-        if (step.prep?.cookie) {
-          const [n, v] = step.prep.cookie;
-          const seededRaw = /^<seed:(\w+)>$/.exec(v);
-          const other = /^<cookie:(\w+):(\w+)>$/.exec(v);
-          const value = seededRaw ? SEEDED[seededRaw[1]] : other ? jarOf(other[1]).cookies.get(other[2]).value : v;
-          jar.cookies.set(n, { value, path: n.startsWith('refresh_token') ? '/api/auth/refresh' : '/' });
-        }
-        const headers = { Host: L.HOST, 'X-Forwarded-Proto': 'https', Origin: L.ORIGIN, 'X-CSRF-Token': csrf.token };
-        const cookie = jar.header(step.path);
-        if (cookie) headers.Cookie = cookie;
-        if (step.userType) headers['X-User-Type'] = step.userType;
-        if (step.bearer) headers.Authorization = `Bearer ${tokens.get(step.bearer)}`;
-        if (step.method !== 'GET') headers['Content-Type'] = 'application/json';
-        const res = await fetch(`${node.url}${step.path}`, { method: step.method, headers, body: step.method === 'GET' ? undefined : JSON.stringify(step.body || {}) });
-        const body = await res.text();
-        const setCookie = res.headers.getSetCookie();
-        jar.take(setCookie);
-        try {
-          const t = JSON.parse(body)?.data?.token;
-          if (t && /\/login$/.test(step.path)) tokens.set(step.actor, t);
-        } catch { /* not JSON */ }
-        const kept = {};
-        for (const [k, v] of res.headers) if (/^(ratelimit|retry-after|content-type|x-new-token)/i.test(k)) kept[k] = v;
-        // logout records its revocation without awaiting it: give the write a moment before reading the database
-        if (/\/logout$/.test(step.path)) await new Promise((r) => setTimeout(r, 200));
-        const after = await dump();
-        const changed = {};
-        for (const c of COLLECTIONS) if (JSON.stringify(after[c]) !== JSON.stringify(before[c])) changed[c] = after[c];
-        before = after;
-        out.push(masker.exchange({ ...step, request: step.method === 'GET' ? null : JSON.stringify(step.body || {}), status: res.status, setCookie, headers: kept, body, db: changed }));
-      }
-      json = `${JSON.stringify({
-        about: 'Generated by tools/node/contract/session.js from Node\'s server in production on a private mongod; do not edit.',
-        clock: L.CLOCK,
-        origin: L.ORIGIN,
-        host: L.HOST,
-        seed: seeded,
-        seededTokens: SEEDED,
-        steps: out,
-      }, null, 1)}\n`;
-    } finally {
-      await node.stop();
-      await client.close();
-    }
-  } finally {
-    await mongo.stop();
-  }
-  if (check) {
-    const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : null;
-    if (current !== json) {
-      console.error('contract/session.json differs from what Node answers now');
-      process.exitCode = 1;
-    } else console.log('session: up to date');
-  } else {
-    fs.writeFileSync(OUT, json);
-    console.log(`session: ${JSON.parse(json).steps.length} steps`);
-  }
-}
-
-main().catch((e) => {
+// logout records its revocation without awaiting it: give the write a moment before reading the database
+recordSteps({
+  label: 'session',
+  script: 'session.js',
+  out: OUT,
+  mongoPort: MONGO_PORT,
+  nodePort: NODE_PORT,
+  db: DB,
+  collections: COLLECTIONS,
+  seed: seed(),
+  seeded: SEEDED,
+  steps: STEPS,
+  settle: (step) => (/\/logout$/.test(step.path) ? 200 : 0),
+}).catch((e) => {
   console.error(e);
   process.exitCode = 1;
 });

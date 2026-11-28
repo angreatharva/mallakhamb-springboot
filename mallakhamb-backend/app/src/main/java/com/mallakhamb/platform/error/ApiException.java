@@ -34,6 +34,14 @@ public class ApiException extends RuntimeException {
         this.details = Collections.unmodifiableMap(new LinkedHashMap<>(details));
     }
 
+    /**
+     * An error whose text is not a catalogue entry: built by Node at the throw site or by its error handler (a
+     * Mongoose ValidationError's {@code err.message}).
+     */
+    public static ApiException of(ErrorCode code, String message, Map<String, ?> details) {
+        return new ApiException(code, message, details);
+    }
+
     public ErrorCode code() {
         return code;
     }

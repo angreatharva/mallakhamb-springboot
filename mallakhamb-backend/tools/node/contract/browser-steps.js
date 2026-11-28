@@ -1,0 +1,144 @@
+'use strict';
+/**
+ * Browsers against Node's real server (contract/session.js, contract/register.js): a private mongod, Node in
+ * production with a frozen clock (contract/login.js's settings), seeded collections, then steps by actors with their
+ * own cookie jars (cookie paths honoured, cleared cookies dropped). A step is { name, actor, method, path, userType
+ * (X-User-Type), body, bearer (the actor's last login token as Authorization), prep }; prep copies another actor's jar
+ * ({ copy }) or puts a cookie in ({ cookie: [name, value] }, value '<seed:NAME>' for a seeded refresh token or
+ * '<cookie:ACTOR:NAME>' for another jar's cookie). Recorded per step: status, Set-Cookie, the rate-limit headers,
+ * Content-Type, body and the collections that changed, masked as contract/login.js masks.
+ */
+const fs = require('node:fs');
+const { MongoClient, BSON } = require('mongodb');
+const { startMongo } = require('../lib/mongo');
+const { startNodeServer, DEFAULT_SEED } = require('../twinrun/node-server');
+const L = require('./login');
+
+/** A browser's cookie jar: name -> { value, path }; a cleared cookie is dropped. */
+class Jar {
+  constructor() {
+    this.cookies = new Map();
+  }
+
+  take(setCookies) {
+    for (const c of setCookies) {
+      const [pair, ...attrs] = c.split(';').map((x) => x.trim());
+      const i = pair.indexOf('=');
+      const name = pair.slice(0, i);
+      const value = pair.slice(i + 1);
+      const p = (attrs.find((a) => /^path=/i.test(a)) || 'Path=/').slice(5);
+      const expires = attrs.find((a) => /^expires=/i.test(a));
+      if (value === '' || (expires && Date.parse(expires.slice(8)) <= 1000)) this.cookies.delete(name);
+      else this.cookies.set(name, { value, path: p });
+    }
+  }
+
+  header(pathname) {
+    const bare = pathname.split('?')[0];
+    return [...this.cookies]
+      .filter(([, c]) => c.path === '/' || bare === c.path || bare.startsWith(`${c.path}/`))
+      .map(([n, c]) => `${n}=${c.value}`)
+      .join('; ');
+  }
+}
+
+/** Runs the steps and writes (or --check's) `out`; `label` names the file in messages. */
+async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName, collections, seed, seeded = {}, steps, settle = () => 0 }) {
+  const check = process.argv.includes('--check');
+  const mongo = await startMongo({ port: mongoPort, name: label });
+  let json;
+  try {
+    const client = new MongoClient(mongo.uriFor(dbName), { directConnection: true });
+    await client.connect();
+    const db = client.db(dbName);
+    await db.dropDatabase();
+    const node = await startNodeServer({ port: nodePort, mongoUri: mongo.uriFor(dbName), mongoPort: mongo.port, clockStart: L.CLOCK, seed: DEFAULT_SEED, name: `contract-${label}`, env: L.PRODUCTION });
+    try {
+      for (const [coll, docs] of Object.entries(seed)) {
+        await db.collection(coll).insertMany(docs.map((d) => BSON.EJSON.parse(JSON.stringify(d), { relaxed: false })));
+      }
+      const csrf = await L.csrfToken(node.url);
+      const masker = L.makeMasker();
+      for (const [name, raw] of Object.entries(seeded)) masker.known(raw, `seed:${name}`);
+      const jars = new Map();
+      const tokens = new Map();
+      const jarOf = (actor) => {
+        if (!jars.has(actor)) {
+          const j = new Jar();
+          j.cookies.set('csrf-token', { value: encodeURIComponent(csrf.cookie), path: '/' });
+          jars.set(actor, j);
+        }
+        return jars.get(actor);
+      };
+      const dump = async () => {
+        const o = {};
+        for (const c of collections) o[c] = (await db.collection(c).find({}).sort({ _id: 1 }).toArray()).map((d) => BSON.EJSON.stringify(d, { relaxed: false }));
+        return o;
+      };
+      let before = await dump();
+      const recorded = [];
+      for (const step of steps) {
+        const jar = jarOf(step.actor);
+        if (step.prep?.copy) {
+          for (const [n, c] of jarOf(step.prep.copy).cookies) jar.cookies.set(n, { ...c });
+        }
+        if (step.prep?.cookie) {
+          const [n, v] = step.prep.cookie;
+          const seededRaw = /^<seed:(\w+)>$/.exec(v);
+          const other = /^<cookie:(\w+):(\w+)>$/.exec(v);
+          const value = seededRaw ? seeded[seededRaw[1]] : other ? jarOf(other[1]).cookies.get(other[2]).value : v;
+          jar.cookies.set(n, { value, path: n.startsWith('refresh_token') ? '/api/auth/refresh' : '/' });
+        }
+        const headers = { Host: L.HOST, 'X-Forwarded-Proto': 'https', Origin: L.ORIGIN, 'X-CSRF-Token': csrf.token };
+        const cookie = jar.header(step.path);
+        if (cookie) headers.Cookie = cookie;
+        if (step.userType) headers['X-User-Type'] = step.userType;
+        if (step.bearer) headers.Authorization = `Bearer ${tokens.get(step.bearer)}`;
+        if (step.method !== 'GET') headers['Content-Type'] = 'application/json';
+        const res = await fetch(`${node.url}${step.path}`, { method: step.method, headers, body: step.method === 'GET' ? undefined : JSON.stringify(step.body || {}) });
+        const body = await res.text();
+        const setCookie = res.headers.getSetCookie();
+        jar.take(setCookie);
+        try {
+          const t = JSON.parse(body)?.data?.token;
+          if (t && /\/(login|register)$/.test(step.path)) tokens.set(step.actor, t);
+        } catch { /* not JSON */ }
+        const kept = {};
+        for (const [k, v] of res.headers) if (/^(ratelimit|retry-after|content-type|x-new-token)/i.test(k)) kept[k] = v;
+        const wait = settle(step);
+        if (wait) await new Promise((r) => setTimeout(r, wait));
+        const after = await dump();
+        const changed = {};
+        for (const c of collections) if (JSON.stringify(after[c]) !== JSON.stringify(before[c])) changed[c] = after[c];
+        before = after;
+        recorded.push(masker.exchange({ ...step, request: step.method === 'GET' ? null : JSON.stringify(step.body || {}), status: res.status, setCookie, headers: kept, body, db: changed }));
+      }
+      json = `${JSON.stringify({
+        about: `Generated by tools/node/contract/${script} from Node's server in production on a private mongod; do not edit.`,
+        clock: L.CLOCK,
+        origin: L.ORIGIN,
+        host: L.HOST,
+        seed,
+        seededTokens: seeded,
+        steps: recorded,
+      }, null, 1)}\n`;
+    } finally {
+      await node.stop();
+      await client.close();
+    }
+  } finally {
+    await mongo.stop();
+  }
+  if (check) {
+    const current = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : null;
+    if (current !== json) {
+      console.error(`contract/${label}.json differs from what Node answers now`);
+      process.exitCode = 1;
+    } else console.log(`${label}: up to date`);
+  } else {
+    fs.writeFileSync(out, json);
+    console.log(`${label}: ${JSON.parse(json).steps.length} steps`);
+  }
+}
+
+module.exports = { recordSteps, Jar };

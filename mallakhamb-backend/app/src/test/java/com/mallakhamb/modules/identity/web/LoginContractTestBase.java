@@ -161,6 +161,7 @@ abstract class LoginContractTestBase {
         }
 
         String text(String s) {
+            s = s.replaceAll("\\$2[aby]\\$12\\$[./A-Za-z0-9]{53}", "<bcrypt12>");
             s = s.replaceAll("[0-9a-f]{64}\\.[0-9a-z]+\\.[A-Za-z0-9_-]{43}", "<csrf>");
             s = s.replaceAll("\"correlationId\":\"[^\"]*\"", "\"correlationId\":\"<correlation>\"");
             s = replace(s, Pattern.compile("\\b[0-9a-f]{80}\\b"), m -> name(refresh, m.group(), "refresh"));
@@ -181,6 +182,22 @@ abstract class LoginContractTestBase {
                     m -> m.group(1).startsWith("64") || !oids.containsKey(m.group(1))
                             ? m.group()
                             : "\"" + oids.get(m.group(1)) + "\"");
+            s = replace(s, Pattern.compile("eyJ[\\w-]+\\.(eyJ[\\w-]+)\\.[\\w-]+"), m -> {
+                try {
+                    JsonNode claims = JSON.readTree(
+                            new String(java.util.Base64.getUrlDecoder().decode(m.group(1)), StandardCharsets.UTF_8));
+                    String userId = claims.path("userId").isString()
+                            ? claims.get("userId").asString()
+                            : null;
+                    if (userId == null || userId.startsWith("64")) {
+                        return m.group();
+                    }
+                    ((tools.jackson.databind.node.ObjectNode) claims).put("userId", name(oids, userId, "oid"));
+                    return "<jwt " + JSON.writeValueAsString(claims) + ">";
+                } catch (RuntimeException e) {
+                    return m.group();
+                }
+            });
             return s;
         }
 
