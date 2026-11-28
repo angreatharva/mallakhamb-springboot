@@ -265,6 +265,11 @@ function makeMasker() {
     .replace(/\{"\$oid":"([0-9a-f]{24})"\}/g, (m, id) => (id.startsWith('64') ? m : `{"$oid":"${name(oids, id, 'oid')}"}`))
     .replace(/"([0-9a-f]{24})"/g, (m, id) => (id.startsWith('64') || !oids.has(id) ? m : `"${oids.get(id)}"`));
   return {
+    /** A raw refresh token the oracle seeded (sent in a request cookie, never set by a reply). */
+    known(raw, label) {
+      refresh.set(raw, `<${label}>`);
+      hashes.set(crypto.createHash('sha256').update(raw).digest('hex'), `<sha256(${label})>`);
+    },
     exchange(e) {
       // learn this reply's refresh tokens first, so their hashes in the database are recognised
       for (const c of e.setCookie) {
@@ -314,7 +319,12 @@ async function main() {
   }
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exitCode = 1;
-});
+if (require.main === module) {
+  main().catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+  });
+}
+
+// contract/session.js builds on the same server, seeds and masking.
+module.exports = { accounts, makeMasker, csrfToken, CLOCK, ORIGIN, HOST, PRODUCTION, NOW, oid, date, hash, COMP, COMP_A, COMP_DELETED, P };

@@ -68,6 +68,11 @@ public final class CompetitionScope {
         return SUPERADMIN.contains(type) || SUPERADMIN.contains(r);
     }
 
+    /** {@code isCompetitionScoped(userType)}: admins and super admins act on one meet at a time. */
+    public static boolean isCompetitionScoped(@Nullable String userType) {
+        return SCOPED.contains(userType == null ? "" : userType.toLowerCase(Locale.ROOT));
+    }
+
     /** {@code mayActOnCompetition(user, userType, competitionId)}. */
     public static boolean mayActOnCompetition(
             @Nullable Map<String, Object> user, @Nullable String userType, @Nullable Object competitionId) {

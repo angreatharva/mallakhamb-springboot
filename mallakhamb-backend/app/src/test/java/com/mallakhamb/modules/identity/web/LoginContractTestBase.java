@@ -87,7 +87,7 @@ abstract class LoginContractTestBase {
         }
     }
 
-    private Reply send(String method, String path, List<String[]> headers, byte[] body) throws IOException {
+    Reply send(String method, String path, List<String[]> headers, byte[] body) throws IOException {
         try (Socket s = new Socket(InetAddress.getLoopbackAddress(), port)) {
             OutputStream out = s.getOutputStream();
             StringBuilder head = new StringBuilder(method + " " + path + " HTTP/1.1\r\n");
@@ -184,6 +184,16 @@ abstract class LoginContractTestBase {
             return s;
         }
 
+        /** A refresh token the oracle seeded (contract/login.js masker.known). */
+        void known(String raw, String label) throws Exception {
+            refresh.put(raw, "<" + label + ">");
+            hashes.put(
+                    HexFormat.of()
+                            .formatHex(
+                                    MessageDigest.getInstance("SHA-256").digest(raw.getBytes(StandardCharsets.UTF_8))),
+                    "<sha256(" + label + ")>");
+        }
+
         void learn(List<String> setCookie) throws Exception {
             Pattern p = Pattern.compile("^refresh_token(?:_[a-z]+)?=([0-9a-f]{80});");
             for (String c : setCookie) {
@@ -200,8 +210,12 @@ abstract class LoginContractTestBase {
     }
 
     private static Map<String, List<String>> dump(MongoDatabase db) {
+        return dump(db, COLLECTIONS);
+    }
+
+    static Map<String, List<String>> dump(MongoDatabase db, List<String> collections) {
         Map<String, List<String>> out = new LinkedHashMap<>();
-        for (String c : COLLECTIONS) {
+        for (String c : collections) {
             List<String> docs = new ArrayList<>();
             for (Document d : db.getCollection(c).find().sort(new Document("_id", 1))) {
                 docs.add(JSON.writeValueAsString(JSON.readTree(d.toJson(EJSON))));
@@ -211,7 +225,7 @@ abstract class LoginContractTestBase {
         return out;
     }
 
-    private static String mediaType(String contentType) {
+    static String mediaType(String contentType) {
         return contentType.replaceAll(";\\s*", ";").toLowerCase(Locale.ROOT);
     }
 

@@ -65,6 +65,36 @@ public class RefreshTokens {
         return new Issued(raw, tokenFamily);
     }
 
+    /** {@code refreshTokenRepository.findByHash(tokenHash)}: the record in whatever state it is in, or null. */
+    public org.bson.@Nullable Document findByHash(String tokenHash) {
+        return compat.findOne(mongo.getDb(), "RefreshToken", Map.of("tokenHash", tokenHash), null);
+    }
+
+    /** {@code markUsed(tokenHash)}. */
+    public void markUsed(String tokenHash) {
+        compat.updateOne(
+                mongo.getDb(),
+                "RefreshToken",
+                Map.of("tokenHash", tokenHash),
+                Map.of("$set", Map.of("isUsed", true)),
+                false);
+    }
+
+    /** {@code RefreshToken.revokeFamily(family)}: every token of the family revoked. */
+    public void revokeFamily(@Nullable Object family) {
+        Map<String, Object> filter = new LinkedHashMap<>();
+        filter.put("family", family);
+        compat.updateMany(mongo.getDb(), "RefreshToken", filter, Map.of("$set", Map.of("isRevoked", true)));
+    }
+
+    /** {@code RefreshToken.revokeAllForUser(userId)}: the user's tokens not yet revoked, revoked. */
+    public void revokeAllForUser(Object userId) {
+        Map<String, Object> filter = new LinkedHashMap<>();
+        filter.put("userId", userId);
+        filter.put("isRevoked", false);
+        compat.updateMany(mongo.getDb(), "RefreshToken", filter, Map.of("$set", Map.of("isRevoked", true)));
+    }
+
     /** {@code _hashToken(raw)}: SHA-256, lower-case hex. */
     public static String hash(String raw) {
         try {
