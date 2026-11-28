@@ -68,7 +68,10 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
     - [x] I6a Registrations. Foundation: Mongoose schema validation in MongooseCompat (K68).
       - [x] I6a-1 `registerCoach`, `registerJudge`, `registerAdmin`: all 30 `contract:register` steps match (K69). Found F42 (mass assignment, owner decision).
       - [x] I6a-2 `registerPlayer`: all 52 `contract:register` steps match (K70). Waiting on other work: the Player ID email (email module) and the `ageGroup` check (eligibility engine, Stage 3).
-    - [ ] I6b Own profile and account: `coachProfile`, `playerProfile`, `judgeProfile`, `judgeUpdateProfile`, `getOwnAccount`, `updateOwnAccount`, `changeOwnPassword`, `judgeChangePassword`, `coachStatus`.
+    - [~] I6b Own profile and account: `coachProfile`, `playerProfile`, `judgeProfile`, `judgeUpdateProfile`, `getOwnAccount`, `updateOwnAccount`, `changeOwnPassword`, `judgeChangePassword`, `coachStatus`. Sub-slices:
+      - [ ] I6b-1 MongooseCompat: `ref` in gen-models and single-path `populate` (lean); `find` with `sort`; `findOneAndUpdate({ _id }, { $set }, { new, runValidators })` with update validators; saving a loaded document (`findById().select('+password')`, `set`, full validation as save runs it, the save hook, `$set` of the modified paths + `updatedAt`). Each held to new `contract:mongoose` cases.
+      - [ ] I6b-2 The authenticate middleware's session extensions: a coach's team seat (`req.teamCoachId`, co-coaches) and a judge's assignments (`req.judgeAssignments`), from Node's authenticate middleware; `contract:auth` cases for both.
+      - [ ] I6b-3 The nine routes and their validators, held to a new browser-steps oracle `contract:account` (seeded team, competition with a registered player, an open email-change request). The password-changed email waits for the email module.
     - [ ] I6c Password reset: `forgotPassword`, `verifyOtp`, `resetPasswordOtp`, `resetPasswordCoach` (needs the email module for delivery).
     - [ ] I6d Email change: `requestOwnEmailChange`, `confirmOwnEmailChange`, `cancelOwnEmailChange`.
     - [ ] I6e Account requests: coach and super-admin list, approve, reject.
