@@ -55,7 +55,7 @@ public final class MongooseCompat {
         private final transient Map<String, FieldError> errors;
 
         ValidationFailed(String model, Map<String, FieldError> errors) {
-            super(model + " validation failed: "
+            super((model.isEmpty() ? "Validation failed: " : model + " validation failed: ")
                     + String.join(
                             ", ",
                             errors.entrySet().stream()
@@ -95,6 +95,7 @@ public final class MongooseCompat {
             boolean required,
             boolean hidden, // select: false
             List<Validator> validators,
+            @Nullable String ref,
             @Nullable PathSpec items,
             List<PathSpec> children,
             boolean nested) {}
@@ -204,6 +205,7 @@ public final class MongooseCompat {
                 p.path("required").asBoolean(false),
                 p.has("select") && !p.get("select").asBoolean(true),
                 validators(p),
+                p.has("ref") ? p.get("ref").asString() : null,
                 p.has("items") ? path(p.get("items")) : null,
                 children,
                 nested);
@@ -682,6 +684,110 @@ public final class MongooseCompat {
                 .find(castFilter(model, filter))
                 .projection(projection(model, select))
                 .into(new ArrayList<>());
+    }
+
+    /** {@code Model.find(filter).select(select).sort(sort).lean()}. */
+    public List<Document> find(
+            MongoDatabase db, String modelName, Map<String, ?> filter, @Nullable String select, Document sort) {
+        Model model = model(modelName);
+        return db.getCollection(model.collection())
+                .find(castFilter(model, filter))
+                .projection(projection(model, select))
+                .sort(sort)
+                .into(new ArrayList<>());
+    }
+
+    /**
+     * {@code .populate(path)} on a lean document: the referenced document (its model's default projection) in place of
+     * the id, null when there is none; an absent path stays absent.
+     */
+    public void populate(MongoDatabase db, String modelName, Document doc, String path) {
+        PathSpec p = top(model(modelName), path);
+        if (p == null || p.ref() == null) {
+            throw new WriteError(modelName + "." + path + ": not a reference");
+        }
+        if (!doc.containsKey(path)) {
+            return;
+        }
+        Object id = doc.get(path);
+        doc.put(path, id == null ? null : findById(db, p.ref(), id, null));
+    }
+
+    /**
+     * {@code Model.findOneAndUpdate(filter, update, { new: true, runValidators: true }).lean()}: the update's
+     * validators run on its {@code $set} paths only (a ValidationError, "Validation failed: ..."), then the
+     * document after the update, with the default projection, or null.
+     */
+    public @Nullable Document findOneAndUpdate(
+            MongoDatabase db, String modelName, Map<String, ?> filter, Map<String, ?> update) {
+        Model model = model(modelName);
+        Document cast = castUpdate(model, update, false);
+        if (cast.get("$set") instanceof Document set) {
+            Map<String, FieldError> errors = new LinkedHashMap<>();
+            for (Map.Entry<String, Object> e : set.entrySet()) {
+                PathSpec p = top(model, e.getKey());
+                if (p == null || e.getKey().equals(model.updatedAt())) {
+                    continue;
+                }
+                for (Validator v : p.validators()) {
+                    FieldError error = check(model, p, v, e.getKey(), true, e.getValue(), new Document());
+                    if (error != null) {
+                        errors.put(e.getKey(), error);
+                        break;
+                    }
+                }
+            }
+            if (!errors.isEmpty()) {
+                throw new ValidationFailed("", errors);
+            }
+        }
+        com.mongodb.client.model.FindOneAndUpdateOptions options =
+                new com.mongodb.client.model.FindOneAndUpdateOptions()
+                        .returnDocument(com.mongodb.client.model.ReturnDocument.AFTER)
+                        .projection(projection(model, null));
+        return db.getCollection(model.collection()).findOneAndUpdate(castFilter(model, filter), cast, options);
+    }
+
+    /**
+     * {@code doc.set(changes); doc.save()} on a document loaded with {@link #findById}: the changes cast; a path counts
+     * as modified when its value differs from the loaded one (a path the load did not select counts as unset); the
+     * whole document validated as {@code save()} validates an existing one; then {@code $set} of the modified paths
+     * and {@code updatedAt}. {@code beforeSave} is the model's save hook (it may change the modified values: the
+     * password hash). Nothing modified, nothing written. Returns the modified paths.
+     */
+    public List<String> save(
+            MongoDatabase db,
+            String modelName,
+            Document loaded,
+            Map<String, ?> changes,
+            java.util.function.Consumer<Document> beforeSave) {
+        Model model = model(modelName);
+        Document set = new Document();
+        for (Map.Entry<String, ?> e : changes.entrySet()) {
+            PathSpec p = top(model, e.getKey());
+            if (p == null) {
+                continue; // strict: not a path
+            }
+            Object value = cast(model, p, e.getValue());
+            if (!loaded.containsKey(e.getKey()) || !java.util.Objects.equals(loaded.get(e.getKey()), value)) {
+                set.put(e.getKey(), value);
+            }
+            loaded.put(e.getKey(), value);
+        }
+        validate(model, loaded);
+        if (set.isEmpty()) {
+            return List.of();
+        }
+        beforeSave.accept(set);
+        set.keySet().forEach(k -> loaded.put(k, set.get(k)));
+        if (model.updatedAt() != null) {
+            Date now = Date.from(clock.instant());
+            set.put(model.updatedAt(), now);
+            loaded.put(model.updatedAt(), now);
+        }
+        db.getCollection(model.collection())
+                .updateOne(new Document("_id", loaded.get("_id")), new Document("$set", set));
+        return List.copyOf(set.keySet());
     }
 
     /** {@code Model.findById(id).select(select).lean()}. */

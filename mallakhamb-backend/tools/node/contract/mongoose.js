@@ -29,6 +29,12 @@ const P1 = '64a0000000000000000000a3';
 const P2 = '64a0000000000000000000a4';
 const P3 = '64a0000000000000000000a5';
 const JUDGE = '64a0000000000000000000a6';
+const COACH2 = '64a0000000000000000000a7';
+const COACH3 = '64a0000000000000000000a8';
+const TEAM = '64f0000000000000000000f1';
+const GONE = '64f0000000000000000000f9';
+const JA = '64a0000000000000000000b8';
+const JB = '64a0000000000000000000b9';
 const date = (ms) => ({ $date: { $numberLong: String(ms) } });
 const oid = (hex) => ({ $oid: hex });
 const J = (v) => JSON.stringify(v);
@@ -90,6 +96,26 @@ const CASES = [
     ['judge account: null level', 'JudgeAccount', { firstName: 'Jo', email: 'jo@x.test', password: 'Judge-Pass-1', certificationLevel: null }],
     ['account request: email change needs the new email', 'AccountRequest', { kind: 'email-change' }],
   ].map(([name, model, input]) => ({ name: `validate: ${name}`, model, op: 'validate', args: [J(input)] })),
+  // Identity I6b: populate, sorted finds, findOneAndUpdate with update validators, and save() of a loaded document
+  { name: 'seed: a team', model: 'Team', op: 'seed', args: [J({ _id: oid(TEAM), name: 'Tigers', coach: oid(COACH2), description: 'x', isActive: true, createdAt: date(NOW - 5e6), updatedAt: date(NOW - 5e6), __v: 0 })] },
+  { name: 'seed: a coach with a team', model: 'Coach', op: 'seed', args: [J({ _id: oid(COACH2), firstName: 'Tia', lastName: 'Two', email: 'tia@x.io', password: '$2a$04$t', team: oid(TEAM), isActive: true, playerDefaultPassword: 'enc', __v: 0 })] },
+  { name: 'seed: a coach whose team is gone', model: 'Coach', op: 'seed', args: [J({ _id: oid(COACH3), firstName: 'Lou', email: 'lou@x.io', password: '$2a$04$l', team: oid(GONE), isActive: true, __v: 0 })] },
+  { name: 'populate: the team', model: 'Coach', op: 'populate', args: [J({ id: COACH2 }), J({ path: 'team' })] },
+  { name: 'populate: a missing team is null', model: 'Coach', op: 'populate', args: [J({ id: COACH3 }), J({ path: 'team' })] },
+  { name: 'populate: no team at all', model: 'Coach', op: 'populate', args: [J({ id: COACH }), J({ path: 'team' })] },
+  { name: 'seed: an older seat', model: 'Judge', op: 'seed', args: [J({ _id: oid('64e0000000000000000000a1'), judgeAccount: oid(JUDGE), competition: oid(COMP), gender: 'Male', ageGroup: 'Under14', judgeNo: 1, judgeType: 'Judge 1', isActive: true, createdAt: date(NOW - 9e6), __v: 0 })] },
+  { name: 'seed: a newer seat', model: 'Judge', op: 'seed', args: [J({ _id: oid('64e0000000000000000000a2'), judgeAccount: oid(JUDGE), competition: oid(COMP), gender: 'Female', ageGroup: 'Under16', judgeNo: 2, judgeType: 'Scorer', apparatus: 'rope', isActive: true, createdAt: date(NOW - 1e6), __v: 0 })] },
+  { name: 'seed: an inactive seat', model: 'Judge', op: 'seed', args: [J({ _id: oid('64e0000000000000000000a3'), judgeAccount: oid(JUDGE), competition: oid(COMP), judgeNo: 3, judgeType: 'Judge 3', isActive: false, createdAt: date(NOW - 2e6), __v: 0 })] },
+  { name: 'find: seats newest first, some fields', model: 'Judge', op: 'findSorted', args: [J({ judgeAccount: JUDGE, isActive: { $ne: false } }), J({ select: 'competition gender ageGroup competitionTypes apparatus judgeNo judgeType isActive', sort: { createdAt: -1 } })] },
+  { name: 'seed: a judge account to edit', model: 'JudgeAccount', op: 'seed', args: [J({ _id: oid(JA), firstName: 'Ed', lastName: 'It', email: 'ed@x.io', phone: '9000000003', password: '$2a$04$e', certificationLevel: 'State', isActive: true, loginAttempts: 2, createdAt: date(NOW - 9e6), updatedAt: date(NOW - 9e6), __v: 0 })] },
+  { name: 'update: a valid edit', model: 'JudgeAccount', op: 'findOneAndUpdate', advance: 1000, args: [J({ _id: JA }), J({ $set: { firstName: '  Edd ', phone: '', certificationLevel: 'National' } })] },
+  { name: 'update: update validators', model: 'JudgeAccount', op: 'findOneAndUpdate', advance: 1000, args: [J({ _id: JA }), J({ $set: { firstName: '', certificationLevel: 'Gold', email: 'nope' } })] },
+  { name: 'update: nothing matches', model: 'JudgeAccount', op: 'findOneAndUpdate', args: [J({ _id: GONE }), J({ $set: { firstName: 'X' } })] },
+  { name: 'save: a new password', model: 'JudgeAccount', op: 'saveSet', advance: 1000, args: [J({ id: JA }), J({ password: 'Judge-Pass-7', loginAttempts: 0, lockUntil: null })] },
+  { name: 'save: a password too short', model: 'JudgeAccount', op: 'saveSet', advance: 1000, args: [J({ id: JA }), J({ password: 'short' })] },
+  { name: 'seed: a legacy account the schema now refuses', model: 'JudgeAccount', op: 'seed', args: [J({ _id: oid(JB), firstName: 'Leg', email: 'legacy@x.test', password: '$2a$04$g', isActive: true, __v: 0 })] },
+  { name: 'save: a legacy account', model: 'JudgeAccount', op: 'saveSet', advance: 1000, args: [J({ id: JB }), J({ password: 'Judge-Pass-8' })] },
+  { name: 'save: unchanged values are not written', model: 'JudgeAccount', op: 'saveSet', advance: 1000, args: [J({ id: JA }), J({ firstName: 'Edd', lockUntil: null })] },
 ];
 
 const CHILD = `
@@ -118,6 +144,35 @@ const { EJSON } = mongoose.mongo.BSON; // the driver's own bson (the top-level o
     const coll = db.collection(Model.collection.collectionName);
     if (c.op === 'seed') {
       await coll.insertOne(args[0]);
+    } else if (c.op === 'populate' || c.op === 'findSorted') {
+      const q = c.op === 'populate'
+        ? Model.findById(String(args[0].id)).populate(args[1].path)
+        : Model.find(args[0]).select(args[1].select).sort(JSON.parse(c.args[1]).sort); // plain numbers, not EJSON's Int32
+      const found = await q.lean().exec();
+      const one = (d) => EJSON.stringify(d, { relaxed: false });
+      out.push({ ...c, now, result: found == null ? null : Array.isArray(found) ? found.map(one) : one(found) });
+      continue;
+    } else if (c.op === 'findOneAndUpdate' || c.op === 'saveSet') {
+      let result;
+      try {
+        if (c.op === 'findOneAndUpdate') {
+          const found = await Model.findOneAndUpdate(args[0], args[1], { new: true, runValidators: true }).lean().exec();
+          result = { value: found == null ? null : EJSON.stringify(found, { relaxed: false }) };
+        } else {
+          const d = await Model.findById(String(args[0].id)).select('+password');
+          d.set(args[1]);
+          if (args[1].password) d.markModified('password');
+          await d.save();
+          const plain = d.toObject();
+          delete plain.password;
+          result = { value: EJSON.stringify(plain, { relaxed: false }) };
+        }
+      } catch (e) {
+        result = { name: e.name, message: e.message, errors: Object.fromEntries(Object.entries(e.errors || {}).map(([k, v]) => [k, { kind: v.kind, message: v.message }])) };
+      }
+      const docs = await coll.find({}).sort({ _id: 1 }).toArray();
+      out.push({ ...c, now, result, documents: docs.map((d) => EJSON.stringify(d, { relaxed: false })) });
+      continue;
     } else if (c.op === 'validate') {
       const d = new Model(args[0]);
       let result;
@@ -156,8 +211,13 @@ function mask(cases) {
     if (!seen.has(id)) seen.set(id, `<oid${seen.size + 1}>`);
     return `{"$oid":"${seen.get(id)}"}`;
   });
+  const hashOf = (d) => d.replace(/\$2[aby]\$12\$[./A-Za-z0-9]{53}/g, '<bcrypt12>');
   return cases.map((c) => {
-    if (c.documents) return { ...c, documents: c.documents.map(one) };
+    if (c.documents && c.result && typeof c.result === 'object') {
+      return { ...c, documents: c.documents.map((d) => hashOf(one(d))), result: c.result.value ? { value: hashOf(one(c.result.value)) } : c.result };
+    }
+    if (Array.isArray(c.result)) return { ...c, result: c.result.map(one) };
+    if (c.documents) return { ...c, documents: c.documents.map((d) => hashOf(one(d))) };
     if (c.result && typeof c.result === 'object') return { ...c, result: c.result.valid ? { valid: one(c.result.valid) } : c.result };
     return { ...c, result: c.result == null ? null : one(c.result) };
   });

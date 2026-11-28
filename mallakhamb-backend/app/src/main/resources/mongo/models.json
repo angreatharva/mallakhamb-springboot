@@ -110,7 +110,8 @@
      "instance": "ObjectId",
      "default": {
       "value": null
-     }
+     },
+     "ref": "Coach"
     },
     {
      "path": "consentAt",
@@ -174,7 +175,8 @@
      "instance": "ObjectId",
      "default": {
       "value": null
-     }
+     },
+     "ref": "Team"
     },
     {
      "path": "levelTeams",
@@ -213,6 +215,7 @@
         "path": "team",
         "instance": "ObjectId",
         "required": true,
+        "ref": "Team",
         "validators": [
          {
           "type": "required",
@@ -483,7 +486,8 @@
      "instance": "ObjectId",
      "default": {
       "value": null
-     }
+     },
+     "ref": "Team"
     },
     {
      "path": "isActive",
@@ -655,7 +659,8 @@
      },
      "items": {
       "path": "$",
-      "instance": "ObjectId"
+      "instance": "ObjectId",
+      "ref": "Competition"
      }
     },
     {
@@ -907,11 +912,13 @@
      "instance": "ObjectId",
      "default": {
       "value": null
-     }
+     },
+     "ref": "JudgeAccount"
     },
     {
      "path": "competition",
      "instance": "ObjectId",
+     "ref": "Competition",
      "validators": [
       {
        "type": "required",
@@ -1364,7 +1371,8 @@
      },
      "items": {
       "path": "$",
-      "instance": "ObjectId"
+      "instance": "ObjectId",
+      "ref": "Admin"
      }
     },
     {
@@ -1380,6 +1388,7 @@
         "path": "team",
         "instance": "ObjectId",
         "required": true,
+        "ref": "Team",
         "validators": [
          {
           "type": "required",
@@ -1391,6 +1400,7 @@
         "path": "coach",
         "instance": "ObjectId",
         "required": true,
+        "ref": "Coach",
         "validators": [
          {
           "type": "required",
@@ -1409,7 +1419,8 @@
          "paths": [
           {
            "path": "player",
-           "instance": "ObjectId"
+           "instance": "ObjectId",
+           "ref": "Player"
           },
           {
            "path": "ageGroup",
@@ -1474,7 +1485,8 @@
          "paths": [
           {
            "path": "player",
-           "instance": "ObjectId"
+           "instance": "ObjectId",
+           "ref": "Player"
           },
           {
            "path": "amount",
@@ -1567,7 +1579,8 @@
     },
     {
      "path": "createdBy",
-     "instance": "ObjectId"
+     "instance": "ObjectId",
+     "ref": "Admin"
     },
     {
      "path": "isDeleted",
@@ -1925,6 +1938,7 @@
     {
      "path": "coach",
      "instance": "ObjectId",
+     "ref": "Coach",
      "validators": [
       {
        "type": "required",
@@ -1940,7 +1954,8 @@
      },
      "items": {
       "path": "$",
-      "instance": "ObjectId"
+      "instance": "ObjectId",
+      "ref": "Coach"
      }
     },
     {
@@ -2028,6 +2043,7 @@
     {
      "path": "competition",
      "instance": "ObjectId",
+     "ref": "Competition",
      "validators": [
       {
        "type": "required",
@@ -2039,6 +2055,7 @@
      "path": "teamId",
      "instance": "ObjectId",
      "required": true,
+     "ref": "Team",
      "validators": [
       {
        "type": "required",
@@ -2165,7 +2182,8 @@
      "instance": "ObjectId",
      "default": {
       "value": null
-     }
+     },
+     "ref": "Admin"
     },
     {
      "path": "lockedAt",
@@ -2179,7 +2197,8 @@
      "instance": "ObjectId",
      "default": {
       "value": null
-     }
+     },
+     "ref": "Admin"
     },
     {
      "path": "unlockedAt",
@@ -2193,7 +2212,8 @@
      "instance": "ObjectId",
      "default": {
       "value": null
-     }
+     },
+     "ref": "Admin"
     },
     {
      "path": "recalculatedAt",
@@ -2215,6 +2235,7 @@
         "path": "playerId",
         "instance": "ObjectId",
         "required": true,
+        "ref": "Player",
         "validators": [
          {
           "type": "required",
@@ -2807,7 +2828,8 @@
            "instance": "ObjectId",
            "default": {
             "value": null
-           }
+           },
+           "ref": "JudgeAccount"
           },
           {
            "path": "attribution",
@@ -3026,6 +3048,7 @@
     {
      "path": "competition",
      "instance": "ObjectId",
+     "ref": "Competition",
      "validators": [
       {
        "type": "required",
@@ -3035,19 +3058,23 @@
     },
     {
      "path": "team",
-     "instance": "ObjectId"
+     "instance": "ObjectId",
+     "ref": "Team"
     },
     {
      "path": "coach",
-     "instance": "ObjectId"
+     "instance": "ObjectId",
+     "ref": "Coach"
     },
     {
      "path": "admin",
-     "instance": "ObjectId"
+     "instance": "ObjectId",
+     "ref": "Admin"
     },
     {
      "path": "player",
-     "instance": "ObjectId"
+     "instance": "ObjectId",
+     "ref": "Player"
     },
     {
      "path": "source",
@@ -3088,7 +3115,8 @@
     },
     {
      "path": "recordedBy",
-     "instance": "ObjectId"
+     "instance": "ObjectId",
+     "ref": "Admin"
     },
     {
      "path": "amount",
@@ -3252,6 +3280,7 @@
     {
      "path": "competition",
      "instance": "ObjectId",
+     "ref": "Competition",
      "validators": [
       {
        "type": "required",
@@ -3327,6 +3356,7 @@
         "path": "team",
         "instance": "ObjectId",
         "required": true,
+        "ref": "Team",
         "validators": [
          {
           "type": "required",
@@ -3368,6 +3398,7 @@
         "path": "team",
         "instance": "ObjectId",
         "required": true,
+        "ref": "Team",
         "validators": [
          {
           "type": "required",
@@ -3388,6 +3419,7 @@
            "path": "player",
            "instance": "ObjectId",
            "required": true,
+           "ref": "Player",
            "validators": [
             {
              "type": "required",
@@ -3432,6 +3464,7 @@
         "path": "player",
         "instance": "ObjectId",
         "required": true,
+        "ref": "Player",
         "validators": [
          {
           "type": "required",
@@ -3444,7 +3477,8 @@
         "instance": "ObjectId",
         "default": {
          "value": null
-        }
+        },
+        "ref": "Team"
        },
        {
         "path": "lotNo",
@@ -3543,6 +3577,7 @@
     {
      "path": "competition",
      "instance": "ObjectId",
+     "ref": "Competition",
      "validators": [
       {
        "type": "required",
@@ -3645,6 +3680,7 @@
       "path": "$",
       "instance": "ObjectId",
       "required": true,
+      "ref": "Player",
       "validators": [
        {
         "type": "required",
@@ -3736,6 +3772,7 @@
      "path": "competition",
      "instance": "ObjectId",
      "required": true,
+     "ref": "Competition",
      "validators": [
       {
        "type": "required",
@@ -3747,6 +3784,7 @@
      "path": "coach",
      "instance": "ObjectId",
      "required": true,
+     "ref": "Coach",
      "validators": [
       {
        "type": "required",
@@ -3758,6 +3796,7 @@
      "path": "team",
      "instance": "ObjectId",
      "required": true,
+     "ref": "Team",
      "validators": [
       {
        "type": "required",
@@ -3769,6 +3808,7 @@
      "path": "createdBy",
      "instance": "ObjectId",
      "required": true,
+     "ref": "Admin",
      "validators": [
       {
        "type": "required",
@@ -3994,14 +4034,16 @@
         "instance": "ObjectId",
         "default": {
          "value": null
-        }
+        },
+        "ref": "Player"
        },
        {
         "path": "player",
         "instance": "ObjectId",
         "default": {
          "value": null
-        }
+        },
+        "ref": "Player"
        },
        {
         "path": "loginId",
@@ -4487,6 +4529,7 @@
      "path": "competition",
      "instance": "ObjectId",
      "required": true,
+     "ref": "Competition",
      "validators": [
       {
        "type": "required",
@@ -4601,6 +4644,7 @@
         "path": "player",
         "instance": "ObjectId",
         "required": true,
+        "ref": "Player",
         "validators": [
          {
           "type": "required",
@@ -4613,7 +4657,8 @@
         "instance": "ObjectId",
         "default": {
          "value": null
-        }
+        },
+        "ref": "Team"
        },
        {
         "path": "playerName",
@@ -4676,6 +4721,7 @@
         "path": "player",
         "instance": "ObjectId",
         "required": true,
+        "ref": "Player",
         "validators": [
          {
           "type": "required",
@@ -4688,7 +4734,8 @@
         "instance": "ObjectId",
         "default": {
          "value": null
-        }
+        },
+        "ref": "Team"
        },
        {
         "path": "playerName",
@@ -4744,6 +4791,7 @@
         "path": "player",
         "instance": "ObjectId",
         "required": true,
+        "ref": "Player",
         "validators": [
          {
           "type": "required",
@@ -4756,7 +4804,8 @@
         "instance": "ObjectId",
         "default": {
          "value": null
-        }
+        },
+        "ref": "Team"
        },
        {
         "path": "playerName",
@@ -4902,6 +4951,7 @@
         "path": "player",
         "instance": "ObjectId",
         "required": true,
+        "ref": "Player",
         "validators": [
          {
           "type": "required",
@@ -4969,7 +5019,8 @@
         },
         "items": {
          "path": "$",
-         "instance": "ObjectId"
+         "instance": "ObjectId",
+         "ref": "Player"
         }
        },
        {
@@ -5066,6 +5117,7 @@
      "path": "player",
      "instance": "ObjectId",
      "required": true,
+     "ref": "Player",
      "validators": [
       {
        "type": "required",
@@ -5110,6 +5162,7 @@
         "path": "team",
         "instance": "ObjectId",
         "required": true,
+        "ref": "Team",
         "validators": [
          {
           "type": "required",
@@ -5125,7 +5178,8 @@
         },
         "items": {
          "path": "$",
-         "instance": "ObjectId"
+         "instance": "ObjectId",
+         "ref": "Competition"
         }
        },
        {
@@ -5164,7 +5218,8 @@
      "instance": "ObjectId",
      "default": {
       "value": null
-     }
+     },
+     "ref": "Team"
     },
     {
      "path": "_id",

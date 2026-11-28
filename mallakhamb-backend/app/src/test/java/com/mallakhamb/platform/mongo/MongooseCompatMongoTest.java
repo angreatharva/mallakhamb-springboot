@@ -178,6 +178,78 @@ class MongooseCompatMongoTest {
             c.get("args").forEach(a -> args.add(Document.parse(a.asString())));
             String model = c.get("model").asString();
             String op = c.get("op").asString();
+            if (op.equals("populate") || op.equals("findSorted")) {
+                JsonNode expected = c.get("result");
+                if (op.equals("populate")) {
+                    Document doc = compat.findById(db, model, args.get(0).getString("id"), null);
+                    compat.populate(
+                            db,
+                            model,
+                            java.util.Objects.requireNonNull(doc),
+                            args.get(1).getString("path"));
+                    assertThat(masked(doc.toJson(CANONICAL), seen))
+                            .as(name)
+                            .isEqualTo(JSON.writeValueAsString(JSON.readTree(expected.asString())));
+                } else {
+                    List<String> got = new ArrayList<>();
+                    for (Document d : compat.find(
+                            db,
+                            model,
+                            args.get(0),
+                            args.get(1).getString("select"),
+                            Document.parse(JSON.readTree(c.get("args").get(1).asString())
+                                    .get("sort")
+                                    .toString()))) {
+                        got.add(masked(d.toJson(CANONICAL), seen));
+                    }
+                    List<String> want = new ArrayList<>();
+                    expected.forEach(d -> want.add(JSON.writeValueAsString(JSON.readTree(d.asString()))));
+                    assertThat(got).as(name).isEqualTo(want);
+                }
+                continue;
+            }
+            if (op.equals("findOneAndUpdate") || op.equals("saveSet")) {
+                JsonNode expected = c.get("result");
+                try {
+                    if (op.equals("findOneAndUpdate")) {
+                        Document doc = compat.findOneAndUpdate(db, model, args.get(0), args.get(1));
+                        assertThat(expected.has("value")).as(name).isTrue();
+                        assertThat(doc == null ? null : masked(doc.toJson(CANONICAL), seen))
+                                .as(name)
+                                .isEqualTo(
+                                        expected.get("value").isNull()
+                                                ? null
+                                                : JSON.writeValueAsString(JSON.readTree(
+                                                        expected.get("value").asString())));
+                    } else {
+                        Document loaded = compat.findById(db, model, args.get(0).getString("id"), "+password");
+                        compat.save(db, model, java.util.Objects.requireNonNull(loaded), args.get(1), set -> {
+                            if (set.get("password") instanceof String pw) {
+                                set.put("password", com.mallakhamb.modules.identity.domain.BcryptJs.hash(pw, 12));
+                            }
+                        });
+                        assertThat(expected.has("value")).as(name).isTrue();
+                    }
+                } catch (MongooseCompat.ValidationFailed e) {
+                    assertThat(expected.has("value"))
+                            .as(name + " " + e.getMessage())
+                            .isFalse();
+                    assertThat(e.getMessage())
+                            .as(name)
+                            .isEqualTo(expected.get("message").asString());
+                }
+                List<String> java = new ArrayList<>();
+                for (Document d : db.getCollection(compat.model(model).collection())
+                        .find()
+                        .sort(new Document("_id", 1))) {
+                    java.add(masked(d.toJson(CANONICAL), seen)
+                            .replaceAll("\\$2a\\$12\\$[./A-Za-z0-9]{53}", "<bcrypt12>"));
+                }
+                List<String> node = new ArrayList<>();
+                c.get("documents").forEach(d -> node.add(JSON.writeValueAsString(JSON.readTree(d.asString()))));
+                assertThat(java).as(name + " documents").isEqualTo(node);
+                continue;
+            }
             if (op.equals("validate")) {
                 JsonNode expected = c.get("result");
                 try {
@@ -241,7 +313,7 @@ class MongooseCompatMongoTest {
             List<String> java = new ArrayList<>();
             for (Document d :
                     db.getCollection(compat.model(model).collection()).find().sort(new Document("_id", 1))) {
-                java.add(masked(d.toJson(CANONICAL), seen));
+                java.add(masked(d.toJson(CANONICAL), seen).replaceAll("\\$2a\\$12\\$[./A-Za-z0-9]{53}", "<bcrypt12>"));
             }
             List<String> node = new ArrayList<>();
             for (JsonNode d : c.get("documents")) {

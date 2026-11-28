@@ -735,6 +735,314 @@
      }
     }
    }
+  },
+  {
+   "name": "seed: a team",
+   "model": "Team",
+   "op": "seed",
+   "args": [
+    "{\"_id\":{\"$oid\":\"64f0000000000000000000f1\"},\"name\":\"Tigers\",\"coach\":{\"$oid\":\"64a0000000000000000000a7\"},\"description\":\"x\",\"isActive\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797995000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1797995000000\"}},\"__v\":0}"
+   ],
+   "now": 1798000024000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64f0000000000000000000f1\"},\"name\":\"Tigers\",\"coach\":{\"$oid\":\"64a0000000000000000000a7\"},\"description\":\"x\",\"isActive\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797995000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1797995000000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "seed: a coach with a team",
+   "model": "Coach",
+   "op": "seed",
+   "args": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a7\"},\"firstName\":\"Tia\",\"lastName\":\"Two\",\"email\":\"tia@x.io\",\"password\":\"$2a$04$t\",\"team\":{\"$oid\":\"64f0000000000000000000f1\"},\"isActive\":true,\"playerDefaultPassword\":\"enc\",\"__v\":0}"
+   ],
+   "now": 1798000024000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a2\"},\"firstName\":\"Cy\",\"lastName\":\"Coach\",\"email\":\"coach@x.test\",\"password\":\"$2a$04$c\",\"playerDefaultPassword\":\"enc\",\"playerDefaultPasswordSetAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"isActive\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a7\"},\"firstName\":\"Tia\",\"lastName\":\"Two\",\"email\":\"tia@x.io\",\"password\":\"$2a$04$t\",\"team\":{\"$oid\":\"64f0000000000000000000f1\"},\"isActive\":true,\"playerDefaultPassword\":\"enc\",\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "seed: a coach whose team is gone",
+   "model": "Coach",
+   "op": "seed",
+   "args": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a8\"},\"firstName\":\"Lou\",\"email\":\"lou@x.io\",\"password\":\"$2a$04$l\",\"team\":{\"$oid\":\"64f0000000000000000000f9\"},\"isActive\":true,\"__v\":0}"
+   ],
+   "now": 1798000024000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a2\"},\"firstName\":\"Cy\",\"lastName\":\"Coach\",\"email\":\"coach@x.test\",\"password\":\"$2a$04$c\",\"playerDefaultPassword\":\"enc\",\"playerDefaultPasswordSetAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"isActive\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a7\"},\"firstName\":\"Tia\",\"lastName\":\"Two\",\"email\":\"tia@x.io\",\"password\":\"$2a$04$t\",\"team\":{\"$oid\":\"64f0000000000000000000f1\"},\"isActive\":true,\"playerDefaultPassword\":\"enc\",\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a8\"},\"firstName\":\"Lou\",\"email\":\"lou@x.io\",\"password\":\"$2a$04$l\",\"team\":{\"$oid\":\"64f0000000000000000000f9\"},\"isActive\":true,\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "populate: the team",
+   "model": "Coach",
+   "op": "populate",
+   "args": [
+    "{\"id\":\"64a0000000000000000000a7\"}",
+    "{\"path\":\"team\"}"
+   ],
+   "now": 1798000024000,
+   "result": "{\"_id\":{\"$oid\":\"64a0000000000000000000a7\"},\"firstName\":\"Tia\",\"lastName\":\"Two\",\"email\":\"tia@x.io\",\"team\":{\"_id\":{\"$oid\":\"64f0000000000000000000f1\"},\"name\":\"Tigers\",\"coach\":{\"$oid\":\"64a0000000000000000000a7\"},\"description\":\"x\",\"isActive\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797995000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1797995000000\"}},\"__v\":{\"$numberInt\":\"0\"}},\"isActive\":true,\"__v\":{\"$numberInt\":\"0\"}}"
+  },
+  {
+   "name": "populate: a missing team is null",
+   "model": "Coach",
+   "op": "populate",
+   "args": [
+    "{\"id\":\"64a0000000000000000000a8\"}",
+    "{\"path\":\"team\"}"
+   ],
+   "now": 1798000024000,
+   "result": "{\"_id\":{\"$oid\":\"64a0000000000000000000a8\"},\"firstName\":\"Lou\",\"email\":\"lou@x.io\",\"team\":null,\"isActive\":true,\"__v\":{\"$numberInt\":\"0\"}}"
+  },
+  {
+   "name": "populate: no team at all",
+   "model": "Coach",
+   "op": "populate",
+   "args": [
+    "{\"id\":\"64a0000000000000000000a2\"}",
+    "{\"path\":\"team\"}"
+   ],
+   "now": 1798000024000,
+   "result": "{\"_id\":{\"$oid\":\"64a0000000000000000000a2\"},\"firstName\":\"Cy\",\"lastName\":\"Coach\",\"email\":\"coach@x.test\",\"playerDefaultPasswordSetAt\":{\"$date\":{\"$numberLong\":\"1798000000000\"}},\"isActive\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+  },
+  {
+   "name": "seed: an older seat",
+   "model": "Judge",
+   "op": "seed",
+   "args": [
+    "{\"_id\":{\"$oid\":\"64e0000000000000000000a1\"},\"judgeAccount\":{\"$oid\":\"64a0000000000000000000a6\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"judgeNo\":1,\"judgeType\":\"Judge 1\",\"isActive\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"__v\":0}"
+   ],
+   "now": 1798000024000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64e0000000000000000000a1\"},\"judgeAccount\":{\"$oid\":\"64a0000000000000000000a6\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"judgeNo\":{\"$numberInt\":\"1\"},\"judgeType\":\"Judge 1\",\"isActive\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "seed: a newer seat",
+   "model": "Judge",
+   "op": "seed",
+   "args": [
+    "{\"_id\":{\"$oid\":\"64e0000000000000000000a2\"},\"judgeAccount\":{\"$oid\":\"64a0000000000000000000a6\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under16\",\"judgeNo\":2,\"judgeType\":\"Scorer\",\"apparatus\":\"rope\",\"isActive\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797999000000\"}},\"__v\":0}"
+   ],
+   "now": 1798000024000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64e0000000000000000000a1\"},\"judgeAccount\":{\"$oid\":\"64a0000000000000000000a6\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"judgeNo\":{\"$numberInt\":\"1\"},\"judgeType\":\"Judge 1\",\"isActive\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64e0000000000000000000a2\"},\"judgeAccount\":{\"$oid\":\"64a0000000000000000000a6\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under16\",\"judgeNo\":{\"$numberInt\":\"2\"},\"judgeType\":\"Scorer\",\"apparatus\":\"rope\",\"isActive\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797999000000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "seed: an inactive seat",
+   "model": "Judge",
+   "op": "seed",
+   "args": [
+    "{\"_id\":{\"$oid\":\"64e0000000000000000000a3\"},\"judgeAccount\":{\"$oid\":\"64a0000000000000000000a6\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"judgeNo\":3,\"judgeType\":\"Judge 3\",\"isActive\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797998000000\"}},\"__v\":0}"
+   ],
+   "now": 1798000024000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64e0000000000000000000a1\"},\"judgeAccount\":{\"$oid\":\"64a0000000000000000000a6\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"judgeNo\":{\"$numberInt\":\"1\"},\"judgeType\":\"Judge 1\",\"isActive\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64e0000000000000000000a2\"},\"judgeAccount\":{\"$oid\":\"64a0000000000000000000a6\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under16\",\"judgeNo\":{\"$numberInt\":\"2\"},\"judgeType\":\"Scorer\",\"apparatus\":\"rope\",\"isActive\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797999000000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64e0000000000000000000a3\"},\"judgeAccount\":{\"$oid\":\"64a0000000000000000000a6\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"judgeNo\":{\"$numberInt\":\"3\"},\"judgeType\":\"Judge 3\",\"isActive\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797998000000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "find: seats newest first, some fields",
+   "model": "Judge",
+   "op": "findSorted",
+   "args": [
+    "{\"judgeAccount\":\"64a0000000000000000000a6\",\"isActive\":{\"$ne\":false}}",
+    "{\"select\":\"competition gender ageGroup competitionTypes apparatus judgeNo judgeType isActive\",\"sort\":{\"createdAt\":-1}}"
+   ],
+   "now": 1798000024000,
+   "result": [
+    "{\"_id\":{\"$oid\":\"64e0000000000000000000a2\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under16\",\"judgeNo\":{\"$numberInt\":\"2\"},\"judgeType\":\"Scorer\",\"apparatus\":\"rope\",\"isActive\":true}",
+    "{\"_id\":{\"$oid\":\"64e0000000000000000000a1\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"judgeNo\":{\"$numberInt\":\"1\"},\"judgeType\":\"Judge 1\",\"isActive\":true}"
+   ]
+  },
+  {
+   "name": "seed: a judge account to edit",
+   "model": "JudgeAccount",
+   "op": "seed",
+   "args": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000b8\"},\"firstName\":\"Ed\",\"lastName\":\"It\",\"email\":\"ed@x.io\",\"phone\":\"9000000003\",\"password\":\"$2a$04$e\",\"certificationLevel\":\"State\",\"isActive\":true,\"loginAttempts\":2,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"__v\":0}"
+   ],
+   "now": 1798000024000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a6\"},\"firstName\":\"Jo\",\"lastName\":\"Judge\",\"email\":\"judge@x.test\",\"isActive\":true,\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000b8\"},\"firstName\":\"Ed\",\"lastName\":\"It\",\"email\":\"ed@x.io\",\"phone\":\"9000000003\",\"password\":\"$2a$04$e\",\"certificationLevel\":\"State\",\"isActive\":true,\"loginAttempts\":{\"$numberInt\":\"2\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "update: a valid edit",
+   "model": "JudgeAccount",
+   "op": "findOneAndUpdate",
+   "advance": 1000,
+   "args": [
+    "{\"_id\":\"64a0000000000000000000b8\"}",
+    "{\"$set\":{\"firstName\":\"  Edd \",\"phone\":\"\",\"certificationLevel\":\"National\"}}"
+   ],
+   "now": 1798000025000,
+   "result": {
+    "value": "{\"_id\":{\"$oid\":\"64a0000000000000000000b8\"},\"firstName\":\"Edd\",\"lastName\":\"It\",\"email\":\"ed@x.io\",\"phone\":\"\",\"certificationLevel\":\"National\",\"isActive\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000025000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+   },
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a6\"},\"firstName\":\"Jo\",\"lastName\":\"Judge\",\"email\":\"judge@x.test\",\"isActive\":true,\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000b8\"},\"firstName\":\"Edd\",\"lastName\":\"It\",\"email\":\"ed@x.io\",\"phone\":\"\",\"password\":\"$2a$04$e\",\"certificationLevel\":\"National\",\"isActive\":true,\"loginAttempts\":{\"$numberInt\":\"2\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000025000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "update: update validators",
+   "model": "JudgeAccount",
+   "op": "findOneAndUpdate",
+   "advance": 1000,
+   "args": [
+    "{\"_id\":\"64a0000000000000000000b8\"}",
+    "{\"$set\":{\"firstName\":\"\",\"certificationLevel\":\"Gold\",\"email\":\"nope\"}}"
+   ],
+   "now": 1798000026000,
+   "result": {
+    "name": "ValidationError",
+    "message": "Validation failed: firstName: First name is required, certificationLevel: `Gold` is not a valid enum value for path `certificationLevel`., email: Please enter a valid email",
+    "errors": {
+     "firstName": {
+      "kind": "required",
+      "message": "First name is required"
+     },
+     "certificationLevel": {
+      "kind": "enum",
+      "message": "`Gold` is not a valid enum value for path `certificationLevel`."
+     },
+     "email": {
+      "kind": "user defined",
+      "message": "Please enter a valid email"
+     }
+    }
+   },
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a6\"},\"firstName\":\"Jo\",\"lastName\":\"Judge\",\"email\":\"judge@x.test\",\"isActive\":true,\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000b8\"},\"firstName\":\"Edd\",\"lastName\":\"It\",\"email\":\"ed@x.io\",\"phone\":\"\",\"password\":\"$2a$04$e\",\"certificationLevel\":\"National\",\"isActive\":true,\"loginAttempts\":{\"$numberInt\":\"2\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000025000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "update: nothing matches",
+   "model": "JudgeAccount",
+   "op": "findOneAndUpdate",
+   "args": [
+    "{\"_id\":\"64f0000000000000000000f9\"}",
+    "{\"$set\":{\"firstName\":\"X\"}}"
+   ],
+   "now": 1798000026000,
+   "result": {
+    "value": null
+   },
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a6\"},\"firstName\":\"Jo\",\"lastName\":\"Judge\",\"email\":\"judge@x.test\",\"isActive\":true,\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000b8\"},\"firstName\":\"Edd\",\"lastName\":\"It\",\"email\":\"ed@x.io\",\"phone\":\"\",\"password\":\"$2a$04$e\",\"certificationLevel\":\"National\",\"isActive\":true,\"loginAttempts\":{\"$numberInt\":\"2\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000025000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "save: a new password",
+   "model": "JudgeAccount",
+   "op": "saveSet",
+   "advance": 1000,
+   "args": [
+    "{\"id\":\"64a0000000000000000000b8\"}",
+    "{\"password\":\"Judge-Pass-7\",\"loginAttempts\":0,\"lockUntil\":null}"
+   ],
+   "now": 1798000027000,
+   "result": {
+    "value": "{\"firstName\":\"Edd\",\"lastName\":\"It\",\"email\":\"ed@x.io\",\"phone\":\"\",\"loginAttempts\":{\"$numberInt\":\"0\"},\"lockUntil\":null,\"stateUnit\":null,\"registrationNumber\":null,\"certificationLevel\":\"National\",\"photo\":null,\"isActive\":true,\"_id\":{\"$oid\":\"64a0000000000000000000b8\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000027000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+   },
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a6\"},\"firstName\":\"Jo\",\"lastName\":\"Judge\",\"email\":\"judge@x.test\",\"isActive\":true,\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000b8\"},\"firstName\":\"Edd\",\"lastName\":\"It\",\"email\":\"ed@x.io\",\"phone\":\"\",\"password\":\"<bcrypt12>\",\"certificationLevel\":\"National\",\"isActive\":true,\"loginAttempts\":{\"$numberInt\":\"0\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000027000\"}},\"__v\":{\"$numberInt\":\"0\"},\"lockUntil\":null}"
+   ]
+  },
+  {
+   "name": "save: a password too short",
+   "model": "JudgeAccount",
+   "op": "saveSet",
+   "advance": 1000,
+   "args": [
+    "{\"id\":\"64a0000000000000000000b8\"}",
+    "{\"password\":\"short\"}"
+   ],
+   "now": 1798000028000,
+   "result": {
+    "name": "ValidationError",
+    "message": "JudgeAccount validation failed: password: Path `password` (`short`, length 5) is shorter than the minimum allowed length (8).",
+    "errors": {
+     "password": {
+      "kind": "minlength",
+      "message": "Path `password` (`short`, length 5) is shorter than the minimum allowed length (8)."
+     }
+    }
+   },
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a6\"},\"firstName\":\"Jo\",\"lastName\":\"Judge\",\"email\":\"judge@x.test\",\"isActive\":true,\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000b8\"},\"firstName\":\"Edd\",\"lastName\":\"It\",\"email\":\"ed@x.io\",\"phone\":\"\",\"password\":\"<bcrypt12>\",\"certificationLevel\":\"National\",\"isActive\":true,\"loginAttempts\":{\"$numberInt\":\"0\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000027000\"}},\"__v\":{\"$numberInt\":\"0\"},\"lockUntil\":null}"
+   ]
+  },
+  {
+   "name": "seed: a legacy account the schema now refuses",
+   "model": "JudgeAccount",
+   "op": "seed",
+   "args": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000b9\"},\"firstName\":\"Leg\",\"email\":\"legacy@x.test\",\"password\":\"$2a$04$g\",\"isActive\":true,\"__v\":0}"
+   ],
+   "now": 1798000028000,
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a6\"},\"firstName\":\"Jo\",\"lastName\":\"Judge\",\"email\":\"judge@x.test\",\"isActive\":true,\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000b8\"},\"firstName\":\"Edd\",\"lastName\":\"It\",\"email\":\"ed@x.io\",\"phone\":\"\",\"password\":\"<bcrypt12>\",\"certificationLevel\":\"National\",\"isActive\":true,\"loginAttempts\":{\"$numberInt\":\"0\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000027000\"}},\"__v\":{\"$numberInt\":\"0\"},\"lockUntil\":null}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000b9\"},\"firstName\":\"Leg\",\"email\":\"legacy@x.test\",\"password\":\"$2a$04$g\",\"isActive\":true,\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "save: a legacy account",
+   "model": "JudgeAccount",
+   "op": "saveSet",
+   "advance": 1000,
+   "args": [
+    "{\"id\":\"64a0000000000000000000b9\"}",
+    "{\"password\":\"Judge-Pass-8\"}"
+   ],
+   "now": 1798000029000,
+   "result": {
+    "name": "ValidationError",
+    "message": "JudgeAccount validation failed: email: Please enter a valid email",
+    "errors": {
+     "email": {
+      "kind": "user defined",
+      "message": "Please enter a valid email"
+     }
+    }
+   },
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a6\"},\"firstName\":\"Jo\",\"lastName\":\"Judge\",\"email\":\"judge@x.test\",\"isActive\":true,\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000b8\"},\"firstName\":\"Edd\",\"lastName\":\"It\",\"email\":\"ed@x.io\",\"phone\":\"\",\"password\":\"<bcrypt12>\",\"certificationLevel\":\"National\",\"isActive\":true,\"loginAttempts\":{\"$numberInt\":\"0\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000027000\"}},\"__v\":{\"$numberInt\":\"0\"},\"lockUntil\":null}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000b9\"},\"firstName\":\"Leg\",\"email\":\"legacy@x.test\",\"password\":\"$2a$04$g\",\"isActive\":true,\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
+  },
+  {
+   "name": "save: unchanged values are not written",
+   "model": "JudgeAccount",
+   "op": "saveSet",
+   "advance": 1000,
+   "args": [
+    "{\"id\":\"64a0000000000000000000b8\"}",
+    "{\"firstName\":\"Edd\",\"lockUntil\":null}"
+   ],
+   "now": 1798000030000,
+   "result": {
+    "value": "{\"firstName\":\"Edd\",\"lastName\":\"It\",\"email\":\"ed@x.io\",\"phone\":\"\",\"lockUntil\":null,\"stateUnit\":null,\"registrationNumber\":null,\"certificationLevel\":\"National\",\"photo\":null,\"isActive\":true,\"_id\":{\"$oid\":\"64a0000000000000000000b8\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000030000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+   },
+   "documents": [
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000a6\"},\"firstName\":\"Jo\",\"lastName\":\"Judge\",\"email\":\"judge@x.test\",\"isActive\":true,\"__v\":{\"$numberInt\":\"0\"}}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000b8\"},\"firstName\":\"Edd\",\"lastName\":\"It\",\"email\":\"ed@x.io\",\"phone\":\"\",\"password\":\"<bcrypt12>\",\"certificationLevel\":\"National\",\"isActive\":true,\"loginAttempts\":{\"$numberInt\":\"0\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1797991000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798000030000\"}},\"__v\":{\"$numberInt\":\"0\"},\"lockUntil\":null}",
+    "{\"_id\":{\"$oid\":\"64a0000000000000000000b9\"},\"firstName\":\"Leg\",\"email\":\"legacy@x.test\",\"password\":\"$2a$04$g\",\"isActive\":true,\"__v\":{\"$numberInt\":\"0\"}}"
+   ]
   }
  ]
 }

@@ -36,6 +36,7 @@ function describePath(name, st) {
   else if (o.enum && Array.isArray(o.enum.values)) out.enum = o.enum.values;
   for (const k of ['lowercase', 'uppercase', 'trim', 'required', 'unique']) if (o[k] === true) out[k] = true;
   if (o.select === false) out.select = false;
+  if (typeof o.ref === 'string') out.ref = o.ref; // the model a populate reads
   // Mongoose's validators for the path, in the order it runs them (required first), as MongooseCompat runs them;
   // a function's source is kept so Java's hand ports can be held to it.
   const src = (f) => String(f).replace(/\s+/g, ' ');
