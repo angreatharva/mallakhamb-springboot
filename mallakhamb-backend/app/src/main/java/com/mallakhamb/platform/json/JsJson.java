@@ -49,8 +49,36 @@ public final class JsJson {
             }
             case Number n -> out.append(JsNumber.toJson(n.doubleValue()));
             case Boolean b -> out.append(b.booleanValue());
+            // a BSON date off a lean read: Date.prototype.toJSON
+            case java.util.Date d -> quote(out, isoString(d.getTime()));
+            // an ObjectId's toJSON is its hex string, which is also its toString
             default -> quote(out, v.toString());
         }
+    }
+
+    /**
+     * {@code Date.prototype.toISOString}: {@code YYYY-MM-DDTHH:mm:ss.sssZ}, the year as {@code ±YYYYYY} outside
+     * 0000-9999.
+     */
+    public static String isoString(long epochMs) {
+        java.time.LocalDateTime t = java.time.LocalDateTime.ofEpochSecond(
+                Math.floorDiv(epochMs, 1000L),
+                (int) Math.floorMod(epochMs, 1000L) * 1_000_000,
+                java.time.ZoneOffset.UTC);
+        int year = t.getYear();
+        String y = year >= 0 && year <= 9999
+                ? String.format(java.util.Locale.ROOT, "%04d", year)
+                : (year < 0 ? "-" : "+") + String.format(java.util.Locale.ROOT, "%06d", Math.abs(year));
+        return String.format(
+                java.util.Locale.ROOT,
+                "%s-%02d-%02dT%02d:%02d:%02d.%03dZ",
+                y,
+                t.getMonthValue(),
+                t.getDayOfMonth(),
+                t.getHour(),
+                t.getMinute(),
+                t.getSecond(),
+                t.getNano() / 1_000_000);
     }
 
     /** {@code QuoteJSONString}. */

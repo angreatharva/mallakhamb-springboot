@@ -35,10 +35,13 @@ class LimitsHttpTest {
     @LocalServerPort
     int port;
 
-    /** Node's route: POST /api/coaches/login (loginCoach). */
+    /**
+     * A route with the coach login's limiters while the account limiter is off (auth, user): POST
+     * /api/coaches/register (registerCoach, not ported yet; the real coach login is LoginController's).
+     */
     @ApiController
     static class Login {
-        @PostMapping("/coaches/login")
+        @PostMapping("/coaches/register")
         Map<String, Object> login() {
             return Map.of("success", true);
         }
@@ -46,7 +49,7 @@ class LimitsHttpTest {
 
     private HttpResponse<String> login(String clientIp) throws Exception {
         return HTTP.send(
-                HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/api/coaches/login"))
+                HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/api/coaches/register"))
                         .header("X-Forwarded-Proto", "https")
                         .header("X-Forwarded-For", clientIp)
                         .header("Cookie", "csrf-token=t")

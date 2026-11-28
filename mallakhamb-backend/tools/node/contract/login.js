@@ -1,0 +1,267 @@
+#!/usr/bin/env node
+'use strict';
+/**
+ * Login oracle (identity I3, K64): Node's real server in production mode, on a private MongoDB with seeded accounts
+ * and a frozen clock, answering the admin, super-admin, coach and player logins: contract/login.json.
+ *
+ * Each case is one HTTP request as the SPA sends it (Origin, X-Forwarded-Proto https, the CSRF cookie and header from
+ * GET /api/csrf-token), and what came back: status, the Set-Cookie headers, the rate-limit headers, the body, and the
+ * account and refresh-token collections that changed. Two runs: the production defaults (account lockout off, D6),
+ * then ACCOUNT_RATE_LIMIT_ENABLED=true for the lockout sequences.
+ *
+ * Masked by class (the same values on every run, so --check holds): refresh tokens <refresh#n> and their stored hash
+ * <sha256(refresh#n)> (the oracle checks the hash), token families <uuid#n>, CSRF tokens, correlation ids, and the
+ * ObjectIds Node generated <oid#n> (the seeded ids all start with 64). JWTs are kept: with the clock frozen they are a
+ * function of their claims and the secret (TWIN_SETTINGS), so Java must produce the same bytes.
+ *
+ *   node contract/login.js [--check]
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const { MongoClient, BSON } = require('mongodb');
+const { startMongo } = require('../lib/mongo');
+const { requireServer } = require('../lib/server');
+const { startNodeServer, DEFAULT_SEED } = require('../twinrun/node-server');
+
+const OUT = path.join(__dirname, '..', '..', '..', 'contract', 'login.json');
+const MONGO_PORT = 27127;
+const NODE_PORT = 5120;
+const DB = 'twin_test_login_e2e';
+const CLOCK = '2026-12-28T09:30:00.000Z';
+const ORIGIN = 'https://app.twinrun.test';
+const HOST = 'api.twinrun.test';
+const PRODUCTION = { NODE_ENV: 'production', CORS_ORIGINS: ORIGIN, CLIENT_URL: ORIGIN, FRONTEND_URL: ORIGIN, PRODUCTION_URL: ORIGIN, CSRF_ENABLED: 'true', RATE_LIMIT_ENABLED: 'false', ENABLE_API_DOCS: 'false', ENABLE_DEBUG_ROUTES: 'false', TWINRUN_CLOCK_FROZEN: 'true' };
+const COLLECTIONS = ['admins', 'coaches', 'players', 'refreshtokens'];
+
+const bcrypt = requireServer('node_modules/bcryptjs');
+const SALT = '$2a$04$loginoracleloginoracleu';
+const hash = (p) => bcrypt.hashSync(p, SALT);
+const NOW = Date.parse(CLOCK);
+const oid = (hex) => ({ $oid: hex });
+const date = (ms) => ({ $date: { $numberLong: String(ms) } });
+const COMP = '64c000000000000000000009';
+
+/** The seeded accounts, as EJSON (stored key order is the seed's, as an old document's would be). */
+function accounts() {
+  const base = { createdAt: date(NOW - 864e5), updatedAt: date(NOW - 864e5), __v: 0 };
+  return {
+    admins: [
+      { _id: oid('64a0000000000000000000a1'), name: 'Ada Admin', email: 'admin@x.test', password: hash('Admin-Pass-1'), role: 'admin', isActive: true, competitions: [oid(COMP)], loginAttempts: 2, lockUntil: null, ...base },
+      { _id: oid('64a0000000000000000000a2'), name: 'Sam Super', email: 'super@x.test', password: hash('Super-Pass-1'), role: 'superadmin', isActive: true, competitions: [], ...base },
+      { _id: oid('64a0000000000000000000a3'), name: 'Ina Inactive', email: 'inactive@x.test', password: hash('Admin-Pass-1'), role: 'admin', isActive: false, competitions: [], ...base },
+      { _id: oid('64a0000000000000000000a4'), name: 'Lou Locked', email: 'lockme@x.test', password: hash('Lock-Pass-1'), role: 'admin', isActive: true, competitions: [], ...base },
+      { _id: oid('64a0000000000000000000a5'), name: 'Old Lock', email: 'oldlock@x.test', password: hash('Old-Pass-1'), role: 'admin', isActive: true, competitions: [], loginAttempts: 5, lockUntil: date(NOW + 10 * 60000), ...base },
+    ],
+    coaches: [
+      { _id: oid('64a0000000000000000000c1'), firstName: 'Cy', lastName: 'Coach', email: 'coach@x.test', phone: '9000000001', password: hash('Coach-Pass-1'), isActive: true, playerDefaultPassword: 'enc:secret', playerDefaultPasswordSetAt: date(NOW - 1e6), resetPasswordToken: 'r', resetPasswordExpires: date(NOW), ...base },
+    ],
+    players: [
+      { _id: oid('64a0000000000000000000d1'), firstName: 'Pia', lastName: 'One', loginId: 'pia.one.010110', emailType: 'self', email: 'kid@x.test', password: hash('Player-Pass-1'), gender: 'Female', isActive: true, levelTeams: [], ...base },
+      { _id: oid('64a0000000000000000000d2'), firstName: 'Pat', lastName: 'Two', loginId: 'pat.two.020210', emailType: 'guardian', email: 'kid@x.test', password: hash('Player-Pass-2'), gender: 'Male', isActive: true, levelTeams: [], ...base },
+    ],
+  };
+}
+
+const P = { admin: '/api/admin/login', superadmin: '/api/superadmin/login', coach: '/api/coaches/login', player: '/api/players/login' };
+
+/** The production-default run: every path through authenticationService.login and the validators. */
+const CASES = [
+  ['admin: success (stale counter cleared)', P.admin, { email: 'admin@x.test', password: 'Admin-Pass-1' }],
+  ['admin: v1 path, email normalised', P.admin.replace('/api/', '/api/v1/'), { email: '  ADMIN@X.test ', password: 'Admin-Pass-1' }],
+  ['admin: wrong password', P.admin, { email: 'admin@x.test', password: 'wrong' }],
+  ['admin: unknown account', P.admin, { email: 'nobody@x.test', password: 'whatever' }],
+  ['admin: inactive', P.admin, { email: 'inactive@x.test', password: 'Admin-Pass-1' }],
+  ['admin: inactive, wrong password', P.admin, { email: 'inactive@x.test', password: 'wrong' }],
+  ['admin: no fields', P.admin, {}],
+  ['admin: email a number', P.admin, { email: 5, password: 'Admin-Pass-1' }],
+  ['admin: email an array', P.admin, { email: ['admin@x.test'], password: 'Admin-Pass-1' }],
+  ['admin: unknown account, password a number', P.admin, { email: 'nobody@x.test', password: 123 }],
+  ['admin: known account, password a number', P.admin, { email: 'admin@x.test', password: 123 }],
+  ['admin: password with spaces is not trimmed', P.admin, { email: 'admin@x.test', password: ' Admin-Pass-1 ' }],
+  ['admin: html in the email is not stripped', P.admin, { email: '<b>admin@x.test</b>', password: 'Admin-Pass-1' }],
+  ['admin: locked counter ignored while lockout is off', P.admin, { email: 'oldlock@x.test', password: 'Old-Pass-1' }],
+  ['admin: a super admin signs in at the admin door', P.admin, { email: 'super@x.test', password: 'Super-Pass-1' }],
+  ['superadmin: success', P.superadmin, { email: 'super@x.test', password: 'Super-Pass-1' }],
+  ['superadmin: an admin is not a super admin', P.superadmin, { email: 'admin@x.test', password: 'Admin-Pass-1' }],
+  ['superadmin: wrong password', P.superadmin, { email: 'super@x.test', password: 'nope' }],
+  ['coach: success (sensitive fields stripped)', P.coach, { email: 'coach@x.test', password: 'Coach-Pass-1' }],
+  ['coach: no fields', P.coach, {}],
+  ['coach: not an email', P.coach, { email: 'coach', password: 'x' }],
+  ['coach: empty password', P.coach, { email: 'coach@x.test', password: '' }],
+  ['coach: upper-case email passes isEmail and is lower-cased', P.coach, { email: 'COACH@X.TEST', password: 'Coach-Pass-1' }],
+  ['coach: email an array of one', P.coach, { email: ['coach@x.test'], password: 'Coach-Pass-1' }],
+  ['coach: email an empty array', P.coach, { email: [], password: 'Coach-Pass-1' }],
+  ['coach: email a number', P.coach, { email: 7, password: 'Coach-Pass-1' }],
+  ['coach: email an object', P.coach, { email: { a: 1 }, password: 'Coach-Pass-1' }],
+  ['coach: password an array', P.coach, { email: 'coach@x.test', password: ['Coach-Pass-1'] }],
+  ['coach: password false', P.coach, { email: 'coach@x.test', password: false }],
+  ['coach: one-letter TLD', P.coach, { email: 'a@b.c', password: 'x' }],
+  ['coach: numeric TLD', P.coach, { email: 'a@b.12', password: 'x' }],
+  ['coach: underscore in the domain', P.coach, { email: 'a@b_c.com', password: 'x' }],
+  ['coach: quoted local part', P.coach, { email: '"a b"@x.test', password: 'x' }],
+  ['coach: unicode local part', P.coach, { email: 'जय@x.test', password: 'x' }],
+  ['coach: display name refused', P.coach, { email: 'Cy <coach@x.test>', password: 'x' }],
+  ['coach: 65-character local part', P.coach, { email: `${'a'.repeat(65)}@x.test`, password: 'x' }],
+  ['coach: dots', P.coach, { email: 'a..b@x.test', password: 'x' }],
+  ['coach: hyphen-edged label', P.coach, { email: 'a@-x.test', password: 'x' }],
+  ['coach: full-width character in the domain', P.coach, { email: 'a@ｘ.test', password: 'x' }],
+  ['coach: IP domain refused', P.coach, { email: 'a@[127.0.0.1]', password: 'x' }],
+  ['coach: whitespace around the address', P.coach, { email: ' coach@x.test ', password: 'Coach-Pass-1' }],
+  ['coach: lone surrogate in the email', P.coach, { email: '\udc00a@x.test', password: 'x' }],
+  ['player: by own email', P.player, { identifier: 'kid@x.test', password: 'Player-Pass-1' }],
+  ['player: email field, no identifier', P.player, { email: 'KID@x.test', password: 'Player-Pass-1' }],
+  ['player: by Player ID, mixed case and spaces', P.player, { identifier: '  Pat.Two.020210 ', password: 'Player-Pass-2' }],
+  ['player: a guardian address is not an account', P.player, { identifier: 'kid@x.test', password: 'Player-Pass-2' }],
+  ['player: password trimmed by the validator', P.player, { identifier: 'pia.one.010110', password: '  Player-Pass-1  ' }],
+  ['player: no fields', P.player, {}],
+  ['player: identifier a number', P.player, { identifier: 42, password: 'x' }],
+  ['player: identifier an array', P.player, { identifier: ['pia.one.010110'], password: 'x' }],
+  ['player: identifier not a Player ID', P.player, { identifier: 'pia one', password: 'x' }],
+  ['player: identifier a loose email', P.player, { identifier: 'a@b', password: 'x' }],
+  ['player: identifier too long', P.player, { identifier: `${'a'.repeat(250)}@x.test`, password: 'x' }],
+  ['player: password a number', P.player, { identifier: 'pia.one.010110', password: 12 }],
+  ['player: identifier wins over email', P.player, { identifier: 'pat.two.020210', email: 'kid@x.test', password: 'Player-Pass-2' }],
+  ['player: wrong password', P.player, { identifier: 'pia.one.010110', password: 'nope' }],
+];
+
+/** The lockout run (ACCOUNT_RATE_LIMIT_ENABLED=true): five strikes, then refused, a stale lock, and the limiter. */
+const LOCKOUT_CASES = [
+  ...[1, 2, 3, 4, 5].map((n) => [`lockout: wrong password ${n}`, P.admin, { email: 'lockme@x.test', password: `wrong-${n}` }]),
+  ['lockout: right password while locked', P.admin, { email: 'lockme@x.test', password: 'Lock-Pass-1' }],
+  ['lockout: a stored lock is honoured', P.admin, { email: 'oldlock@x.test', password: 'Old-Pass-1' }],
+  ['lockout: success clears a stale counter', P.admin, { email: 'admin@x.test', password: 'Admin-Pass-1' }],
+  ['lockout: a player strike', P.player, { identifier: 'pia.one.010110', password: 'nope' }],
+  ['lockout: unknown account', P.admin, { email: 'nobody@x.test', password: 'whatever' }],
+];
+
+/** One request as the SPA makes it. */
+async function send(url, csrf, pathname, body) {
+  const res = await fetch(`${url}${pathname}`, {
+    method: 'POST',
+    headers: { Host: HOST, 'X-Forwarded-Proto': 'https', Origin: ORIGIN, 'Content-Type': 'application/json', 'X-CSRF-Token': csrf.token, Cookie: `csrf-token=${csrf.cookie}` },
+    body: JSON.stringify(body),
+  });
+  const text = await res.text();
+  const headers = {};
+  for (const [k, v] of res.headers) if (/^(ratelimit|retry-after|content-type)/i.test(k)) headers[k] = v;
+  return { status: res.status, setCookie: res.headers.getSetCookie(), headers, body: text };
+}
+
+async function csrfToken(url) {
+  const res = await fetch(`${url}/api/csrf-token`, { headers: { Host: HOST, 'X-Forwarded-Proto': 'https', Origin: ORIGIN } });
+  const cookie = res.headers.getSetCookie().find((c) => c.startsWith('csrf-token='));
+  const body = await res.json();
+  return { token: body.csrfToken || body.data?.csrfToken, cookie: decodeURIComponent(cookie.split(';')[0].slice('csrf-token='.length)) };
+}
+
+async function dump(db) {
+  const out = {};
+  for (const c of COLLECTIONS) {
+    const docs = await db.collection(c).find({}).sort({ _id: 1 }).toArray();
+    out[c] = docs.map((d) => BSON.EJSON.stringify(d, { relaxed: false }));
+  }
+  return out;
+}
+
+async function run(mongo, env, cases, masker) {
+  const client = new MongoClient(mongo.uriFor(DB), { directConnection: true });
+  await client.connect();
+  const db = client.db(DB);
+  await db.dropDatabase();
+  const node = await startNodeServer({ port: NODE_PORT, mongoUri: mongo.uriFor(DB), mongoPort: mongo.port, clockStart: CLOCK, seed: DEFAULT_SEED, name: 'contract-login', env: { ...PRODUCTION, ...env } });
+  try {
+    // Accounts go in after Node's own startup (migrations, indexes), as rows an older Node left behind.
+    for (const [coll, docs] of Object.entries(accounts())) {
+      await db.collection(coll).insertMany(docs.map((d) => BSON.EJSON.parse(JSON.stringify(d), { relaxed: false })));
+    }
+    const csrf = await csrfToken(node.url);
+    let before = await dump(db);
+    const out = [];
+    for (const [name, pathname, body] of cases) {
+      const reply = await send(node.url, csrf, pathname, body);
+      const after = await dump(db);
+      const changed = {};
+      for (const c of COLLECTIONS) if (JSON.stringify(after[c]) !== JSON.stringify(before[c])) changed[c] = after[c];
+      before = after;
+      out.push(masker.exchange({ name, path: pathname, request: JSON.stringify(body), ...reply, db: changed }));
+    }
+    return { seed: accounts(), csrfRequest: '/api/csrf-token', cases: out };
+  } finally {
+    await node.stop();
+    await client.close();
+  }
+}
+
+/** Volatile values, masked by class; refresh tokens checked against their stored hash first. */
+function makeMasker() {
+  const refresh = new Map();
+  const hashes = new Map();
+  const uuids = new Map();
+  const oids = new Map();
+  const name = (map, key, label) => {
+    if (!map.has(key)) map.set(key, `<${label}#${map.size + 1}>`);
+    return map.get(key);
+  };
+  const text = (s) => s
+    .replace(/[0-9a-f]{64}\.[0-9a-z]+\.[A-Za-z0-9_-]{43}/g, '<csrf>')
+    .replace(/"correlationId":"[^"]*"/g, '"correlationId":"<correlation>"')
+    .replace(/\b[0-9a-f]{80}\b/g, (t) => name(refresh, t, 'refresh'))
+    .replace(/\b[0-9a-f]{64}\b/g, (h) => (hashes.has(h) ? hashes.get(h) : h))
+    .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/g, (u) => name(uuids, u, 'uuid'))
+    .replace(/\{"\$oid":"([0-9a-f]{24})"\}/g, (m, id) => (id.startsWith('64') ? m : `{"$oid":"${name(oids, id, 'oid')}"}`))
+    .replace(/"([0-9a-f]{24})"/g, (m, id) => (id.startsWith('64') || !oids.has(id) ? m : `"${oids.get(id)}"`));
+  return {
+    exchange(e) {
+      // learn this reply's refresh tokens first, so their hashes in the database are recognised
+      for (const c of e.setCookie) {
+        const m = /^refresh_token(?:_[a-z]+)?=([0-9a-f]{80});/.exec(c);
+        if (m) {
+          const label = name(refresh, m[1], 'refresh');
+          hashes.set(crypto.createHash('sha256').update(m[1]).digest('hex'), `<sha256(${label.slice(1, -1)})>`);
+        }
+      }
+      const db = Object.fromEntries(Object.entries(e.db).map(([c, docs]) => [c, docs.map(text)]));
+      for (const docs of Object.values(e.db)) for (const d of docs) for (const m of d.matchAll(/"tokenHash":"([0-9a-f]{64})"/g)) {
+        if (!hashes.has(m[1])) throw new Error('a stored tokenHash matches no refresh cookie');
+      }
+      return { ...e, setCookie: e.setCookie.map(text), body: text(e.body), db };
+    },
+  };
+}
+
+async function main() {
+  const check = process.argv.includes('--check');
+  const mongo = await startMongo({ port: MONGO_PORT, name: 'login' });
+  let json;
+  try {
+    // a masker per run: each run is a fresh server and database, and Java replays each on its own
+    const defaults = await run(mongo, {}, CASES, makeMasker());
+    const lockout = await run(mongo, { ACCOUNT_RATE_LIMIT_ENABLED: 'true' }, LOCKOUT_CASES, makeMasker());
+    json = `${JSON.stringify({
+      about: 'Generated by tools/node/contract/login.js from Node\'s server in production on a private mongod; do not edit.',
+      clock: CLOCK,
+      origin: ORIGIN,
+      host: HOST,
+      runs: [{ env: {}, ...defaults }, { env: { ACCOUNT_RATE_LIMIT_ENABLED: 'true' }, ...lockout }],
+    }, null, 1)}\n`;
+  } finally {
+    await mongo.stop();
+  }
+  if (check) {
+    const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : null;
+    if (current !== json) {
+      console.error('contract/login.json differs from what Node answers now');
+      process.exitCode = 1;
+    } else console.log('login: up to date');
+  } else {
+    fs.writeFileSync(OUT, json);
+    const j = JSON.parse(json);
+    console.log(`login: ${j.runs.map((r) => r.cases.length).join(' + ')} cases`);
+  }
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

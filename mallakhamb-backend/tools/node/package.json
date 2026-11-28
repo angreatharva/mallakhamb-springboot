@@ -51,6 +51,8 @@
     "contract:mongoose:check": "node contract/mongoose.js --check",
     "contract:identity": "node contract/identity.js",
     "contract:identity:check": "node contract/identity.js --check",
+    "contract:login": "node contract/login.js",
+    "contract:login:check": "node contract/login.js --check",
     "gen:models": "node gen/models.js"
   },
   "devDependencies": {
