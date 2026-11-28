@@ -11,6 +11,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -429,6 +430,15 @@ public final class MongooseCompat {
                 .first();
     }
 
+    /** {@code Model.find(filter).select(select).lean()}, in the server's order (no sort). */
+    public List<Document> find(MongoDatabase db, String modelName, Map<String, ?> filter, @Nullable String select) {
+        Model model = model(modelName);
+        return db.getCollection(model.collection())
+                .find(castFilter(model, filter))
+                .projection(projection(model, select))
+                .into(new ArrayList<>());
+    }
+
     /** {@code Model.findById(id).select(select).lean()}. */
     public @Nullable Document findById(MongoDatabase db, String modelName, Object id, @Nullable String select) {
         Map<String, Object> filter = new HashMap<>();
@@ -439,16 +449,29 @@ public final class MongooseCompat {
     /** The exclusion projection Mongoose sends for {@code select: false} paths; null when there is none. */
     @Nullable Document projection(Model model, @Nullable String select) {
         java.util.Set<String> opted = new java.util.HashSet<>();
+        List<String> included = new ArrayList<>();
         if (select != null) {
             for (String token : WHITESPACE.split(select.trim())) {
                 if (token.isEmpty()) {
                     continue;
                 }
-                if (!token.startsWith("+") || token.length() == 1) {
-                    throw new WriteError(model.name() + ": select '" + token + "' is not ported (only +path)");
+                if (token.startsWith("+") && token.length() > 1) {
+                    opted.add(token.substring(1));
+                } else if (!token.startsWith("-") && !token.startsWith("+")) {
+                    included.add(token);
+                } else {
+                    throw new WriteError(model.name() + ": select '" + token + "' is not ported (+path or path)");
                 }
-                opted.add(token.substring(1));
             }
+        }
+        if (!included.isEmpty()) {
+            if (!opted.isEmpty()) {
+                throw new WriteError(model.name() + ": a select mixing +path and path is not ported");
+            }
+            // an inclusion: only these paths (and _id), select:false ones too when named
+            Document in = new Document();
+            included.forEach(f -> in.put(f, 1));
+            return in;
         }
         Document out = new Document();
         for (PathSpec p : model.paths()) {
@@ -487,8 +510,46 @@ public final class MongooseCompat {
         Document out = new Document();
         filter.forEach((k, v) -> {
             PathSpec p = top(model, k);
-            out.put(k, p != null && !(v instanceof Map<?, ?>) ? castValue(model, p, v) : v);
+            if (p == null) {
+                out.put(k, v);
+            } else if (v instanceof Map<?, ?> ops
+                    && !ops.isEmpty()
+                    && ops.keySet().stream().allMatch(o -> String.valueOf(o).startsWith("$"))) {
+                out.put(k, castOperators(model, p, asStringMap(ops)));
+            } else {
+                out.put(k, v instanceof Map<?, ?> ? v : castValue(model, p, v));
+            }
         });
+        return out;
+    }
+
+    /** A query operator's value, cast as Mongoose casts it ($in/$nin element by element; comparisons as the path). */
+    private Document castOperators(Model model, PathSpec p, Map<String, ?> ops) {
+        PathSpec element = "Array".equals(p.instance()) && p.items() != null ? p.items() : p;
+        Document out = new Document();
+        ops.forEach((op, v) -> {
+            switch (op) {
+                case "$in", "$nin" -> {
+                    List<Object> cast = new ArrayList<>();
+                    for (Object e : v instanceof List<?> l ? l : List.of(v)) {
+                        cast.add(castValue(model, element, e));
+                    }
+                    out.put(op, cast);
+                }
+                case "$ne", "$eq", "$gt", "$gte", "$lt", "$lte" -> out.put(op, castValue(model, element, v));
+                case "$exists" -> out.put(op, v);
+                default -> throw new WriteError(model.name() + ": query operator " + op + " is not ported");
+            }
+        });
+        return out;
+    }
+
+    /** BaseRepository's soft-delete filter: {@code isDeleted: { $ne: true }} on a model that has the path. */
+    public Map<String, Object> notDeleted(String modelName, Map<String, ?> criteria) {
+        Map<String, Object> out = new LinkedHashMap<>(criteria);
+        if (top(model(modelName), "isDeleted") != null) {
+            out.put("isDeleted", Map.of("$ne", true));
+        }
         return out;
     }
 

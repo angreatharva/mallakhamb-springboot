@@ -57,7 +57,8 @@ public final class BodyChain {
             boolean negated,
             @Nullable String[] message) implements Item {}
 
-    private record CustomCheck(Custom validator, @Nullable String[] message) implements Item {}
+    private record CustomCheck(
+            CustomWithBody validator, @Nullable String[] message) implements Item {}
 
     private record Sanitizer(java.util.function.UnaryOperator<String> sanitizer) implements Item {}
 
@@ -117,9 +118,24 @@ public final class BodyChain {
 
     /** {@code .custom(fn)}. */
     public BodyChain custom(Custom validator) {
+        return customWithBody((value, body) -> validator.test(value));
+    }
+
+    private BodyChain addCustom(CustomWithBody validator) {
         items.add(new CustomCheck(validator, new String[1]));
         negateNext = false;
         return this;
+    }
+
+    /** A custom validator that reads the rest of {@code req.body} too: {@code .custom((value, { req }) => ...)}. */
+    @FunctionalInterface
+    public interface CustomWithBody {
+        boolean test(Object value, Map<String, Object> body);
+    }
+
+    /** {@code .custom((value, { req }) => ...)}. */
+    public BodyChain customWithBody(CustomWithBody validator) {
+        return addCustom(validator);
     }
 
     /** {@code .withMessage(text)} for the validator just added. */
@@ -167,7 +183,7 @@ public final class BodyChain {
                 }
                 case CustomCheck c -> {
                     try {
-                        if (!c.validator().test(value)) {
+                        if (!c.validator().test(value, body)) {
                             errors.add(new FieldError(path, messageOr(c.message()[0])));
                         }
                     } catch (JsError e) {

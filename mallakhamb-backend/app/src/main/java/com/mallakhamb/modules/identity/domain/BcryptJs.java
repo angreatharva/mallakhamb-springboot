@@ -48,6 +48,24 @@ public final class BcryptJs {
     }
 
     /**
+     * {@code bcrypt.compare(password, hash)} itself, errors and all, for a caller that does not catch them
+     * (judge.service.js loginJudge: Node answers 500): non-string arguments and a malformed salt throw; a hash that is
+     * not 60 characters is a mismatch. F39 aside (no match, at once), as {@link #matches}.
+     */
+    public static boolean compare(@Nullable Object password, @Nullable Object hash) {
+        if (!(password instanceof String) || !(hash instanceof String h)) {
+            throw new IllegalArgumentException("Illegal arguments: " + typeOf(password) + ", " + typeOf(hash));
+        }
+        if (h.length() != 60) {
+            return false;
+        }
+        if (!saltIsValid(h)) {
+            throw new IllegalArgumentException("Invalid salt");
+        }
+        return matches(password, h);
+    }
+
+    /**
      * {@code equalizeFailedLoginTiming(password)}: {@code bcrypt.compare(password || '', DUMMY_PASSWORD_HASH)}. A
      * truthy password that is not a string makes bcryptjs throw, which Node does not catch here; so does this.
      */
@@ -151,6 +169,9 @@ public final class BcryptJs {
         }
         if (v instanceof Boolean) {
             return "boolean";
+        }
+        if (v instanceof String) {
+            return "string";
         }
         return "object";
     }

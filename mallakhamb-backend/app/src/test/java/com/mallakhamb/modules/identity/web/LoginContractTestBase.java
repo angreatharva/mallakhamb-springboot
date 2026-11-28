@@ -46,7 +46,7 @@ abstract class LoginContractTestBase {
     static final String DB = "twin_test_java_login_e2e";
     static final String TWIN_JWT_SECRET = "twinrun-only-not-a-secret-0123456789abcdef0123456789abcdef";
     static final String TWIN_CSRF_SECRET = "twinrun-only-not-a-secret-csrf-0123456789abcdef01234567";
-    private static final List<String> COLLECTIONS = List.of("admins", "coaches", "players", "refreshtokens");
+    private static final List<String> COLLECTIONS = List.of("admins", "coaches", "players", "judges", "refreshtokens");
     private static final JsonMapper JSON = JsonMapper.builder().build();
     private static final JsonWriterSettings EJSON =
             JsonWriterSettings.builder().outputMode(JsonMode.EXTENDED).build();

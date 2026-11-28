@@ -48,6 +48,29 @@ final class LoginValidators {
     }
 
     /**
+     * judge.validator.js login: the identifier is whichever of {@code email}/{@code username} was sent
+     * ({@code String(value || req.body.username || '').trim()}); the password trimmed.
+     */
+    static BodyChain[] judge() {
+        return new BodyChain[] {
+            body("email").customWithBody((value, req) -> {
+                Object raw = JsValues.truthy(value == BodyChain.UNDEFINED ? null : value) ? value : req.get("username");
+                String identifier = JsStrings.trim(JsValues.truthy(raw) ? JsValues.string(raw) : "");
+                if (identifier.isEmpty()) {
+                    throw new BodyChain.JsError(
+                            com.mallakhamb.platform.error.MessageTexts.format(MessageKey.EMAIL_IS_REQUIRED));
+                }
+                if (!looseEmail(identifier)) {
+                    throw new BodyChain.JsError(com.mallakhamb.platform.error.MessageTexts.format(
+                            MessageKey.PLEASE_PROVIDE_A_VALID_EMAIL_ADDRESS));
+                }
+                return true;
+            }),
+            body("password").trim().notEmpty().withMessage(MessageKey.PASSWORD_IS_REQUIRED)
+        };
+    }
+
+    /**
      * accountIdentifier's custom check, with the TypeErrors V8 throws when the value is not a string or an array
      * ({@code value.includes(...)}).
      */

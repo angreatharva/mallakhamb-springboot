@@ -32,7 +32,7 @@ const CLOCK = '2026-12-28T09:30:00.000Z';
 const ORIGIN = 'https://app.twinrun.test';
 const HOST = 'api.twinrun.test';
 const PRODUCTION = { NODE_ENV: 'production', CORS_ORIGINS: ORIGIN, CLIENT_URL: ORIGIN, FRONTEND_URL: ORIGIN, PRODUCTION_URL: ORIGIN, CSRF_ENABLED: 'true', RATE_LIMIT_ENABLED: 'false', ENABLE_API_DOCS: 'false', ENABLE_DEBUG_ROUTES: 'false', TWINRUN_CLOCK_FROZEN: 'true' };
-const COLLECTIONS = ['admins', 'coaches', 'players', 'refreshtokens'];
+const COLLECTIONS = ['admins', 'coaches', 'players', 'judges', 'refreshtokens'];
 
 const bcrypt = requireServer('node_modules/bcryptjs');
 const SALT = '$2a$04$loginoracleloginoracleu';
@@ -41,6 +41,15 @@ const NOW = Date.parse(CLOCK);
 const oid = (hex) => ({ $oid: hex });
 const date = (ms) => ({ $date: { $numberLong: String(ms) } });
 const COMP = '64c000000000000000000009';
+const COMP_A = '64c0000000000000000000ca';
+const COMP_B = '64c0000000000000000000cb';
+const COMP_C = '64c0000000000000000000cc';
+const COMP_DELETED = '64c0000000000000000000cd';
+const J1 = '64a0000000000000000000b1';
+const J2 = '64a0000000000000000000b2';
+const J3 = '64a0000000000000000000b3';
+const J4 = '64a0000000000000000000b4';
+const J5 = '64a0000000000000000000b5';
 
 /** The seeded accounts, as EJSON (stored key order is the seed's, as an old document's would be). */
 function accounts() {
@@ -60,10 +69,32 @@ function accounts() {
       { _id: oid('64a0000000000000000000d1'), firstName: 'Pia', lastName: 'One', loginId: 'pia.one.010110', emailType: 'self', email: 'kid@x.test', password: hash('Player-Pass-1'), gender: 'Female', isActive: true, levelTeams: [], ...base },
       { _id: oid('64a0000000000000000000d2'), firstName: 'Pat', lastName: 'Two', loginId: 'pat.two.020210', emailType: 'guardian', email: 'kid@x.test', password: hash('Player-Pass-2'), gender: 'Male', isActive: true, levelTeams: [], ...base },
     ],
+    // judge accounts (JudgeAccount, collection judges)
+    judges: [
+      { _id: oid(J1), firstName: 'Jo', lastName: 'Judge', email: 'judge@x.test', phone: '9000000009', password: hash('Judge-Pass-1'), stateUnit: 'MH', certificationLevel: 'National', isActive: true, loginAttempts: 1, resetPasswordToken: 'r', ...base },
+      { _id: oid(J2), firstName: 'Nia', email: 'nopanel@x.test', password: hash('Judge-Pass-2'), isActive: true, ...base },
+      { _id: oid(J3), firstName: 'Ivo', lastName: 'Idle', email: 'idle@x.test', password: hash('Judge-Pass-3'), isActive: false, ...base },
+      { _id: oid(J4), firstName: 'Pen', lastName: 'Ding', email: 'nopass@x.test', isActive: true, ...base },
+      { _id: oid(J5), firstName: 'Del', lastName: 'Eted', email: 'deleted@x.test', password: hash('Judge-Pass-5'), isActive: true, ...base },
+    ],
+    // panel seats (Judge, collection judgeassignments), in the order the season would have created them
+    judgeassignments: [
+      { _id: oid('64e0000000000000000000e1'), judgeAccount: oid(J1), competition: oid(COMP_A), competitionTypes: ['competition_1', 'competition_3'], gender: 'Male', ageGroup: 'Under14', apparatus: 'pole', judgeNo: 1, judgeType: 'Senior Judge', isActive: true, ...base },
+      { _id: oid('64e0000000000000000000e2'), judgeAccount: oid(J1), competition: oid(COMP_B), competitionTypes: [], gender: 'Female', ageGroup: 'Under12', apparatus: null, judgeNo: 2, judgeType: 'Judge 2', isActive: true, ...base },
+      { _id: oid('64e0000000000000000000e3'), judgeAccount: oid(J1), competition: oid(COMP_A), competitionTypes: ['competition_1'], gender: 'Female', ageGroup: 'Under16', judgeNo: 0, judgeType: 'Scorer', ...base },
+      { _id: oid('64e0000000000000000000e4'), judgeAccount: oid(J1), competition: oid(COMP_C), gender: 'Male', ageGroup: 'Under10', judgeNo: 3, judgeType: 'Judge 3', isActive: false, ...base },
+      { _id: oid('64e0000000000000000000e5'), judgeAccount: oid(J5), competition: oid(COMP_DELETED), gender: 'Male', ageGroup: 'Under14', judgeNo: 4, judgeType: 'Judge 4', isActive: true, ...base },
+      { _id: oid('64e0000000000000000000e6'), judgeAccount: oid(J5), competition: oid(COMP_B), gender: 'Male', ageGroup: 'Under14', judgeNo: 1, judgeType: 'Judge 1', isActive: true, ...base },
+    ],
+    competitions: [
+      { _id: oid(COMP_B), name: 'State Open', level: 'state', place: 'Pune', year: 2026, startDate: date(NOW + 864e5), endDate: date(NOW + 2 * 864e5), status: 'upcoming', apparatusConfig: { pole: true }, ageGroups: [{ gender: 'Male', ageGroup: 'Under14' }], customAgeGroups: [], registeredTeams: [{ team: oid('64f0000000000000000000f1') }], description: 'not selected', isDeleted: false, ...base },
+      { _id: oid(COMP_A), name: 'National Cup', level: 'national', place: 'Ujjain', startDate: date(NOW), endDate: date(NOW + 864e5), status: 'ongoing', apparatusByGender: { Male: ['pole', 'rope'] }, ageGroups: [], lateFee: 100, ...base },
+      { _id: oid(COMP_DELETED), name: 'Gone', level: 'district', place: 'Nowhere', status: 'upcoming', isDeleted: true, ...base },
+    ],
   };
 }
 
-const P = { admin: '/api/admin/login', superadmin: '/api/superadmin/login', coach: '/api/coaches/login', player: '/api/players/login' };
+const P = { admin: '/api/admin/login', superadmin: '/api/superadmin/login', coach: '/api/coaches/login', player: '/api/players/login', judge: '/api/judge/login' };
 
 /** The production-default run: every path through authenticationService.login and the validators. */
 const CASES = [
@@ -123,6 +154,26 @@ const CASES = [
   ['player: password a number', P.player, { identifier: 'pia.one.010110', password: 12 }],
   ['player: identifier wins over email', P.player, { identifier: 'pat.two.020210', email: 'kid@x.test', password: 'Player-Pass-2' }],
   ['player: wrong password', P.player, { identifier: 'pia.one.010110', password: 'nope' }],
+  // loginJudge (judge.service.js loginJudge): assignments, the active competition, the competitions list
+  ['judge: success (seats in two meets, an inactive seat skipped)', P.judge, { email: 'judge@x.test', password: 'Judge-Pass-1' }],
+  ['judge: v1 path, username field', P.judge.replace('/api/', '/api/v1/'), { username: '  JUDGE@x.test ', password: 'Judge-Pass-1' }],
+  ['judge: email wins over username', P.judge, { email: 'nopanel@x.test', username: 'judge@x.test', password: 'Judge-Pass-2' }],
+  ['judge: no assignments, no last name', P.judge, { email: 'nopanel@x.test', password: 'Judge-Pass-2' }],
+  ['judge: the first seat is in a deleted meet', P.judge, { email: 'deleted@x.test', password: 'Judge-Pass-5' }],
+  ['judge: wrong password', P.judge, { email: 'judge@x.test', password: 'nope' }],
+  ['judge: unknown account', P.judge, { email: 'stranger@x.test', password: 'whatever' }],
+  ['judge: inactive', P.judge, { email: 'idle@x.test', password: 'Judge-Pass-3' }],
+  ['judge: account without a password', P.judge, { email: 'nopass@x.test', password: 'anything' }],
+  ['judge: password trimmed by the validator', P.judge, { email: 'judge@x.test', password: '  Judge-Pass-1 ' }],
+  ['judge: password a number becomes text', P.judge, { email: 'judge@x.test', password: 5 }],
+  ['judge: password an array', P.judge, { email: 'judge@x.test', password: ['Judge-Pass-1'] }],
+  ['judge: unknown account, password an array', P.judge, { email: 'stranger@x.test', password: ['x'] }],
+  ['judge: email an array', P.judge, { email: ['judge@x.test'], password: 'Judge-Pass-1' }],
+  ['judge: email a number', P.judge, { email: 7, password: 'x' }],
+  ['judge: email an object', P.judge, { email: { a: 1 }, password: 'x' }],
+  ['judge: not an email', P.judge, { email: 'judge', password: 'x' }],
+  ['judge: no fields', P.judge, {}],
+  ['judge: empty email, username used', P.judge, { email: '', username: 'judge@x.test', password: 'Judge-Pass-1' }],
 ];
 
 /** The lockout run (ACCOUNT_RATE_LIMIT_ENABLED=true): five strikes, then refused, a stale lock, and the limiter. */
@@ -133,6 +184,8 @@ const LOCKOUT_CASES = [
   ['lockout: success clears a stale counter', P.admin, { email: 'admin@x.test', password: 'Admin-Pass-1' }],
   ['lockout: a player strike', P.player, { identifier: 'pia.one.010110', password: 'nope' }],
   ['lockout: unknown account', P.admin, { email: 'nobody@x.test', password: 'whatever' }],
+  ['lockout: a judge strike', P.judge, { email: 'judge@x.test', password: 'nope' }],
+  ['lockout: a judge success clears the counter', P.judge, { email: 'judge@x.test', password: 'Judge-Pass-1' }],
 ];
 
 /** One request as the SPA makes it. */
