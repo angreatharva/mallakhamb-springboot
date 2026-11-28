@@ -2,17 +2,13 @@ package com.mallakhamb.platform.access.limits;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.mallakhamb.platform.web.ApiController;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.context.annotation.Import;
-import org.springframework.web.bind.annotation.PostMapping;
 
 /**
  * The limiters in the route chain, in production (RATE_LIMIT_ENABLED defaults on there): Node's coach login chain
@@ -27,7 +23,6 @@ import org.springframework.web.bind.annotation.PostMapping;
             "EMAIL_PROVIDER=none",
             "MONGODB_URI=mongodb://127.0.0.1:27120/twin_test_limits_e2e"
         })
-@Import(LimitsHttpTest.Login.class)
 class LimitsHttpTest {
 
     private static final HttpClient HTTP = HttpClient.newHttpClient();
@@ -35,17 +30,11 @@ class LimitsHttpTest {
     @LocalServerPort
     int port;
 
-    /**
-     * A route the auth limiter guards while the account limiter is off (account.resetRequest, auth): POST
-     * /api/auth/forgot-password (forgotPassword, I6c; this stand-in moves again when it is ported).
+    /*
+     * A route the auth limiter guards while the account limiter is off: the real POST /api/auth/forgot-password (I6c).
+     * The body names no account, so each request is the route's own 400 (no database needed); the per-IP limiter
+     * counts every request, failed ones included, as Node's does.
      */
-    @ApiController
-    static class Login {
-        @PostMapping("/auth/forgot-password")
-        Map<String, Object> login() {
-            return Map.of("success", true);
-        }
-    }
 
     private HttpResponse<String> login(String clientIp) throws Exception {
         return HTTP.send(
@@ -55,7 +44,7 @@ class LimitsHttpTest {
                         .header("Cookie", "csrf-token=t")
                         .header("X-CSRF-Token", "t")
                         .header("Content-Type", "application/json")
-                        .POST(HttpRequest.BodyPublishers.ofString("{\"email\":\"c@x.io\",\"password\":\"p\"}"))
+                        .POST(HttpRequest.BodyPublishers.ofString("{}"))
                         .build(),
                 HttpResponse.BodyHandlers.ofString());
     }
@@ -64,7 +53,7 @@ class LimitsHttpTest {
     void theEleventhLoginFromOneClientIsRefusedAsNodeRefusesIt() throws Exception {
         for (int i = 1; i <= 10; i++) {
             HttpResponse<String> r = login("198.51.100.20");
-            assertThat(r.statusCode()).as("attempt " + i).isEqualTo(200);
+            assertThat(r.statusCode()).as("attempt " + i).isEqualTo(400);
             assertThat(r.headers().firstValue("RateLimit-Remaining")).hasValue(String.valueOf(10 - i));
             assertThat(r.headers().firstValue("RateLimit-Policy")).hasValue("10;w=900");
         }
@@ -74,6 +63,6 @@ class LimitsHttpTest {
                 .isEqualTo("{\"success\":false,\"error\":{\"message\":\"Too many authentication attempts, please try "
                         + "again later\",\"code\":\"AUTH_RATE_LIMIT_EXCEEDED\"}}");
         assertThat(refused.headers().firstValue("Retry-After")).hasValue("900");
-        assertThat(login("198.51.100.21").statusCode()).as("another client").isEqualTo(200);
+        assertThat(login("198.51.100.21").statusCode()).as("another client").isEqualTo(400);
     }
 }

@@ -29,22 +29,29 @@ final class LoginValidators {
     /** player.routes.js loginValidation: common.validator.js accountIdentifier(), then the password, trimmed. */
     static BodyChain[] player() {
         return new BodyChain[] {
-            body("identifier")
-                    .customSanitizer((value, req) -> {
-                        Object raw = value == null || value == BodyChain.UNDEFINED
-                                ? (req.containsKey("email") ? req.get("email") : BodyChain.UNDEFINED)
-                                : value;
-                        return raw instanceof String s ? JsStrings.trim(s).toLowerCase(Locale.ROOT) : raw;
-                    })
-                    .notEmpty()
-                    .withMessage(MessageKey.EMAIL_OR_PLAYER_ID_IS_REQUIRED)
-                    .isString()
-                    .withMessage(MessageKey.EMAIL_OR_PLAYER_ID_MUST_BE_TEXT)
-                    .isLength(0, 254)
-                    .withMessage(MessageKey.EMAIL_OR_PLAYER_ID_IS_TOO_LONG)
-                    .custom(LoginValidators::identifierShape),
-            body("password").trim().notEmpty().withMessage(MessageKey.PASSWORD_IS_REQUIRED)
+            accountIdentifier(), body("password").trim().notEmpty().withMessage(MessageKey.PASSWORD_IS_REQUIRED)
         };
+    }
+
+    /**
+     * common.validator.js {@code accountIdentifier()}: {@code identifier} (else the old {@code email}), trimmed and
+     * lower-cased, an email or a Player ID. Also the reset screens' rule (I6c).
+     */
+    static BodyChain accountIdentifier() {
+        return body("identifier")
+                .customSanitizer((value, req) -> {
+                    Object raw = value == null || value == BodyChain.UNDEFINED
+                            ? (req.containsKey("email") ? req.get("email") : BodyChain.UNDEFINED)
+                            : value;
+                    return raw instanceof String s ? JsStrings.trim(s).toLowerCase(Locale.ROOT) : raw;
+                })
+                .notEmpty()
+                .withMessage(MessageKey.EMAIL_OR_PLAYER_ID_IS_REQUIRED)
+                .isString()
+                .withMessage(MessageKey.EMAIL_OR_PLAYER_ID_MUST_BE_TEXT)
+                .isLength(0, 254)
+                .withMessage(MessageKey.EMAIL_OR_PLAYER_ID_IS_TOO_LONG)
+                .custom(LoginValidators::identifierShape);
     }
 
     /**

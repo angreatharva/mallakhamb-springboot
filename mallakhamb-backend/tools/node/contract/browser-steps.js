@@ -7,8 +7,23 @@
  * ({ copy }) or puts a cookie in ({ cookie: [name, value] }, value '<seed:NAME>' for a seeded refresh token or
  * '<cookie:ACTOR:NAME>' for another jar's cookie). Recorded per step: status, Set-Cookie, the rate-limit headers,
  * Content-Type, body and the collections that changed, masked as contract/login.js masks.
+ *
+ * Reset codes: a code goes out only by email, and only its SHA-256 is stored (`resetPasswordToken`). After each step
+ * the runner finds every new stored hash, recovers its six-digit code by trying them all (otp.service.js codes are
+ * 100000-999999), numbers it `otp#n` (shown as <sha256(otp#n)>) and puts it into later requests for `<otp#n>`.
  */
+const OTP_HASH = /"resetPasswordToken":"([0-9a-f]{64})"/g;
+
+/** The six-digit code whose SHA-256 is `hash`, or null. */
+function recoverCode(hash) {
+  for (let n = 100000; n <= 999999; n++) {
+    if (crypto.createHash('sha256').update(String(n)).digest('hex') === hash) return String(n);
+  }
+  return null;
+}
+
 const fs = require('node:fs');
+const crypto = require('node:crypto');
 const { MongoClient, BSON } = require('mongodb');
 const { startMongo } = require('../lib/mongo');
 const { startNodeServer, DEFAULT_SEED } = require('../twinrun/node-server');
@@ -76,6 +91,22 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         return o;
       };
       let before = await dump();
+      const otps = new Map(); // hash -> code, in the order they were found
+      const learnCodes = (snapshot) => {
+        for (const docs of Object.values(snapshot)) for (const d of docs) for (const m of d.matchAll(OTP_HASH)) {
+          if (otps.has(m[1])) continue;
+          const code = recoverCode(m[1]);
+          if (!code) continue; // a seeded hash of something else stays as it is
+          otps.set(m[1], code);
+          masker.knownHash(m[1], `otp#${otps.size}`);
+        }
+      };
+      learnCodes(before);
+      const withCodes = (s) => s.replace(/<otp#(\d+)>/g, (m, i) => {
+        const code = [...otps.values()][Number(i) - 1];
+        if (!code) throw new Error(`${m}: no such code yet`);
+        return code;
+      });
       const recorded = [];
       for (const step of steps) {
         const jar = jarOf(step.actor);
@@ -95,7 +126,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         if (step.userType) headers['X-User-Type'] = step.userType;
         if (step.bearer) headers.Authorization = `Bearer ${tokens.get(step.bearer)}`;
         if (step.method !== 'GET') headers['Content-Type'] = 'application/json';
-        const res = await fetch(`${node.url}${step.path}`, { method: step.method, headers, body: step.method === 'GET' ? undefined : JSON.stringify(step.body || {}) });
+        const res = await fetch(`${node.url}${step.path}`, { method: step.method, headers, body: step.method === 'GET' ? undefined : withCodes(JSON.stringify(step.body || {})) });
         const body = await res.text();
         const setCookie = res.headers.getSetCookie();
         jar.take(setCookie);
@@ -108,6 +139,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         const wait = settle(step);
         if (wait) await new Promise((r) => setTimeout(r, wait));
         const after = await dump();
+        learnCodes(after);
         const changed = {};
         for (const c of collections) if (JSON.stringify(after[c]) !== JSON.stringify(before[c])) changed[c] = after[c];
         before = after;

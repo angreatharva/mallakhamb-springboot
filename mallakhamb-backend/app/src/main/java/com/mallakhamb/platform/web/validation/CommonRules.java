@@ -57,7 +57,7 @@ public final class CommonRules {
      * {@code /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/}: each lookahead scans from the start up to the first JS line terminator
      * ({@code .} stops there), so the three kinds of character must all appear before it.
      */
-    static boolean strongPassword(String s) {
+    public static boolean strongPassword(String s) {
         boolean lower = false;
         boolean upper = false;
         boolean digit = false;

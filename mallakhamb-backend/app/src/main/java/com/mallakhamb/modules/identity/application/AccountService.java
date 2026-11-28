@@ -1,6 +1,7 @@
 package com.mallakhamb.modules.identity.application;
 
 import com.mallakhamb.modules.identity.domain.BcryptJs;
+import com.mallakhamb.modules.identity.infrastructure.AccountRequests;
 import com.mallakhamb.modules.identity.infrastructure.RefreshTokens;
 import com.mallakhamb.modules.identity.infrastructure.UserAccounts;
 import com.mallakhamb.platform.error.ApiException;
@@ -45,7 +46,7 @@ public class AccountService {
     static final List<String> PLAYER_FIELDS_BEFORE_TEAM = List.of("dateOfBirth", "gender");
 
     /** AccountRequest.OPEN_STATUSES. */
-    static final List<String> OPEN_STATUSES = List.of("awaiting-code", "awaiting-coach", "approved");
+    static final List<String> OPEN_STATUSES = AccountRequests.OPEN_STATUSES;
 
     private final MongoTemplate mongo;
     private final MongooseCompat compat;

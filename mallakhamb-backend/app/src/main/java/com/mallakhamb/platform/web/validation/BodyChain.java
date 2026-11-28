@@ -130,6 +130,13 @@ public final class BodyChain {
         });
     }
 
+    private static final java.util.regex.Pattern NUMERIC = java.util.regex.Pattern.compile("[+-]?([0-9]*[.])?[0-9]+");
+
+    /** {@code .isNumeric()} with validator.js's default options: {@code /^[+-]?([0-9]*[.])?[0-9]+$/}. */
+    public BodyChain isNumeric() {
+        return standard(s -> NUMERIC.matcher(s).matches());
+    }
+
     /** {@code .isObject()} (strict): a plain object, not null, not an array. */
     public BodyChain isObject() {
         return custom(v -> v instanceof Map<?, ?>);

@@ -211,6 +211,11 @@ abstract class LoginContractTestBase {
         }
 
         /** A refresh token the oracle seeded (contract/login.js masker.known). */
+        /** A stored hash whose input was recovered (a reset code): shown as {@code <sha256(label)>}. */
+        void knownHash(String hash, String label) {
+            hashes.put(hash, "<sha256(" + label + ")>");
+        }
+
         void known(String raw, String label) throws Exception {
             refresh.put(raw, "<" + label + ">");
             hashes.put(

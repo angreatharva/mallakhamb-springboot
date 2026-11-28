@@ -119,6 +119,8 @@ abstract class StepsContractTestBase extends LoginContractTestBase {
                 return j;
             });
             Map<String, List<String>> before = dump(db, collections);
+            Map<String, String> otps = new LinkedHashMap<>();
+            learnCodes(before, otps, masker);
             int compared = 0;
             for (JsonNode step : root.get("steps")) {
                 String name = step.get("name").asString();
@@ -164,7 +166,7 @@ abstract class StepsContractTestBase extends LoginContractTestBase {
                 byte[] body = new byte[0];
                 if (!method.equals("GET")) {
                     headers.add(new String[] {"Content-Type", "application/json"});
-                    body = step.get("request").asString().getBytes(StandardCharsets.UTF_8);
+                    body = withCodes(step.get("request").asString(), otps).getBytes(StandardCharsets.UTF_8);
                 }
                 Reply reply = send(method, path, headers, body);
                 List<String> setCookie = reply.all("Set-Cookie");
@@ -176,6 +178,7 @@ abstract class StepsContractTestBase extends LoginContractTestBase {
                     }
                 }
                 Map<String, List<String>> after = dump(db, collections);
+                learnCodes(after, otps, masker);
 
                 masker.learn(setCookie);
                 Map<String, List<String>> changed = new LinkedHashMap<>();
@@ -225,5 +228,61 @@ abstract class StepsContractTestBase extends LoginContractTestBase {
             }
             assertThat(compared).isEqualTo(root.get("steps").size());
         }
+    }
+
+    private static final java.util.regex.Pattern OTP_HASH =
+            java.util.regex.Pattern.compile("\"resetPasswordToken\":\"([0-9a-f]{64})\"");
+
+    /**
+     * browser-steps.js's reset codes: each new stored {@code resetPasswordToken} hash recovered to its six-digit code,
+     * numbered {@code otp#n} in the order found, its hash masked as {@code <sha256(otp#n)>}.
+     */
+    static void learnCodes(
+            Map<String, List<String>> snapshot, Map<String, String> otps, LoginContractTestBase.Masker masker)
+            throws Exception {
+        for (List<String> docs : snapshot.values()) {
+            for (String d : docs) {
+                java.util.regex.Matcher m = OTP_HASH.matcher(d);
+                while (m.find()) {
+                    String hash = m.group(1);
+                    if (otps.containsKey(hash)) {
+                        continue;
+                    }
+                    String code = recoverCode(hash);
+                    if (code != null) {
+                        otps.put(hash, code);
+                        masker.knownHash(hash, "otp#" + otps.size());
+                    }
+                }
+            }
+        }
+    }
+
+    static @org.jspecify.annotations.Nullable String recoverCode(String hash) throws Exception {
+        java.security.MessageDigest sha = java.security.MessageDigest.getInstance("SHA-256");
+        byte[] want = java.util.HexFormat.of().parseHex(hash);
+        for (int n = 100000; n <= 999999; n++) {
+            if (java.util.Arrays.equals(sha.digest(Integer.toString(n).getBytes(StandardCharsets.US_ASCII)), want)) {
+                return Integer.toString(n);
+            }
+        }
+        return null;
+    }
+
+    /** {@code <otp#n>} in a request replaced by the n-th recovered code. */
+    static String withCodes(String request, Map<String, String> otps) {
+        java.util.regex.Matcher m =
+                java.util.regex.Pattern.compile("<otp#(\\d+)>").matcher(request);
+        StringBuilder out = new StringBuilder();
+        List<String> codes = new ArrayList<>(otps.values());
+        while (m.find()) {
+            int n = Integer.parseInt(m.group(1));
+            if (n > codes.size()) {
+                throw new AssertionError(m.group() + ": no such code yet");
+            }
+            m.appendReplacement(out, codes.get(n - 1));
+        }
+        m.appendTail(out);
+        return out.toString();
     }
 }

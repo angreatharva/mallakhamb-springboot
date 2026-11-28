@@ -96,6 +96,27 @@ public class UserAccounts {
         return filter;
     }
 
+    /**
+     * {@code repository.isEmailTaken(email, excludeId)}: {@code exists} of another account with the address (a player
+     * only by their own address). A non-string email throws ({@code email.toLowerCase}), except for a judge account,
+     * whose repository reads {@code String(email)}.
+     */
+    public boolean isEmailTaken(String userType, @Nullable Object email, @Nullable Object excludeId) {
+        String model = modelFor(userType);
+        Map<String, Object> filter;
+        if (model.equals("JudgeAccount")) {
+            filter = new LinkedHashMap<>();
+            filter.put(
+                    "email", com.mallakhamb.platform.json.JsValues.string(email).toLowerCase(Locale.ROOT));
+        } else {
+            filter = emailFilter(model, email);
+        }
+        if (com.mallakhamb.platform.json.JsValues.truthy(excludeId)) {
+            filter.put("_id", Map.of("$ne", excludeId));
+        }
+        return compat.findOne(db, model, compat.notDeleted(model, filter), "_id") != null;
+    }
+
     /** {@code playerRepository.findByLoginId(loginId, { select })}: trimmed and lower-cased; empty finds nothing. */
     public @Nullable Document findPlayerByLoginId(@Nullable Object loginId, @Nullable String select) {
         String normalized = loginId instanceof String s ? JsStrings.trim(s).toLowerCase(Locale.ROOT) : "";

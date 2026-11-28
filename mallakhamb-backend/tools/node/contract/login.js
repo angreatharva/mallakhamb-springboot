@@ -275,6 +275,10 @@ function makeMasker() {
       return `<jwt ${Object.entries(shown).map(([k, v]) => `${k}=${v}`).join(',')}>`;
     });
   return {
+    /** A stored hash whose input the oracle recovered (a reset code): shown as <sha256(label)>. */
+    knownHash(h, label) {
+      hashes.set(h, `<sha256(${label})>`);
+    },
     /** A raw refresh token the oracle seeded (sent in a request cookie, never set by a reply). */
     known(raw, label) {
       refresh.set(raw, `<${label}>`);

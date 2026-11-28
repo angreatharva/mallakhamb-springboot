@@ -720,6 +720,12 @@ public final class MongooseCompat {
      */
     public @Nullable Document findOneAndUpdate(
             MongoDatabase db, String modelName, Map<String, ?> filter, Map<String, ?> update) {
+        return findOneAndUpdate(db, modelName, filter, update, null);
+    }
+
+    /** {@link #findOneAndUpdate(MongoDatabase, String, Map, Map)} with {@code { projection }} given as a select string. */
+    public @Nullable Document findOneAndUpdate(
+            MongoDatabase db, String modelName, Map<String, ?> filter, Map<String, ?> update, @Nullable String select) {
         Model model = model(modelName);
         Document cast = castUpdate(model, update, false);
         if (cast.get("$set") instanceof Document set) {
@@ -744,7 +750,7 @@ public final class MongooseCompat {
         com.mongodb.client.model.FindOneAndUpdateOptions options =
                 new com.mongodb.client.model.FindOneAndUpdateOptions()
                         .returnDocument(com.mongodb.client.model.ReturnDocument.AFTER)
-                        .projection(projection(model, null));
+                        .projection(projection(model, select));
         return db.getCollection(model.collection()).findOneAndUpdate(castFilter(model, filter), cast, options);
     }
 
