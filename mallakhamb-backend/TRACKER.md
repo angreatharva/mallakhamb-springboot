@@ -92,7 +92,7 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 - [x] S3-2 (K81) Eligibility: 12 operations, every committed and full vector.
 - [x] S3-3 (K81) Scoring: 6 operations, every committed and full vector.
 - [x] S3-4 (K81) Fees: 7 operations, every committed and full vector.
-- [ ] S3-5 Panel (8 operations; `SeatPlan` from `scripts/lib/panel-plan.js`).
+- [x] S3-5 (K82) Panel: 8 operations (seated panel size, the seat plan's sizes, seats, Time Keeper, All ages panels, finals relief), every committed and full vector; 5 mutations caught, 1 equivalent.
 - [ ] S3-6 Ranking + tie-break (8; draws as input).
 - [ ] S3-7 Team championship (4), qualification (2), running order (4), rooms (3), values (6).
 - [ ] Lift the identity refusals that wait on eligibility (K70 player `ageGroup`, K78 squad entries).

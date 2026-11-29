@@ -201,6 +201,8 @@ public final class EngineVectors {
                         got = "ValidationError: " + e.getMessage();
                     } catch (com.mallakhamb.engines.js.JsTypeError e) {
                         got = "TypeError: " + e.getMessage();
+                    } catch (com.mallakhamb.engines.js.JsError e) {
+                        got = "Error: " + e.getMessage();
                     } catch (RuntimeException e) {
                         got = e.getClass().getSimpleName() + ": " + e.getMessage();
                     }
