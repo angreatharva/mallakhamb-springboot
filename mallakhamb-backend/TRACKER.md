@@ -93,7 +93,7 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 - [x] S3-3 (K81) Scoring: 6 operations, every committed and full vector.
 - [x] S3-4 (K81) Fees: 7 operations, every committed and full vector.
 - [x] S3-5 (K82) Panel: 8 operations (seated panel size, the seat plan's sizes, seats, Time Keeper, All ages panels, finals relief), every committed and full vector; 5 mutations caught, 1 equivalent.
-- [ ] S3-6 Ranking + tie-break (8; draws as input).
+- [x] S3-6 (K83) Ranking + tie-break: 8 operations, every committed and full vector (1.15M), draws as input; V8's sort ported (`JsSort`, held to new `jssort` vectors up to ~1,500 elements).
 - [ ] S3-7 Team championship (4), qualification (2), running order (4), rooms (3), values (6).
 - [ ] Lift the identity refusals that wait on eligibility (K70 player `ageGroup`, K78 squad entries).
 - [ ] Gate: every golden vector exact for all engines through cop-2022-11; rulebook schema, semantic and parity tests green.

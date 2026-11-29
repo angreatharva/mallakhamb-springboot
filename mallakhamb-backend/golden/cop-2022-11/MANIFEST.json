@@ -277,6 +277,18 @@
     "rooms/normalizeCompetitionType": {
       "cases": 200,
       "sha256": "ceaea192d9b8616327d4769918c62ca148112a4a3934e52f18ac02a2bf8f7147"
+    },
+    "jssort/sortWithin": {
+      "cases": 600,
+      "sha256": "740b34bab908df812a9249625c2caa1dad2d40c32638aa7b229fd9c6401f0c74"
+    },
+    "jssort/sortRoundedDesc": {
+      "cases": 300,
+      "sha256": "abaa2a8b4fe298b497e483b48597135530c92a2ccbff0474d9d0e8cc1c9058a8"
+    },
+    "jssort/sortWithNaN": {
+      "cases": 300,
+      "sha256": "65046a755bfd0a19f42d50a1a62a84d7a40dc5567edec29b92ecbbb9e6fb1a80"
     }
   },
   "full": {
@@ -555,6 +567,18 @@
     "rooms/normalizeCompetitionType": {
       "cases": 2000,
       "sha256": "a6f891c31cad233f692719c1fd75a66b62f94ce4ac4478e8eb1047c5875ae099"
+    },
+    "jssort/sortWithin": {
+      "cases": 20000,
+      "sha256": "4278227460cb28caff92131f86abde5dffd1ddc32ffe8add93e1fe3a477de509"
+    },
+    "jssort/sortRoundedDesc": {
+      "cases": 10000,
+      "sha256": "1b22e687a7ce8db5960767bd73ae13e12d5a4b7322ea33dbfd85b719af579c91"
+    },
+    "jssort/sortWithNaN": {
+      "cases": 10000,
+      "sha256": "36ff4457e81e390c9f99653d7141ddae9fd93b92a83e96d60bf0e3ba04e871eb"
     }
   },
   "clock": "2026-11-24T06:30:00.000Z",
