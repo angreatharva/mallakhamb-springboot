@@ -288,8 +288,14 @@ public final class MongooseCompat {
      * schema order.
      */
     void validate(Model model, Document doc) {
+        validate(model, doc, java.util.Set.of());
+    }
+
+    /** {@link #validate(Model, Document)} without the paths the load did not select (Mongoose skips those). */
+    void validate(Model model, Document doc, java.util.Set<String> unselected) {
         List<Object[]> leaves = new ArrayList<>(); // {fullPath, PathSpec, container}
         collect(model.paths(), doc, "", leaves);
+        leaves.removeIf(leaf -> unselected.contains((String) leaf[0]) && !doc.containsKey((String) leaf[0]));
         List<Object[]> missingRequired = new ArrayList<>();
         List<Object[]> rest = new ArrayList<>();
         for (Object[] leaf : leaves) {
@@ -444,9 +450,11 @@ public final class MongooseCompat {
         Map<String, Object> out = new LinkedHashMap<>();
         for (PathSpec p : model.paths()) {
             String name = p.path();
-            if (doc.containsKey(name)) {
+            if (p.nested()) {
+                out.put(name, hydratedNested(model, p, doc.get(name)));
+            } else if (doc.containsKey(name)) {
                 out.put(name, doc.get(name));
-            } else if (!p.nested()) {
+            } else {
                 Object d = defaultValue(model, p);
                 if (d != ABSENT) {
                     out.put(name, d);
@@ -455,6 +463,174 @@ public final class MongooseCompat {
         }
         doc.forEach(out::putIfAbsent);
         return out;
+    }
+
+    /** A nested object as init leaves it: the stored keys in stored order, then each missing child's default. */
+    private Document hydratedNested(Model model, PathSpec p, @Nullable Object stored) {
+        Document sub = new Document();
+        if (stored instanceof Map<?, ?> m) {
+            m.forEach((k, v) -> sub.put(String.valueOf(k), v));
+        }
+        for (PathSpec c : p.children()) {
+            if (sub.containsKey(c.path())) {
+                continue;
+            }
+            if (c.nested()) {
+                sub.put(c.path(), hydratedNested(model, c, null));
+            } else {
+                Object d = defaultValue(model, c);
+                if (d != ABSENT) {
+                    sub.put(c.path(), d);
+                }
+            }
+        }
+        return sub;
+    }
+
+    /** {@code doc.set(path, undefined)}: the path removed ({@code $unset} on save). */
+    public static final Object UNSET = new Object() {
+        @Override
+        public String toString() {
+            return "undefined";
+        }
+    };
+
+    /**
+     * {@code const doc = await Model.findById(id).select(select); doc.set(changes); await doc.save()}, as Mongoose
+     * does it. The document is hydrated (defaults for the missing paths the select loaded); {@code changes} are cast
+     * ({@link #UNSET} removes a path; a nested object set whole keeps its known keys in the given order, its other
+     * children at their defaults); {@code preValidate} may change the document (a model's pre-validate hook); the
+     * whole document is validated; {@code beforeSave} may change the modified values (the password hook). Then one
+     * {@code updateOne}: {@code $set} of the modified paths and of every default that is not null (Mongoose saves
+     * those), {@code updatedAt}; {@code $unset} of removed paths. Returns the document as {@code toObject()} shows it.
+     */
+    public Map<String, Object> setAndSave(
+            MongoDatabase db,
+            String modelName,
+            Document stored,
+            @Nullable String select,
+            Map<String, ?> changes,
+            java.util.function.Consumer<Map<String, Object>> preValidate,
+            java.util.function.Consumer<Document> beforeSave) {
+        Model model = model(modelName);
+        java.util.Set<String> opted = new java.util.HashSet<>();
+        if (select != null) {
+            for (String f : select.trim().split("\\s+")) {
+                if (f.startsWith("+")) {
+                    opted.add(f.substring(1));
+                }
+            }
+        }
+        Map<String, Object> doc = new LinkedHashMap<>();
+        java.util.Set<String> defaulted = new java.util.LinkedHashSet<>();
+        for (PathSpec p : model.paths()) {
+            String name = p.path();
+            if (p.hidden() && !opted.contains(name)) {
+                continue;
+            }
+            if (p.nested()) {
+                doc.put(name, hydratedNested(model, p, stored.get(name)));
+            } else if (stored.containsKey(name)) {
+                doc.put(name, stored.get(name));
+            } else {
+                Object d = defaultValue(model, p);
+                if (d != ABSENT) {
+                    doc.put(name, d);
+                    if (d != null && !name.equals("_id")) {
+                        defaulted.add(name);
+                    }
+                }
+            }
+        }
+        stored.forEach(doc::putIfAbsent);
+        Map<String, Object> before = new LinkedHashMap<>(doc);
+
+        for (Map.Entry<String, ?> e : changes.entrySet()) {
+            PathSpec p = top(model, e.getKey());
+            if (p == null) {
+                continue; // strict
+            }
+            Object v = e.getValue();
+            if (v == UNSET) {
+                doc.remove(e.getKey());
+            } else if (p.nested() && v instanceof Map<?, ?> m) {
+                Document sub = new Document();
+                asStringMap(m).forEach((k, cv) -> {
+                    for (PathSpec c : p.children()) {
+                        if (c.path().equals(k)) {
+                            sub.put(k, castValue(model, c, cv));
+                        }
+                    }
+                });
+                for (PathSpec c : p.children()) {
+                    if (!sub.containsKey(c.path()) && !c.nested()) {
+                        Object d = defaultValue(model, c);
+                        if (d != ABSENT) {
+                            sub.put(c.path(), d);
+                        }
+                    }
+                }
+                doc.put(e.getKey(), sub);
+            } else {
+                doc.put(e.getKey(), cast(model, p, v));
+            }
+        }
+        preValidate.accept(doc);
+        Document check = new Document(doc);
+        java.util.Set<String> unselected = new java.util.HashSet<>();
+        for (PathSpec p : model.paths()) {
+            if (p.hidden() && !opted.contains(p.path())) {
+                unselected.add(p.path());
+            }
+        }
+        validate(model, check, unselected);
+
+        Document set = new Document();
+        List<String> unset = new ArrayList<>();
+        for (Map.Entry<String, Object> e : doc.entrySet()) {
+            String k = e.getKey();
+            boolean wasThere = before.containsKey(k);
+            Object was = before.get(k);
+            PathSpec tp = top(model, k);
+            boolean nestedUntouched =
+                    tp != null && tp.nested() && !stored.containsKey(k) && java.util.Objects.equals(was, e.getValue());
+            if (nestedUntouched) {
+                continue; // a nested object only init made: nothing stored, nothing to save
+            }
+            if (!wasThere || !java.util.Objects.equals(was, e.getValue())) {
+                set.put(k, e.getValue());
+            }
+        }
+        for (String k : before.keySet()) {
+            if (!doc.containsKey(k) && stored.containsKey(k)) {
+                unset.add(k);
+            }
+        }
+        beforeSave.accept(set);
+        set.forEach(doc::put);
+        for (String k : defaulted) {
+            if (!set.containsKey(k) && doc.containsKey(k)) {
+                set.put(k, doc.get(k));
+            }
+        }
+        if (model.updatedAt() != null) {
+            Date now = Date.from(clock.instant());
+            set.put(model.updatedAt(), now);
+            doc.put(model.updatedAt(), now);
+        }
+        Document update = new Document();
+        if (!set.isEmpty()) {
+            update.put("$set", set);
+        }
+        if (!unset.isEmpty()) {
+            Document u = new Document();
+            unset.forEach(k -> u.put(k, ""));
+            update.put("$unset", u);
+        }
+        if (!update.isEmpty()) {
+            db.getCollection(model.collection()).updateOne(new Document("_id", stored.get("_id")), update);
+        }
+        return doc;
     }
 
     /** {@code Model.create(input)} into the model's collection; returns the document saved. */

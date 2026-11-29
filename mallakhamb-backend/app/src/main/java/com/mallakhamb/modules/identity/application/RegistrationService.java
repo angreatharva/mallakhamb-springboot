@@ -162,7 +162,7 @@ public class RegistrationService {
     }
 
     /** The hook's {@code baseLoginId} and {@code nextFreeLoginId} against the Player IDs already stored. */
-    private @Nullable String nextLoginId(Map<String, Object> data) {
+    @Nullable String nextLoginId(Map<String, Object> data) {
         if (!(data.get("dateOfBirth") instanceof java.util.Date born)) {
             return null;
         }

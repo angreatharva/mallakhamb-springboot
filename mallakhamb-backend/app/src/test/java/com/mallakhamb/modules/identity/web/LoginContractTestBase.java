@@ -166,6 +166,7 @@ abstract class LoginContractTestBase {
             s = s.replaceAll("\\$2[aby]\\$12\\$[./A-Za-z0-9]{53}", "<bcrypt12>");
             s = s.replaceAll("[0-9a-f]{64}\\.[0-9a-z]+\\.[A-Za-z0-9_-]{43}", "<csrf>");
             s = s.replaceAll("\"correlationId\":\"[^\"]*\"", "\"correlationId\":\"<correlation>\"");
+            s = s.replaceAll("\"temporaryPassword\":\"[A-Za-z0-9]{10}\"", "\"temporaryPassword\":\"<temp>\"");
             s = s.replaceAll("v1:[A-Za-z0-9+/]+=*:[A-Za-z0-9+/]+=*:[A-Za-z0-9+/]*=*", "<enc v1>");
             s = replace(
                     s,
