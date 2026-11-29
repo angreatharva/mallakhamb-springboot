@@ -3,6 +3,16 @@ plugins {
     id 'java-library'
 }
 
+// Main code: the kernel only (and its own rulebook JSON reader). Tests read the golden vectors with Jackson.
 dependencies {
     api project(':kernel')
+    testImplementation libs.jackson.databind
+}
+
+tasks.named('test') {
+    def golden = rootProject.file('golden')
+    inputs.dir(golden).withPropertyName('goldenVectors')
+    // -PgoldenDir=build/golden-full runs the same tests on the full set (npm run golden:full first)
+    def dir = project.findProperty('goldenDir') ? rootProject.file(project.findProperty('goldenDir')) : golden
+    systemProperty 'golden.dir', dir.absolutePath
 }

@@ -108,7 +108,8 @@ const operations = {
   entryInCompetition: {
     run: (e, t, a) => category.entryInCompetition(e, t, a),
     args: fc.tuple(
-      fc.record({ apparatus: fc.oneof(fc.subarray(APPARATUS), fc.constantFrom('Pole Mallakhamb', null, undefined, ''), fc.dictionary(fc.constantFrom('competition_1', 'competition_2', 'competition_3'), fc.subarray(APPARATUS))) }, { requiredKeys: [] }),
+      // padded and blank names too: apparatus.util.js's toList trims and drops them (a parity trap)
+      fc.record({ apparatus: fc.oneof(fc.subarray(APPARATUS), fc.constantFrom('Pole Mallakhamb', ' Pole Mallakhamb ', null, undefined, '', '  ', [' Rope Mallakhamb ', ''], ['	Hanging Mallakhamb', 7]), fc.dictionary(fc.constantFrom('competition_1', 'competition_2', 'competition_3'), fc.oneof(fc.subarray(APPARATUS), fc.constantFrom(' Rope Mallakhamb ', [' Pole Mallakhamb', ' '])))) }, { requiredKeys: [] }),
       fc.oneof(fc.constantFrom(...COMPETITION_TYPES), fc.constantFrom(undefined, '')),
       fc.oneof(fc.constant(null), fc.constantFrom(...APPARATUS)),
     ),

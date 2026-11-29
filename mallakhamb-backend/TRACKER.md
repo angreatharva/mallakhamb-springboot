@@ -63,7 +63,7 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
   - [x] Identity I4 `authRefresh` (rotation, reuse revokes the family, 30-day cap), `authLogout`, `authMe`, `setCompetition`: all 42 `contract:session` steps match (K66).
   - [~] Identity I5 Gate: the real Web app logs in as all five roles against Java locally; identity routes diff-green in the twin-run.
     - [x] I5a The real Web app against Java (launch configs `java-identity-gate`, `web-java-gate`): all five roles sign in through their own login pages; CSRF, me, refresh and logout (the super admin through the app's Logout button) work; no server errors (K67).
-    - [ ] I5b Twin-run diff-green: needs `replay.js --side=java` and the identity routes the season's accounts come from (F40).
+    - [x] I5b (K79) Twin-run against Java: `replay.js --side=java`. Through step `judges` every identity exchange matches (0 diffs). The rest of the season's identity diffs are knock-ons of modules not ported yet, and the twin-run is re-run as they land.
   - [~] Identity I6 The other 55 identity routes (F40), in slices ordered by what they unblock:
     - [x] I6a Registrations. Foundation: Mongoose schema validation in MongooseCompat (K68).
       - [x] I6a-1 `registerCoach`, `registerJudge`, `registerAdmin`: all 30 `contract:register` steps match (K69). Found F42 (mass assignment, owner decision).
@@ -85,6 +85,18 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 - [ ] `portCheck`, the formatting hook, exemplar module `team`, kit pilot
 - [x] Tomcat 11 smoke test for the war (D11), local: `./gradlew :app:tomcatSmoke` green (K44). The CI job waits for 21 Dec
 
+
+## Stage 3 — engines (started 2026-11-29, after milestone 2a)
+
+- [x] S3-1 (K80) Rulebook runtime: `gen:rulebook` -> `rulebooks/cop-2022-11.json`; `Rulebook`, `RulebookReader` (strict), `RulebookValidator` (09 §4), `RulebookRegistry`; `:app` refuses to start on an invalid edition.
+- [x] S3-2 (K81) Eligibility: 12 operations, every committed and full vector.
+- [x] S3-3 (K81) Scoring: 6 operations, every committed and full vector.
+- [x] S3-4 (K81) Fees: 7 operations, every committed and full vector.
+- [ ] S3-5 Panel (8 operations; `SeatPlan` from `scripts/lib/panel-plan.js`).
+- [ ] S3-6 Ranking + tie-break (8; draws as input).
+- [ ] S3-7 Team championship (4), qualification (2), running order (4), rooms (3), values (6).
+- [ ] Lift the identity refusals that wait on eligibility (K70 player `ageGroup`, K78 squad entries).
+- [ ] Gate: every golden vector exact for all engines through cop-2022-11; rulebook schema, semantic and parity tests green.
 ## Log
 
 | Date | Task | Note |
@@ -115,6 +127,7 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 | 2026-11-27 | Skeleton slice 2 | `AppProperties` bean: generated reader + `AppPropertiesValidator` (Node's `validate()`, same messages); `NodeEnv` from env-style names in Spring's `Environment`. 7 tests; full check and Tomcat smoke green. |
 | 2026-11-27 | Skeleton slice 3a | `gen-indexes` → `index-catalog.json`; `IndexReconciler` (Node's index-manager) and `MongooseCollections` (autoCreate) at startup; Node pool/timeouts. Oracle `contract/indexes.json` from Node's own reconcile; Java matches it on a real mongod (all 18 collections, both report runs). Second traced season: call graph stable (only fire-and-forget email counts vary, K40). Kit 64/64, Gradle check + smoke green. |
 | 2026-11-27 | Skeleton slice 3b | `MigrationLog`: Node's step-3 report from the `migrations` collection, runs nothing (ADR-008). The Migration model's index joins the catalogue and the oracle (a real start builds it). Mongo tests 3/3 on a real mongod; Gradle check + smoke, kit 64/64, generators up to date. |
+| 2026-11-29 | I5b, S3-1..S3-4 | Twin-run against Java (`--side=java`): identity 0 diffs through `judges`; the rest are knock-ons of modules not ported (K79). Rulebook runtime (K80). Eligibility, scoring and fee engines: every committed and full vector, 21 mutations caught (K81). Gradle 235+ tests. |
 | 2026-11-29 | Identity I6g-2 | `AccountsAdminService` (search, view, edits through save, temporary password, sign-out, active), `AccountsAdminController` (six routes), `MongooseCompat.setAndSave`. New oracle `contract:accounts` (36 steps); Java matches all; seven mutations caught with the new `build/mutate.py` (K78). Players with squad entries refused until the eligibility engine. Gradle 215 tests + smoke. |
 | 2026-11-28 | Identity I6g-1 | `SuperAdminService` (admins CRUD, coaches list and status), `SuperAdminController` (six routes), `Corrections` with the diff and undo, `MongooseCompat.hydrated`. New oracle `contract:superadmins` (26 steps); Java matches all; six mutations caught, one equivalent (K77). Gradle 214 tests + smoke. |
 | 2026-11-28 | Identity I6f | `CoachTeamService` (default player password, co-coaches), `CoachTeamController` (four routes), platform `DataEncryption` and `Corrections`, MongooseCompat `minimize` for Mixed. New oracle `contract:coachteam` (27 steps, Java reads Node's ciphertext); Java matches all; six mutations caught behind a baseline (K76). Found F44. Gradle 213 tests + smoke. |

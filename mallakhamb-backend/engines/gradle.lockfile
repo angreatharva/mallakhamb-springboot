@@ -2,6 +2,7 @@
 # Manual edits can break the build and are not advised.
 # This file is expected to be part of source control.
 # To regenerate this file, run: ./gradlew :engines:dependencies --write-locks
+com.fasterxml.jackson.core:jackson-annotations:2.21=testCompileClasspath,testRuntimeClasspath
 com.github.ben-manes.caffeine:caffeine:3.3.1=annotationProcessor,testAnnotationProcessor
 com.github.kevinstern:software-and-algorithms:1.0=annotationProcessor,testAnnotationProcessor
 com.google.auto.service:auto-service-annotations:1.1.1=annotationProcessor,testAnnotationProcessor
@@ -42,4 +43,7 @@ org.pcollections:pcollections:5.0.0=annotationProcessor,testAnnotationProcessor
 org.safere:safere:1.1.0=annotationProcessor,testAnnotationProcessor
 org.springframework.boot:spring-boot-dependencies:4.2.0=testCompileClasspath,testRuntimeClasspath
 org.yaml:snakeyaml:2.7=annotationProcessor,testAnnotationProcessor
+tools.jackson.core:jackson-core:3.1.8=testCompileClasspath,testRuntimeClasspath
+tools.jackson.core:jackson-databind:3.1.8=testCompileClasspath,testRuntimeClasspath
+tools.jackson:jackson-bom:3.1.8=testCompileClasspath,testRuntimeClasspath
 empty=runtimeClasspath

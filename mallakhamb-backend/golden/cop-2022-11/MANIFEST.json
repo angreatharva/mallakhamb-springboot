@@ -156,7 +156,7 @@
     },
     "eligibility/entryInCompetition": {
       "cases": 2000,
-      "sha256": "6ebdcf1b2b5058dcb4b94748a523d5101046aeca87a62bce944fbd2b286f9c2d"
+      "sha256": "b1a9c0945f7490c36892579d080115dcdab4daf8ba01413e8ddca0fbe52c7ae6"
     },
     "panel/seatedPanelSize": {
       "cases": 2000,
@@ -434,7 +434,7 @@
     },
     "eligibility/entryInCompetition": {
       "cases": 200000,
-      "sha256": "ada0a0e35cfbef18cefbfe7de19a6c2e0642b9d0c80d3e14a0337d1f09a41e35"
+      "sha256": "ee3963efd52e19972105492ddd5ae0463c90a9f1e76bda38b9391bca2e3a8c46"
     },
     "panel/seatedPanelSize": {
       "cases": 200000,
