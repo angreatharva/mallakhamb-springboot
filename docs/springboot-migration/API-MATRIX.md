@@ -292,12 +292,12 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | team | GET | `/api/superadmin/teams` | superAdminListTeams | All teams | bearerAuth, cookieAuth |  | None | Not started |  |
 | team | DELETE | `/api/superadmin/teams/{teamId}` | superAdminDeleteTeam | Delete a team | bearerAuth, cookieAuth |  | None | Not started |  |
 | team | GET | `/api/superadmin/teams/{teamId}` | superAdminTeamDetails | Team detail | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | GET | `/api/teams` | listTeams | The calling coach's teams | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | POST | `/api/teams` | createTeam | Create a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | DELETE | `/api/teams/{id}` | deleteTeam | Delete a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | GET | `/api/teams/{id}` | getTeam | Team detail with roster | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | PUT | `/api/teams/{id}` | updateTeam | Update a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | GET | `/api/teams/{id}/stats` | teamStats | Team statistics | bearerAuth, cookieAuth |  | None | Not started |  |
+| team | GET | `/api/teams` | listTeams | The calling coach's teams | bearerAuth, cookieAuth | TeamController.list | None | Diff-green | contract:teams (K86) |
+| team | POST | `/api/teams` | createTeam | Create a team | bearerAuth, cookieAuth | TeamController.create | None | Diff-green | contract:teams (K86) |
+| team | DELETE | `/api/teams/{id}` | deleteTeam | Delete a team | bearerAuth, cookieAuth | TeamController.delete | None | Diff-green | contract:teams (K86) |
+| team | GET | `/api/teams/{id}` | getTeam | Team detail with roster | bearerAuth, cookieAuth | TeamController.get | None | Diff-green | contract:teams (K86) |
+| team | PUT | `/api/teams/{id}` | updateTeam | Update a team | bearerAuth, cookieAuth | TeamController.update | None | Diff-green | contract:teams (K86) |
+| team | GET | `/api/teams/{id}/stats` | teamStats | Team statistics | bearerAuth, cookieAuth | TeamController.stats | None | Diff-green | contract:teams (K86) |
 | walkin | GET | `/api/desk/coaches` | deskFindCoach | Find returning coaches by name, email, phone or team name | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/coaches` | deskCreateCoach | Create a coach account at the desk | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | GET | `/api/desk/coaches/{coachId}/player-default-password` | deskGetCoachDefaultPassword | The coach’s default player password, for the coach to read at the desk | bearerAuth, cookieAuth |  | None | Not started |  |

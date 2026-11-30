@@ -7,6 +7,7 @@ import com.mallakhamb.platform.json.JsStrings;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.mongo.MongooseCompat;
 import com.mallakhamb.platform.security.auth.TokenService;
+import com.mallakhamb.platform.web.validation.Sanitize;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -34,7 +35,6 @@ public class RegistrationService {
     /** The models' save hooks: {@code bcrypt.genSalt(12)}. */
     static final int SAVE_HOOK_ROUNDS = 12;
 
-    private static final Pattern TAGS = Pattern.compile("<[^>]*>");
     private static final Pattern NOT_PHONE = Pattern.compile("[^\\d+\\-() ]");
 
     private final MongoTemplate mongo;
@@ -261,39 +261,17 @@ public class RegistrationService {
         return email instanceof String s ? JsStrings.trim(s).toLowerCase(Locale.ROOT) : email;
     }
 
-    /** {@code sanitizeName}: trimmed, tags stripped, runs of whitespace made one space. */
+    /** {@code sanitizeName} (platform {@link Sanitize#name}). */
     static @Nullable Object sanitizeName(@Nullable Object name) {
-        if (!(name instanceof String s)) {
-            return name;
-        }
-        return collapseSpaces(stripHtml(JsStrings.trim(s)));
+        return Sanitize.name(name);
     }
 
-    /** {@code sanitizeText}: trimmed, tags stripped. */
+    /** {@code sanitizeText} (platform {@link Sanitize#text}). */
     static @Nullable Object sanitizeText(@Nullable Object text) {
-        return text instanceof String s ? stripHtml(JsStrings.trim(s)) : text;
+        return Sanitize.text(text);
     }
 
     static String stripHtml(String s) {
-        return TAGS.matcher(s).replaceAll("");
-    }
-
-    /** {@code .replace(/\s+/g, ' ')} with JS's whitespace. */
-    private static String collapseSpaces(String s) {
-        StringBuilder out = new StringBuilder();
-        boolean inSpace = false;
-        for (int i = 0; i < s.length(); i++) {
-            char c = s.charAt(i);
-            if (JsStrings.isSpace(c)) {
-                if (!inSpace) {
-                    out.append(' ');
-                }
-                inSpace = true;
-            } else {
-                out.append(c);
-                inSpace = false;
-            }
-        }
-        return out.toString();
+        return Sanitize.stripHtml(s);
     }
 }

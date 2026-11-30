@@ -26,12 +26,12 @@ import tools.jackson.databind.json.JsonMapper;
  * each step sent as the oracle sent it, from cookie jars built the same way from Java's replies, and compared as
  * LoginContractTestBase compares a login.
  */
-abstract class StepsContractTestBase extends LoginContractTestBase {
+public abstract class StepsContractTestBase extends LoginContractTestBase {
 
     private static final JsonMapper JSON = JsonMapper.builder().build();
 
     @Override
-    int run() {
+    protected int run() {
         return -1;
     }
 
@@ -79,7 +79,7 @@ abstract class StepsContractTestBase extends LoginContractTestBase {
         }
     }
 
-    void replaySteps(String file, List<String> collections) throws Exception {
+    protected void replaySteps(String file, List<String> collections) throws Exception {
         JsonNode root = JSON.readTree(Files.readString(Path.of(System.getProperty("contract.dir"), file)));
         String host = root.get("host").asString();
         String origin = root.get("origin").asString();

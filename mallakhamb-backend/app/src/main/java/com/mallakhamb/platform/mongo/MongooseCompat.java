@@ -369,7 +369,8 @@ public final class MongooseCompat {
                 value == null
                         || number(value)
                                 <= java.util.Objects.requireNonNull(v.value()).asDouble();
-            case "enum" -> p.enumValues().contains(value == null ? NULL_ENUM : JsValues.string(value));
+            // string.js and number.js enumValidator: v == null || values.includes(v)
+            case "enum" -> value == null || p.enumValues().contains(JsValues.string(value));
             case "regexp" ->
                 value == null
                         || "".equals(value)

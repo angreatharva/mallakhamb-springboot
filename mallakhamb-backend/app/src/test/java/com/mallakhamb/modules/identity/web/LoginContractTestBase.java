@@ -41,11 +41,11 @@ import tools.jackson.databind.json.JsonMapper;
  * stored hash), rate-limit headers, Content-Type (parameter whitespace aside: Tomcat drift), body, and the account and
  * refresh-token collections that changed. JWTs are compared byte for byte.
  */
-abstract class LoginContractTestBase {
+public abstract class LoginContractTestBase {
 
-    static final String DB = "twin_test_java_login_e2e";
-    static final String TWIN_JWT_SECRET = "twinrun-only-not-a-secret-0123456789abcdef0123456789abcdef";
-    static final String TWIN_CSRF_SECRET = "twinrun-only-not-a-secret-csrf-0123456789abcdef01234567";
+    protected static final String DB = "twin_test_java_login_e2e";
+    public static final String TWIN_JWT_SECRET = "twinrun-only-not-a-secret-0123456789abcdef0123456789abcdef";
+    public static final String TWIN_CSRF_SECRET = "twinrun-only-not-a-secret-csrf-0123456789abcdef01234567";
     private static final List<String> COLLECTIONS = List.of("admins", "coaches", "players", "judges", "refreshtokens");
     private static final JsonMapper JSON = JsonMapper.builder().build();
     private static final JsonWriterSettings EJSON =
@@ -60,7 +60,7 @@ abstract class LoginContractTestBase {
     }
 
     /** The oracle's frozen clock. */
-    static class FrozenClock {
+    public static class FrozenClock {
         @Bean
         @Primary
         Clock frozenClock() {
@@ -71,9 +71,9 @@ abstract class LoginContractTestBase {
     @LocalServerPort
     int port;
 
-    abstract int run();
+    protected abstract int run();
 
-    abstract String mongoUri();
+    protected abstract String mongoUri();
 
     record Reply(int status, List<String[]> headers, String body) {
         List<String> all(String name) {
