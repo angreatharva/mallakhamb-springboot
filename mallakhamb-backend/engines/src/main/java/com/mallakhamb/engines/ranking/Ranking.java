@@ -155,7 +155,7 @@ public final class Ranking {
     }
 
     /** {@code baseScoreOf(player, panelSize)}: the mean of the execution average and the Senior's mark, or null. */
-    static @Nullable Double baseScoreOf(Rulebook r, @Nullable Object player, @Nullable Object panelSize) {
+    public static @Nullable Double baseScoreOf(Rulebook r, @Nullable Object player, @Nullable Object panelSize) {
         Object size = sizeOr(panelSize, player);
         if (!is(size, 4) && !is(size, 5)) {
             return null;
@@ -176,7 +176,7 @@ public final class Ranking {
         return (Js.num(cop.get("executionAverage")) + m[0]) / 2;
     }
 
-    static @Nullable Double fourJudgeAverageOf(@Nullable Object player, @Nullable Object panelSize) {
+    public static @Nullable Double fourJudgeAverageOf(@Nullable Object player, @Nullable Object panelSize) {
         double[] marks = fourJudgeMarksOf(player, panelSize);
         if (marks == null) {
             return null;
@@ -188,7 +188,7 @@ public final class Ranking {
         return sum / marks.length;
     }
 
-    static @Nullable Double fourJudgeAverageWithChiefOf(@Nullable Object player, @Nullable Object panelSize) {
+    public static @Nullable Double fourJudgeAverageWithChiefOf(@Nullable Object player, @Nullable Object panelSize) {
         Double average = fourJudgeAverageOf(player, panelSize);
         if (average == null) {
             return null;
@@ -446,7 +446,7 @@ public final class Ranking {
     }
 
     /** cop-rules.js {@code apparatusKey(value)}: the apparatus as a comparable key (Pole when none). */
-    static String apparatusKey(@Nullable Object value) {
+    public static String apparatusKey(@Nullable Object value) {
         String a = Js.string(Js.truthy(value) ? value : "").toLowerCase(java.util.Locale.ROOT);
         if (a.contains("pole")) {
             return "Pole Mallakhamb";
@@ -488,7 +488,7 @@ public final class Ranking {
     }
 
     /** {@code rankByScore(items, scoreOf)}: highest first (V8's sort), equal scores sharing a rank. */
-    static List<Object> rankByScore(
+    public static List<Object> rankByScore(
             @Nullable Object items, java.util.function.Function<Object, @Nullable Object> scoreOf) {
         if (!Js.truthy(items) || !(items instanceof List<?> l) || l.isEmpty()) {
             return new ArrayList<>();

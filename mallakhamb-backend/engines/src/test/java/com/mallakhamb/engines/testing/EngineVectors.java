@@ -96,7 +96,9 @@ public final class EngineVectors {
                 return new Js.JsDateValue(d.isNull() ? Double.NaN : JsDate.parse(d.asString(), Js.LOCAL_ZONE));
             }
             if (n.size() == 1 && n.has("$set")) {
-                throw new UnsupportedOperationException("Set arguments are not decoded yet");
+                List<@Nullable Object> values = new ArrayList<>();
+                n.get("$set").forEach(e -> values.add(decode(e)));
+                return new Js.JsSetValue(values);
             }
             Map<String, @Nullable Object> m = new LinkedHashMap<>();
             n.properties().forEach(e -> m.put(e.getKey(), decode(e.getValue())));
@@ -141,6 +143,10 @@ public final class EngineVectors {
             }
         } else if (v instanceof String s) {
             out.append(JSON.writeValueAsString(s));
+        } else if (v instanceof Js.JsSetValue set) {
+            out.append("{\"$set\":");
+            encode(set.values(), out);
+            out.append('}');
         } else if (v instanceof Js.JsDateValue d) {
             out.append("{\"$d\":")
                     .append(d.isValid() ? "\"" + JsDate.toJson((long) d.time()) + "\"" : "null")

@@ -28,7 +28,7 @@ class RulebookTest {
      * section, and on purpose.
      */
     static final Map<String, String> PUBLISHED =
-            Map.of("cop-2022-11", "12f0a9ff340d4b12cec9d8915f5fdc2fa48cb0a7d21bbad311d1f8c0acba8e8e");
+            Map.of("cop-2022-11", "a5e576cecb504d329abca75e43050d61e487dfec2957fd18d507ca7be70cc19f");
 
     private static String file(String id) {
         return RulebookRegistry.resource("rulebooks/" + id + ".json").replace("\r\n", "\n");

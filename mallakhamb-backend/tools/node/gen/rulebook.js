@@ -6,8 +6,8 @@
  * Generated, never typed: the golden vectors prove the engines compute what Node computes with it.
  *
  * Rule values only (numbers, tables, the verbatim checklist wording). What is not the COP stays out: custom age
- * groups (competition data), fees and limits (AppProperties). Sections for the panel, tie-break, team and
- * qualification procedures are added with their engines (Stage 3).
+ * groups (competition data), fees and limits (AppProperties). Sections are added with the engines that read them
+ * (Stage 3): the team championship's counted scores came with the team engine.
  *
  *   node gen/rulebook.js [--check]
  */
@@ -20,6 +20,7 @@ const OUT = path.join(BACKEND, 'engines', 'src', 'main', 'resources', 'rulebooks
 
 function build() {
   const cop = requireServer('src/config/cop-rules');
+  const team = requireServer('src/utils/scoring/team-championship.util');
   if (cop.COP_EDITION !== 'COP Nov 2022') throw new Error(`gen-rule-data: Node's edition is now ${cop.COP_EDITION}: a new edition needs its own file and id`);
   const range = (r) => ({ min: r.min, max: Number.isFinite(r.max) ? r.max : null });
   const rulebook = {
@@ -52,6 +53,11 @@ function build() {
     },
     execution: { minimum: cop.MIN_EXECUTION },
     combinationChecklists: Object.fromEntries(Object.entries(cop.COMBINATION_CHECKLISTS).map(([a, list]) => [a, list.map((c) => ({ ...c }))])),
+    // the team championship: a team of N counts its best `counted` scores per apparatus (team-championship.util.js)
+    teamChampionship: {
+      sizes: Object.fromEntries(Object.entries(team.TEAM_SIZE_COUNTED).map(([size, counted]) => [size, { counted }])),
+      defaultSize: team.DEFAULT_TEAM_SIZE,
+    },
   };
   return { [path.join(OUT, 'cop-2022-11.json')]: `${JSON.stringify(rulebook, null, 2)}\n` };
 }

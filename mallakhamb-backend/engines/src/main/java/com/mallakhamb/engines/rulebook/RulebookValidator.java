@@ -145,6 +145,15 @@ public final class RulebookValidator {
                 out.add("time.deductionTiers[" + i + "]: more than the maximum deduction");
             }
         }
+        Rulebook.TeamChampionship team = r.teamChampionship();
+        if (!team.countedBySize().containsKey(team.defaultSize())) {
+            out.add("teamChampionship.defaultSize: " + team.defaultSize() + " is not one of the sizes");
+        }
+        team.countedBySize().forEach((size, counted) -> {
+            if (counted < 1 || counted > size) {
+                out.add("teamChampionship.sizes." + size + ": counts " + counted + " of " + size);
+            }
+        });
         if (r.execution().minimum() < 0 || milli(r.execution().minimum()) > milli(c.execution())) {
             out.add("execution.minimum: outside 0 and the execution ceiling");
         }

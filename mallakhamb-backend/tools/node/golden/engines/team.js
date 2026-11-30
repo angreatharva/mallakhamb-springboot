@@ -31,7 +31,22 @@ const operations = {
   countedScoresFor: { run: (s) => team.countedScoresFor(s), args: fc.tuple(teamSize) },
   hasRoomInSquad: {
     run: (max, entries, gender, ageGroup, exclude) => team.hasRoomInSquad(max, entries, gender, ageGroup, exclude),
-    args: fc.tuple(teamSize, fc.array(entry, { maxLength: 8 }), fc.constantFrom('Male', 'Female'), fc.constantFrom('Under12', 'Under14'), fc.oneof(fc.constant(undefined), fc.constant(null), fc.constantFrom(...PLAYER_IDS.slice(0, 8)))),
+    args: fc.oneof(
+      { weight: 1, arbitrary: fc.tuple(teamSize, fc.array(entry, { maxLength: 8 }), fc.constantFrom('Male', 'Female'), fc.constantFrom('Under12', 'Under14'), fc.oneof(fc.constant(undefined), fc.constant(null), fc.constantFrom(...PLAYER_IDS.slice(0, 8)))) },
+      // squads that fill the asked category to its size, the excluded player (a re-entry) often among them
+      {
+        weight: 1,
+        arbitrary: fc.tuple(teamSize, fc.constantFrom('Male', 'Female'), fc.constantFrom('Under12', 'Under14'), fc.integer({ min: 2, max: 7 }), fc.array(entry, { maxLength: 3 }))
+          .chain(([size, gender, ageGroup, n, others]) => fc.tuple(
+            fc.constant(size),
+            fc.shuffledSubarray(PLAYER_IDS.slice(0, 8), { minLength: n, maxLength: n })
+              .map((ids) => [...ids.map((id, i) => ({ gender, ageGroup, player: i % 3 === 1 ? { _id: id } : id })), ...others]),
+            fc.constant(gender),
+            fc.constant(ageGroup),
+            fc.oneof(fc.constant(undefined), fc.constant(null), fc.constantFrom(...PLAYER_IDS.slice(0, 8))),
+          )),
+      },
+    ),
   },
 };
 

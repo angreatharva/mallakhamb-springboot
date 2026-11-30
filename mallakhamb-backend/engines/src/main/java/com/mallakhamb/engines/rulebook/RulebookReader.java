@@ -46,7 +46,8 @@ public final class RulebookReader {
                 "tolerance",
                 "time",
                 "execution",
-                "combinationChecklists");
+                "combinationChecklists",
+                "teamChampionship");
         return new Rulebook(
                 edition(object(rules.get("edition"), "$.edition")),
                 ageRules(object(rules.get("ageGroups"), "$.ageGroups")),
@@ -72,7 +73,25 @@ public final class RulebookReader {
                         object(rules.get("combinationChecklists"), "$.combinationChecklists"),
                         "$.combinationChecklists",
                         Apparatus::fromWire,
-                        (v, p) -> list(v, p, (item, ip) -> checklistItem(object(item, ip), ip))));
+                        (v, p) -> list(v, p, (item, ip) -> checklistItem(object(item, ip), ip))),
+                team(object(rules.get("teamChampionship"), "$.teamChampionship")));
+    }
+
+    private static Rulebook.TeamChampionship team(Map<String, Object> o) {
+        String p = "$.teamChampionship";
+        keys(o, p, "sizes", "defaultSize");
+        Map<Integer, Integer> counted = new LinkedHashMap<>();
+        object(o.get("sizes"), p + ".sizes").forEach((size, v) -> {
+            String sp = p + ".sizes." + size;
+            if (!size.matches("[1-9][0-9]?")) {
+                throw new RulebookException(sp + ": a team size is a whole number");
+            }
+            Map<String, Object> entry = object(v, sp);
+            keys(entry, sp, "counted");
+            counted.put(Integer.parseInt(size), integer(entry.get("counted"), sp + ".counted"));
+        });
+        return new Rulebook.TeamChampionship(
+                Collections.unmodifiableMap(counted), integer(o.get("defaultSize"), p + ".defaultSize"));
     }
 
     // ---- sections -----------------------------------------------------------------------------------------------

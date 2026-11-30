@@ -72,7 +72,7 @@
     },
     "team/hasRoomInSquad": {
       "cases": 2000,
-      "sha256": "9b03267b3168e2a02d839820ef2ebd51830cee40a2d9861c28b54407c2128da7"
+      "sha256": "65553b66f21cd7a9188cda24c88b62539f2c26571fb225d96dc7de4411d705d8"
     },
     "qualification/apparatusFinal": {
       "cases": 1005,
@@ -362,7 +362,7 @@
     },
     "team/hasRoomInSquad": {
       "cases": 200000,
-      "sha256": "0f515b036123ad0885f0d66399b901c701d846028d5e61e56d55c83fa4e82ecc"
+      "sha256": "039e6e773709186dcfcd18e3bcd50f93ebfce34ac625259e4570b290f1b78c5d"
     },
     "qualification/apparatusFinal": {
       "cases": 50005,

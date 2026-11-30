@@ -94,9 +94,9 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 - [x] S3-4 (K81) Fees: 7 operations, every committed and full vector.
 - [x] S3-5 (K82) Panel: 8 operations (seated panel size, the seat plan's sizes, seats, Time Keeper, All ages panels, finals relief), every committed and full vector; 5 mutations caught, 1 equivalent.
 - [x] S3-6 (K83) Ranking + tie-break: 8 operations, every committed and full vector (1.15M), draws as input; V8's sort ported (`JsSort`, held to new `jssort` vectors up to ~1,500 elements).
-- [ ] S3-7 Team championship (4), qualification (2), running order (4), rooms (3), values (6).
+- [x] S3-7 (K84) Team championship (4), qualification (2), running order (4), every committed and full vector; rooms (3) and values (6) were already held in `:app` and `:kernel`. `localeCompare` is ICU4J 77.1 (F17).
 - [ ] Lift the identity refusals that wait on eligibility (K70 player `ageGroup`, K78 squad entries).
-- [ ] Gate: every golden vector exact for all engines through cop-2022-11; rulebook schema, semantic and parity tests green.
+- [x] Gate (K84, 2026-11-30, local): every golden vector exact for every engine through cop-2022-11, committed and full sets; `RulebookTest` (schema, semantics, immutability) and `gen:rulebook --check` green. The owner approves stage gates (06 §1). cop-2022-11 stays unpublished until then, so its hash can still move.
 ## Log
 
 | Date | Task | Note |
@@ -127,6 +127,7 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 | 2026-11-27 | Skeleton slice 2 | `AppProperties` bean: generated reader + `AppPropertiesValidator` (Node's `validate()`, same messages); `NodeEnv` from env-style names in Spring's `Environment`. 7 tests; full check and Tomcat smoke green. |
 | 2026-11-27 | Skeleton slice 3a | `gen-indexes` → `index-catalog.json`; `IndexReconciler` (Node's index-manager) and `MongooseCollections` (autoCreate) at startup; Node pool/timeouts. Oracle `contract/indexes.json` from Node's own reconcile; Java matches it on a real mongod (all 18 collections, both report runs). Second traced season: call graph stable (only fire-and-forget email counts vary, K40). Kit 64/64, Gradle check + smoke green. |
 | 2026-11-27 | Skeleton slice 3b | `MigrationLog`: Node's step-3 report from the `migrations` collection, runs nothing (ADR-008). The Migration model's index joins the catalogue and the oracle (a real start builds it). Mongo tests 3/3 on a real mongod; Gradle check + smoke, kit 64/64, generators up to date. |
+| 2026-11-30 | S3-5..S3-7, gate | Panel, ranking (on a port of V8's sort), team, qualification, running order: every committed and full vector. Rulebook gains `teamChampionship`; ICU4J for localeCompare (F17). Generators widened where a mutant survived (team exclusion, sort run stacks). Stage 3 gate met locally (K84). Gradle 277 tests + smoke. |
 | 2026-11-29 | I5b, S3-1..S3-4 | Twin-run against Java (`--side=java`): identity 0 diffs through `judges`; the rest are knock-ons of modules not ported (K79). Rulebook runtime (K80). Eligibility, scoring and fee engines: every committed and full vector, 21 mutations caught (K81). Gradle 235+ tests. |
 | 2026-11-29 | Identity I6g-2 | `AccountsAdminService` (search, view, edits through save, temporary password, sign-out, active), `AccountsAdminController` (six routes), `MongooseCompat.setAndSave`. New oracle `contract:accounts` (36 steps); Java matches all; seven mutations caught with the new `build/mutate.py` (K78). Players with squad entries refused until the eligibility engine. Gradle 215 tests + smoke. |
 | 2026-11-28 | Identity I6g-1 | `SuperAdminService` (admins CRUD, coaches list and status), `SuperAdminController` (six routes), `Corrections` with the diff and undo, `MongooseCompat.hydrated`. New oracle `contract:superadmins` (26 steps); Java matches all; six mutations caught, one equivalent (K77). Gradle 214 tests + smoke. |

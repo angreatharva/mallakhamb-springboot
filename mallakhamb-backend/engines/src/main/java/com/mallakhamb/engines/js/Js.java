@@ -36,6 +36,13 @@ public final class Js {
         }
     }
 
+    /** A JS {@code Set}: its values in insertion order; {@code has} is SameValueZero. */
+    public record JsSetValue(List<@Nullable Object> values) {
+        public boolean has(@Nullable Object v) {
+            return includes(values, v);
+        }
+    }
+
     public static boolean isUndefined(@Nullable Object v) {
         return v == UNDEFINED;
     }

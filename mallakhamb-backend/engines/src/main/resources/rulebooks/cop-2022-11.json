@@ -298,5 +298,16 @@
         "penalty": 0.2
       }
     ]
+  },
+  "teamChampionship": {
+    "sizes": {
+      "4": {
+        "counted": 3
+      },
+      "6": {
+        "counted": 5
+      }
+    },
+    "defaultSize": 6
   }
 }

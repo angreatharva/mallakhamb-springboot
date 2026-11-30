@@ -26,7 +26,8 @@ public record Rulebook(
         Tolerance tolerance,
         TimeRules time,
         ExecutionRules execution,
-        Map<Apparatus, List<ChecklistItem>> combinationChecklists) {
+        Map<Apparatus, List<ChecklistItem>> combinationChecklists,
+        TeamChampionship teamChampionship) {
 
     /** The edition's identity: {@code id} names the file; {@code label} is what {@code Competition.editionRef} holds. */
     public record Edition(String id, String label, LocalDate effectiveFrom) {}
@@ -71,6 +72,9 @@ public record Rulebook(
 
     /** The lowest execution a judge may give. */
     public record ExecutionRules(double minimum) {}
+
+    /** The team championship: a team of each allowed size counts its best {@code counted} scores per apparatus. */
+    public record TeamChampionship(Map<Integer, Integer> countedBySize, int defaultSize) {}
 
     /** One line of an apparatus's combination checklist, in the COP's own words. */
     public record ChecklistItem(int id, String rule, double penalty) {}
