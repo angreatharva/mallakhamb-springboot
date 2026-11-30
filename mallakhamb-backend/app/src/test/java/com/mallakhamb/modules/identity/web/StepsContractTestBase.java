@@ -200,7 +200,7 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                 }
                 assertThat(changed).as(name + " database").isEqualTo(nodeDb);
                 assertThat(reply.status())
-                        .as(name + " status")
+                        .as(name + " status (Java answered " + reply.body() + ")")
                         .isEqualTo(step.get("status").asInt());
                 List<String> nodeCookies = new ArrayList<>();
                 step.get("setCookie").forEach(v -> nodeCookies.add(v.asString()));

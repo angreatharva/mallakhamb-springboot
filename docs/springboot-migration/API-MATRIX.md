@@ -279,9 +279,9 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | stats | GET | `/api/stats/judge` | statsJudge | The signed-in judge's marking pattern | bearerAuth, cookieAuth |  | None | Not started |  |
 | stats | GET | `/api/stats/judge-fairness` | statsJudgeFairness | Judge × team leans for a meet | bearerAuth, cookieAuth |  | None | Not started |  |
 | stats | GET | `/api/stats/player` | statsPlayer | The signed-in player's published performances | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | POST | `/api/coaches/team` | coachCreateTeam | Create a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | GET | `/api/coaches/teams` | coachTeams | Own teams | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | GET | `/api/players/team/level` | playerTeamAtLevel | The player’s team at one competition level (final per level) | bearerAuth, cookieAuth |  | None | Not started |  |
+| team | POST | `/api/coaches/team` | coachCreateTeam | Create a team | bearerAuth, cookieAuth | RoleTeamController.create | None | Diff-green | contract:teams (K87) |
+| team | GET | `/api/coaches/teams` | coachTeams | Own teams | bearerAuth, cookieAuth | RoleTeamController.list | None | Diff-green | contract:teams (K87) |
+| team | GET | `/api/players/team/level` | playerTeamAtLevel | The player’s team at one competition level (final per level) | bearerAuth, cookieAuth | RoleTeamController.atLevel | None | Diff-green | contract:teams (K87) |
 | team | GET | `/api/superadmin/fix/teams` | saSearchTeams | Find teams by name or coach | bearerAuth, cookieAuth |  | None | Not started |  |
 | team | GET | `/api/superadmin/fix/teams/{teamId}` | saTeamDetail | A team with its coaches, players and entries | bearerAuth, cookieAuth |  | None | Not started |  |
 | team | PUT | `/api/superadmin/fix/teams/{teamId}` | saRenameTeam | Rename a team | bearerAuth, cookieAuth |  | None | Not started |  |

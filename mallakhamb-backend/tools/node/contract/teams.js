@@ -29,13 +29,13 @@ function seed() {
     _id: L.oid(cid(n)), firstName: first, lastName: 'Coach', email: `${first.toLowerCase()}@x.io`, phone: `900000000${n}`,
     password: L.hash(`Coach-Pass-${n}`), isActive: true, ...base,
   });
-  s.coaches = [...s.coaches, coach(2, 'Co'), coach(3, 'Other')];
+  s.coaches = [...s.coaches, coach(2, 'Co'), coach(3, 'Other'), coach(4, 'Dee')];
   const team = (n, name, coachN, extra = {}) => ({ _id: L.oid(tid(n)), name, coach: L.oid(cid(coachN)), coCoaches: [], isActive: true, stateUnit: null, sex: null, teamAgeGroup: null, ...base, ...extra });
   s.teams = [
     team(1, 'Tigers', 1, { coCoaches: [L.oid(cid(2))], description: 'The first team' }),
     team(2, 'Cubs', 1, { createdAt: L.date(L.NOW - 1e5) }),
     team(3, 'Old', 1, { isActive: false }),
-    team(4, 'Hawks', 3),
+    team(4, 'Hawks', 3, { coCoaches: [L.oid(cid(4))] }),
   ];
   const player = (n, first, gender, extra = {}) => ({
     _id: L.oid(pid(n)), firstName: first, lastName: 'Roster', loginId: `${first.toLowerCase()}.roster.010110`, emailType: 'self', email: `${first.toLowerCase()}@kid.io`,
@@ -44,8 +44,10 @@ function seed() {
   s.players = [
     ...s.players.map((p, i) => (i === 0 ? { ...p, team: L.oid(tid(1)) } : p)),
     player(5, 'Ana', 'Female', { team: L.oid(tid(1)), ageGroup: 'Under12' }),
-    player(6, 'Ben', 'Male', { levelTeams: [{ level: 'district', team: L.oid(tid(1)), setAt: L.date(L.NOW - 5e5), via: 'coach' }] }),
+    player(6, 'Ben', 'Male', { team: L.oid(tid(1)), levelTeams: [{ level: 'district', team: L.oid(tid(1)), setAt: L.date(L.NOW - 5e5), via: 'coach' }] }),
     player(7, 'Cal', 'Male', { team: L.oid(tid(4)) }),
+    // on Tigers only through a level team (rosterFilter's second branch)
+    player(8, 'Dia', 'Female', { levelTeams: [{ level: 'state', team: L.oid(tid(1)), setAt: L.date(L.NOW - 4e5), via: 'coach' }] }),
   ];
   return s;
 }
@@ -116,6 +118,26 @@ const STEPS = [
   step('coach: delete again', 'coach', 'DELETE', `${T}/${tid(2)}`),
   step('coach: the deleted team', 'coach', 'GET', `${T}/${tid(2)}`),
   step('coach: the list after the delete', 'coach', 'GET', T),
+  // ---- the coach routes (coach.routes.js): no escape, no duplicate check, no cache drop
+  step('coach routes: create, no name', 'coach', 'POST', '/api/coaches/team', { name: '   ' }),
+  step('coach routes: create', 'coach', 'POST', '/api/coaches/team', { name: ' Panthers <b> ', description: ' Big & bold ', isActive: false, coach: cid(3), coCoaches: [cid(2)] }),
+  step('coach routes: a name they have (unique index)', 'coach', 'POST', '/api/coaches/team', { name: 'Tigers Two' }),
+  step('coach routes: the coach’s teams, newest first', 'coach', 'GET', '/api/coaches/teams'),
+  step('teams: the cached list misses the new team', 'coach', 'GET', T),
+  step('co-coach: coach routes, their own teams', 'co', 'GET', '/api/coaches/teams'),
+  signIn('coach 4 (co-coach of Hawks): signs in', 'dee', 'dee@x.io', 'Coach-Pass-4'),
+  step('coach 4: coach routes, the main coach’s teams', 'dee', 'GET', '/api/coaches/teams'),
+  step('player: coach routes refused', 'player', 'GET', '/api/coaches/teams', undefined, 'player'),
+  // ---- the player's team at a level (player.routes.js)
+  { name: 'player 6: signs in', actor: 'ben', method: 'POST', path: L.P.player, body: { identifier: 'ben@kid.io', password: 'Player-Pass-6' } },
+  step('player: no level', 'player', 'GET', '/api/players/team/level', undefined, 'player'),
+  step('player: an unknown level', 'player', 'GET', '/api/players/team/level?level=galaxy', undefined, 'player'),
+  step('player: two levels', 'player', 'GET', '/api/players/team/level?level=state&level=zonal', undefined, 'player'),
+  step('player: none chosen, the old team suggested', 'player', 'GET', '/api/players/team/level?level=state', undefined, 'player'),
+  step('player 6: the team held at a level', 'ben', 'GET', '/api/players/team/level?level=district', undefined, 'player'),
+  step('player 6: a held level repeated with another', 'ben', 'GET', '/api/players/team/level?level=district&level=zonal', undefined, 'player'),
+  step('player 6: no team at another level, the old team suggested', 'ben', 'GET', '/api/players/team/level?level=national', undefined, 'player'),
+  step('coach: the player route refused', 'coach', 'GET', '/api/players/team/level?level=state'),
 ];
 
 recordSteps({

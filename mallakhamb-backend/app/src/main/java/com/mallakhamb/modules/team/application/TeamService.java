@@ -6,13 +6,18 @@ import com.mallakhamb.platform.error.ErrorCode;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.mongo.MongooseCompat;
 import com.mallakhamb.platform.web.validation.Sanitize;
+import java.time.Clock;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 
@@ -36,12 +41,110 @@ public class TeamService {
 
     private final MongoTemplate mongo;
     private final MongooseCompat compat;
-    private final NodeCache cache;
+    private static final Logger log = LoggerFactory.getLogger(TeamService.class);
 
-    public TeamService(MongoTemplate mongo, MongooseCompat compat, NodeCache cache) {
+    private final NodeCache cache;
+    private final Clock clock;
+
+    public TeamService(MongoTemplate mongo, MongooseCompat compat, NodeCache cache, Clock clock) {
         this.mongo = mongo;
         this.compat = compat;
         this.cache = cache;
+        this.clock = clock;
+    }
+
+    /**
+     * coach.service.js {@code createTeam(coachId, teamData)} (POST /coaches/team): the body as given (no escape, no
+     * duplicate check; any schema path, {@code coCoaches} included: F45), bound to the coach ({@code Coach.team}, a
+     * failure there only logged). Unlike {@link #createTeam} it drops no cache.
+     */
+    public Map<String, Object> coachCreateTeam(Object coachId, Map<String, Object> teamData) {
+        Date now = new Date(clock.millis());
+        Map<String, Object> input = new LinkedHashMap<>(teamData);
+        input.put("coach", coachId);
+        input.put("isActive", true);
+        input.put("createdAt", now);
+        input.put("updatedAt", now);
+        Document created = compat.insertOne(mongo.getDb(), "Team", input);
+        try {
+            compat.findOneAndUpdate(
+                    mongo.getDb(),
+                    "Coach",
+                    Map.of("_id", coachId),
+                    Map.of("$set", Map.of("team", Objects.requireNonNull(created.get("_id")))));
+        } catch (RuntimeException e) {
+            log.atWarn().log("Failed to bind team to coach");
+        }
+        return compat.toObject("Team", created);
+    }
+
+    /** coach.service.js {@code getCoachTeams(coachId)}: active teams, newest first (not cached). */
+    public List<Document> coachTeams(Object coachId) {
+        Map<String, Object> q = new LinkedHashMap<>();
+        q.put("coach", coachId);
+        q.put("isActive", true);
+        return compat.find(mongo.getDb(), "Team", q, null, new Document("createdAt", -1));
+    }
+
+    /**
+     * player.service.js {@code getTeamAtLevel(playerId, level)}: the team the player holds at the level (final), else
+     * their first team as a suggestion. {@code level} is the query value as given (a list when repeated, which no
+     * entry equals).
+     */
+    public Map<String, Object> teamAtLevel(Object playerId, @Nullable Object level) {
+        Document player =
+                compat.findOne(mongo.getDb(), "Player", compat.notDeleted("Player", Map.of("_id", playerId)), null);
+        if (player == null) {
+            throw ApiException.of(ErrorCode.NOT_FOUND, "Player not found", Map.of());
+        }
+        Object held = null;
+        Object entries = player.get("levelTeams");
+        for (Object e : entries instanceof List<?> l ? l : List.of()) {
+            if (e instanceof Map<?, ?> m && level instanceof String lv && lv.equals(m.get("level"))) {
+                held = m.get("team");
+                break;
+            }
+        }
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("level", level);
+        if (held != null) {
+            out.put("team", card(held));
+            out.put("final", true);
+            out.put("suggested", null);
+        } else {
+            out.put("team", null);
+            out.put("final", false);
+            out.put("suggested", card(player.get("team")));
+        }
+        return out;
+    }
+
+    /** {@code card(id)}: a team's id, name and its coach's name, or null. */
+    private @Nullable Map<String, Object> card(@Nullable Object id) {
+        if (id == null || !JsValues.truthy(id)) {
+            return null;
+        }
+        Document team = compat.findById(mongo.getDb(), "Team", id, null);
+        if (team == null) {
+            return null;
+        }
+        Object coachId = team.get("coach");
+        Document coach = coachId == null ? null : compat.findById(mongo.getDb(), "Coach", coachId, null);
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("_id", team.get("_id"));
+        out.put("name", team.get("name"));
+        if (coach == null) {
+            out.put("coach", null);
+        } else {
+            List<String> parts = new ArrayList<>();
+            for (String k : List.of("firstName", "lastName")) {
+                if (JsValues.truthy(coach.get(k))) {
+                    parts.add(JsValues.string(coach.get(k)));
+                }
+            }
+            out.put("coach", Map.of("name", String.join(" ", parts)));
+        }
+        return out;
     }
 
     private static ApiException notFound(Object teamId) {
