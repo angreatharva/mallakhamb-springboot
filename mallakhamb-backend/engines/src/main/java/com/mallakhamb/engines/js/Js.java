@@ -148,6 +148,9 @@ public final class Js {
             }
             throw new UnsupportedOperationException("String(Date) (Date.prototype.toString) is not ported");
         }
+        if (v.getClass().getName().equals("org.bson.types.ObjectId")) {
+            return v.toString(); // a stored id: bson's ObjectId#toString is its hex, as in JS
+        }
         return "[object Object]";
     }
 
@@ -159,6 +162,9 @@ public final class Js {
     public static JsDateValue newDate(@Nullable Object v) {
         if (v instanceof JsDateValue d) {
             return new JsDateValue(d.time());
+        }
+        if (v instanceof java.util.Date d) {
+            return new JsDateValue(d.getTime()); // a value a sanitizer already made a Date (toDate)
         }
         if (v == null) {
             return new JsDateValue(0);

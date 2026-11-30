@@ -35,7 +35,14 @@ class RegistrationController {
     private final LoginService logins;
     private final java.time.Clock clock;
 
-    RegistrationController(RegistrationService registrations, LoginService logins, java.time.Clock clock) {
+    private final com.mallakhamb.engines.rulebook.RulebookRegistry rulebooks;
+
+    RegistrationController(
+            RegistrationService registrations,
+            LoginService logins,
+            java.time.Clock clock,
+            com.mallakhamb.engines.rulebook.RulebookRegistry rulebooks) {
+        this.rulebooks = rulebooks;
         this.registrations = registrations;
         this.logins = logins;
         this.clock = clock;
@@ -283,7 +290,8 @@ class RegistrationController {
                     .withMessage(MessageKey.INVALID_AGE_GROUP)
                     .bail()
                     .customWithBody((value, b) -> {
-                        // ownAgeGroupAllowed: the eligibility engine is Stage 3 (K70); the SPA never sends it here
+                        // player.validator.js ownAgeGroupAllowed: their own bracket or a higher one, on 31 Dec this
+                        // year
                         if (!com.mallakhamb.platform.json.JsValues.truthy(value)
                                 || !com.mallakhamb.platform.json.JsValues.truthy(b.get("dateOfBirth"))
                                 || !com.mallakhamb.platform.json.JsValues.truthy(b.get("gender"))
@@ -291,10 +299,8 @@ class RegistrationController {
                                         .isCustom()) {
                             return true;
                         }
-                        throw com.mallakhamb.platform.error.ApiException.of(
-                                com.mallakhamb.platform.error.ErrorCode.INTERNAL_SERVER_ERROR,
-                                "Age-group eligibility at registration is not ported yet",
-                                Map.of());
+                        ownAgeGroupAllowed(value, b);
+                        return true;
                     }),
             body("team").optional().custom(value -> {
                 // mongoose.Types.ObjectId.isValid: a 24-hex string (other shapes: K70)
@@ -315,5 +321,35 @@ class RegistrationController {
         BodyChain.validate(body, playerRules());
         return created(
                 response, registrations.register(body, "player"), "player", MessageKey.PLAYER_REGISTERED_SUCCESSFULLY);
+    }
+
+    /**
+     * player.validator.js {@code ownAgeGroupAllowed}: with no competition, the cut-off is 31 December of this year
+     * (the clock's); a refusal names the age, the problem and the youngest bracket they may choose.
+     */
+    private void ownAgeGroupAllowed(@org.jspecify.annotations.Nullable Object value, Map<String, Object> body) {
+        double year = java.time.Instant.ofEpochMilli(clock.millis())
+                .atZone(java.time.ZoneOffset.UTC)
+                .getYear();
+        Map<String, Object> args = new java.util.LinkedHashMap<>();
+        args.put("dateOfBirth", body.get("dateOfBirth"));
+        args.put("gender", body.get("gender"));
+        args.put("ageGroup", value);
+        args.put("cutoffYear", year);
+        Map<String, Object> result =
+                com.mallakhamb.engines.eligibility.Eligibility.checkAgeGroup(rulebooks.current(), args, year);
+        if (Boolean.TRUE.equals(result.get("ok"))) {
+            return;
+        }
+        List<?> eligible = (List<?>) java.util.Objects.requireNonNull(result.get("eligible"));
+        String message = "Age " + com.mallakhamb.engines.js.Js.string(result.get("age")) + " on 31 Dec "
+                + com.mallakhamb.engines.js.Js.string(result.get("cutoffYear")) + " is " + result.get("problem")
+                + (eligible.isEmpty()
+                        ? ""
+                        : "; choose "
+                                + com.mallakhamb.engines.eligibility.Eligibility.ageGroupLabel(
+                                        eligible.get(0), List.of())
+                                + " or higher");
+        throw new BodyChain.JsError(message);
     }
 }

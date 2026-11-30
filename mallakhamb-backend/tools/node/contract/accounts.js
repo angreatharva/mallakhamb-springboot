@@ -5,8 +5,9 @@
  * settings) answering GET /api/superadmin/accounts (search), GET/PUT /api/superadmin/accounts/:type/:accountId and
  * POST .../reset-password, .../sign-out, .../active: contract/accounts.json.
  *
- * No seeded player has a squad entry: a player's entries carry the age check of the eligibility engine, which Java
- * does not have yet (K78 refuses those). The temporary password a reset shows once is masked <temp>.
+ * Player 4 has squad entries in four meets (K85): one in a bracket their age no longer allows, one already scored,
+ * one in a custom group, one in a deleted meet; a new date of birth and fixAgeGroups move what may be moved. The
+ * temporary password a reset shows once is masked <temp>.
  *
  *   node contract/accounts.js [--check]
  */
@@ -19,6 +20,9 @@ const S = '/api/superadmin/accounts';
 const C2 = '64a0000000000000000000c2';
 const P3 = '64a0000000000000000000d3';
 const J7 = '64a0000000000000000000b7';
+const P4 = '64a0000000000000000000d4';
+const M = (n) => `64a0000000000000000000e${n}`;
+const T = (n) => `64a0000000000000000000f${n}`;
 
 function seed() {
   const s = L.accounts();
@@ -29,6 +33,31 @@ function seed() {
     dateOfBirth: L.date(Date.parse('2012-03-04')), password: L.hash('Player-Pass-3'), isActive: true, levelTeams: [], ...base,
   }];
   s.judges = [...s.judges, { _id: L.oid(J7), firstName: 'Jay', lastName: 'Io', email: 'jay@x.io', password: L.hash('Judge-Pass-7'), isActive: true, ...base }];
+  s.players = [...s.players, {
+    _id: L.oid(P4), firstName: 'Sai', lastName: 'Das', loginId: 'sai.das.040312', emailType: 'self', email: 'sai@x.io', gender: 'Male',
+    dateOfBirth: L.date(Date.parse('2014-03-04')), password: L.hash('Player-Pass-4'), isActive: true, levelTeams: [], ...base,
+  }];
+  const entry = (player, ageGroup) => ({ player: L.oid(player), gender: 'Male', ageGroup });
+  const group = (g) => (typeof g === 'string' ? { gender: 'Male', ageGroup: g } : g);
+  const meet = (n, name, level, ageGroups, registeredTeams, more = {}) => ({
+    _id: L.oid(M(n)), name, level, place: 'Pune', year: 2027, startDate: L.date(Date.parse('2027-01-20')), endDate: L.date(Date.parse('2027-01-21')),
+    playerFee: 0, status: 'upcoming', ageGroups: ageGroups.map(group), customAgeGroups: [],
+    registeredTeams: registeredTeams.map(([team, players]) => ({ team: L.oid(T(team)), coach: L.oid('64a0000000000000000000c1'), players })),
+    isDeleted: false, ...base, ...more,
+  });
+  s.competitions = [
+    // two brackets the age allows: the lower is suggested; team 1's entry (Above 18, allowed) is not touched
+    meet(1, 'District Open', 'district', ['Under10', 'Under14', 'Above18', 'CustomOpen'], [[1, [entry(P3, 'Under14'), entry(P4, 'Above18')]], [2, [entry(P3, 'Under14'), entry(P4, 'Under10')]]],
+      { customAgeGroups: [{ key: 'CustomOpen', label: 'Open', minAge: 18, maxAge: null }] }),
+    // a bracket the age allows, scored: suggested, never moved
+    meet(2, 'State Cup', 'state', ['Under10', 'Above18'], [[2, [entry(P4, 'Under10')]]]),
+    // the women's Under 14 is not the men's: Above 18 is suggested
+    meet(5, 'Zonal Meet', 'state', [{ gender: 'Female', ageGroup: 'Under14' }, 'Above18'], [[2, [entry(P4, 'Under10')]]]),
+    meet(3, 'Club Teens', 'district', ['CustomTeens'], [[2, [entry(P4, 'CustomTeens')]]], { customAgeGroups: [{ key: 'CustomTeens', label: 'Teens', minAge: 10, maxAge: 15 }] }),
+    meet(4, 'Old Meet', 'national', ['Under10'], [[2, [entry(P4, 'Under10')]]], { isDeleted: true }),
+  ];
+  s.scores = [{ _id: L.oid('64a0000000000000000000a9'), competition: L.oid(M(2)), teamId: L.oid(T(2)), gender: 'Male', ageGroup: 'Under10',
+    competitionType: 'competition_1', playerScores: [{ playerId: L.oid(P4), playerName: 'Sai Das' }], ...base }];
   return s;
 }
 
@@ -52,6 +81,7 @@ const STEPS = [
   st('get: no such judge account', 'GET', `${S}/judge/64a00000000000000000b0ff`),
   st('get: a coach', 'GET', `${S}/coach/${C2}`),
   st('get: a player with no entries', 'GET', `${S}/player/${P3}`),
+  st('get: a player with squad entries', 'GET', `${S}/player/${P4}`),
   st('get: an admin', 'GET', `${S}/admin/64a0000000000000000000a1`),
   // ---- edits
   st('update: no reason', 'PUT', `${S}/coach/${C2}`, { firstName: 'Cyrus' }),
@@ -62,6 +92,9 @@ const STEPS = [
   st('update: a player, new name and Player ID', 'PUT', `${S}/player/${P3}`, { firstName: 'Raju', regenerateLoginId: true, reason: R }),
   st('update: a player, a bad date of birth', 'PUT', `${S}/player/${P3}`, { dateOfBirth: 'soon', reason: R }),
   st('update: a player, no email now', 'PUT', `${S}/player/${P3}`, { emailType: 'none', guardian: { name: 'Ma', email: 'MA@x.io', phone: '9000000333', relation: 'x' }, reason: R }),
+  st('update: a player, a new date of birth, entries left', 'PUT', `${S}/player/${P4}`, { dateOfBirth: '2008-05-06', reason: R }),
+  st('update: a player, age groups fixed', 'PUT', `${S}/player/${P4}`, { lastName: 'Dass', fixAgeGroups: true, reason: 'Birth certificate' }),
+  st('update: a player, nothing left to move', 'PUT', `${S}/player/${P4}`, { lastName: 'Das', fixAgeGroups: true, reason: R }),
   st('update: a judge account', 'PUT', `${S}/judge/${J7}`, { lastName: 'Ion', email: ' JAY.ION@x.io ', reason: R }),
   st('update: an admin', 'PUT', `${S}/admin/64a0000000000000000000a1`, { name: 'Ada Lovelace', role: 'admin', reason: R }),
   // ---- password, sessions, active
@@ -85,7 +118,7 @@ recordSteps({
   mongoPort: 27146,
   nodePort: 5129,
   db: 'twin_test_accounts_e2e',
-  collections: ['admins', 'coaches', 'players', 'judges', 'auditlogs', 'refreshtokens', 'sessionrevocations'],
+  collections: ['admins', 'coaches', 'players', 'judges', 'auditlogs', 'refreshtokens', 'sessionrevocations', 'competitions', 'scores'],
   seed: seed(),
   steps: STEPS,
   settle: (s) => (s.method !== 'GET' ? 150 : 0),

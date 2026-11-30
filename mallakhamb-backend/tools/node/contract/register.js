@@ -64,6 +64,11 @@ const STEPS = [
   post('player: same name and birthday, next Player ID', 'p2', R.player, { ...PLAYER, email: 'ravi2@x.io' }),
   post('player: the second signs in by email', 'p2b', L.P.player, { identifier: 'ravi2@x.io', password: 'Player-Pass-9' }),
   post('player: own email taken', 'anon', R.player, { ...PLAYER, email: 'kid@x.test' }),
+  // the age group at registration: their own bracket or a higher one, on 31 Dec this year (ownAgeGroupAllowed)
+  post('player: their own age group', 'p3', R.player, { ...PLAYER, email: 'ravi3@x.io', ageGroup: 'Above18' }),
+  post('player: an age group too young for them', 'anon', R.player, { ...PLAYER, email: 'ravi4@x.io', ageGroup: 'Under14' }),
+  post('player: a bracket their gender does not run', 'anon', R.player, { ...PLAYER, email: 'ravi4@x.io', ageGroup: 'Above16' }),
+  post('player: a custom group is judged at squad entry', 'p4', R.player, { ...PLAYER, email: 'ravi5@x.io', ageGroup: 'CustomOpen' }),
   post('player: a minor without consent', 'anon', R.player, { ...PLAYER, email: 'minor@x.io', dateOfBirth: '2015-03-04' }),
   post('player: a minor with consent', 'p3', R.player, { ...PLAYER, firstName: 'Tara', email: 'minor@x.io', dateOfBirth: '2015-03-04', guardianConsent: true }),
   post('player: a guardian address', 'p4', R.player, { ...PLAYER, firstName: 'Anu', email: 'family@x.io', emailType: 'guardian', phone: '', guardian: GUARDIAN, dateOfBirth: '2016-07-08', guardianConsent: 'true' }),

@@ -1,5 +1,8 @@
 package com.mallakhamb.modules.identity.application;
 
+import com.mallakhamb.engines.eligibility.Eligibility;
+import com.mallakhamb.engines.js.Js;
+import com.mallakhamb.engines.rulebook.RulebookRegistry;
 import com.mallakhamb.modules.identity.domain.BcryptJs;
 import com.mallakhamb.modules.identity.infrastructure.RefreshTokens;
 import com.mallakhamb.platform.audit.Corrections;
@@ -11,6 +14,7 @@ import com.mallakhamb.platform.mongo.MongooseCompat;
 import com.mallakhamb.platform.security.auth.SessionRevocations;
 import java.security.SecureRandom;
 import java.text.Collator;
+import java.time.Clock;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.LinkedHashMap;
@@ -89,6 +93,8 @@ public class AccountsAdminService {
     private final RegistrationService registrations;
     private final RefreshTokens refreshTokens;
     private final SessionRevocations revocations;
+    private final RulebookRegistry rulebooks;
+    private final Clock clock;
 
     public AccountsAdminService(
             MongoTemplate mongo,
@@ -97,7 +103,9 @@ public class AccountsAdminService {
             SuperAdminService superAdmin,
             RegistrationService registrations,
             RefreshTokens refreshTokens,
-            SessionRevocations revocations) {
+            SessionRevocations revocations,
+            RulebookRegistry rulebooks,
+            Clock clock) {
         this.mongo = mongo;
         this.compat = compat;
         this.corrections = corrections;
@@ -105,6 +113,8 @@ public class AccountsAdminService {
         this.registrations = registrations;
         this.refreshTokens = refreshTokens;
         this.revocations = revocations;
+        this.rulebooks = rulebooks;
+        this.clock = clock;
     }
 
     private static ApiException invalid(String message) {
@@ -290,31 +300,170 @@ public class AccountsAdminService {
         return out;
     }
 
+    /** accounts-admin.service.js {@code idOf(v)}: {@code v._id} or {@code v} as a string, or null. */
+    private static @Nullable String idOf(@Nullable Object v) {
+        Object id = v instanceof Map<?, ?> m ? m.get("_id") : null;
+        if (JsValues.truthy(id)) {
+            return Js.string(id);
+        }
+        return JsValues.truthy(v) ? Js.string(v) : null;
+    }
+
     /**
-     * {@code _entries(player)}: every squad entry with whether the age rule still allows it. The age check is the
-     * eligibility engine's: a player with any entry is refused until it is ported (K78).
+     * {@code _entries(player)}: every squad entry of the player, with whether the age rule (the eligibility engine,
+     * through the competition's rulebook edition) still allows it, a bracket the meet runs that it would allow, and
+     * whether the entry is already scored.
      */
     private List<Map<String, Object>> entries(Map<String, Object> player) {
         Map<String, Object> q = new LinkedHashMap<>();
         q.put("registeredTeams.players.player", player.get("_id"));
         q.put("isDeleted", Map.of("$ne", true));
-        for (Document meet : compat.find(mongo.getDb(), "Competition", q, "registeredTeams")) {
-            for (Object reg : meet.get("registeredTeams") instanceof List<?> l ? l : List.of()) {
-                if (!(reg instanceof Map<?, ?> r)) {
-                    continue;
-                }
-                for (Object e : r.get("players") instanceof List<?> l ? l : List.of()) {
-                    if (e instanceof Map<?, ?> entry
-                            && JsValues.string(entry.get("player")).equals(JsValues.string(player.get("_id")))) {
-                        throw ApiException.of(
-                                ErrorCode.INTERNAL_SERVER_ERROR,
-                                "A player's squad entries need the eligibility engine, which is not ported yet",
-                                Map.of());
+        List<Map<String, Object>> out = new ArrayList<>();
+        String playerId = Js.string(player.get("_id"));
+        for (Document meet : compat.find(
+                mongo.getDb(),
+                "Competition",
+                q,
+                "name level startDate endDate ageGroups customAgeGroups registeredTeams.team registeredTeams.players")) {
+            Object teams = meet.get("registeredTeams");
+            for (Object reg : teams instanceof List<?> l ? l : List.of()) {
+                Object players = Js.get(reg, "players");
+                Object entry = null;
+                for (Object p : players instanceof List<?> pl ? pl : List.of()) {
+                    if (playerId.equals(idOf(Js.get(p, "player")))) {
+                        entry = p;
+                        break;
                     }
                 }
+                if (entry == null) {
+                    continue;
+                }
+                Object gender = Js.get(entry, "gender");
+                Object ageGroup = Js.get(entry, "ageGroup");
+                Map<String, Object> args = new LinkedHashMap<>();
+                args.put("dateOfBirth", player.containsKey("dateOfBirth") ? player.get("dateOfBirth") : Js.UNDEFINED);
+                args.put("gender", gender);
+                args.put("ageGroup", ageGroup);
+                args.put("competition", meet);
+                // age-eligibility.util reads cop-rules, the current edition, whatever the meet
+                Map<String, Object> check = Eligibility.checkAgeGroup(rulebooks.current(), args, utcYear());
+                boolean ok = Boolean.TRUE.equals(check.get("ok"));
+                Object suggestion = null;
+                if (!ok) {
+                    List<Object> offered = new ArrayList<>();
+                    Object groups = meet.get("ageGroups");
+                    for (Object g : groups instanceof List<?> gl ? gl : List.of()) {
+                        if (Js.strictEquals(Js.get(g, "gender"), gender)) {
+                            offered.add(Js.get(g, "ageGroup"));
+                        }
+                    }
+                    for (Object g : (List<?>) java.util.Objects.requireNonNull(check.get("eligible"))) {
+                        if (Js.includes(offered, g)) {
+                            suggestion = g;
+                            break;
+                        }
+                    }
+                }
+                Map<String, Object> scoredQ = new LinkedHashMap<>();
+                scoredQ.put("competition", meet.get("_id"));
+                scoredQ.put("playerScores.playerId", player.get("_id"));
+                boolean scored = mongo.getDb()
+                                .getCollection("scores")
+                                .find(new Document(scoredQ))
+                                .limit(1)
+                                .first()
+                        != null;
+                Map<String, Object> competition = new LinkedHashMap<>();
+                competition.put("_id", meet.get("_id"));
+                competition.put("name", meet.get("name"));
+                competition.put("level", meet.get("level"));
+                Map<String, Object> row = new LinkedHashMap<>();
+                row.put("competition", competition);
+                row.put("team", idOf(Js.get(reg, "team")));
+                row.put("gender", gender);
+                row.put("ageGroup", ageGroup);
+                row.put("ageOk", ok);
+                row.put("age", check.get("age"));
+                row.put("suggestion", suggestion);
+                row.put("scored", scored);
+                out.add(row);
             }
         }
-        return List.of();
+        return out;
+    }
+
+    private double utcYear() {
+        return java.time.Instant.ofEpochMilli(clock.millis())
+                .atZone(java.time.ZoneOffset.UTC)
+                .getYear();
+    }
+
+    /**
+     * {@code _fixAgeGroups(actor, player, entries, reason)}: each entry the new date of birth (or gender) no longer
+     * allows, not yet scored, moved to the suggested bracket; each move a correction. The moves, as made.
+     */
+    private List<Object> fixAgeGroups(
+            Actor actor, Map<String, Object> player, List<Map<String, Object>> entries, String reason) {
+        List<Object> moved = new ArrayList<>();
+        for (Map<String, Object> e : entries) {
+            if (Boolean.TRUE.equals(e.get("ageOk"))
+                    || !JsValues.truthy(e.get("suggestion"))
+                    || Boolean.TRUE.equals(e.get("scored"))) {
+                continue;
+            }
+            Map<?, ?> competition = (Map<?, ?>) java.util.Objects.requireNonNull(e.get("competition"));
+            if (!updatePlayerInRegistration(
+                    competition.get("_id"), e.get("team"), player.get("_id"), e.get("suggestion"))) {
+                continue;
+            }
+            Map<String, Object> move = new LinkedHashMap<>();
+            move.put("competition", competition.get("name"));
+            move.put("from", e.get("ageGroup"));
+            move.put("to", e.get("suggestion"));
+            moved.add(move);
+            corrections.record(
+                    new Corrections.Actor(actor.id(), actor.name(), null),
+                    "entry",
+                    java.util.Objects.requireNonNull(player.get("_id")),
+                    "ENTRY_PLAYER_UPDATED",
+                    nameOf(player),
+                    reason + " (age group after date-of-birth fix: "
+                            + Eligibility.ageGroupLabel(e.get("ageGroup"), List.of()) + " → "
+                            + Eligibility.ageGroupLabel(e.get("suggestion"), List.of()) + ")",
+                    Map.of("ageGroup", java.util.Objects.requireNonNull(e.get("ageGroup"))),
+                    Map.of("ageGroup", java.util.Objects.requireNonNull(e.get("suggestion"))),
+                    null,
+                    false,
+                    competition.get("_id"),
+                    Map.of());
+        }
+        return moved;
+    }
+
+    /**
+     * competition.repository.js {@code updatePlayerInRegistration(competitionId, teamId, playerId, { ageGroup })}:
+     * that team's entry for the player, by array filters; Mongoose's timestamps add {@code updatedAt}.
+     */
+    private boolean updatePlayerInRegistration(
+            @Nullable Object competitionId,
+            @Nullable Object teamId,
+            @Nullable Object playerId,
+            @Nullable Object ageGroup) {
+        ObjectId team = new ObjectId(Js.string(teamId));
+        ObjectId player = new ObjectId(Js.string(playerId));
+        Document filter = new Document("_id", competitionId)
+                .append("isDeleted", new Document("$ne", true))
+                .append("registeredTeams.team", team)
+                .append("registeredTeams.players.player", player);
+        Document set = new Document("registeredTeams.$[registration].players.$[entry].ageGroup", ageGroup)
+                .append("updatedAt", new java.util.Date(clock.millis()));
+        com.mongodb.client.model.UpdateOptions options = new com.mongodb.client.model.UpdateOptions()
+                .arrayFilters(List.of(new Document("registration.team", team), new Document("entry.player", player)));
+        return mongo.getDb()
+                        .getCollection("competitions")
+                        .updateOne(filter, new Document("$set", set), options)
+                        .getMatchedCount()
+                > 0;
     }
 
     /**
@@ -416,7 +565,15 @@ public class AccountsAdminService {
                 Map.of());
         Map<String, Object> out = view(type, after);
         if (type.equals("player")) {
-            out.put("entries", entries(after));
+            List<Map<String, Object>> entries = entries(after);
+            out.put("entries", entries);
+            if (JsValues.truthy(payload.get("fixAgeGroups"))) {
+                List<Object> moved = fixAgeGroups(actor, after, entries, reason);
+                out.put("moved", moved);
+                if (!moved.isEmpty()) {
+                    out.put("entries", entries(after));
+                }
+            }
         }
         return out;
     }
