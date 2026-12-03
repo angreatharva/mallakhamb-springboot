@@ -32,10 +32,10 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | competition | GET | `/api/admin/dashboard` | adminDashboard | Dashboard statistics | bearerAuth, cookieAuth | AgeGroupController.dashboard | None | Diff-green | contract:agegroups (K95) |
 | competition | GET | `/api/admin/dashboard/stats` | adminDashboardStats | Dashboard statistics | bearerAuth, cookieAuth | AgeGroupController.dashboard | None | Diff-green | contract:agegroups (K95) |
 | competition | GET | `/api/admin/system/health` | adminSystemHealth | System health as seen by an admin | bearerAuth, cookieAuth | AgeGroupController.health | None | Diff-green | contract:agegroups (K95) |
-| competition | GET | `/api/auth/competitions/assigned` | assignedCompetitions | Competitions this principal may act in | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | GET | `/api/coaches/competition/team-status` | coachTeamStatus | Entry status of the coach's team | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | GET | `/api/coaches/competitions/open` | coachOpenCompetitions | Competitions open for entry | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | POST | `/api/coaches/select-competition` | coachSelectCompetition | Choose the competition to work in | bearerAuth, cookieAuth |  | None | Not started |  |
+| competition | GET | `/api/auth/competitions/assigned` | assignedCompetitions | Competitions this principal may act in | bearerAuth, cookieAuth | CompetitionMenuController.assigned | None | Diff-green | contract:competitionmenus (K96) |
+| competition | GET | `/api/coaches/competition/team-status` | coachTeamStatus | Entry status of the coach's team | bearerAuth, cookieAuth | CompetitionMenuController.teamStatus | None | Diff-green | contract:competitionmenus (K96) |
+| competition | GET | `/api/coaches/competitions/open` | coachOpenCompetitions | Competitions open for entry | bearerAuth, cookieAuth | CompetitionMenuController.coachOpen | None | Diff-green | contract:competitionmenus (K96) |
+| competition | POST | `/api/coaches/select-competition` | coachSelectCompetition | Choose the competition to work in | bearerAuth, cookieAuth | CompetitionMenuController.select | None | Diff-green | contract:competitionmenus (K96) |
 | competition | GET | `/api/competitions` | listCompetitions | All competitions | bearerAuth, cookieAuth | CompetitionController.list | None | Diff-green | contract:competitions (K92) |
 | competition | POST | `/api/competitions` | createCompetition | Create a competition | bearerAuth, cookieAuth | CompetitionController.create | None | Diff-green | contract:competitionwrites (K93) |
 | competition | DELETE | `/api/competitions/{id}` | deleteCompetition | Delete a competition (soft) | bearerAuth, cookieAuth | CompetitionController.delete | None | Diff-green | contract:competitionwrites (K93) |
@@ -46,7 +46,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | competition | PATCH | `/api/competitions/{id}/status` | updateCompetitionStatus | Change competition status | bearerAuth, cookieAuth | CompetitionController.setStatus | None | Diff-green | contract:competitionwrites (K93) |
 | competition | GET | `/api/competitions/status/{status}` | competitionsByStatus | Competitions in a given status | bearerAuth, cookieAuth | CompetitionController.byStatus | None | Diff-green | contract:competitions (K92) |
 | competition | GET | `/api/competitions/upcoming` | upcomingCompetitions | Upcoming competitions | none | CompetitionController.upcoming | None | Diff-green | contract:competitions (K92) |
-| competition | GET | `/api/players/competitions/open` | playerOpenCompetitions | Competitions open for registration | bearerAuth, cookieAuth |  | None | Not started |  |
+| competition | GET | `/api/players/competitions/open` | playerOpenCompetitions | Competitions open for registration | bearerAuth, cookieAuth | CompetitionMenuController.playerOpen | None | Diff-green | contract:competitionmenus (K96) |
 | competition | POST | `/api/superadmin/age-groups/start` | superAdminStartAgeGroup | Open a category for scoring | bearerAuth, cookieAuth | AgeGroupController.superAdminStart | None | Diff-green | contract:agegroups (K95) |
 | competition | POST | `/api/superadmin/competition/age-group/start` | superAdminStartAgeGroupAlias | Open a category for scoring (alias) | bearerAuth, cookieAuth | AgeGroupController.superAdminStart | None | Diff-green | contract:agegroups (K95) |
 | competition | GET | `/api/superadmin/competitions` | superAdminListCompetitions | All competitions | bearerAuth, cookieAuth | SuperAdminCompetitionController.list | None | Diff-green | contract:competitionsa (K94) |

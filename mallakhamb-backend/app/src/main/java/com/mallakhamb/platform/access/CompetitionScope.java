@@ -111,7 +111,7 @@ public final class CompetitionScope {
     }
 
     /** {@code competitionsFor(assignments)}: each assignment's competition, once, in order. */
-    static Set<String> competitionsFor(List<Map<String, Object>> assignments) {
+    public static Set<String> competitionsFor(List<Map<String, Object>> assignments) {
         Set<String> out = new LinkedHashSet<>();
         for (Map<String, Object> a : assignments) {
             String id = idStr(a.get("competition"));
