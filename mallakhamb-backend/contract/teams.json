@@ -1722,6 +1722,21 @@
    "db": {}
   },
   {
+   "name": "coach: update, not an id",
+   "actor": "coach",
+   "method": "PUT",
+   "path": "/api/teams/nope",
+   "userType": "coach",
+   "body": "{\"success\":false,\"error\":{\"message\":\"Invalid _id: nope\",\"code\":\"INVALID_INPUT\",\"correlationId\":\"<correlation>\"}}",
+   "request": "{\"description\":\"x\"}",
+   "status": 400,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8"
+   },
+   "db": {}
+  },
+  {
    "name": "coach: delete, not an id",
    "actor": "coach",
    "method": "DELETE",

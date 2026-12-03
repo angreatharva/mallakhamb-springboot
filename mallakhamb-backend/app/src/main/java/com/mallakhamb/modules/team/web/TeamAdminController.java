@@ -19,6 +19,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.regex.Pattern;
 import org.jspecify.annotations.Nullable;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -118,6 +119,33 @@ class TeamAdminController {
     Map<String, Object> changeCoach(HttpServletRequest request, @PathVariable String teamId) {
         ids("teamId", teamId);
         return ok(teams.changeCoach(actor(request), teamId, reqBody(request)), "Coach changed.");
+    }
+
+    /** super-admin.controller.js getAllTeams: {@code gender}, {@code ageGroup}, {@code competition} when given. */
+    @GetMapping(ApiRoutes.SUPER_ADMIN_LIST_TEAMS)
+    @Requires(Capability.SUPERADMIN)
+    Map<String, Object> listTeams(HttpServletRequest request) {
+        Map<String, Object> q = NodeQuery.of(request);
+        return ok(teams.allTeams(q.get("gender"), q.get("ageGroup"), q.get("competition")), null);
+    }
+
+    /** super-admin.controller.js getTeamDetails (admin.service.js). */
+    @GetMapping(ApiRoutes.SUPER_ADMIN_TEAM_DETAILS)
+    @Requires(Capability.SUPERADMIN)
+    Map<String, Object> teamDetails(HttpServletRequest request, @PathVariable String teamId) {
+        Map<String, Object> q = NodeQuery.of(request);
+        return ok(teams.teamDetails(teamId, q.get("gender"), q.get("ageGroup"), q.get("competition")), null);
+    }
+
+    /** super-admin.controller.js deleteTeam. */
+    @DeleteMapping(ApiRoutes.SUPER_ADMIN_DELETE_TEAM)
+    @Requires(Capability.SUPERADMIN)
+    Map<String, Object> hideTeam(@PathVariable String teamId) {
+        teams.hideTeam(teamId);
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("success", true);
+        out.put("message", "Team deleted successfully.");
+        return out;
     }
 
     @PostMapping(ApiRoutes.SA_REMOVE_CO_COACH)

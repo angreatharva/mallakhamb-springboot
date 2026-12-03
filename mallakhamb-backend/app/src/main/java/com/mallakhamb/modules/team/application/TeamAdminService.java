@@ -439,4 +439,292 @@ public class TeamAdminService {
                 extra);
         return detail(JsValues.string(id));
     }
+
+    // ---- super-admin.routes.js /teams
+    // --------------------------------------------------------------------------------
+
+    /** user-projection.util.js {@code coachCard(coach)}. */
+    private static @Nullable Map<String, Object> coachCard(@Nullable Document coach) {
+        if (coach == null) {
+            return null;
+        }
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("_id", coach.get("_id"));
+        out.put("firstName", JsValues.truthy(coach.get("firstName")) ? coach.get("firstName") : "");
+        out.put("lastName", JsValues.truthy(coach.get("lastName")) ? coach.get("lastName") : "");
+        out.put("name", personNameOrEmpty(coach));
+        putDefined(out, "email", coach);
+        return out;
+    }
+
+    /** user-projection.util.js {@code fullName(doc)}: first and last name, or "". */
+    private static String personNameOrEmpty(Map<String, Object> p) {
+        List<String> parts = new ArrayList<>();
+        for (String k : List.of("firstName", "lastName")) {
+            if (JsValues.truthy(p.get(k))) {
+                parts.add(JsValues.string(p.get(k)));
+            }
+        }
+        return String.join(" ", parts).trim();
+    }
+
+    /** Each team's {@code coach} looked up in one query (Mongoose's populate batches the same way). */
+    private Map<String, Document> coachesOf(List<Document> teams) {
+        List<Object> ids = new ArrayList<>();
+        for (Document t : teams) {
+            if (t.get("coach") != null) {
+                ids.add(t.get("coach"));
+            }
+        }
+        Map<String, Document> byId = new LinkedHashMap<>();
+        for (Document c : compat.find(mongo.getDb(), "Coach", Map.of("_id", Map.of("$in", ids)), null)) {
+            byId.put(JsValues.string(c.get("_id")), c);
+        }
+        return byId;
+    }
+
+    private @Nullable Document competition(Object id) {
+        return compat.findOne(mongo.getDb(), "Competition", compat.notDeleted("Competition", Map.of("_id", id)), null);
+    }
+
+    private static boolean matches(Map<?, ?> p, @Nullable Object gender, @Nullable Object ageGroup) {
+        return (!JsValues.truthy(gender) || Objects.equals(p.get("gender"), gender))
+                && (!JsValues.truthy(ageGroup) || Objects.equals(p.get("ageGroup"), ageGroup));
+    }
+
+    /** {@code {...player, ageGroup, gender}} with the entry's values when it has them (enteredPlayerCard's rule). */
+    private static @Nullable Object entered(@Nullable Map<?, ?> entry, Map<?, ?> player, String key) {
+        Object own = entry == null ? null : entry.get(key);
+        return JsValues.truthy(own) ? own : player.get(key);
+    }
+
+    /**
+     * super-admin.service.js {@code getAllTeams({ gender, ageGroup, competition })}: with a meet, its active entries
+     * (narrowed to those with a player of that gender and group) with the entered players; without one, every team,
+     * newest first, with its roster.
+     */
+    public List<Map<String, Object>> allTeams(
+            @Nullable Object gender, @Nullable Object ageGroup, @Nullable Object competitionId) {
+        List<Map<String, Object>> out = new ArrayList<>();
+        if (JsValues.truthy(competitionId)) {
+            Document comp = competition(Objects.requireNonNull(competitionId));
+            if (comp == null || !JsValues.truthy(comp.get("registeredTeams"))) {
+                return out;
+            }
+            List<Map<?, ?>> regs = new ArrayList<>();
+            for (Object r : list(comp.get("registeredTeams"))) {
+                Map<?, ?> rt = (Map<?, ?>) r;
+                if (!JsValues.truthy(rt.get("isActive"))) {
+                    continue;
+                }
+                if ((JsValues.truthy(gender) || JsValues.truthy(ageGroup))
+                        && list(rt.get("players")).stream().noneMatch(p -> matches((Map<?, ?>) p, gender, ageGroup))) {
+                    continue;
+                }
+                regs.add(rt);
+            }
+            List<Object> teamIds = new ArrayList<>();
+            regs.forEach(rt -> teamIds.add(rt.get("team")));
+            if (teamIds.isEmpty()) {
+                return out;
+            }
+            List<Document> teams = compat.find(mongo.getDb(), "Team", Map.of("_id", Map.of("$in", teamIds)), null);
+            Map<String, Document> coaches = coachesOf(teams);
+            for (Document team : teams) {
+                Map<?, ?> rt = regs.stream()
+                        .filter(r -> same(r.get("team"), team.get("_id")))
+                        .findFirst()
+                        .orElseThrow();
+                List<Object> playerIds = new ArrayList<>();
+                list(rt.get("players")).forEach(p -> playerIds.add(((Map<?, ?>) p).get("player")));
+                List<Object> players = new ArrayList<>();
+                for (Document player : compat.find(
+                        mongo.getDb(),
+                        "Player",
+                        compat.notDeleted("Player", Map.of("_id", Map.of("$in", playerIds))),
+                        null)) {
+                    Map<?, ?> entry = (Map<?, ?>) list(rt.get("players")).stream()
+                            .filter(p -> same(((Map<?, ?>) p).get("player"), player.get("_id")))
+                            .findFirst()
+                            .orElse(null);
+                    Map<String, Object> card = new LinkedHashMap<>();
+                    card.put("_id", player.get("_id"));
+                    putDefined(card, "firstName", player);
+                    putDefined(card, "lastName", player);
+                    putDefined(card, "email", player);
+                    putIfPresent(card, "ageGroup", entered(entry, player, "ageGroup"));
+                    putIfPresent(card, "gender", entered(entry, player, "gender"));
+                    if (entry != null) {
+                        putIfPresent(card, "apparatus", entry.get("apparatus"));
+                    }
+                    if (matches(card, gender, ageGroup)) {
+                        players.add(card);
+                    }
+                }
+                Map<String, Object> row = new LinkedHashMap<>();
+                row.put("_id", team.get("_id"));
+                putDefined(row, "name", team);
+                row.put("coach", coachCard(coaches.get(JsValues.string(team.get("coach")))));
+                row.put("playerCount", players.size());
+                row.put("players", players);
+                putDefined(row, "description", team);
+                putDefined(row, "isActive", team);
+                putIfPresent(row, "isSubmitted", rt.get("isSubmitted"));
+                putIfPresent(row, "paymentStatus", rt.get("paymentStatus"));
+                putDefined(row, "createdAt", team);
+                putDefined(row, "updatedAt", team);
+                out.add(row);
+            }
+            return out;
+        }
+        List<Document> teams = compat.find(mongo.getDb(), "Team", Map.of(), null, new Document("createdAt", -1));
+        Map<String, Document> coaches = coachesOf(teams);
+        // groupPlayersByTeam: every roster in one query, grouped by team (old team or a level's)
+        List<Object> teamIds = new ArrayList<>();
+        teams.forEach(t -> teamIds.add(t.get("_id")));
+        Map<String, List<Document>> byTeam = new LinkedHashMap<>();
+        if (!teamIds.isEmpty()) {
+            Map<String, Object> q = Map.of(
+                    "$or",
+                    List.of(Map.of("team", Map.of("$in", teamIds)), Map.of("levelTeams.team", Map.of("$in", teamIds))));
+            java.util.Set<String> wanted = new java.util.HashSet<>();
+            teamIds.forEach(id -> wanted.add(JsValues.string(id)));
+            for (Document p : compat.find(mongo.getDb(), "Player", compat.notDeleted("Player", q), null)) {
+                java.util.Set<String> keys = new java.util.LinkedHashSet<>();
+                if (JsValues.truthy(p.get("team"))) {
+                    keys.add(JsValues.string(p.get("team")));
+                }
+                for (Object e : list(p.get("levelTeams"))) {
+                    Object t = ((Map<?, ?>) e).get("team");
+                    if (JsValues.truthy(t)) {
+                        keys.add(JsValues.string(t));
+                    }
+                }
+                keys.retainAll(wanted);
+                keys.forEach(
+                        k -> byTeam.computeIfAbsent(k, x -> new ArrayList<>()).add(p));
+            }
+        }
+        for (Document team : teams) {
+            List<Object> players = new ArrayList<>();
+            for (Document p : byTeam.getOrDefault(JsValues.string(team.get("_id")), List.of())) {
+                Map<String, Object> card = new LinkedHashMap<>();
+                card.put("_id", p.get("_id"));
+                for (String k : List.of("firstName", "lastName", "email", "ageGroup", "gender")) {
+                    putDefined(card, k, p);
+                }
+                players.add(card);
+            }
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("_id", team.get("_id"));
+            putDefined(row, "name", team);
+            row.put("coach", coachCard(coaches.get(JsValues.string(team.get("coach")))));
+            row.put("playerCount", players.size());
+            row.put("players", players);
+            putDefined(row, "description", team);
+            putDefined(row, "isActive", team);
+            putDefined(row, "createdAt", team);
+            putDefined(row, "updatedAt", team);
+            out.add(row);
+        }
+        return out;
+    }
+
+    /**
+     * admin.service.js {@code getTeamDetails(teamId, { gender, ageGroup, competition })}: the team (deleted ones too)
+     * with its roster (narrowed to a meet's entered players when one is named and found), whether it has a completed
+     * payment, and its scores. Node queries scores by {@code team}, a path Score does not have, so they are always
+     * empty; kept.
+     */
+    public Map<String, Object> teamDetails(
+            String teamId, @Nullable Object gender, @Nullable Object ageGroup, @Nullable Object competitionId) {
+        Document team = compat.findById(mongo.getDb(), "Team", teamId, null);
+        if (team == null) {
+            throw notFound("Team");
+        }
+        Document coach = team.get("coach") == null
+                ? null
+                : compat.findById(mongo.getDb(), "Coach", Objects.requireNonNull(team.get("coach")), null);
+        List<Map<?, ?>> players = new ArrayList<>(compat.find(
+                mongo.getDb(), "Player", compat.notDeleted("Player", TeamService.rosterFilter(teamId)), null));
+        if (JsValues.truthy(competitionId)) {
+            Document comp = competition(Objects.requireNonNull(competitionId));
+            if (comp != null) {
+                Map<?, ?> rt = (Map<?, ?>) list(comp.get("registeredTeams")).stream()
+                        .filter(r ->
+                                JsValues.string(((Map<?, ?>) r).get("team")).equals(teamId))
+                        .findFirst()
+                        .orElse(null);
+                if (rt == null) {
+                    players = new ArrayList<>();
+                } else {
+                    List<Map<?, ?>> entered = new ArrayList<>();
+                    for (Map<?, ?> player : players) {
+                        Map<?, ?> entry = (Map<?, ?>) list(rt.get("players")).stream()
+                                .filter(p -> same(((Map<?, ?>) p).get("player"), player.get("_id")))
+                                .findFirst()
+                                .orElse(null);
+                        if (entry == null) {
+                            continue;
+                        }
+                        Map<String, Object> copy = new LinkedHashMap<>();
+                        player.forEach((k, v) -> copy.put(String.valueOf(k), v));
+                        copy.put("ageGroup", entered(entry, player, "ageGroup"));
+                        copy.put("gender", entered(entry, player, "gender"));
+                        entered.add(copy);
+                    }
+                    players = entered;
+                }
+            }
+        }
+        if (JsValues.truthy(gender) || JsValues.truthy(ageGroup)) {
+            players.removeIf(p -> !matches(p, gender, ageGroup));
+        }
+        Map<String, Object> paid = new LinkedHashMap<>();
+        paid.put("team", teamId);
+        paid.put("paymentStatus", "completed");
+        Document transaction =
+                compat.findOne(mongo.getDb(), "Transaction", compat.notDeleted("Transaction", paid), null);
+        List<Document> scores =
+                compat.find(mongo.getDb(), "Score", compat.notDeleted("Score", Map.of("team", teamId)), null);
+        List<Object> cards = new ArrayList<>();
+        for (Map<?, ?> p : players) {
+            Map<String, Object> card = new LinkedHashMap<>();
+            card.put("_id", p.get("_id"));
+            for (String k :
+                    List.of("firstName", "lastName", "email", "ageGroup", "gender", "dateOfBirth", "isActive")) {
+                putIfPresent(card, k, p.get(k));
+            }
+            cards.add(card);
+        }
+        Map<String, Object> view = new LinkedHashMap<>();
+        view.put("_id", team.get("_id"));
+        putDefined(view, "name", team);
+        view.put("coach", coachCard(coach));
+        view.put("players", cards);
+        view.put("playerCount", cards.size());
+        putDefined(view, "description", team);
+        putDefined(view, "isActive", team);
+        putDefined(view, "createdAt", team);
+        putDefined(view, "updatedAt", team);
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("team", view);
+        out.put("paymentStatus", transaction != null ? "paid" : "pending");
+        out.put("transaction", transaction);
+        out.put("scores", scores);
+        return out;
+    }
+
+    /** super-admin.service.js {@code deleteTeam(teamId)}: hidden, with no check that it exists (Node answers 200). */
+    public void hideTeam(String teamId) {
+        compat.findOneAndUpdate(
+                mongo.getDb(), "Team", Map.of("_id", teamId), Map.of("$set", Map.of("isActive", false)));
+    }
+
+    /** A JS property that is undefined is left out of the JSON; null and other values are kept. */
+    private static void putIfPresent(Map<String, Object> out, String key, @Nullable Object value) {
+        if (value != null) {
+            out.put(key, value);
+        }
+    }
 }

@@ -97,6 +97,15 @@ public class GlobalExceptionHandler {
     private static final int DUPLICATE_KEY = 11000;
     private static final Pattern DUP_KEY_FIELD = Pattern.compile("dup key: \\{ ([^:\\s]+):");
 
+    /** error.middleware.js's CastError branch: 400 INVALID_INPUT {@code Invalid <path>: <value>}. */
+    @ExceptionHandler(com.mallakhamb.platform.mongo.MongooseCompat.CastFailed.class)
+    ResponseEntity<ErrorBody> castFailed(
+            com.mallakhamb.platform.mongo.MongooseCompat.CastFailed e, HttpServletRequest request) {
+        log.atWarn().addKeyValue("code", ErrorCode.INVALID_INPUT.wire()).log("cast failed"); // the value is user input
+        String message = "Invalid " + e.path() + ": " + com.mallakhamb.platform.json.JsValues.string(e.value());
+        return body(ErrorCode.INVALID_INPUT, 400, message, Map.of(), request);
+    }
+
     /** Anything else is a programmer error: 500, and Node's production text (never the exception's message). */
     @ExceptionHandler(Exception.class)
     ResponseEntity<ErrorBody> unexpected(Exception e, HttpServletRequest request) {

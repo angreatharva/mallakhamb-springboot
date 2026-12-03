@@ -108,6 +108,8 @@ const STEPS = [
   step('co-coach: updates the main coach’s team', 'co', 'PUT', `${T}/${tid(2)}`, { description: 'By the co-coach' }),
   step('other coach: update someone else’s team', 'other', 'PUT', `${T}/${tid(1)}`, { description: 'Mine now' }),
   step('coach: update an inactive team', 'coach', 'PUT', `${T}/${tid(3)}`, { description: 'Back' }),
+  // updateTeam has no id validator: Mongoose's CastError answers
+  step('coach: update, not an id', 'coach', 'PUT', `${T}/nope`, { description: 'x' }),
   // ---- delete
   step('coach: delete, not an id', 'coach', 'DELETE', `${T}/nope`),
   step('coach: delete a team with players', 'coach', 'DELETE', `${T}/${tid(1)}`),

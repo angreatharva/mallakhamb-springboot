@@ -289,9 +289,9 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | team | POST | `/api/superadmin/fix/teams/{teamId}/co-coaches/{coachId}/remove` | saRemoveCoCoach | Remove a co-coach | bearerAuth, cookieAuth | TeamAdminController.removeCoCoach | None | Diff-green | contract:teamadmin (K88) |
 | team | POST | `/api/superadmin/fix/teams/{teamId}/delete` | saDeleteTeam | Delete (hide) a team | bearerAuth, cookieAuth | TeamAdminController.delete | None | Diff-green | contract:teamadmin (K88) |
 | team | POST | `/api/superadmin/fix/teams/{teamId}/restore` | saRestoreTeam | Restore a deleted team | bearerAuth, cookieAuth | TeamAdminController.restore | None | Diff-green | contract:teamadmin (K88) |
-| team | GET | `/api/superadmin/teams` | superAdminListTeams | All teams | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | DELETE | `/api/superadmin/teams/{teamId}` | superAdminDeleteTeam | Delete a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | GET | `/api/superadmin/teams/{teamId}` | superAdminTeamDetails | Team detail | bearerAuth, cookieAuth |  | None | Not started |  |
+| team | GET | `/api/superadmin/teams` | superAdminListTeams | All teams | bearerAuth, cookieAuth | TeamAdminController.listTeams | None | Diff-green | contract:teamadmin (K89) |
+| team | DELETE | `/api/superadmin/teams/{teamId}` | superAdminDeleteTeam | Delete a team | bearerAuth, cookieAuth | TeamAdminController.hideTeam | None | Diff-green | contract:teamadmin (K89) |
+| team | GET | `/api/superadmin/teams/{teamId}` | superAdminTeamDetails | Team detail | bearerAuth, cookieAuth | TeamAdminController.teamDetails | None | Diff-green | contract:teamadmin (K89) |
 | team | GET | `/api/teams` | listTeams | The calling coach's teams | bearerAuth, cookieAuth | TeamController.list | None | Diff-green | contract:teams (K86) |
 | team | POST | `/api/teams` | createTeam | Create a team | bearerAuth, cookieAuth | TeamController.create | None | Diff-green | contract:teams (K86) |
 | team | DELETE | `/api/teams/{id}` | deleteTeam | Delete a team | bearerAuth, cookieAuth | TeamController.delete | None | Diff-green | contract:teams (K86) |

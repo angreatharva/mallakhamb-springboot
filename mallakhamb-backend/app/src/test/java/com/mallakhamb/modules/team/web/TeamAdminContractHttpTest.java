@@ -32,8 +32,15 @@ import org.springframework.test.context.DynamicPropertySource;
 class TeamAdminContractHttpTest extends StepsContractTestBase {
 
     private static final int PORT = 27151;
-    private static final List<String> COLLECTIONS =
-            List.of("teams", "coaches", "competitions", "walkinregistrations", "auditlogs");
+    private static final List<String> COLLECTIONS = List.of(
+            "teams",
+            "coaches",
+            "players",
+            "competitions",
+            "walkinregistrations",
+            "transactions",
+            "scores",
+            "auditlogs");
     private static PrivateMongod mongod;
 
     @DynamicPropertySource

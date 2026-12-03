@@ -45,6 +45,27 @@ public final class MongooseCompat {
         }
     }
 
+    /** A Mongoose CastError: a value that is not an ObjectId; Node answers 400 INVALID_INPUT "Invalid <path>: <value>". */
+    public static final class CastFailed extends WriteError {
+        private static final long serialVersionUID = 1L;
+        private final String path;
+        private final transient Object value;
+
+        CastFailed(String path, Object value, String where) {
+            super("Cast to ObjectId failed for value \"" + value + "\" at path \"" + where + "\"");
+            this.path = path;
+            this.value = value;
+        }
+
+        public String path() {
+            return path;
+        }
+
+        public Object value() {
+            return value;
+        }
+    }
+
     /**
      * Mongoose's ValidationError: {@code `${model} validation failed: ${path}: ${message}, ...`}, and each path's
      * error ({@code kind}, {@code message}) in the order Mongoose reports them. Node's error handler answers it with
@@ -778,7 +799,7 @@ public final class MongooseCompat {
         }
         String where = model.name() + "." + p.path();
         Object out = switch (String.valueOf(p.instance())) {
-            case "ObjectId" -> objectId(value, where);
+            case "ObjectId" -> objectId(value, where, p.path());
             case "String" -> string(p, value, where);
             case "Date" -> date(value, where);
             case "Boolean" -> bool(value, where);
@@ -790,7 +811,7 @@ public final class MongooseCompat {
         return out;
     }
 
-    private static ObjectId objectId(Object value, String where) {
+    private static ObjectId objectId(Object value, String where, String path) {
         if (value instanceof ObjectId o) {
             return o;
         }
@@ -798,9 +819,9 @@ public final class MongooseCompat {
             return new ObjectId(s);
         }
         if (value instanceof Map<?, ?> m && m.get("_id") != null) {
-            return objectId(m.get("_id"), where);
+            return objectId(m.get("_id"), where, path);
         }
-        throw new WriteError("Cast to ObjectId failed for value \"" + value + "\" at path \"" + where + "\"");
+        throw new CastFailed(path, value, where);
     }
 
     private static String string(PathSpec p, Object value, String where) {

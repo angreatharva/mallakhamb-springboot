@@ -31,12 +31,13 @@ function seed() {
     { ...s.coaches[0], team: L.oid(tid(1)) },
     coach(2, 'Co'), coach(3, 'Other', { team: L.oid(tid(4)) }), coach(4, 'Dee'), coach(5, 'Off', { isActive: false }),
   ];
+  delete s.coaches[3].lastName; // a coach with one name: the card's lastName is ''
   const team = (n, name, coachN, extra = {}) => ({ _id: L.oid(tid(n)), name, coach: L.oid(cid(coachN)), coCoaches: [], isActive: true, stateUnit: null, sex: null, teamAgeGroup: null, ...base, ...extra });
   s.teams = [
     team(1, 'Tigers', 1, { coCoaches: [L.oid(cid(2))] }),
     team(2, 'Cubs', 1),
     team(3, 'Old', 1, { isActive: false }),
-    team(4, 'Hawks', 3, { coCoaches: [L.oid(cid(2))] }),
+    team(4, 'Hawks', 3, { coCoaches: [L.oid(cid(2))], createdAt: L.date(L.NOW - 3e5) }),
     // a co-coach whose account is gone: shown as 'Unknown coach'
     team(5, 'Lynx', 3, { coCoaches: [L.oid('64a00000000000000000c0ee')] }),
     team(6, 'Tigers', 4, { isActive: false }),
@@ -48,12 +49,24 @@ function seed() {
   });
   const player = (n) => ({ player: L.oid(`64a0000000000000000000d${n}`), gender: 'Male', ageGroup: 'Under14' });
   s.competitions = [
-    meet(1, 'Winter Open', '2026-12-01', '2026-12-02', [reg(4, 3), reg(1, 1, { players: [player(1), player(2)], isSubmitted: true, paymentStatus: 'completed' })]),
-    meet(2, 'Spring Cup', '2027-03-01', '2027-03-02', [reg(1, 1)]),
+    meet(1, 'Winter Open', '2026-12-01', '2026-12-02', [reg(4, 3, { isActive: false }), reg(1, 1, { isActive: true, players: [{ ...player(1), gender: 'Female', ageGroup: 'Under12', apparatus: ['pole'] }, player(2)], isSubmitted: true, paymentStatus: 'completed' })]),
+    meet(2, 'Spring Cup', '2027-03-01', '2027-03-02', [reg(1, 1, { isActive: true })]),
     meet(3, 'Gone Meet', '2027-04-01', '2027-04-02', [reg(1, 1)], { isDeleted: true }),
   ];
   const draft = (n, coachN, meetN, status) => ({ _id: L.oid(`64b0000000000000000000b${n}`), coach: L.oid(cid(coachN)), competition: L.oid(mid(meetN)), status, ...base });
   s.walkinregistrations = [draft(1, 1, 1, 'draft'), draft(2, 1, 2, 'submitted'), draft(3, 1, 1, 'approved'), draft(4, 1, 3, 'draft'), draft(5, 3, 1, 'draft')];
+  // rosters: Pia by her old team, Pat by a level team, Raj on two teams
+  s.players = [
+    { ...s.players[0], team: L.oid(tid(1)), ageGroup: 'Under14', dateOfBirth: L.date(Date.parse('2014-02-03')) },
+    { ...s.players[1], levelTeams: [{ level: 'district', team: L.oid(tid(1)), setAt: L.date(L.NOW - 5e5), via: 'coach' }] },
+    { _id: L.oid('64a0000000000000000000d3'), firstName: 'Raj', lastName: 'Two', loginId: 'raj.two.030310', emailType: 'self', email: 'raj@kid.io', password: L.hash('Player-Pass-3'), gender: 'Male', isActive: true,
+      team: L.oid(tid(4)), levelTeams: [{ level: 'state', team: L.oid(tid(1)), setAt: L.date(L.NOW - 5e5), via: 'coach' }], ...base },
+  ];
+  s.transactions = [
+    { _id: L.oid('64c00000000000000000000a'), team: L.oid(tid(1)), competition: L.oid(mid(1)), amount: 500, paymentStatus: 'completed', ...base },
+    { _id: L.oid('64c00000000000000000000b'), team: L.oid(tid(4)), competition: L.oid(mid(1)), amount: 500, paymentStatus: 'pending', ...base },
+  ];
+  s.scores = [{ _id: L.oid('64d00000000000000000000a'), teamId: L.oid(tid(1)), competition: L.oid(mid(1)), gender: 'Male', ageGroup: 'Under14', competitionType: 'competition_1', playerScores: [], ...base }];
   return s;
 }
 
@@ -77,6 +90,23 @@ const STEPS = [
   st('detail: a team with coaches and meets', 'GET', `${F}/${tid(1)}`),
   st('detail: a deleted team', 'GET', `${F}/${tid(3)}`),
   st('detail: a co-coach with no account', 'GET', `${F}/${tid(5)}`),
+  // ---- super-admin.routes.js /teams (super-admin.service.js getAllTeams, admin.service.js getTeamDetails)
+  st('teams: all, newest first', 'GET', '/api/superadmin/teams'),
+  st('teams: one meet', 'GET', `/api/superadmin/teams?competition=${mid(1)}`),
+  st('teams: one meet, women', 'GET', `/api/superadmin/teams?competition=${mid(1)}&gender=Female`),
+  st('teams: one meet, a group nobody is in', 'GET', `/api/superadmin/teams?competition=${mid(1)}&ageGroup=Under18`),
+  st('teams: no such meet', 'GET', '/api/superadmin/teams?competition=64e00000000000000000e0ff'),
+  st('teams: a meet id that is not one', 'GET', '/api/superadmin/teams?competition=nope'),
+  st('teams: a gender without a meet is ignored', 'GET', '/api/superadmin/teams?gender=Female'),
+  st('team details', 'GET', `/api/superadmin/teams/${tid(1)}`),
+  st('team details: in one meet', 'GET', `/api/superadmin/teams/${tid(1)}?competition=${mid(1)}`),
+  st('team details: a meet with no players for it', 'GET', `/api/superadmin/teams/${tid(1)}?competition=${mid(2)}`),
+  st('team details: a meet it is not in (roster emptied, payment pending)', 'GET', `/api/superadmin/teams/${tid(4)}?competition=${mid(2)}`),
+  st('team details: men only', 'GET', `/api/superadmin/teams/${tid(1)}?gender=Male`),
+  st('team details: a deleted team', 'GET', `/api/superadmin/teams/${tid(3)}`),
+  st('team details: no such team', 'GET', '/api/superadmin/teams/64f00000000000000000f0ff'),
+  st('team details: not an id', 'GET', '/api/superadmin/teams/nope'),
+  { name: 'coach: the super admin list refused', actor: 'coach', method: 'GET', path: '/api/superadmin/teams', userType: 'coach' },
   // ---- rename
   st('rename: no reason', 'PUT', `${F}/${tid(2)}`, { name: 'Cubs Two' }),
   st('rename: too short', 'PUT', `${F}/${tid(2)}`, { name: ' C ', reason: R }),
@@ -107,6 +137,9 @@ const STEPS = [
   st('co-coach: not one of them', 'POST', `${F}/${tid(4)}/co-coaches/${cid(4)}/remove`, { reason: R }),
   st('co-coach: removed', 'POST', `${F}/${tid(4)}/co-coaches/${cid(3)}/remove`, { reason: R }),
   st('detail: after it all', 'GET', `${F}/${tid(4)}`),
+  st('teams: delete', 'DELETE', `/api/superadmin/teams/${tid(5)}`),
+  st('teams: delete, no such team', 'DELETE', '/api/superadmin/teams/64f00000000000000000f0ff'),
+  st('teams: delete, not an id', 'DELETE', '/api/superadmin/teams/nope'),
 ];
 
 recordSteps({
@@ -116,7 +149,7 @@ recordSteps({
   mongoPort: 27150,
   nodePort: 5131,
   db: 'twin_test_teamadmin_e2e',
-  collections: ['teams', 'coaches', 'competitions', 'walkinregistrations', 'auditlogs'],
+  collections: ['teams', 'coaches', 'players', 'competitions', 'walkinregistrations', 'transactions', 'scores', 'auditlogs'],
   seed: seed(),
   steps: STEPS,
   settle: (s) => (s.method !== 'GET' ? 150 : 0),
