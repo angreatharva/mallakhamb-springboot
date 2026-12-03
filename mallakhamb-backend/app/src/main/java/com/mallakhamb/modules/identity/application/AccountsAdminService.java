@@ -125,11 +125,6 @@ public class AccountsAdminService {
         return ApiException.of(ErrorCode.BUSINESS_RULE_VIOLATION, message, Map.of());
     }
 
-    /** correction.service.js {@code requireReason(reason)}. */
-    static String requireReason(@Nullable Object reason) {
-        return Corrections.requireReason(reason);
-    }
-
     static String type(@Nullable Object type) {
         if (!(type instanceof String t) || !TYPES.contains(t)) {
             throw invalid("Account type must be one of " + String.join(", ", TYPES));
@@ -467,7 +462,7 @@ public class AccountsAdminService {
      * {@code doc.set} + {@code save} (a player's {@code regenerateLoginId} issues a new Player ID).
      */
     public Map<String, Object> update(Actor actor, String type, String id, Map<String, Object> payload) {
-        String reason = requireReason(payload.get("reason"));
+        String reason = Corrections.requireReason(payload.get("reason"));
         if (type.equals("admin")) {
             Document before = load("admin", id);
             Map<String, Object> body = new LinkedHashMap<>();
@@ -620,7 +615,7 @@ public class AccountsAdminService {
 
     /** {@code resetPassword(actor, type, id, { reason })}: a temporary password shown once; signed out everywhere. */
     public Map<String, Object> resetPassword(Actor actor, String type, String id, Map<String, Object> body) {
-        String why = requireReason(body.get("reason"));
+        String why = Corrections.requireReason(body.get("reason"));
         Document doc = load(type, id);
         if (type.equals("admin")
                 && "superadmin".equals(doc.get("role"))
@@ -663,7 +658,7 @@ public class AccountsAdminService {
 
     /** {@code signOutEverywhere(actor, type, id, { reason })}. */
     public Map<String, Object> signOutEverywhere(Actor actor, String type, String id, Map<String, Object> body) {
-        String why = requireReason(body.get("reason"));
+        String why = Corrections.requireReason(body.get("reason"));
         Document doc = load(type, id);
         signOut(Objects.requireNonNull(doc.get("_id")));
         corrections.record(
@@ -680,7 +675,7 @@ public class AccountsAdminService {
 
     /** {@code setActive(actor, type, id, { isActive, reason })}: never a coach off, never the owner. */
     public Map<String, Object> setActive(Actor actor, String type, String id, Map<String, Object> body) {
-        String why = requireReason(body.get("reason"));
+        String why = Corrections.requireReason(body.get("reason"));
         Object v = body.get("isActive");
         boolean active = Boolean.TRUE.equals(v) || "true".equals(v);
         if (type.equals("coach") && !active) {

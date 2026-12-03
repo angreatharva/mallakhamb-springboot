@@ -4,11 +4,20 @@ import static com.mallakhamb.platform.web.validation.BodyChain.body;
 
 import com.mallakhamb.platform.error.MessageKey;
 import com.mallakhamb.platform.json.JsValues;
+import java.util.regex.Pattern;
 
 /** validators/common.validator.js: the rules the routes share, as {@link BodyChain}s. */
 public final class CommonRules {
 
+    /** validator.js {@code isHexadecimal}: an optional 0x/0h prefix, then hex digits. */
+    private static final Pattern HEX = Pattern.compile("(?i)(0x|0h)?[0-9a-f]+");
+
     private CommonRules() {}
+
+    /** validator.js {@code isMongoId}: 24 characters and {@code isHexadecimal}. */
+    public static boolean isMongoId(String s) {
+        return s.length() == 24 && HEX.matcher(s).matches();
+    }
 
     /** {@code email(field)}: trimmed, required, an email, lower-cased. */
     public static BodyChain email(String field) {

@@ -239,18 +239,18 @@ public class RegistrationService {
         }
         for (String k : List.of("firstName", "lastName", "name")) {
             if (out.containsKey(k)) {
-                out.put(k, sanitizeName(out.get(k)));
+                out.put(k, Sanitize.name(out.get(k)));
             }
         }
         if (out.get("phone") instanceof String phone) {
             out.put("phone", NOT_PHONE.matcher(JsStrings.trim(phone)).replaceAll(""));
         }
         if (out.containsKey("address")) {
-            out.put("address", sanitizeText(out.get("address")));
+            out.put("address", Sanitize.text(out.get("address")));
         }
         for (String k : List.of("city", "state")) {
             if (out.containsKey(k)) {
-                out.put(k, sanitizeName(out.get(k)));
+                out.put(k, Sanitize.name(out.get(k)));
             }
         }
         return out;
@@ -259,19 +259,5 @@ public class RegistrationService {
     /** {@code normalizeEmail}: a string trimmed and lower-cased; anything else as it is. */
     static @Nullable Object normalizeEmail(@Nullable Object email) {
         return email instanceof String s ? JsStrings.trim(s).toLowerCase(Locale.ROOT) : email;
-    }
-
-    /** {@code sanitizeName} (platform {@link Sanitize#name}). */
-    static @Nullable Object sanitizeName(@Nullable Object name) {
-        return Sanitize.name(name);
-    }
-
-    /** {@code sanitizeText} (platform {@link Sanitize#text}). */
-    static @Nullable Object sanitizeText(@Nullable Object text) {
-        return Sanitize.text(text);
-    }
-
-    static String stripHtml(String s) {
-        return Sanitize.stripHtml(s);
     }
 }

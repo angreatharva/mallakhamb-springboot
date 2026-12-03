@@ -54,12 +54,6 @@ class AccountController {
         return Objects.requireNonNull(Principal.of(request), "authenticate runs first");
     }
 
-    @SuppressWarnings("unchecked")
-    private static Map<String, Object> reqBody(HttpServletRequest request) {
-        Object b = request.getAttribute(BodyParserFilter.BODY);
-        return b instanceof Map<?, ?> m ? (Map<String, Object>) m : new LinkedHashMap<>();
-    }
-
     private static Map<String, Object> ok(
             @org.jspecify.annotations.Nullable Object data, @org.jspecify.annotations.Nullable String message) {
         Map<String, Object> body = new LinkedHashMap<>();
@@ -112,7 +106,7 @@ class AccountController {
     @PutMapping(ApiRoutes.JUDGE_UPDATE_PROFILE)
     @Requires(Capability.JUDGE)
     Map<String, Object> judgeUpdateProfile(HttpServletRequest request) {
-        Map<String, Object> body = reqBody(request);
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
         BodyChain.validate(
                 body,
                 body("firstName")
@@ -163,7 +157,7 @@ class AccountController {
     @PutMapping(ApiRoutes.JUDGE_CHANGE_PASSWORD)
     @Requires(Capability.JUDGE)
     Map<String, Object> judgeChangePassword(HttpServletRequest request) {
-        Map<String, Object> body = reqBody(request);
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
         BodyChain.validate(
                 body,
                 body("currentPassword").notEmpty().withMessage(MessageKey.CURRENT_PASSWORD_IS_REQUIRED),
@@ -185,7 +179,7 @@ class AccountController {
     @PutMapping(ApiRoutes.UPDATE_OWN_ACCOUNT)
     @Requires(Capability.AUTHENTICATED)
     Map<String, Object> updateOwnAccount(HttpServletRequest request) {
-        Map<String, Object> body = reqBody(request);
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
         BodyChain.Custom phoneDigits = value -> {
             int digits = 0;
             for (char c : JsValues.string(value).toCharArray()) {
@@ -255,7 +249,7 @@ class AccountController {
     @PutMapping(ApiRoutes.CHANGE_OWN_PASSWORD)
     @Requires(Capability.AUTHENTICATED)
     Map<String, Object> changeOwnPassword(HttpServletRequest request, HttpServletResponse response) {
-        Map<String, Object> body = reqBody(request);
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
         BodyChain.validate(
                 body,
                 body("currentPassword").notEmpty().withMessage(MessageKey.CURRENT_PASSWORD_IS_REQUIRED),
@@ -281,7 +275,7 @@ class AccountController {
     @PostMapping(ApiRoutes.REQUEST_OWN_EMAIL_CHANGE)
     @Requires(Capability.AUTHENTICATED)
     Map<String, Object> requestOwnEmailChange(HttpServletRequest request) {
-        Map<String, Object> body = reqBody(request);
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
         BodyChain.validate(
                 body,
                 body("newEmail")
@@ -302,7 +296,7 @@ class AccountController {
     @PostMapping(ApiRoutes.CONFIRM_OWN_EMAIL_CHANGE)
     @Requires(Capability.AUTHENTICATED)
     Map<String, Object> confirmOwnEmailChange(HttpServletRequest request) {
-        Map<String, Object> body = reqBody(request);
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
         BodyChain.validate(
                 body,
                 body("code")

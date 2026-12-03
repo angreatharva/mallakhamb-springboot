@@ -9,6 +9,7 @@ import com.mallakhamb.platform.access.Requires;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.security.auth.Principal;
 import com.mallakhamb.platform.web.ApiController;
+import com.mallakhamb.platform.web.ApiEnvelope;
 import com.mallakhamb.platform.web.ApiRoutes;
 import com.mallakhamb.platform.web.validation.BodyChain;
 import jakarta.servlet.http.HttpServletRequest;
@@ -35,16 +36,6 @@ class AccountRequestController {
 
     AccountRequestController(AccountRequestService requests) {
         this.requests = requests;
-    }
-
-    private static Map<String, Object> ok(Object data, @org.jspecify.annotations.Nullable String message) {
-        Map<String, Object> out = new LinkedHashMap<>();
-        out.put("success", true);
-        out.put("data", data);
-        if (message != null) {
-            out.put("message", message);
-        }
-        return out;
     }
 
     /** account.validator.js {@code decideRequest()}: common.validator.js {@code objectId('requestId', 'param')}. */
@@ -82,39 +73,41 @@ class AccountRequestController {
 
     @GetMapping(ApiRoutes.COACH_ACCOUNT_REQUESTS)
     @Requires(Capability.COACH)
-    Map<String, Object> coachList(HttpServletRequest request) {
-        return ok(requests.listForCoach(approver(request, "coach").userId()), null);
+    ApiEnvelope<?> coachList(HttpServletRequest request) {
+        return ApiEnvelope.ok(requests.listForCoach(approver(request, "coach").userId()), null);
     }
 
     @PostMapping(ApiRoutes.COACH_APPROVE_ACCOUNT_REQUEST)
     @Requires(Capability.COACH)
-    Map<String, Object> coachApprove(HttpServletRequest request, @PathVariable String requestId) {
+    ApiEnvelope<?> coachApprove(HttpServletRequest request, @PathVariable String requestId) {
         Map<String, Object> data = requests.approve(requestId(requestId), approver(request, "coach"));
-        return ok(data, approvedMessage(data));
+        return ApiEnvelope.ok(data, approvedMessage(data));
     }
 
     @PostMapping(ApiRoutes.COACH_REJECT_ACCOUNT_REQUEST)
     @Requires(Capability.COACH)
-    Map<String, Object> coachReject(HttpServletRequest request, @PathVariable String requestId) {
-        return ok(requests.reject(requestId(requestId), approver(request, "coach")), "Request turned down.");
+    ApiEnvelope<?> coachReject(HttpServletRequest request, @PathVariable String requestId) {
+        return ApiEnvelope.ok(
+                requests.reject(requestId(requestId), approver(request, "coach")), "Request turned down.");
     }
 
     @GetMapping(ApiRoutes.SUPER_ADMIN_ACCOUNT_REQUESTS)
     @Requires(Capability.SUPERADMIN)
-    Map<String, Object> superAdminList() {
-        return ok(requests.listForSuperAdmin(), null);
+    ApiEnvelope<?> superAdminList() {
+        return ApiEnvelope.ok(requests.listForSuperAdmin(), null);
     }
 
     @PostMapping(ApiRoutes.SUPER_ADMIN_APPROVE_ACCOUNT_REQUEST)
     @Requires(Capability.SUPERADMIN)
-    Map<String, Object> superAdminApprove(HttpServletRequest request, @PathVariable String requestId) {
+    ApiEnvelope<?> superAdminApprove(HttpServletRequest request, @PathVariable String requestId) {
         Map<String, Object> data = requests.approve(requestId(requestId), approver(request, "superadmin"));
-        return ok(data, approvedMessage(data));
+        return ApiEnvelope.ok(data, approvedMessage(data));
     }
 
     @PostMapping(ApiRoutes.SUPER_ADMIN_REJECT_ACCOUNT_REQUEST)
     @Requires(Capability.SUPERADMIN)
-    Map<String, Object> superAdminReject(HttpServletRequest request, @PathVariable String requestId) {
-        return ok(requests.reject(requestId(requestId), approver(request, "superadmin")), "Request turned down.");
+    ApiEnvelope<?> superAdminReject(HttpServletRequest request, @PathVariable String requestId) {
+        return ApiEnvelope.ok(
+                requests.reject(requestId(requestId), approver(request, "superadmin")), "Request turned down.");
     }
 }

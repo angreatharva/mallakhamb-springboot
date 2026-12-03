@@ -39,12 +39,6 @@ class PasswordResetController {
         this.requests = requests;
     }
 
-    @SuppressWarnings("unchecked")
-    private static Map<String, Object> reqBody(HttpServletRequest request) {
-        Object b = request.getAttribute(BodyParserFilter.BODY);
-        return b instanceof Map<?, ?> m ? (Map<String, Object>) m : new LinkedHashMap<>();
-    }
-
     private static Map<String, Object> ok(String key, Object value) {
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("success", true);
@@ -77,7 +71,7 @@ class PasswordResetController {
     @PostMapping(ApiRoutes.FORGOT_PASSWORD)
     @Requires(Capability.PUBLIC)
     Map<String, Object> forgotPassword(HttpServletRequest request) {
-        Map<String, Object> body = reqBody(request);
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
         BodyChain.validate(body, LoginValidators.accountIdentifier(), userType());
         Object userType = body.get("userType");
         resets.forgotPassword(body.get("identifier"), userType);
@@ -91,7 +85,7 @@ class PasswordResetController {
     @PostMapping(ApiRoutes.VERIFY_OTP)
     @Requires(Capability.PUBLIC)
     Map<String, Object> verifyOtp(HttpServletRequest request) {
-        Map<String, Object> body = reqBody(request);
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
         BodyChain.validate(body, LoginValidators.accountIdentifier(), otp(), userType());
         return ok("data", resets.verifyOtp(body.get("identifier"), body.get("otp"), body.get("userType")));
     }
@@ -100,7 +94,7 @@ class PasswordResetController {
     @PostMapping(ApiRoutes.RESET_PASSWORD_OTP)
     @Requires(Capability.PUBLIC)
     Map<String, Object> resetPasswordOtp(HttpServletRequest request) {
-        Map<String, Object> body = reqBody(request);
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
         BodyChain.validate(
                 body, LoginValidators.accountIdentifier(), otp(), CommonRules.password("password"), userType());
         resets.resetPasswordWithOtp(
@@ -112,7 +106,7 @@ class PasswordResetController {
     @PostMapping(ApiRoutes.RESET_PASSWORD_COACH)
     @Requires(Capability.PUBLIC)
     Map<String, Object> resetPasswordCoach(HttpServletRequest request) {
-        Map<String, Object> body = reqBody(request);
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
         BodyChain.validate(
                 body,
                 LoginValidators.accountIdentifier(),

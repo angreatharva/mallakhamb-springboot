@@ -70,24 +70,6 @@ public class TeamAdminService {
         return JsValues.truthy(id) ? JsValues.string(id) : null;
     }
 
-    /** {@code personName(p)}: first and last name, else {@code name}, else "Unknown". */
-    static String personName(@Nullable Map<String, Object> p) {
-        if (p == null) {
-            return "Unknown";
-        }
-        List<String> parts = new ArrayList<>();
-        for (String k : List.of("firstName", "lastName")) {
-            if (JsValues.truthy(p.get(k))) {
-                parts.add(JsValues.string(p.get(k)));
-            }
-        }
-        String joined = String.join(" ", parts);
-        if (!joined.isEmpty()) {
-            return joined;
-        }
-        return JsValues.truthy(p.get("name")) ? JsValues.string(p.get("name")) : "Unknown";
-    }
-
     /** mongoose {@code isValidObjectId}: a 24-character hex string, an ObjectId or a number. */
     private static boolean validId(@Nullable Object v) {
         return v instanceof ObjectId
@@ -150,9 +132,10 @@ public class TeamAdminService {
             query.put("isActive", Map.of("$ne", false));
         }
         List<Document> teams = compat.find(mongo.getDb(), "Team", query, null, new Document("name", 1));
+        List<Document> page = teams.subList(0, Math.min(100, teams.size()));
+        compat.populate(mongo.getDb(), "Team", page, "coach");
         List<Map<String, Object>> out = new ArrayList<>();
-        for (Document t : teams.subList(0, Math.min(100, teams.size()))) {
-            compat.populate(mongo.getDb(), "Team", t, "coach");
+        for (Document t : page) {
             Map<String, Object> row = new LinkedHashMap<>();
             row.put("_id", t.get("_id"));
             putDefined(row, "name", t);
@@ -160,7 +143,7 @@ public class TeamAdminService {
             if (t.get("coach") instanceof Document c) {
                 Map<String, Object> card = new LinkedHashMap<>();
                 card.put("_id", c.get("_id"));
-                card.put("name", personName(c));
+                card.put("name", Corrections.personName(c));
                 putDefined(card, "email", c);
                 row.put("coach", card);
             } else {
@@ -240,7 +223,7 @@ public class TeamAdminService {
         Document c = byId.get(JsValues.string(id));
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("_id", c != null ? c.get("_id") : id);
-        out.put("name", c != null ? personName(c) : "Unknown coach");
+        out.put("name", c != null ? Corrections.personName(c) : "Unknown coach");
         if (c == null) {
             out.put("email", null);
         } else {
@@ -321,16 +304,16 @@ public class TeamAdminService {
         Object nextId = Objects.requireNonNull(next.get("_id"));
         String teamName = JsValues.string(team.get("name"));
         if (same(team.get("coach"), nextId)) {
-            throw rule(personName(next) + " already coaches " + teamName);
+            throw rule(Corrections.personName(next) + " already coaches " + teamName);
         }
         if (Boolean.FALSE.equals(next.get("isActive"))) {
-            throw rule(personName(next) + "'s account is deactivated");
+            throw rule(Corrections.personName(next) + "'s account is deactivated");
         }
         Document taken = new Document("_id", new Document("$ne", teamOid))
                 .append("coach", nextId)
                 .append("name", team.get("name"));
         if (mongo.getDb().getCollection("teams").find(taken).first() != null) {
-            throw conflict(personName(next) + " already has a team called " + teamName);
+            throw conflict(Corrections.personName(next) + " already has a team called " + teamName);
         }
         Document previous = JsValues.truthy(team.get("coach"))
                 ? compat.findById(mongo.getDb(), "Coach", Objects.requireNonNull(team.get("coach")), null)
@@ -396,10 +379,10 @@ public class TeamAdminService {
         }
 
         Map<String, Object> before = new LinkedHashMap<>();
-        before.put("coach", previous != null ? personName(previous) : null);
+        before.put("coach", previous != null ? Corrections.personName(previous) : null);
         before.put("coCoaches", list(team.get("coCoaches")).size());
         Map<String, Object> after = new LinkedHashMap<>();
-        after.put("coach", personName(next));
+        after.put("coach", Corrections.personName(next));
         after.put("coCoaches", coCoaches.size());
         Map<String, Object> extra = new LinkedHashMap<>();
         extra.put("oldCoach", previous != null ? JsValues.string(previous.get("_id")) : null);
@@ -426,7 +409,7 @@ public class TeamAdminService {
         Document removed = compat.findById(mongo.getDb(), "Coach", coCoach, null);
         Map<String, Object> extra = new LinkedHashMap<>();
         extra.put("coCoach", coCoachId);
-        extra.put("coCoachName", personName(removed));
+        extra.put("coCoachName", Corrections.personName(removed));
         extra.put("byCoach", false);
         corrections.record(
                 actor,

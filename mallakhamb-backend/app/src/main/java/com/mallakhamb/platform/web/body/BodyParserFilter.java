@@ -38,6 +38,12 @@ public class BodyParserFilter extends OncePerRequestFilter {
 
     private static final Logger log = LoggerFactory.getLogger(BodyParserFilter.class);
 
+    /** {@code req.body}: the parsed body, or {@code {}}. */
+    @SuppressWarnings("unchecked")
+    public static Map<String, Object> bodyOf(HttpServletRequest request) {
+        return request.getAttribute(BODY) instanceof Map<?, ?> m ? (Map<String, Object>) m : new LinkedHashMap<>();
+    }
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {

@@ -56,12 +56,6 @@ class TeamController {
         return Objects.requireNonNull(Principal.of(request), "authenticate runs first");
     }
 
-    @SuppressWarnings("unchecked")
-    private static Map<String, Object> reqBody(HttpServletRequest request) {
-        Object b = request.getAttribute(BodyParserFilter.BODY);
-        return b instanceof Map<?, ?> m ? (Map<String, Object>) m : new LinkedHashMap<>();
-    }
-
     private static boolean objectId(@Nullable Object value) {
         return value instanceof String s && OBJECT_ID.matcher(s).matches();
     }
@@ -204,7 +198,7 @@ class TeamController {
     @PostMapping(ApiRoutes.CREATE_TEAM)
     @Requires(Capability.COACH)
     ResponseEntity<Map<String, Object>> create(HttpServletRequest request) {
-        Map<String, Object> body = reqBody(request);
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
         ResponseEntity<Map<String, Object>> invalid = validate(
                 body,
                 body("name")
@@ -234,7 +228,7 @@ class TeamController {
     @PutMapping(ApiRoutes.UPDATE_TEAM)
     @Requires(Capability.COACH)
     ResponseEntity<Map<String, Object>> update(HttpServletRequest request, @PathVariable String id) {
-        Map<String, Object> body = reqBody(request);
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
         ResponseEntity<Map<String, Object>> invalid = validate(
                 body,
                 body("name")

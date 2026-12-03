@@ -1,5 +1,7 @@
 package com.mallakhamb.platform.audit;
 
+import com.mallakhamb.platform.json.JsValues;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,6 +21,24 @@ public class Corrections {
 
     /** correction.service.js MIN_REASON. */
     public static final int MIN_REASON = 5;
+
+    /** team-admin.service.js {@code personName(p)}: first and last name, else {@code name}, else "Unknown". */
+    public static String personName(@Nullable Map<String, Object> p) {
+        if (p == null) {
+            return "Unknown";
+        }
+        List<String> parts = new ArrayList<>();
+        for (String k : List.of("firstName", "lastName")) {
+            if (JsValues.truthy(p.get(k))) {
+                parts.add(JsValues.string(p.get(k)));
+            }
+        }
+        String joined = String.join(" ", parts);
+        if (!joined.isEmpty()) {
+            return joined;
+        }
+        return JsValues.truthy(p.get("name")) ? JsValues.string(p.get("name")) : "Unknown";
+    }
 
     /** correction.service.js {@code requireReason(reason)}: trimmed, at least 5 characters, at most 500 kept. */
     public static String requireReason(@Nullable Object reason) {

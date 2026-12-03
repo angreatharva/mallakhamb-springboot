@@ -966,15 +966,34 @@ public final class MongooseCompat {
      * the id, null when there is none; an absent path stays absent.
      */
     public void populate(MongoDatabase db, String modelName, Document doc, String path) {
+        populate(db, modelName, List.of(doc), path);
+    }
+
+    /** {@code .populate(path)} on a list: every referenced document read in one {@code $in} query, as Mongoose does. */
+    public void populate(MongoDatabase db, String modelName, List<Document> docs, String path) {
         PathSpec p = top(model(modelName), path);
         if (p == null || p.ref() == null) {
             throw new WriteError(modelName + "." + path + ": not a reference");
         }
-        if (!doc.containsKey(path)) {
-            return;
+        List<Object> ids = new ArrayList<>();
+        for (Document doc : docs) {
+            if (doc.get(path) != null) {
+                ids.add(doc.get(path));
+            }
         }
-        Object id = doc.get(path);
-        doc.put(path, id == null ? null : findById(db, p.ref(), id, null));
+        Map<String, Document> byId = new HashMap<>();
+        if (!ids.isEmpty()) {
+            for (Document found : find(db, p.ref(), Map.of("_id", Map.of("$in", ids)), null)) {
+                byId.put(JsValues.string(found.get("_id")), found);
+            }
+        }
+        for (Document doc : docs) {
+            if (doc.containsKey(path)) {
+                Object id = doc.get(path);
+                Document found = id == null ? null : byId.get(JsValues.string(id));
+                doc.put(path, found == null ? null : new Document(found));
+            }
+        }
     }
 
     /**

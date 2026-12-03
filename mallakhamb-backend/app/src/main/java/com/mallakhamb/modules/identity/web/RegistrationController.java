@@ -48,12 +48,6 @@ class RegistrationController {
         this.clock = clock;
     }
 
-    @SuppressWarnings("unchecked")
-    private static Map<String, Object> reqBody(HttpServletRequest request) {
-        Object b = request.getAttribute(BodyParserFilter.BODY);
-        return b instanceof Map<?, ?> m ? (Map<String, Object>) m : new java.util.LinkedHashMap<>();
-    }
-
     private ResponseEntity<Map<String, Object>> created(
             HttpServletResponse response,
             Map<String, Object> data,
@@ -68,7 +62,7 @@ class RegistrationController {
     @PostMapping(ApiRoutes.REGISTER_COACH)
     @Requires(Capability.PUBLIC)
     ResponseEntity<Map<String, Object>> registerCoach(HttpServletRequest request, HttpServletResponse response) {
-        Map<String, Object> body = reqBody(request);
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
         BodyChain.validate(
                 body,
                 body("firstName").trim().notEmpty().withMessage(MessageKey.FIRST_NAME_IS_REQUIRED),
@@ -87,7 +81,7 @@ class RegistrationController {
     @PostMapping(ApiRoutes.REGISTER_JUDGE)
     @Requires(Capability.PUBLIC)
     ResponseEntity<Map<String, Object>> registerJudge(HttpServletRequest request, HttpServletResponse response) {
-        Map<String, Object> body = reqBody(request);
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
         BodyChain.validate(
                 body,
                 body("firstName")
@@ -123,7 +117,7 @@ class RegistrationController {
     @PostMapping(ApiRoutes.REGISTER_ADMIN)
     @Requires(Capability.PUBLIC)
     ResponseEntity<Map<String, Object>> registerAdmin(HttpServletRequest request, HttpServletResponse response) {
-        return created(response, registrations.register(reqBody(request), "admin"), "admin", null);
+        return created(response, registrations.register(BodyParserFilter.bodyOf(request), "admin"), "admin", null);
     }
 
     /** player.validator.js EMAIL_TYPES and cop-rules.js GENDERS. */
@@ -317,7 +311,7 @@ class RegistrationController {
     @PostMapping(ApiRoutes.REGISTER_PLAYER)
     @Requires(Capability.PUBLIC)
     ResponseEntity<Map<String, Object>> registerPlayer(HttpServletRequest request, HttpServletResponse response) {
-        Map<String, Object> body = reqBody(request);
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
         BodyChain.validate(body, playerRules());
         return created(
                 response, registrations.register(body, "player"), "player", MessageKey.PLAYER_REGISTERED_SUCCESSFULLY);

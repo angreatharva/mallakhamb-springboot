@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Supplier;
 import java.util.regex.Pattern;
 import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Component;
@@ -84,24 +83,6 @@ public class NodeCache {
         }
         keys.forEach(this::delete);
         return keys.size();
-    }
-
-    /** {@code wrap(key, fn, ttl)}: the cached value, else {@code fn()} stored and returned. */
-    public Object wrap(String key, Supplier<Object> fn, @Nullable Integer ttlSeconds) {
-        Object cached = get(key);
-        if (cached != null) {
-            return cached;
-        }
-        Object result = fn.get();
-        set(key, result, ttlSeconds);
-        return result;
-    }
-
-    /** {@code clear()}. */
-    public synchronized void clear() {
-        cache.clear();
-        ttls.clear();
-        accessOrder.clear();
     }
 
     /** {@code evictLRU()}: the first key with the oldest time. */

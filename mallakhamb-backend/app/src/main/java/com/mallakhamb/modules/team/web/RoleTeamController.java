@@ -9,6 +9,7 @@ import com.mallakhamb.platform.access.Capability;
 import com.mallakhamb.platform.access.Requires;
 import com.mallakhamb.platform.security.auth.Principal;
 import com.mallakhamb.platform.web.ApiController;
+import com.mallakhamb.platform.web.ApiEnvelope;
 import com.mallakhamb.platform.web.ApiRoutes;
 import com.mallakhamb.platform.web.body.BodyParserFilter;
 import com.mallakhamb.platform.web.query.NodeQuery;
@@ -52,45 +53,33 @@ class RoleTeamController {
         return Objects.requireNonNull(Principal.of(request), "authenticate runs first");
     }
 
-    @SuppressWarnings("unchecked")
-    private static Map<String, Object> reqBody(HttpServletRequest request) {
-        Object b = request.getAttribute(BodyParserFilter.BODY);
-        return b instanceof Map<?, ?> m ? (Map<String, Object>) m : new LinkedHashMap<>();
-    }
-
-    private static Map<String, Object> ok(Object data) {
-        Map<String, Object> out = new LinkedHashMap<>();
-        out.put("success", true);
-        out.put("data", data);
-        return out;
-    }
-
     /** POST /coaches/team: {@code name} required, {@code description} trimmed; as the signed-in coach. */
     @PostMapping(ApiRoutes.COACH_CREATE_TEAM)
     @Requires(Capability.COACH)
-    ResponseEntity<Map<String, Object>> create(HttpServletRequest request) {
-        Map<String, Object> body = reqBody(request);
+    ResponseEntity<?> create(HttpServletRequest request) {
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
         BodyChain.validate(
                 body,
                 body("name").trim().notEmpty().withMessage("Team name is required"),
                 body("description").optional().trim());
-        Map<String, Object> out = ok(
-                teams.coachCreateTeam(Objects.requireNonNull(principal(request).id()), body));
-        out.put("message", "Team created successfully. You can now register it for competitions.");
-        return ResponseEntity.status(201).body(out);
+        return ResponseEntity.status(201)
+                .body(ApiEnvelope.ok(
+                        teams.coachCreateTeam(
+                                Objects.requireNonNull(principal(request).id()), body),
+                        "Team created successfully. You can now register it for competitions."));
     }
 
     /** GET /coaches/teams: the team coach's active teams, newest first. */
     @GetMapping(ApiRoutes.COACH_TEAMS)
     @Requires(Capability.COACH)
-    Map<String, Object> list(HttpServletRequest request) {
-        return ok(teams.coachTeams(TeamCoach.of(request, principal(request))));
+    ApiEnvelope<?> list(HttpServletRequest request) {
+        return ApiEnvelope.ok(teams.coachTeams(TeamCoach.of(request, principal(request))));
     }
 
     /** GET /players/team/level?level=: {@code query('level').isIn(COMPETITION_LEVELS)}. */
     @GetMapping(ApiRoutes.PLAYER_TEAM_AT_LEVEL)
     @Requires(Capability.PLAYER)
-    Map<String, Object> atLevel(HttpServletRequest request) {
+    ApiEnvelope<?> atLevel(HttpServletRequest request) {
         Map<String, Object> query = new LinkedHashMap<>(NodeQuery.of(request));
         BodyChain.validate(
                 query,
@@ -98,6 +87,7 @@ class RoleTeamController {
                         .isIn(LEVELS)
                         .withMessage("Level must be " + String.join(", ", LEVELS.subList(0, LEVELS.size() - 1))
                                 + ", or " + LEVELS.get(LEVELS.size() - 1)));
-        return ok(teams.teamAtLevel(Objects.requireNonNull(principal(request).id()), query.get("level")));
+        return ApiEnvelope.ok(
+                teams.teamAtLevel(Objects.requireNonNull(principal(request).id()), query.get("level")));
     }
 }
