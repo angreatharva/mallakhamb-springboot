@@ -199,6 +199,12 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                 before = after;
                 List<String> cookies = setCookie.stream().map(masker::text).toList();
                 String text = masker.text(reply.body());
+                if (step.has("maskNumbers")) {
+                    for (JsonNode k : step.get("maskNumbers")) {
+                        String key = java.util.regex.Pattern.quote(k.asString());
+                        text = text.replaceAll("\"" + key + "\":-?[0-9.e+]+", "\"" + k.asString() + "\":\"<n>\"");
+                    }
+                }
 
                 Map<String, List<String>> nodeDb = new LinkedHashMap<>();
                 for (Map.Entry<String, JsonNode> e : step.get("db").properties()) {

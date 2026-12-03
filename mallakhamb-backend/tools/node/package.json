@@ -82,6 +82,8 @@
     "contract:competitionwrites:check": "node contract/competitionwrites.js --check",
     "contract:competitionsa": "node contract/competitionsa.js",
     "contract:competitionsa:check": "node contract/competitionsa.js --check",
+    "contract:agegroups": "node contract/agegroups.js",
+    "contract:agegroups:check": "node contract/agegroups.js --check",
     "gen:models": "node gen/models.js",
     "gen:rulebook": "node gen/rulebook.js"
   },

@@ -1337,6 +1337,8 @@ public final class MongooseCompat {
                 }
                 case "$ne", "$eq", "$gt", "$gte", "$lt", "$lte" -> out.put(op, castValue(model, element, v));
                 case "$exists" -> out.put(op, v);
+                // a condition on an array's elements: passed as written (its values here are plain strings)
+                case "$not", "$elemMatch" -> out.put(op, v);
                 default -> throw new WriteError(model.name() + ": query operator " + op + " is not ported");
             }
         });
@@ -1391,6 +1393,16 @@ public final class MongooseCompat {
                 PathSpec p = top(model, k);
                 if (p == null && top(model, k.split("\\.", -1)[0]) == null) {
                     return; // strict: a path the schema does not have is dropped
+                }
+                if (op.equals("$push")
+                        && p != null
+                        && "Array".equals(p.instance())
+                        && p.items() != null
+                        && "Embedded".equals(p.items().instance())
+                        && v instanceof Map<?, ?> one
+                        && !one.containsKey("$each")) {
+                    cast.put(k, castValue(model, p.items(), v)); // a pushed subdocument: its schema's order and _id
+                    return;
                 }
                 cast.put(
                         k,
