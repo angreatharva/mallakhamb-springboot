@@ -31,7 +31,7 @@ public final class Eligibility {
     static final String CUSTOM_PREFIX = "Custom";
 
     static final Pattern CUSTOM_KEY = Pattern.compile("Custom[A-Za-z0-9]{1,40}");
-    static final int MAX_CUSTOM_AGE_GROUPS = 20;
+    public static final int MAX_CUSTOM_AGE_GROUPS = 20;
     static final int CUSTOM_AGE_GROUP_LABEL_MAX = 40;
     static final int CUSTOM_AGE_MAX = 99;
 
@@ -106,7 +106,7 @@ public final class Eligibility {
     // ---- custom groups --------------------------------------------------------------------------------------------
 
     /** {@code isCustomAgeGroup(value)}. */
-    static boolean isCustomAgeGroup(@Nullable Object value) {
+    public static boolean isCustomAgeGroup(@Nullable Object value) {
         return value instanceof String s && CUSTOM_KEY.matcher(s).matches();
     }
 

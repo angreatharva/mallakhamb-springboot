@@ -34,7 +34,9 @@ public class GlobalExceptionHandler {
         } else {
             log.atWarn().addKeyValue("code", e.code().wire()).log(e.getMessage());
         }
-        return body(e.code(), e.status(), e.getMessage(), e.details(), request);
+        return ResponseEntity.status(e.status())
+                .body(ErrorBody.of(
+                        e.code().wire(), e.status(), e.getMessage(), e.wireDetails(), CorrelationIdFilter.of(request)));
     }
 
     /**

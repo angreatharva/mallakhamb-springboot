@@ -180,7 +180,38 @@ public final class MongooseCompat {
 
     private static List<PathSpec> paths(JsonNode list) {
         List<PathSpec> out = new ArrayList<>();
-        list.forEach(p -> out.add(path(p)));
+        for (JsonNode p : list) {
+            PathSpec spec = path(p);
+            PathSpec last = out.isEmpty() ? null : out.getLast();
+            // gen-models lists a Map twice: the Map, then its values' schema as a nested `$*`; one spec, the values
+            // as its items
+            if (last != null
+                    && "Map".equals(last.instance())
+                    && spec.nested()
+                    && spec.path().equals(last.path())
+                    && spec.children().size() == 1
+                    && "$*".equals(spec.children().getFirst().path())) {
+                out.set(
+                        out.size() - 1,
+                        new PathSpec(
+                                last.path(),
+                                last.instance(),
+                                last.defaultSpec(),
+                                last.enumValues(),
+                                last.lowercase(),
+                                last.uppercase(),
+                                last.trim(),
+                                last.required(),
+                                last.hidden(),
+                                last.validators(),
+                                last.ref(),
+                                spec.children().getFirst(),
+                                List.of(),
+                                false));
+                continue;
+            }
+            out.add(spec);
+        }
         return List.copyOf(out);
     }
 
@@ -459,8 +490,14 @@ public final class MongooseCompat {
      * {@code _id} after the schema's own paths and before the timestamps and version key.
      */
     public Map<String, Object> toObject(String modelName, Document doc) {
-        model(modelName); // a known model
-        return new LinkedHashMap<>(doc); // document() builds Mongoose's own order
+        Map<String, Object> out = new LinkedHashMap<>(doc); // document() builds Mongoose's own order
+        for (PathSpec p : model(modelName).paths()) {
+            // toObject() keeps a Map path a JS Map, which res.json writes as {}
+            if ("Map".equals(p.instance()) && out.get(p.path()) != null) {
+                out.put(p.path(), new Document());
+            }
+        }
+        return out;
     }
 
     /**
@@ -807,8 +844,24 @@ public final class MongooseCompat {
             case "Number" -> number(value, where);
             case "Array" -> array(model, p, value);
             case "Embedded" -> embedded(model, p, value);
-            default -> value; // Mixed, Map
+            case "Map" -> map(model, p, value);
+            default -> value; // Mixed
         };
+        return out;
+    }
+
+    /** A Map path: each value cast by the Map's {@code of} schema, the keys kept in order. */
+    private Object map(Model model, PathSpec p, Object value) {
+        if (!(value instanceof Map<?, ?> m) || p.items() == null) {
+            return value;
+        }
+        PathSpec of = p.items();
+        Document out = new Document();
+        m.forEach((k, v) -> out.put(
+                String.valueOf(k),
+                v == null
+                        ? null
+                        : "Embedded".equals(of.instance()) ? embedded(model, of, v) : castValue(model, of, v)));
         return out;
     }
 
@@ -912,14 +965,12 @@ public final class MongooseCompat {
             throw new WriteError("Cast to Embedded failed at path \"" + model.name() + "." + p.path() + "\"");
         }
         Map<String, ?> input = asStringMap(m);
+        // the sub-schema's order, _id where the schema has it (last for a plain sub-schema), as a top-level document
         Document doc = new Document();
         for (PathSpec c : p.children()) {
             if (c.path().equals("_id")) {
                 doc.put("_id", input.containsKey("_id") ? cast(model, c, input.get("_id")) : defaultValue(model, c));
-            }
-        }
-        for (PathSpec c : p.children()) {
-            if (!c.path().equals("_id")) {
+            } else {
                 put(model, doc, c, input);
             }
         }
@@ -1338,6 +1389,9 @@ public final class MongooseCompat {
             Document cast = new Document();
             asStringMap(m).forEach((k, v) -> {
                 PathSpec p = top(model, k);
+                if (p == null && top(model, k.split("\\.", -1)[0]) == null) {
+                    return; // strict: a path the schema does not have is dropped
+                }
                 cast.put(
                         k,
                         p != null && (op.equals("$set") || op.equals("$max") || op.equals("$min"))

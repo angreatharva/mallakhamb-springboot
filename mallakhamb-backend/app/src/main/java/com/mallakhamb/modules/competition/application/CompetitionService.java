@@ -1,6 +1,10 @@
 package com.mallakhamb.modules.competition.application;
 
+import com.mallakhamb.engines.rulebook.Rulebook;
+import com.mallakhamb.engines.rulebook.RulebookRegistry;
 import com.mallakhamb.kernel.number.JsNumber;
+import com.mallakhamb.kernel.time.JsDate;
+import com.mallakhamb.kernel.vocabulary.CompetitionStatus;
 import com.mallakhamb.platform.cache.NodeCache;
 import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
@@ -32,12 +36,187 @@ public class CompetitionService {
     private final MongooseCompat compat;
     private final NodeCache cache;
     private final Clock clock;
+    private final RulebookRegistry rulebooks;
 
-    public CompetitionService(MongoTemplate mongo, MongooseCompat compat, NodeCache cache, Clock clock) {
+    public CompetitionService(
+            MongoTemplate mongo, MongooseCompat compat, NodeCache cache, Clock clock, RulebookRegistry rulebooks) {
         this.mongo = mongo;
         this.compat = compat;
         this.cache = cache;
         this.clock = clock;
+        this.rulebooks = rulebooks;
+    }
+
+    /** {@code cacheService.delete('competition:<id>')}, then {@code deletePattern('competitions:*')}. */
+    private void forget(@Nullable String id) {
+        if (id != null) {
+            cache.delete("competition:" + id);
+        }
+        cache.deletePattern("competitions:*");
+    }
+
+    /** {@code new Date(value).getTime()}: a Date's time, null's 0, a string parsed, anything else NaN. */
+    private static double time(@Nullable Object value) {
+        return switch (value) {
+            case null -> 0;
+            case Date d -> d.getTime();
+            case Number n -> n.doubleValue();
+            case String s -> {
+                try {
+                    yield JsDate.parse(s, java.time.ZoneId.systemDefault());
+                } catch (JsDate.UnsupportedDateFormatException e) {
+                    yield Double.NaN;
+                }
+            }
+            default -> Double.NaN;
+        };
+    }
+
+    private static ApiException invalid(String message) {
+        return ApiException.of(ErrorCode.VALIDATION_ERROR, message, Map.of());
+    }
+
+    private static ApiException rule(String message, String field, @Nullable Object value) {
+        Map<String, Object> details = new LinkedHashMap<>();
+        details.put(field, value);
+        return ApiException.of(ErrorCode.BUSINESS_RULE_VIOLATION, message, details);
+    }
+
+    /** validateDates(startDate, endDate). */
+    private static void validateDates(@Nullable Object startDate, @Nullable Object endDate) {
+        double start = time(startDate);
+        double end = time(endDate);
+        if (Double.isNaN(start)) {
+            throw invalid("Invalid start date");
+        }
+        if (Double.isNaN(end)) {
+            throw invalid("Invalid end date");
+        }
+        if (end < start) {
+            throw invalid("End date cannot be before start date");
+        }
+    }
+
+    /** determineStatus(startDate, endDate) on the clock. */
+    private CompetitionStatus statusFor(@Nullable Object startDate, @Nullable Object endDate) {
+        double now = clock.millis();
+        if (now < time(startDate)) {
+            return CompetitionStatus.UPCOMING;
+        }
+        return now <= time(endDate) ? CompetitionStatus.ONGOING : CompetitionStatus.COMPLETED;
+    }
+
+    /** The competition by id, not deleted, else 404 (an id that does not cast answers Mongoose's 400 first). */
+    private Document live(String id) {
+        Map<String, Object> byId = new LinkedHashMap<>();
+        byId.put("_id", id);
+        Document competition = compat.findOne(mongo.getDb(), MODEL, compat.notDeleted(MODEL, byId), null);
+        if (competition == null || JsValues.truthy(competition.get("isDeleted"))) {
+            throw notFound(id);
+        }
+        return competition;
+    }
+
+    /** BaseRepository.updateById(id, updates): {@code $set} on the live document, validators run, the new document. */
+    private @Nullable Document updateById(String id, Map<String, Object> updates) {
+        Map<String, Object> byId = new LinkedHashMap<>();
+        byId.put("_id", id);
+        return compat.findOneAndUpdate(mongo.getDb(), MODEL, compat.notDeleted(MODEL, byId), Map.of("$set", updates));
+    }
+
+    /**
+     * createCompetition(data, createdBy): sanitized, the fee fields dropped, apparatus and age groups applied; refused
+     * when a live meet has the same name, year and place; the status from the dates; the creator its first admin.
+     */
+    public Map<String, Object> create(Map<String, Object> body, Object createdBy) {
+        Rulebook r = rulebooks.current();
+        Map<String, Object> data = CompetitionRules.applyAgeGroups(
+                r,
+                CompetitionRules.applyApparatusByGender(
+                        r, CompetitionRules.stripFeeFields(CompetitionRules.sanitize(body)), List.of()),
+                null);
+        validateDates(data.get("startDate"), data.get("endDate"));
+        Map<String, Object> same = new LinkedHashMap<>();
+        same.put("name", data.get("name"));
+        same.put("year", data.get("year"));
+        same.put("place", data.get("place"));
+        same.put("isDeleted", false);
+        if (compat.findOne(mongo.getDb(), MODEL, compat.notDeleted(MODEL, same), null) != null) {
+            throw ApiException.of(
+                    ErrorCode.CONFLICT, "Competition with same name, year, and place already exists", Map.of());
+        }
+        Map<String, Object> input = new LinkedHashMap<>(data);
+        input.put(
+                "status", statusFor(data.get("startDate"), data.get("endDate")).wire());
+        input.put("createdBy", createdBy);
+        input.put("admins", List.of(createdBy));
+        input.put("registeredTeams", List.of());
+        input.put("isDeleted", false);
+        Document doc = compat.insertDocument(mongo.getDb(), MODEL, compat.document(MODEL, input));
+        forget(null);
+        // Socket.IO COMPETITION_CREATED broadcast: Stage 5 (RealtimePublisher)
+        return compat.toObject(MODEL, doc);
+    }
+
+    /**
+     * updateCompetition(id, updates): create's rules on the stored meet (its types for the apparatus, its own age
+     * groups); {@code _id}, the creator, the entries and the deletion flag are never written.
+     */
+    public @Nullable Document update(String id, Map<String, Object> updates) {
+        Document competition = live(id);
+        Rulebook r = rulebooks.current();
+        Map<String, Object> data = CompetitionRules.applyAgeGroups(
+                r,
+                CompetitionRules.applyApparatusByGender(
+                        r,
+                        CompetitionRules.stripFeeFields(CompetitionRules.sanitize(updates)),
+                        competition.get("competitionTypes")),
+                competition);
+        if (JsValues.truthy(data.get("startDate")) || JsValues.truthy(data.get("endDate"))) {
+            validateDates(
+                    JsValues.truthy(data.get("startDate")) ? data.get("startDate") : competition.get("startDate"),
+                    JsValues.truthy(data.get("endDate")) ? data.get("endDate") : competition.get("endDate"));
+        }
+        Map<String, Object> allowed = new LinkedHashMap<>(data);
+        List.of("_id", "createdBy", "registeredTeams", "isDeleted").forEach(allowed::remove);
+        Document updated = updateById(id, allowed);
+        forget(id);
+        // Socket.IO COMPETITION_UPDATED to competition_<id>: Stage 5
+        return updated;
+    }
+
+    /** deleteCompetition(id): a soft delete, refused once the meet has started. */
+    public void delete(String id) {
+        Document competition = live(id);
+        Object status = competition.get("status");
+        if (CompetitionStatus.ONGOING.wire().equals(status)
+                || CompetitionStatus.COMPLETED.wire().equals(status)) {
+            throw rule("Cannot delete competition that has started or completed", "status", status);
+        }
+        if (updateById(id, Map.of("isDeleted", true)) == null) {
+            throw notFound(id);
+        }
+        // adminRepository.removeCompetitionFromAll writes nothing in Node: BaseRepository.updateMany wraps the $pull in
+        // a $set, which Mongoose drops (F46); kept as Node behaves
+        forget(id);
+    }
+
+    /** updateCompetitionStatus(id, status): ongoing not before the start, completed only after the end. */
+    public @Nullable Document setStatus(String id, Object status) {
+        Document competition = live(id);
+        double now = clock.millis();
+        if (CompetitionStatus.ONGOING.wire().equals(status) && now < time(competition.get("startDate"))) {
+            throw rule("Cannot set status to ongoing before start date", "startDate", competition.get("startDate"));
+        }
+        if (CompetitionStatus.COMPLETED.wire().equals(status) && now <= time(competition.get("endDate"))) {
+            throw rule("Cannot set status to completed before end date", "endDate", competition.get("endDate"));
+        }
+        Map<String, Object> set = new LinkedHashMap<>();
+        set.put("status", status);
+        Document updated = updateById(id, set);
+        forget(id);
+        // Socket.IO COMPETITION_STATUS_UPDATED to competition_<id>: Stage 5
+        return updated;
     }
 
     /** {@code new NotFoundError('Competition', id)}. */

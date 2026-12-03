@@ -142,6 +142,30 @@ public final class BodyChain {
         return custom(v -> v instanceof Map<?, ?>);
     }
 
+    /** {@code .isArray({ min, max })}: an array of that many elements, checked on the raw value. */
+    public BodyChain isArray(int min, @Nullable Integer max) {
+        return custom(v -> v instanceof List<?> l && l.size() >= min && (max == null || l.size() <= max));
+    }
+
+    private static final java.util.regex.Pattern INT = java.util.regex.Pattern.compile("[-+]?[0-9]+");
+
+    /** {@code .isInt({ min, max })} (validator.js, leading zeroes allowed): an integer string in the range. */
+    public BodyChain isInt(double min, double max) {
+        return standard(s -> {
+            if (!INT.matcher(s).matches()) {
+                return false;
+            }
+            double n = com.mallakhamb.kernel.number.JsNumber.numberOf(s);
+            return n >= min && n <= max;
+        });
+    }
+
+    /** {@code .toInt()}: {@code parseInt(str, 10)}, a number (NaN when it does not read). */
+    public BodyChain toInt() {
+        items.add(new ValueSanitizer(com.mallakhamb.kernel.number.JsNumber::parseInt10));
+        return this;
+    }
+
     /** {@code .isString()}: a custom check on the raw value. */
     public BodyChain isString() {
         return custom(v -> v instanceof String);

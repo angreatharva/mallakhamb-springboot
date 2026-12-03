@@ -27,7 +27,7 @@ public record ErrorBody(boolean success, Failure error) {
             Object code,
             String correlationId,
 
-            @JsonInclude(JsonInclude.Include.NON_NULL) @Nullable Map<String, Object> details) {}
+            @JsonInclude(JsonInclude.Include.NON_NULL) @Nullable Object details) {}
 
     /** Node's {@code formatErrorResponse(err, false, correlationId, statusCode)}. */
     public static ErrorBody of(
@@ -39,11 +39,14 @@ public record ErrorBody(boolean success, Failure error) {
      * The same for an error whose {@code err.code} is not one of Node's own (zlib's {@code Z_DATA_ERROR} from the body
      * parser, for one, or a MongoDB server error's number); Node writes whatever {@code err.code} holds.
      */
-    public static ErrorBody of(
-            Object code, int status, String message, Map<String, Object> details, String correlationId) {
+    public static ErrorBody of(Object code, int status, String message, Object details, String correlationId) {
         boolean internal = status >= 500;
         String text = sanitize(internal ? INTERNAL_MESSAGE : message);
-        Map<String, Object> shown = internal || details.isEmpty() ? null : details;
+        // err.details && Object.keys(err.details).length > 0: a map with keys, or a non-empty string
+        boolean empty = details instanceof Map<?, ?> m
+                ? m.isEmpty()
+                : String.valueOf(details).isEmpty();
+        Object shown = internal || empty ? null : details;
         return new ErrorBody(false, new Failure(text, code, correlationId, shown));
     }
 

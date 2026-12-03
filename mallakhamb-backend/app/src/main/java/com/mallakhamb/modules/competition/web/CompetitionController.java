@@ -6,9 +6,11 @@ import com.mallakhamb.platform.access.Capability;
 import com.mallakhamb.platform.access.Requires;
 import com.mallakhamb.platform.json.JsStrings;
 import com.mallakhamb.platform.json.JsValues;
+import com.mallakhamb.platform.security.auth.Principal;
 import com.mallakhamb.platform.web.ApiController;
 import com.mallakhamb.platform.web.ApiEnvelope;
 import com.mallakhamb.platform.web.ApiRoutes;
+import com.mallakhamb.platform.web.body.BodyParserFilter;
 import com.mallakhamb.platform.web.query.NodeQuery;
 import com.mallakhamb.platform.web.validation.BodyChain;
 import com.mallakhamb.platform.web.validation.CommonRules;
@@ -19,10 +21,15 @@ import java.util.List;
 import java.util.Map;
 import org.bson.Document;
 import org.jspecify.annotations.Nullable;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 
-/** competition.routes.js with competition.controller.js: the reads. */
+/** competition.routes.js with competition.controller.js: the competition itself (reads, create, update, status, delete). */
 @ApiController
 class CompetitionController {
 
@@ -30,6 +37,61 @@ class CompetitionController {
 
     CompetitionController(CompetitionService competitions) {
         this.competitions = competitions;
+    }
+
+    private static Object userId(HttpServletRequest request) {
+        return java.util.Objects.requireNonNull(
+                java.util.Objects.requireNonNull(Principal.of(request), "authenticate runs first")
+                        .id());
+    }
+
+    /** createCompetition: 201 with the new meet. */
+    @PostMapping(ApiRoutes.CREATE_COMPETITION)
+    @Requires(Capability.SUPERADMIN)
+    ResponseEntity<?> create(HttpServletRequest request) {
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
+        BodyChain.validate(body, CompetitionValidators.create());
+        return ResponseEntity.status(201)
+                .body(ApiEnvelope.ok(competitions.create(body, userId(request)), "Competition created successfully"));
+    }
+
+    /** updateCompetition: the id is not validated (a bad one answers Mongoose's cast error). */
+    @PutMapping(ApiRoutes.UPDATE_COMPETITION)
+    @Requires(Capability.SUPERADMIN)
+    ApiEnvelope<?> update(HttpServletRequest request, @PathVariable String id) {
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
+        BodyChain.validate(body, CompetitionValidators.update());
+        return ApiEnvelope.ok(competitions.update(id, body), "Competition updated successfully");
+    }
+
+    /** updateCompetitionStatus. */
+    @PatchMapping(ApiRoutes.UPDATE_COMPETITION_STATUS)
+    @Requires(Capability.SUPERADMIN)
+    ApiEnvelope<?> setStatus(HttpServletRequest request, @PathVariable String id) {
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("id", id);
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
+        List<BodyChain.FieldError> errors = new java.util.ArrayList<>();
+        CommonRules.objectId("id").run(params, errors);
+        CompetitionValidators.status().run(body, errors);
+        BodyChain.handleValidationErrors(errors);
+        return ApiEnvelope.ok(
+                competitions.setStatus(JsValues.string(params.get("id")), String.valueOf(body.get("status"))),
+                "Competition status updated successfully");
+    }
+
+    /** deleteCompetition. */
+    @DeleteMapping(ApiRoutes.DELETE_COMPETITION)
+    @Requires(Capability.SUPERADMIN)
+    Map<String, Object> delete(@PathVariable String id) {
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("id", id);
+        BodyChain.validate(params, CommonRules.objectId("id"));
+        competitions.delete(JsValues.string(params.get("id")));
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("success", true);
+        out.put("message", "Competition deleted successfully");
+        return out;
     }
 
     /** {@code parseInt(value)}: JS's, on the value's string form (NaN for an absent one). */
