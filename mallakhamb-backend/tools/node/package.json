@@ -74,6 +74,8 @@
     "contract:accounts:check": "node contract/accounts.js --check",
     "contract:teams": "node contract/teams.js",
     "contract:teams:check": "node contract/teams.js --check",
+    "contract:teamadmin": "node contract/teamadmin.js",
+    "contract:teamadmin:check": "node contract/teamadmin.js --check",
     "gen:models": "node gen/models.js",
     "gen:rulebook": "node gen/rulebook.js"
   },

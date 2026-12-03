@@ -17,6 +17,24 @@ import org.springframework.stereotype.Component;
 @Component
 public class Corrections {
 
+    /** correction.service.js MIN_REASON. */
+    public static final int MIN_REASON = 5;
+
+    /** correction.service.js {@code requireReason(reason)}: trimmed, at least 5 characters, at most 500 kept. */
+    public static String requireReason(@Nullable Object reason) {
+        String text = com.mallakhamb.platform.json.JsStrings.trim(
+                com.mallakhamb.platform.json.JsValues.truthy(reason)
+                        ? com.mallakhamb.platform.json.JsValues.string(reason)
+                        : "");
+        if (text.length() < MIN_REASON) {
+            throw com.mallakhamb.platform.error.ApiException.of(
+                    com.mallakhamb.platform.error.ErrorCode.VALIDATION_ERROR,
+                    "Give a reason (at least " + MIN_REASON + " characters)",
+                    Map.of());
+        }
+        return text.length() > 500 ? text.substring(0, 500) : text;
+    }
+
     private static final Logger log = LoggerFactory.getLogger(Corrections.class);
 
     private final AuditLogs audit;

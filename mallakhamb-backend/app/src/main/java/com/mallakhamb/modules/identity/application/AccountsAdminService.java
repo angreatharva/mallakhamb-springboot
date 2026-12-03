@@ -127,11 +127,7 @@ public class AccountsAdminService {
 
     /** correction.service.js {@code requireReason(reason)}. */
     static String requireReason(@Nullable Object reason) {
-        String text = JsStrings.trim(JsValues.truthy(reason) ? JsValues.string(reason) : "");
-        if (text.length() < MIN_REASON) {
-            throw invalid("Give a reason (at least " + MIN_REASON + " characters)");
-        }
-        return text.length() > 500 ? text.substring(0, 500) : text;
+        return Corrections.requireReason(reason);
     }
 
     static String type(@Nullable Object type) {
