@@ -17,6 +17,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.jspecify.annotations.Nullable;
@@ -950,6 +951,46 @@ public final class MongooseCompat {
                 .into(new ArrayList<>());
     }
 
+    /**
+     * BaseRepository {@code find(criteria, { select, sort, skip, limit })}: a skip or limit of 0 is not applied, as the
+     * repository skips falsy options (a negative skip reaches the server, which refuses it).
+     */
+    public List<Document> find(
+            MongoDatabase db,
+            String modelName,
+            Map<String, ?> filter,
+            @Nullable String select,
+            @Nullable Document sort,
+            int skip,
+            int limit) {
+        Model model = model(modelName);
+        if (skip < 0) {
+            // the Java driver drops a negative skip; Node's sends it and the server refuses it (BadValue, code 2)
+            db.runCommand(new Document("find", model.collection())
+                    .append("filter", castFilter(model, filter))
+                    .append("skip", skip));
+        }
+        var found = db.getCollection(model.collection())
+                .find(castFilter(model, filter))
+                .projection(projection(model, select));
+        if (sort != null) {
+            found = found.sort(sort);
+        }
+        if (skip != 0) {
+            found = found.skip(skip);
+        }
+        if (limit != 0) {
+            found = found.limit(limit);
+        }
+        return found.into(new ArrayList<>());
+    }
+
+    /** {@code Model.countDocuments(filter)}. */
+    public long count(MongoDatabase db, String modelName, Map<String, ?> filter) {
+        Model model = model(modelName);
+        return db.getCollection(model.collection()).countDocuments(castFilter(model, filter));
+    }
+
     /** {@code Model.find(filter).select(select).sort(sort).lean()}. */
     public List<Document> find(
             MongoDatabase db, String modelName, Map<String, ?> filter, @Nullable String select, Document sort) {
@@ -971,27 +1012,69 @@ public final class MongooseCompat {
 
     /** {@code .populate(path)} on a list: every referenced document read in one {@code $in} query, as Mongoose does. */
     public void populate(MongoDatabase db, String modelName, List<Document> docs, String path) {
-        PathSpec p = top(model(modelName), path);
-        if (p == null || p.ref() == null) {
+        populate(db, modelName, docs, path, null);
+    }
+
+    /**
+     * {@code .populate({ path, select })} on lean documents, every reference read in one {@code $in} query: a single
+     * reference becomes the document or null; an array of references keeps the ones found, in order; a path through
+     * an array of subdocuments ({@code registeredTeams.team}) fills each subdocument's reference, null when missing.
+     */
+    public void populate(
+            MongoDatabase db, String modelName, List<Document> docs, String path, @Nullable String select) {
+        Model model = model(modelName);
+        int dot = path.indexOf('.');
+        PathSpec p = dot < 0 ? top(model, path) : dotted(model, path);
+        PathSpec ref = p != null && "Array".equals(p.instance()) && p.items() != null ? p.items() : p;
+        if (ref == null || ref.ref() == null) {
             throw new WriteError(modelName + "." + path + ": not a reference");
         }
-        List<Object> ids = new ArrayList<>();
+        // the documents (or subdocuments) that hold the path, and the key within them
+        String key = dot < 0 ? path : path.substring(dot + 1);
+        List<Document> holders = new ArrayList<>();
         for (Document doc : docs) {
-            if (doc.get(path) != null) {
-                ids.add(doc.get(path));
+            if (dot < 0) {
+                holders.add(doc);
+            } else if (doc.get(path.substring(0, dot)) instanceof List<?> subs) {
+                subs.forEach(sub -> {
+                    if (sub instanceof Document d) {
+                        holders.add(d);
+                    }
+                });
+            }
+        }
+        List<Object> ids = new ArrayList<>();
+        for (Document h : holders) {
+            Object v = h.get(key);
+            if (v instanceof List<?> l) {
+                l.stream().filter(Objects::nonNull).forEach(ids::add);
+            } else if (v != null) {
+                ids.add(v);
             }
         }
         Map<String, Document> byId = new HashMap<>();
         if (!ids.isEmpty()) {
-            for (Document found : find(db, p.ref(), Map.of("_id", Map.of("$in", ids)), null)) {
+            for (Document found : find(db, ref.ref(), Map.of("_id", Map.of("$in", ids)), select)) {
                 byId.put(JsValues.string(found.get("_id")), found);
             }
         }
-        for (Document doc : docs) {
-            if (doc.containsKey(path)) {
-                Object id = doc.get(path);
-                Document found = id == null ? null : byId.get(JsValues.string(id));
-                doc.put(path, found == null ? null : new Document(found));
+        for (Document h : holders) {
+            if (!h.containsKey(key)) {
+                continue;
+            }
+            Object v = h.get(key);
+            if (v instanceof List<?> l) {
+                List<Object> kept = new ArrayList<>();
+                for (Object id : l) {
+                    Document found = id == null ? null : byId.get(JsValues.string(id));
+                    if (found != null) {
+                        kept.add(new Document(found));
+                    }
+                }
+                h.put(key, kept);
+            } else {
+                Document found = v == null ? null : byId.get(JsValues.string(v));
+                h.put(key, found == null ? null : new Document(found));
             }
         }
     }
@@ -1106,6 +1189,7 @@ public final class MongooseCompat {
     @Nullable Document projection(Model model, @Nullable String select) {
         java.util.Set<String> opted = new java.util.HashSet<>();
         List<String> included = new ArrayList<>();
+        List<String> excluded = new ArrayList<>();
         if (select != null) {
             for (String token : WHITESPACE.split(select.trim())) {
                 if (token.isEmpty()) {
@@ -1113,16 +1197,19 @@ public final class MongooseCompat {
                 }
                 if (token.startsWith("+") && token.length() > 1) {
                     opted.add(token.substring(1));
-                } else if (!token.startsWith("-") && !token.startsWith("+")) {
+                } else if (token.startsWith("-") && token.length() > 1) {
+                    excluded.add(token.substring(1));
+                } else if (!token.startsWith("+")) {
                     included.add(token);
                 } else {
-                    throw new WriteError(model.name() + ": select '" + token + "' is not ported (+path or path)");
+                    throw new WriteError(
+                            model.name() + ": select '" + token + "' is not ported (+path, -path or path)");
                 }
             }
         }
         if (!included.isEmpty()) {
-            if (!opted.isEmpty()) {
-                throw new WriteError(model.name() + ": a select mixing +path and path is not ported");
+            if (!opted.isEmpty() || !excluded.isEmpty()) {
+                throw new WriteError(model.name() + ": a select mixing path with +path or -path is not ported");
             }
             // an inclusion: only these paths (and _id), select:false ones too when named
             Document in = new Document();
@@ -1130,6 +1217,7 @@ public final class MongooseCompat {
             return in;
         }
         Document out = new Document();
+        excluded.forEach(f -> out.put(f, 0));
         for (PathSpec p : model.paths()) {
             if (p.hidden() && !opted.contains(p.path())) {
                 out.put(p.path(), 0);

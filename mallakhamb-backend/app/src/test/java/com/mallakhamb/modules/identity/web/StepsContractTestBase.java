@@ -88,6 +88,14 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
             for (String c : collections) {
                 db.getCollection(c).deleteMany(new Document());
             }
+            // Node's indexes (its migrations' too), when the recording has them: an unsorted read follows the plan
+            if (root.has("indexes")) {
+                for (Map.Entry<String, JsonNode> e : root.get("indexes").properties()) {
+                    List<Document> specs = new ArrayList<>();
+                    e.getValue().forEach(i -> specs.add(Document.parse(i.toString())));
+                    db.runCommand(new Document("createIndexes", e.getKey()).append("indexes", specs));
+                }
+            }
             for (Map.Entry<String, JsonNode> e : root.get("seed").properties()) {
                 db.getCollection(e.getKey()).deleteMany(new Document());
                 List<Document> docs = new ArrayList<>();

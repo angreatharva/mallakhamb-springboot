@@ -61,7 +61,7 @@ class Jar {
 }
 
 /** Runs the steps and writes (or --check's) `out`; `label` names the file in messages. */
-async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName, collections, seed, seeded = {}, steps, settle = () => 0 }) {
+async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName, collections, seed, seeded = {}, steps, settle = () => 0, recordIndexes = false }) {
   const check = process.argv.includes('--check');
   const mongo = await startMongo({ port: mongoPort, name: label });
   let json;
@@ -93,6 +93,14 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         for (const c of collections) o[c] = (await db.collection(c).find({}).sort({ _id: 1 }).toArray()).map((d) => BSON.EJSON.stringify(d, { relaxed: false }));
         return o;
       };
+      // a replay that reads without a sort gets Node's order only on Node's indexes, the migrations' included
+      // (startup.js --migrate builds them; Java runs no migration, ADR-008)
+      const indexes = {};
+      if (recordIndexes) {
+        for (const c of collections) {
+          indexes[c] = (await db.collection(c).indexes()).filter((i) => i.name !== '_id_').map(({ v, ns, ...i }) => i);
+        }
+      }
       let before = await dump();
       const codes = { otp: new Map(), code: new Map() }; // label -> (hash -> code), in the order found
       const learnCodes = (snapshot) => {
@@ -156,6 +164,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         host: L.HOST,
         seed,
         seededTokens: seeded,
+        ...(recordIndexes ? { indexes } : {}),
         steps: recorded,
       }, null, 1)}\n`;
     } finally {

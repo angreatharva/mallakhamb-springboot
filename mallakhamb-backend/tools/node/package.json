@@ -76,6 +76,8 @@
     "contract:teams:check": "node contract/teams.js --check",
     "contract:teamadmin": "node contract/teamadmin.js",
     "contract:teamadmin:check": "node contract/teamadmin.js --check",
+    "contract:competitions": "node contract/competitions.js",
+    "contract:competitions:check": "node contract/competitions.js --check",
     "gen:models": "node gen/models.js",
     "gen:rulebook": "node gen/rulebook.js"
   },

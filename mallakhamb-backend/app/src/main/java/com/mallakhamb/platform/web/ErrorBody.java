@@ -24,7 +24,7 @@ public record ErrorBody(boolean success, Failure error) {
     @JsonPropertyOrder({"message", "code", "correlationId", "details"})
     public record Failure(
             String message,
-            String code,
+            Object code,
             String correlationId,
 
             @JsonInclude(JsonInclude.Include.NON_NULL) @Nullable Map<String, Object> details) {}
@@ -37,10 +37,10 @@ public record ErrorBody(boolean success, Failure error) {
 
     /**
      * The same for an error whose {@code err.code} is not one of Node's own (zlib's {@code Z_DATA_ERROR} from the body
-     * parser, for one); Node writes whatever {@code err.code} holds.
+     * parser, for one, or a MongoDB server error's number); Node writes whatever {@code err.code} holds.
      */
     public static ErrorBody of(
-            String code, int status, String message, Map<String, Object> details, String correlationId) {
+            Object code, int status, String message, Map<String, Object> details, String correlationId) {
         boolean internal = status >= 500;
         String text = sanitize(internal ? INTERNAL_MESSAGE : message);
         Map<String, Object> shown = internal || details.isEmpty() ? null : details;

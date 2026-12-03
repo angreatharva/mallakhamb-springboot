@@ -12,6 +12,7 @@ import com.mallakhamb.platform.web.ApiController;
 import com.mallakhamb.platform.web.ApiRoutes;
 import com.mallakhamb.platform.web.body.BodyParserFilter;
 import com.mallakhamb.platform.web.validation.BodyChain;
+import com.mallakhamb.platform.web.validation.CommonRules;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -19,7 +20,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.regex.Pattern;
 import org.jspecify.annotations.Nullable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -40,9 +40,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 @ApiController
 class TeamController {
 
-    /** bson {@code ObjectId.isValid} on a string: 24 hexadecimal characters. */
-    private static final Pattern OBJECT_ID = Pattern.compile("[0-9a-fA-F]{24}");
-
     /** validator.js {@code isBoolean} (strict). */
     private static final Set<String> BOOLEANS = Set.of("true", "false", "1", "0");
 
@@ -56,24 +53,10 @@ class TeamController {
         return Objects.requireNonNull(Principal.of(request), "authenticate runs first");
     }
 
-    private static boolean objectId(@Nullable Object value) {
-        return value instanceof String s && OBJECT_ID.matcher(s).matches();
-    }
-
-    /** common.validator.js {@code objectId(field, 'param')}. */
-    private static BodyChain paramId(String field) {
-        return body(field).trim().notEmpty().withMessage(field + " is required").custom(v -> {
-            if (!objectId(v)) {
-                throw new BodyChain.JsError("Invalid " + field + " format");
-            }
-            return true;
-        });
-    }
-
     /** An optional id in the body: checked only when present and truthy. */
     private static BodyChain optionalId(String field, String message) {
         return body(field).optional().trim().custom(v -> {
-            if (v instanceof String s && !s.isEmpty() && !objectId(s)) {
+            if (v instanceof String s && !s.isEmpty() && !CommonRules.isObjectId(s)) {
                 throw new BodyChain.JsError(message);
             }
             return true;
@@ -138,7 +121,7 @@ class TeamController {
     @Requires(Capability.AUTHENTICATED)
     ResponseEntity<Map<String, Object>> get(@PathVariable String id) {
         Map<String, Object> p = params(id);
-        ResponseEntity<Map<String, Object>> invalid = validate(p, paramId("id"));
+        ResponseEntity<Map<String, Object>> invalid = validate(p, CommonRules.objectId("id"));
         if (invalid != null) {
             return invalid;
         }
@@ -150,7 +133,7 @@ class TeamController {
     @Requires(Capability.AUTHENTICATED)
     ResponseEntity<Map<String, Object>> stats(@PathVariable String id) {
         Map<String, Object> p = params(id);
-        ResponseEntity<Map<String, Object>> invalid = validate(p, paramId("id"));
+        ResponseEntity<Map<String, Object>> invalid = validate(p, CommonRules.objectId("id"));
         if (invalid != null) {
             return invalid;
         }
@@ -259,7 +242,7 @@ class TeamController {
     @Requires(Capability.COACH)
     ResponseEntity<Map<String, Object>> delete(HttpServletRequest request, @PathVariable String id) {
         Map<String, Object> p = params(id);
-        ResponseEntity<Map<String, Object>> invalid = validate(p, paramId("id"));
+        ResponseEntity<Map<String, Object>> invalid = validate(p, CommonRules.objectId("id"));
         if (invalid != null) {
             return invalid;
         }
