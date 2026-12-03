@@ -42,6 +42,17 @@ public class TeamAdminService {
         this.compat = compat;
         this.corrections = corrections;
         this.clock = clock;
+        // undoFields: only a rename is undone from History
+        corrections.registerUndo("team", (actor, id, values, reason) -> {
+            if (!values.containsKey("name")) {
+                throw ApiException.of(
+                        ErrorCode.BUSINESS_RULE_VIOLATION, "Only a rename can be undone from History", Map.of());
+            }
+            Map<String, Object> body = new LinkedHashMap<>();
+            body.put("name", values.get("name"));
+            body.put("reason", reason);
+            return update(actor, id, body);
+        });
     }
 
     private static ApiException invalid(String message) {

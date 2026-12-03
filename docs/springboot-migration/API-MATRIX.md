@@ -61,8 +61,8 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | competition | GET | `/api/superadmin/dashboard` | superAdminDashboard | Platform dashboard | bearerAuth, cookieAuth | AgeGroupController.superDashboard | None | Diff-green | contract:agegroups (K95) |
 | competition | POST | `/api/superadmin/fix/transfer` | saTransfer | Move a player to another team at a level (and their entries) | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | GET | `/api/superadmin/fix/transfer/preview` | saTransferPreview | What moving a player to another team at a level would change | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | GET | `/api/superadmin/history` | saHistory | Everything on record, newest first (corrections and audited actions) | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | POST | `/api/superadmin/history/{logId}/undo` | saUndo | Undo a plain field edit (replayed through the same service) | bearerAuth, cookieAuth |  | None | Not started |  |
+| competition | GET | `/api/superadmin/history` | saHistory | Everything on record, newest first (corrections and audited actions) | bearerAuth, cookieAuth | HistoryController.list | None | Diff-green | contract:history (K97) |
+| competition | POST | `/api/superadmin/history/{logId}/undo` | saUndo | Undo a plain field edit (replayed through the same service) | bearerAuth, cookieAuth | HistoryController.undo | None | Diff-green | contract:history (K97) |
 | competition | GET | `/api/superadmin/player-teams/conflicts` | saPlayerTeamsConflicts | Players entered for two teams at one level (from before the rule) | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | POST | `/api/superadmin/player-teams/conflicts/{conflictId}/resolve` | saPlayerTeamsResolve | Resolve a conflict by choosing the team | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | GET | `/api/superadmin/player-teams/history` | saPlayerTeamsHistory | Changes to players’ teams per level | bearerAuth, cookieAuth |  | None | Not started |  |

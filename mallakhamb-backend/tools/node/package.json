@@ -86,6 +86,8 @@
     "contract:agegroups:check": "node contract/agegroups.js --check",
     "contract:competitionmenus": "node contract/competitionmenus.js",
     "contract:competitionmenus:check": "node contract/competitionmenus.js --check",
+    "contract:history": "node contract/history.js",
+    "contract:history:check": "node contract/history.js --check",
     "gen:models": "node gen/models.js",
     "gen:rulebook": "node gen/rulebook.js"
   },

@@ -49,6 +49,12 @@ public class SuperAdminService {
         this.accounts = accounts;
         this.registrations = registrations;
         this.corrections = corrections;
+        // bootstrap.js withSuperAdminUndo: an admin edit undone from History through updateAdmin
+        corrections.registerUndo("admin", (actor, id, values, reason) -> {
+            Map<String, Object> payload = new LinkedHashMap<>(values);
+            payload.put("reason", reason);
+            return updateAdmin(id, payload, actor.id());
+        });
     }
 
     private static ApiException invalid(String message) {
