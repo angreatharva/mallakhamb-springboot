@@ -185,6 +185,68 @@ public class CompetitionService {
         return updated;
     }
 
+    /**
+     * assignAdmin / removeAdmin, both sides of the link: the meet's {@code admins} and the admin's {@code competitions}
+     * (strings, deduplicated, cast back by Mongoose); the meet returned with its admins' cards. {@code competitionRoute}
+     * is competitionService's (the ids in the 404s, the caches cleared); otherwise superAdminService's.
+     */
+    public @Nullable Document linkAdmin(String id, @Nullable Object adminId, boolean add, boolean competitionRoute) {
+        Map<String, Object> byId = new LinkedHashMap<>();
+        byId.put("_id", id);
+        Document competition = compat.findOne(mongo.getDb(), MODEL, compat.notDeleted(MODEL, byId), null);
+        if (competition == null || JsValues.truthy(competition.get("isDeleted"))) {
+            throw competitionRoute
+                    ? notFound(id)
+                    : ApiException.of(ErrorCode.NOT_FOUND, "Competition not found", Map.of());
+        }
+        String adminKey = JsValues.string(adminId);
+        Document admin = null;
+        if (add) {
+            admin = adminId == null ? null : compat.findById(mongo.getDb(), "Admin", adminId, null);
+            if (admin == null) {
+                throw ApiException.of(
+                        ErrorCode.NOT_FOUND,
+                        competitionRoute ? "Admin with id '" + adminKey + "' not found" : "Admin not found",
+                        Map.of());
+            }
+        }
+        updateById(id, Map.of("admins", relinked(competition.get("admins"), adminKey, add)));
+        if (!add) {
+            admin = adminId == null ? null : compat.findById(mongo.getDb(), "Admin", adminId, null);
+        }
+        if (admin != null) {
+            List<String> meets = relinked(admin.get("competitions"), id, add);
+            Map<String, Object> adminById = new LinkedHashMap<>();
+            adminById.put("_id", adminId);
+            compat.findOneAndUpdate(mongo.getDb(), "Admin", adminById, Map.of("$set", Map.of("competitions", meets)));
+        }
+        if (competitionRoute) {
+            forget(id);
+        }
+        Document out = compat.findOne(mongo.getDb(), MODEL, compat.notDeleted(MODEL, byId), null);
+        if (out != null) {
+            compat.populate(mongo.getDb(), MODEL, new ArrayList<>(List.of(out)), "admins", "name email role isActive");
+        }
+        return out;
+    }
+
+    /**
+     * {@code Array.from(new Set([...list.map(String), key]))} to add; {@code list.map(String).filter(v => v !== key)}
+     * to remove (which keeps any other duplicates).
+     */
+    private static List<String> relinked(@Nullable Object list, String key, boolean add) {
+        List<String> out = new ArrayList<>();
+        for (Object v : list instanceof List<?> l ? l : List.of()) {
+            out.add(JsValues.string(v));
+        }
+        if (add) {
+            out.add(key);
+            return new ArrayList<>(new java.util.LinkedHashSet<>(out));
+        }
+        out.removeIf(key::equals);
+        return out;
+    }
+
     /** deleteCompetition(id): a soft delete, refused once the meet has started. */
     public void delete(String id) {
         Document competition = live(id);

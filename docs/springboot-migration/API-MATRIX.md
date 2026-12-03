@@ -41,23 +41,23 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | competition | DELETE | `/api/competitions/{id}` | deleteCompetition | Delete a competition (soft) | bearerAuth, cookieAuth | CompetitionController.delete | None | Diff-green | contract:competitionwrites (K93) |
 | competition | GET | `/api/competitions/{id}` | getCompetition | Competition by id | bearerAuth, cookieAuth | CompetitionController.get | None | Diff-green | contract:competitions (K92) |
 | competition | PUT | `/api/competitions/{id}` | updateCompetition | Update a competition | bearerAuth, cookieAuth | CompetitionController.update | None | Diff-green | contract:competitionwrites (K93) |
-| competition | POST | `/api/competitions/{id}/admins` | competitionAssignAdmin | Assign an admin to a competition | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | DELETE | `/api/competitions/{id}/admins/{adminId}` | competitionRemoveAdmin | Remove an admin from a competition | bearerAuth, cookieAuth |  | None | Not started |  |
+| competition | POST | `/api/competitions/{id}/admins` | competitionAssignAdmin | Assign an admin to a competition | bearerAuth, cookieAuth | CompetitionController.assignAdmin | None | Diff-green | contract:competitionsa (K94) |
+| competition | DELETE | `/api/competitions/{id}/admins/{adminId}` | competitionRemoveAdmin | Remove an admin from a competition | bearerAuth, cookieAuth | CompetitionController.removeAdmin | None | Diff-green | contract:competitionsa (K94) |
 | competition | PATCH | `/api/competitions/{id}/status` | updateCompetitionStatus | Change competition status | bearerAuth, cookieAuth | CompetitionController.setStatus | None | Diff-green | contract:competitionwrites (K93) |
 | competition | GET | `/api/competitions/status/{status}` | competitionsByStatus | Competitions in a given status | bearerAuth, cookieAuth | CompetitionController.byStatus | None | Diff-green | contract:competitions (K92) |
 | competition | GET | `/api/competitions/upcoming` | upcomingCompetitions | Upcoming competitions | none | CompetitionController.upcoming | None | Diff-green | contract:competitions (K92) |
 | competition | GET | `/api/players/competitions/open` | playerOpenCompetitions | Competitions open for registration | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | POST | `/api/superadmin/age-groups/start` | superAdminStartAgeGroup | Open a category for scoring | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | POST | `/api/superadmin/competition/age-group/start` | superAdminStartAgeGroupAlias | Open a category for scoring (alias) | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | GET | `/api/superadmin/competitions` | superAdminListCompetitions | All competitions | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | POST | `/api/superadmin/competitions` | superAdminCreateCompetition | Create a competition | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | GET | `/api/superadmin/competitions-deleted` | saDeletedCompetitions | Deleted competitions that can be restored | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | DELETE | `/api/superadmin/competitions/{id}` | superAdminDeleteCompetition | Delete a competition | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | GET | `/api/superadmin/competitions/{id}` | superAdminGetCompetition | Competition by id | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | PUT | `/api/superadmin/competitions/{id}` | superAdminUpdateCompetition | Update a competition | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | POST | `/api/superadmin/competitions/{id}/admins` | superAdminAssignAdmin | Assign an admin to a competition | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | DELETE | `/api/superadmin/competitions/{id}/admins/{adminId}` | superAdminRemoveAdmin | Remove an admin from a competition | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | POST | `/api/superadmin/competitions/{id}/restore` | saRestoreCompetition | Restore a deleted competition | bearerAuth, cookieAuth |  | None | Not started |  |
+| competition | GET | `/api/superadmin/competitions` | superAdminListCompetitions | All competitions | bearerAuth, cookieAuth | SuperAdminCompetitionController.list | None | Diff-green | contract:competitionsa (K94) |
+| competition | POST | `/api/superadmin/competitions` | superAdminCreateCompetition | Create a competition | bearerAuth, cookieAuth | SuperAdminCompetitionController.create | None | Diff-green | contract:competitionsa (K94) |
+| competition | GET | `/api/superadmin/competitions-deleted` | saDeletedCompetitions | Deleted competitions that can be restored | bearerAuth, cookieAuth | SuperAdminCompetitionController.deleted | None | Diff-green | contract:competitionsa (K94) |
+| competition | DELETE | `/api/superadmin/competitions/{id}` | superAdminDeleteCompetition | Delete a competition | bearerAuth, cookieAuth | SuperAdminCompetitionController.delete | None | Diff-green | contract:competitionsa (K94) |
+| competition | GET | `/api/superadmin/competitions/{id}` | superAdminGetCompetition | Competition by id | bearerAuth, cookieAuth | SuperAdminCompetitionController.get | None | Diff-green | contract:competitionsa (K94) |
+| competition | PUT | `/api/superadmin/competitions/{id}` | superAdminUpdateCompetition | Update a competition | bearerAuth, cookieAuth | SuperAdminCompetitionController.update | None | Diff-green | contract:competitionsa (K94) |
+| competition | POST | `/api/superadmin/competitions/{id}/admins` | superAdminAssignAdmin | Assign an admin to a competition | bearerAuth, cookieAuth | SuperAdminCompetitionController.assignAdmin | None | Diff-green | contract:competitionsa (K94) |
+| competition | DELETE | `/api/superadmin/competitions/{id}/admins/{adminId}` | superAdminRemoveAdmin | Remove an admin from a competition | bearerAuth, cookieAuth | SuperAdminCompetitionController.removeAdmin | None | Diff-green | contract:competitionsa (K94) |
+| competition | POST | `/api/superadmin/competitions/{id}/restore` | saRestoreCompetition | Restore a deleted competition | bearerAuth, cookieAuth | SuperAdminCompetitionController.restore | None | Diff-green | contract:competitionsa (K94) |
 | competition | GET | `/api/superadmin/dashboard` | superAdminDashboard | Platform dashboard | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | POST | `/api/superadmin/fix/transfer` | saTransfer | Move a player to another team at a level (and their entries) | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | GET | `/api/superadmin/fix/transfer/preview` | saTransferPreview | What moving a player to another team at a level would change | bearerAuth, cookieAuth |  | None | Not started |  |

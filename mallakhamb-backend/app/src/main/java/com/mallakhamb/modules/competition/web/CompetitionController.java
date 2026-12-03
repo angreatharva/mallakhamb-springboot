@@ -80,6 +80,22 @@ class CompetitionController {
                 "Competition status updated successfully");
     }
 
+    /** assignAdmin: both sides of the link; the meet with its admins' cards. */
+    @PostMapping(ApiRoutes.COMPETITION_ASSIGN_ADMIN)
+    @Requires(Capability.SUPERADMIN)
+    ApiEnvelope<?> assignAdmin(HttpServletRequest request, @PathVariable String id) {
+        return ApiEnvelope.ok(
+                competitions.linkAdmin(id, BodyParserFilter.bodyOf(request).get("adminId"), true, true),
+                "Admin assigned successfully");
+    }
+
+    /** removeAdmin. */
+    @DeleteMapping(ApiRoutes.COMPETITION_REMOVE_ADMIN)
+    @Requires(Capability.SUPERADMIN)
+    ApiEnvelope<?> removeAdmin(@PathVariable String id, @PathVariable String adminId) {
+        return ApiEnvelope.ok(competitions.linkAdmin(id, adminId, false, true), "Admin removed successfully");
+    }
+
     /** deleteCompetition. */
     @DeleteMapping(ApiRoutes.DELETE_COMPETITION)
     @Requires(Capability.SUPERADMIN)
