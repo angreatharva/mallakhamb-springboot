@@ -528,7 +528,7 @@ public final class Eligibility {
     }
 
     /** apparatus.util.js {@code apparatusList(value, competitionType)}. */
-    static List<String> apparatusList(@Nullable Object value, @Nullable String competitionType) {
+    public static List<String> apparatusList(@Nullable Object value, @Nullable String competitionType) {
         if (value instanceof String || value instanceof List<?>) {
             return toList(value);
         }

@@ -197,7 +197,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | registration | GET | `/api/admin/teams/{teamId}` | adminTeamDetails | Team detail | bearerAuth, cookieAuth | TeamAdminController.adminTeam | None | Diff-green | contract:adminroster (K103) |
 | registration | PUT | `/api/admin/teams/{teamId}/approve` | adminApproveTeam | Approve a team | bearerAuth, cookieAuth | TeamAdminController.approve | None | Diff-green | contract:adminroster (K103) |
 | registration | PUT | `/api/admin/teams/{teamId}/reject` | adminRejectTeam | Reject a team | bearerAuth, cookieAuth | TeamAdminController.reject | None | Diff-green | contract:adminroster (K103) |
-| registration | GET | `/api/admin/teams/submitted` | adminSubmittedTeams | Submitted teams with per-athlete scoring state | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | GET | `/api/admin/teams/submitted` | adminSubmittedTeams | Submitted teams with per-athlete scoring state | bearerAuth, cookieAuth | SubmittedTeamsController.admin | None | Diff-green | contract:submitted (K104) |
 | registration | POST | `/api/coaches/add-player` | coachAddPlayer | Add an athlete to a squad place | bearerAuth, cookieAuth | SquadController.addPlayer | None | Diff-green | contract:squad (K101) |
 | registration | GET | `/api/coaches/dashboard` | coachDashboard | Squad dashboard | bearerAuth, cookieAuth | SquadController.dashboard | None | Diff-green | contract:coachboard (K102) |
 | registration | POST | `/api/coaches/paper-form/draft/{draftId}/submit` | paperFormSubmit | Register and enter every player | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -214,7 +214,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | registration | GET | `/api/players/team` | playerTeam | The athlete's team in the current competition | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | POST | `/api/players/team/join` | playerJoinTeam | Join a team | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | GET | `/api/players/teams` | playerAvailableTeams | Teams an athlete may join | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/public/submitted-teams` | publicSubmittedTeams | Submitted teams | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | GET | `/api/public/submitted-teams` | publicSubmittedTeams | Submitted teams | bearerAuth, cookieAuth | SubmittedTeamsController.scoring | None | Diff-green | contract:submitted (K104) |
 | registration | GET | `/api/superadmin/fix/entries/{competitionId}` | saEntryTeams | Teams entered in a meet | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | GET | `/api/superadmin/fix/entries/{competitionId}/{teamId}` | saEntry | One team’s entry: players, payment, paid entries | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | POST | `/api/superadmin/fix/entries/{competitionId}/{teamId}/money` | saEntryMoney | Record money that moved outside the app (cash, bank, refund) | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -223,8 +223,8 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | registration | POST | `/api/superadmin/fix/entries/{competitionId}/{teamId}/players/{playerId}/remove` | saEntryRemovePlayer | Remove an athlete from the squad (a paid entry is not refunded) | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | POST | `/api/superadmin/fix/entries/{competitionId}/{teamId}/status` | saEntryStatus | Correct submitted / payment status (unsubmitting a paid team records its players as paid) | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | POST | `/api/superadmin/player-teams/players/{playerId}/remove-entries` | saPlayerTeamsRemoveEntries | Remove a player’s entries at a level | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/superadmin/submitted-teams` | superAdminSubmittedTeamsAlias | Submitted teams (alias) | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/superadmin/teams/submitted` | superAdminSubmittedTeams | Submitted teams | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | GET | `/api/superadmin/submitted-teams` | superAdminSubmittedTeamsAlias | Submitted teams (alias) | bearerAuth, cookieAuth | SubmittedTeamsController.superAdminAlias | None | Diff-green | contract:submitted (K104) |
+| registration | GET | `/api/superadmin/teams/submitted` | superAdminSubmittedTeams | Submitted teams | bearerAuth, cookieAuth | SubmittedTeamsController.superAdmin | None | Diff-green | contract:submitted (K104) |
 | registration | DELETE | `/api/teams/{id}/players` | teamRemovePlayer | Remove an athlete from a team | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | POST | `/api/teams/{id}/players` | teamAddPlayer | Add an athlete to a team | bearerAuth, cookieAuth |  | None | Not started |  |
 | results | GET | `/api/admin/rankings/individual` | adminIndividualRankings | Individual rankings | bearerAuth, cookieAuth |  | None | Not started |  |

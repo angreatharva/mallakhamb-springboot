@@ -27,6 +27,11 @@ public final class CompetitionScope {
         return request.getAttribute(ServletRouteContext.COMPETITION_ID);
     }
 
+    /** request-context.util.js {@code competitionIdFromRequest(req)}: req.competitionId, else the query, body, user. */
+    public static @Nullable Object fromRequest(jakarta.servlet.http.HttpServletRequest request) {
+        return CompetitionLock.fromRequest(new ServletRouteContext(request));
+    }
+
     /** {@code validateCompetitionContext}: sets {@code req.competitionId}, or refuses. */
     public static AccessMatrix.@Nullable Refusal validateContext(RouteContext ctx) {
         Object competitionId = JsValues.or(
