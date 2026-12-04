@@ -198,13 +198,13 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | registration | PUT | `/api/admin/teams/{teamId}/approve` | adminApproveTeam | Approve a team | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | PUT | `/api/admin/teams/{teamId}/reject` | adminRejectTeam | Reject a team | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | GET | `/api/admin/teams/submitted` | adminSubmittedTeams | Submitted teams with per-athlete scoring state | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/coaches/add-player` | coachAddPlayer | Add an athlete to a squad place | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | POST | `/api/coaches/add-player` | coachAddPlayer | Add an athlete to a squad place | bearerAuth, cookieAuth | SquadController.addPlayer | None | Diff-green | contract:squad (K101) |
 | registration | GET | `/api/coaches/dashboard` | coachDashboard | Squad dashboard | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | POST | `/api/coaches/paper-form/draft/{draftId}/submit` | paperFormSubmit | Register and enter every player | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | POST | `/api/coaches/players` | coachRegisterPlayer | Register a player with no email onto this coach’s team | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | DELETE | `/api/coaches/remove-player/{playerId}` | coachRemovePlayer | Remove an athlete from the squad | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/coaches/search-players` | coachSearchPlayers | Find registered athletes to add to a squad | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/coaches/team/{teamId}/register-competition` | coachRegisterTeam | Enter a team in a competition | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | DELETE | `/api/coaches/remove-player/{playerId}` | coachRemovePlayer | Remove an athlete from the squad | bearerAuth, cookieAuth | SquadController.removePlayer | None | Diff-green | contract:squad (K101) |
+| registration | GET | `/api/coaches/search-players` | coachSearchPlayers | Find registered athletes to add to a squad | bearerAuth, cookieAuth | SquadController.search | None | Diff-green | contract:squad (K101) |
+| registration | POST | `/api/coaches/team/{teamId}/register-competition` | coachRegisterTeam | Enter a team in a competition | bearerAuth, cookieAuth | SquadController.register | None | Diff-green | contract:squad (K101) |
 | registration | POST | `/api/competitions/{competitionId}/register` | competitionRegisterTeam | Enter a team | bearerAuth, cookieAuth | EntryController.register | None | Diff-green | contract:entries (K100) |
 | registration | DELETE | `/api/competitions/{competitionId}/register/{teamId}` | competitionUnregisterTeam | Withdraw a team | bearerAuth, cookieAuth | EntryController.unregister | None | Diff-green | contract:entries (K100) |
 | registration | GET | `/api/competitions/{competitionId}/registrations` | competitionRegistrations | Entries in a competition, paginated | bearerAuth, cookieAuth | EntryController.list | None | Diff-green | contract:entries (K100) |

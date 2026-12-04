@@ -92,6 +92,8 @@
     "contract:notifications:check": "node contract/notifications.js --check",
     "contract:entries": "node contract/entries.js",
     "contract:entries:check": "node contract/entries.js --check",
+    "contract:squad": "node contract/squad.js",
+    "contract:squad:check": "node contract/squad.js --check",
     "contract:email-templates": "node contract/email-templates.js",
     "contract:email-templates:check": "node contract/email-templates.js --check",
     "gen:models": "node gen/models.js",

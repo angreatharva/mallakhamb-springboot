@@ -2,6 +2,7 @@ package com.mallakhamb.modules.registration.application;
 
 import com.mallakhamb.engines.eligibility.Eligibility;
 import com.mallakhamb.engines.rulebook.RulebookRegistry;
+import com.mallakhamb.engines.team.TeamChampionship;
 import com.mallakhamb.kernel.vocabulary.CompetitionStatus;
 import com.mallakhamb.platform.access.CompetitionScope;
 import com.mallakhamb.platform.cache.NodeCache;
@@ -394,6 +395,264 @@ public class EntryService {
         out.put("page", p);
         out.put("pages", Math.ceil(all.size() / size));
         out.put("count", slice.size());
+        return out;
+    }
+
+    // ---- the coach's squad (coach.service.js) ----------------------------------------------------------------------
+
+    /** getCoachTeams(coachId): the coach's active teams, newest first. */
+    private List<Document> coachTeams(Object coachId) {
+        Map<String, Object> q = new LinkedHashMap<>();
+        q.put("coach", coachId);
+        q.put("isActive", true);
+        return compat.find(mongo.getDb(), "Team", q, null, new Document("createdAt", -1), 0, 0);
+    }
+
+    /** competitionRepository.findById(id): the live meet, lean, or null. */
+    private @Nullable Document meet(Object competitionId) {
+        return compat.findOne(mongo.getDb(), MODEL, compat.notDeleted(MODEL, byId(competitionId)), null);
+    }
+
+    /** The meet's entry for the coach's team, found by coach. */
+    private static Map<?, ?> coachEntry(Object coachId, Document competition) {
+        String coach = JsValues.string(coachId);
+        for (Object rt : entries(competition)) {
+            if (rt instanceof Map<?, ?> m && coach.equals(JsValues.string(m.get("coach")))) {
+                return m;
+            }
+        }
+        throw notFound("Registered team for this competition", null);
+    }
+
+    /** How each squad route begins: a team of the coach's, then the live meet. */
+    private Document coachMeet(Object coachId, Object competitionId) {
+        if (coachTeams(coachId).isEmpty()) {
+            throw notFound("Team", null);
+        }
+        Document competition = meet(competitionId);
+        if (competition == null) {
+            throw notFound("Competition", null);
+        }
+        return competition;
+    }
+
+    private static boolean samePlayer(Object entry, String playerId) {
+        Object p = JsValues.get(entry, "player");
+        return JsValues.truthy(p) && playerId.equals(JsValues.string(p));
+    }
+
+    /**
+     * addPlayerToAgeGroup(coachId, competitionId, payload): the athlete's own gender, the COP age rule, the level
+     * hold, the squad size; apparatus in one shape (Competition II/III the engine's, and only what the meet offers
+     * this gender); a re-posted athlete moved in place.
+     */
+    public void coachAddPlayer(Object coachId, Object competitionId, Map<String, Object> payload) {
+        Object playerId = Objects.requireNonNull(payload.get("playerId"));
+        Object ageGroup = Objects.requireNonNull(payload.get("ageGroup"));
+        Object gender = Objects.requireNonNull(payload.get("gender"));
+        Document competition = coachMeet(coachId, competitionId);
+        Map<?, ?> registered = coachEntry(coachId, competition);
+        Document player = compat.findById(mongo.getDb(), "Player", playerId, null);
+        if (player == null) {
+            throw notFound("Player", null);
+        }
+        if (JsValues.truthy(player.get("gender")) && !Objects.equals(player.get("gender"), gender)) {
+            throw ApiException.withDetailText(
+                    ErrorCode.VALIDATION_ERROR,
+                    JsValues.string(player.get("firstName")) + " " + JsValues.string(player.get("lastName"))
+                            + " is registered as " + JsValues.string(player.get("gender"))
+                            + ", so they cannot be entered as " + JsValues.string(gender),
+                    "gender");
+        }
+        assertAgeGroup(player, gender, ageGroup, competition);
+        Object teamId = Objects.requireNonNull(registered.get("team"));
+        playerTeams.ensureForEntry(
+                playerId, teamId, competition.get("level"), new PlayerTeams.Actor(coachId, "coach"), "squad-entry");
+        String id = JsValues.string(playerId);
+        List<?> players = registered.get("players") instanceof List<?> l ? l : List.of();
+        Object previous =
+                players.stream().filter(p -> samePlayer(p, id)).findFirst().orElse(null);
+        if (!TeamChampionship.hasRoomInSquad(
+                rulebooks.current(), competition.get("maxTeamSize"), players, gender, ageGroup, playerId)) {
+            throw ApiException.withDetailText(
+                    ErrorCode.VALIDATION_ERROR,
+                    "This competition allows at most " + JsValues.string(competition.get("maxTeamSize"))
+                            + " players per age group, and " + JsValues.string(gender) + " "
+                            + JsValues.string(ageGroup) + " is full",
+                    "ageGroup");
+        }
+        Object types = competition.get("competitionTypes");
+        Map<String, List<String>> apparatus = SquadApparatus.canonical(payload.get("apparatus"), types);
+        if (!JsValues.truthy(competition.get("legacyFinals"))) {
+            // Competition II/III are the qualification engine's: the client's dropped, the engine's kept
+            Map<String, List<String>> engine = SquadApparatus.canonical(JsValues.get(previous, "apparatus"), types);
+            List<String> finals = List.of("competition_2", "competition_3");
+            finals.forEach(apparatus::remove);
+            for (String type : finals) {
+                if (engine.containsKey(type)) {
+                    apparatus.put(type, engine.get(type));
+                }
+            }
+        }
+        if (SquadApparatus.hasGenderApparatus(competition)) {
+            boolean requested = !apparatus.isEmpty();
+            Map<String, List<String>> kept = new LinkedHashMap<>();
+            apparatus.forEach((type, list) -> {
+                List<String> offered =
+                        SquadApparatus.offered(rulebooks.current(), competition, type, JsValues.string(gender));
+                List<String> left = list.stream().filter(offered::contains).toList();
+                if (!left.isEmpty()) {
+                    kept.put(type, left);
+                }
+            });
+            apparatus = kept;
+            if (requested && apparatus.isEmpty()) {
+                throw ApiException.withDetailText(
+                        ErrorCode.VALIDATION_ERROR,
+                        "None of the selected apparatus is offered for " + JsValues.string(gender)
+                                + " athletes in this competition",
+                        "apparatus");
+            }
+        }
+        Date now = new Date(clock.millis());
+        var competitions = mongo.getDb().getCollection("competitions");
+        ObjectId entered = new ObjectId(id);
+        if (previous != null) {
+            String at = "registeredTeams.$[registration].players.$[entry].";
+            competitions.updateOne(
+                    squadFilter(competitionId, teamId).append("registeredTeams.players.player", entered),
+                    new Document(
+                            "$set",
+                            new Document(at + "ageGroup", ageGroup)
+                                    .append(at + "gender", gender)
+                                    .append(at + "apparatus", new Document(apparatus))
+                                    .append("updatedAt", now)),
+                    new UpdateOptions()
+                            .arrayFilters(List.of(
+                                    new Document("registration.team", new ObjectId(JsValues.string(teamId))),
+                                    new Document("entry.player", entered))));
+        } else {
+            Map<String, Object> entry = new LinkedHashMap<>();
+            entry.put("player", entered);
+            entry.put("ageGroup", ageGroup);
+            entry.put("gender", gender);
+            entry.put("apparatus", new Document(apparatus));
+            competitions.updateOne(
+                    squadFilter(competitionId, teamId),
+                    new Document(
+                                    "$push",
+                                    new Document(
+                                            "registeredTeams.$[registration].players",
+                                            compat.castPushedEntry(MODEL, "registeredTeams.players", entry)))
+                            .append("$set", new Document("updatedAt", now)),
+                    byTeam(teamId));
+        }
+        forget(competitionId);
+    }
+
+    /** removePlayerFromAgeGroup(coachId, competitionId, playerId): pulled from the coach's team's squad. */
+    public void coachRemovePlayer(Object coachId, Object competitionId, Object playerId) {
+        Document competition = coachMeet(coachId, competitionId);
+        Object teamId = Objects.requireNonNull(coachEntry(coachId, competition).get("team"));
+        mongo.getDb()
+                .getCollection("competitions")
+                .updateOne(
+                        squadFilter(competitionId, teamId),
+                        new Document(
+                                        "$pull",
+                                        new Document(
+                                                "registeredTeams.$[registration].players",
+                                                new Document("player", new ObjectId(JsValues.string(playerId)))))
+                                .append("$set", new Document("updatedAt", new Date(clock.millis()))),
+                        byTeam(teamId));
+        forget(competitionId);
+    }
+
+    /**
+     * searchPlayers(coachId, competitionId, query): the newest team's roster at the meet's level (never a player
+     * another team holds there), the query matched literally on name, email or Player ID; 20 at most, newest first.
+     */
+    public List<Document> coachSearchPlayers(Object coachId, @Nullable Object competitionId, @Nullable Object query) {
+        List<Document> teams = coachTeams(coachId);
+        if (teams.isEmpty()) {
+            return List.of();
+        }
+        ObjectId teamId = new ObjectId(JsValues.string(teams.getFirst().get("_id")));
+        String pattern = (query == null ? "" : JsValues.string(query)).replaceAll("[.*+?^${}()|\\[\\]\\\\]", "\\\\$0");
+        Document competition = competitionId != null && JsValues.truthy(competitionId) ? meet(competitionId) : null;
+        Object level = competition == null ? null : competition.get("level");
+        List<Object> and = new ArrayList<>();
+        and.add(new Document("$or", List.of(new Document("team", teamId), new Document("levelTeams.team", teamId))));
+        if (JsValues.truthy(level)) {
+            and.add(new Document(
+                    "levelTeams",
+                    new Document(
+                            "$not",
+                            new Document(
+                                    "$elemMatch",
+                                    new Document("level", level).append("team", new Document("$ne", teamId))))));
+        }
+        List<Object> or = new ArrayList<>();
+        for (String field : List.of("firstName", "lastName", "email", "loginId")) {
+            or.add(new Document(field, new Document("$regex", pattern).append("$options", "i")));
+        }
+        Map<String, Object> q = new LinkedHashMap<>();
+        q.put("isActive", true);
+        q.put("$and", and);
+        q.put("$or", or);
+        return compat.find(
+                mongo.getDb(), "Player", compat.notDeleted("Player", q), null, new Document("createdAt", -1), 0, 20);
+    }
+
+    /**
+     * registerTeamForCompetition(teamId, competitionId, coachId): the coach's own team; an entered team answered as
+     * it stands, else the entry pushed and answered as read back.
+     */
+    public Map<String, Object> coachRegisterTeam(Object teamId, @Nullable Object competitionId, Object coachId) {
+        Document team = compat.findById(mongo.getDb(), "Team", teamId, null);
+        if (team == null) {
+            throw notFound("Team", null);
+        }
+        if (!JsValues.string(team.get("coach")).equals(JsValues.string(coachId))) {
+            throw forbidden("You do not have permission to register this team");
+        }
+        if (competitionId == null) {
+            throw notFound("Competition", null);
+        }
+        Document competition = meet(competitionId);
+        if (competition == null) {
+            throw notFound("Competition", null);
+        }
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("teamId", teamId);
+        out.put("competitionId", competitionId);
+        out.put("coachId", coachId);
+        Map<?, ?> existing = entryOf(competition, teamId);
+        if (existing != null) {
+            out.put("status", "already_registered");
+            out.put("registeredTeam", existing);
+            return out;
+        }
+        Map<String, Object> entry = new LinkedHashMap<>();
+        entry.put("team", teamId);
+        entry.put("coach", coachId);
+        entry.put("players", List.of());
+        entry.put("isSubmitted", false);
+        entry.put("paymentStatus", "pending");
+        entry.put("isActive", true);
+        mongo.getDb()
+                .getCollection("competitions")
+                .updateOne(
+                        new Document("_id", competition.get("_id")).append("isDeleted", new Document("$ne", true)),
+                        new Document(
+                                        "$push",
+                                        new Document(
+                                                "registeredTeams",
+                                                compat.castPushedEntry(MODEL, "registeredTeams", entry, true)))
+                                .append("$set", new Document("updatedAt", new Date(clock.millis()))));
+        forget(competitionId);
+        out.put("status", "registered");
+        out.put("registeredTeam", entryOf(Objects.requireNonNull(meet(competitionId)), teamId));
         return out;
     }
 
