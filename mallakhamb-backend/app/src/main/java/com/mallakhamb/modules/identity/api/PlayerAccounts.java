@@ -1,6 +1,7 @@
 package com.mallakhamb.modules.identity.api;
 
 import com.mallakhamb.modules.identity.application.CoachTeamService;
+import com.mallakhamb.modules.identity.application.LoginService;
 import com.mallakhamb.modules.identity.application.RegistrationService;
 import java.util.Map;
 import org.bson.Document;
@@ -27,5 +28,10 @@ public class PlayerAccounts {
     /** {@code playerRepository.create(data)}: the Player ID hook, the password hashed, inserted. */
     public Document create(Map<String, Object> data) {
         return registrations.createPlayer(data);
+    }
+
+    /** {@code stripSensitiveFields(player)}: a copy without the credential, counter and reset fields. */
+    public static Map<String, Object> stripSensitiveFields(Map<String, Object> player) {
+        return LoginService.stripSensitiveFields(player);
     }
 }

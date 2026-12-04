@@ -189,14 +189,14 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | qualification | POST | `/api/superadmin/finals/{finalId}/withdraw` | apisuperadminWithdrawFinalist | Withdraw a qualifier (the next one moves up) | bearerAuth, cookieAuth |  | None | Not started |  |
 | qualification | POST | `/api/superadmin/finals/finalize-all` | apisuperadminFinalizeAllFinals | Finalize every final that is ready: enter the qualifiers | bearerAuth, cookieAuth |  | None | Not started |  |
 | qualification | POST | `/api/superadmin/finals/recompute` | apisuperadminRecomputeFinals | Recompute qualifiers from published Competition I scores (unfinalized finals only) | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/admin/players` | adminListPlayers | Athletes entered in the competition, filtered and paginated | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/admin/players/{playerId}` | adminPlayerDetails | Athlete detail with scores | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | PUT | `/api/admin/players/{playerId}/status` | adminUpdatePlayerStatus | Activate or deactivate an athlete | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | PUT | `/api/admin/players/{playerId}/team` | adminAssignPlayerTeam | Move an athlete to a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/admin/teams` | adminListTeams | Entered teams, filtered and paginated | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/admin/teams/{teamId}` | adminTeamDetails | Team detail | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | PUT | `/api/admin/teams/{teamId}/approve` | adminApproveTeam | Approve a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | PUT | `/api/admin/teams/{teamId}/reject` | adminRejectTeam | Reject a team | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | GET | `/api/admin/players` | adminListPlayers | Athletes entered in the competition, filtered and paginated | bearerAuth, cookieAuth | AdminPlayersController.list | None | Diff-green | contract:adminroster (K103) |
+| registration | GET | `/api/admin/players/{playerId}` | adminPlayerDetails | Athlete detail with scores | bearerAuth, cookieAuth | AdminPlayersController.details | None | Diff-green | contract:adminroster (K103) |
+| registration | PUT | `/api/admin/players/{playerId}/status` | adminUpdatePlayerStatus | Activate or deactivate an athlete | bearerAuth, cookieAuth | AdminPlayersController.status | None | Diff-green | contract:adminroster (K103) |
+| registration | PUT | `/api/admin/players/{playerId}/team` | adminAssignPlayerTeam | Move an athlete to a team | bearerAuth, cookieAuth | AdminPlayersController.assign | None | Diff-green | contract:adminroster (K103) |
+| registration | GET | `/api/admin/teams` | adminListTeams | Entered teams, filtered and paginated | bearerAuth, cookieAuth | TeamAdminController.adminTeams | None | Diff-green | contract:adminroster (K103) |
+| registration | GET | `/api/admin/teams/{teamId}` | adminTeamDetails | Team detail | bearerAuth, cookieAuth | TeamAdminController.adminTeam | None | Diff-green | contract:adminroster (K103) |
+| registration | PUT | `/api/admin/teams/{teamId}/approve` | adminApproveTeam | Approve a team | bearerAuth, cookieAuth | TeamAdminController.approve | None | Diff-green | contract:adminroster (K103) |
+| registration | PUT | `/api/admin/teams/{teamId}/reject` | adminRejectTeam | Reject a team | bearerAuth, cookieAuth | TeamAdminController.reject | None | Diff-green | contract:adminroster (K103) |
 | registration | GET | `/api/admin/teams/submitted` | adminSubmittedTeams | Submitted teams with per-athlete scoring state | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | POST | `/api/coaches/add-player` | coachAddPlayer | Add an athlete to a squad place | bearerAuth, cookieAuth | SquadController.addPlayer | None | Diff-green | contract:squad (K101) |
 | registration | GET | `/api/coaches/dashboard` | coachDashboard | Squad dashboard | bearerAuth, cookieAuth | SquadController.dashboard | None | Diff-green | contract:coachboard (K102) |

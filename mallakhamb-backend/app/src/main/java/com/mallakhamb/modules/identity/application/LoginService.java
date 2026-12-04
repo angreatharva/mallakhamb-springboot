@@ -154,7 +154,7 @@ public class LoginService {
     }
 
     /** {@code stripSensitiveFields(user)}: a copy without the credential, counter and reset fields. */
-    static Map<String, Object> stripSensitiveFields(Map<String, Object> user) {
+    public static Map<String, Object> stripSensitiveFields(Map<String, Object> user) {
         Map<String, Object> safe = new LinkedHashMap<>(user);
         SENSITIVE_USER_FIELDS.forEach(safe::remove);
         return safe;

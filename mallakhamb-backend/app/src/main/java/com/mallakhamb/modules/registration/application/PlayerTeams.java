@@ -118,6 +118,40 @@ public class PlayerTeams {
         return team != null && JsValues.truthy(team.get("name")) ? JsValues.string(team.get("name")) : "another team";
     }
 
+    /**
+     * assertRosterAdd(player, teamId): a player whose team, or a level's team, is another team is refused (409
+     * ON_ANOTHER_TEAM), naming the first of them.
+     */
+    public void assertRosterAdd(Map<String, ?> player, Object teamId) {
+        String id = idOf(teamId);
+        List<String> others = new ArrayList<>();
+        List<Object> refs = new ArrayList<>();
+        refs.add(player.get("team"));
+        levelTeams(player).forEach(e -> refs.add(JsValues.get(e, "team")));
+        for (Object ref : refs) {
+            String other = idOf(ref);
+            if (other != null && !other.isEmpty() && !other.equals(id)) {
+                others.add(other);
+            }
+        }
+        if (others.isEmpty()) {
+            return;
+        }
+        String teamName = teamName(others.get(0));
+        Map<String, Object> team = new LinkedHashMap<>();
+        team.put("_id", others.get(0));
+        team.put("name", teamName);
+        Map<String, Object> details = new LinkedHashMap<>();
+        details.put("reason", "ON_ANOTHER_TEAM");
+        details.put("team", team);
+        throw ApiException.of(
+                ErrorCode.CONFLICT,
+                name(player) + " is already with " + teamName
+                        + ". A team can register them only at a level where they have no team yet, from that"
+                        + " competition.",
+                details);
+    }
+
     /** _heldElsewhere: 409, the team that holds the level named. */
     private ApiException heldElsewhere(Map<String, ?> player, Object level, @Nullable String holderId) {
         String teamName = teamName(holderId);
