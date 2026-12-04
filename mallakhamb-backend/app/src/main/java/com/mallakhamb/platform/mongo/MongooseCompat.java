@@ -828,20 +828,31 @@ public final class MongooseCompat {
         return p.instance() == null || "Mixed".equals(p.instance());
     }
 
-    /** Mongoose's {@code minimize(obj)}: empty objects removed, recursively; arrays left as they are. */
+    /**
+     * Mongoose's minimizing {@code clone} on save: empty objects removed, recursively, also inside arrays; an object
+     * that is itself an array element is kept even when empty (clone.js {@code isArrayChild}).
+     */
     private static Document minimized(Map<?, ?> m) {
         Document out = new Document();
         m.forEach((k, v) -> {
-            if (v instanceof Map<?, ?> sub) {
-                Document kept = minimized(sub);
-                if (!kept.isEmpty()) {
-                    out.put(String.valueOf(k), kept);
-                }
-            } else {
-                out.put(String.valueOf(k), v);
+            Object kept = minimizedChild(v);
+            if (!(kept instanceof Document d && d.isEmpty())) {
+                out.put(String.valueOf(k), kept);
             }
         });
         return out;
+    }
+
+    private static @Nullable Object minimizedChild(@Nullable Object v) {
+        if (v instanceof Map<?, ?> sub) {
+            return minimized(sub);
+        }
+        if (v instanceof List<?> l) {
+            List<@Nullable Object> out = new ArrayList<>();
+            l.forEach(e -> out.add(minimizedChild(e)));
+            return out;
+        }
+        return v;
     }
 
     private @Nullable Object defaultValue(Model model, PathSpec p) {
