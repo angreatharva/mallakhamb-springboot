@@ -100,6 +100,8 @@
     "contract:adminroster:check": "node contract/adminroster.js --check",
     "contract:submitted": "node contract/submitted.js",
     "contract:submitted:check": "node contract/submitted.js --check",
+    "contract:playerteams": "node contract/playerteams.js",
+    "contract:playerteams:check": "node contract/playerteams.js --check",
     "contract:email-templates": "node contract/email-templates.js",
     "contract:email-templates:check": "node contract/email-templates.js --check",
     "gen:models": "node gen/models.js",

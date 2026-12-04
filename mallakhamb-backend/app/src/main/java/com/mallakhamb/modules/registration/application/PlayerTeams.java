@@ -72,7 +72,7 @@ public class PlayerTeams {
     }
 
     /** teamAtLevel(player, level). */
-    static @Nullable String teamAtLevel(Map<String, ?> player, @Nullable Object level) {
+    public static @Nullable String teamAtLevel(Map<String, ?> player, @Nullable Object level) {
         for (Object e : levelTeams(player)) {
             if (java.util.Objects.equals(JsValues.get(e, "level"), level)) {
                 return idOf(JsValues.get(e, "team"));
@@ -152,6 +152,12 @@ public class PlayerTeams {
                 details);
     }
 
+    /** holdsAnyLevel(player, teamId): is the player held at any level by this team? */
+    public static boolean holdsAnyLevel(Map<String, ?> player, Object teamId) {
+        String id = idOf(teamId);
+        return levelTeams(player).stream().anyMatch(e -> java.util.Objects.equals(idOf(JsValues.get(e, "team")), id));
+    }
+
     /** _heldElsewhere: 409, the team that holds the level named. */
     private ApiException heldElsewhere(Map<String, ?> player, Object level, @Nullable String holderId) {
         String teamName = teamName(holderId);
@@ -203,7 +209,7 @@ public class PlayerTeams {
      * setTeamAtLevel: one conditional push ({@code levelTeams.level} not yet there), the old single team filled when
      * empty; a lost race reads who won. A new hold is audited and, unless the player made it, told.
      */
-    Result setTeamAtLevel(Document doc, Object teamId, Object level, Actor actor, @Nullable String via) {
+    public Result setTeamAtLevel(Document doc, Object teamId, Object level, Actor actor, @Nullable String via) {
         String holder = teamAtLevel(doc, level);
         if (holder != null) {
             if (holder.equals(idOf(teamId))) {

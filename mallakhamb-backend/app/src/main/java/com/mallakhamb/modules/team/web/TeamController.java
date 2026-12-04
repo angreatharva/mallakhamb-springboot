@@ -3,6 +3,7 @@ package com.mallakhamb.modules.team.web;
 import static com.mallakhamb.platform.web.validation.BodyChain.body;
 
 import com.mallakhamb.modules.identity.api.TeamCoach;
+import com.mallakhamb.modules.team.application.TeamMembership;
 import com.mallakhamb.modules.team.application.TeamService;
 import com.mallakhamb.platform.access.Capability;
 import com.mallakhamb.platform.access.Requires;
@@ -44,9 +45,11 @@ class TeamController {
     private static final Set<String> BOOLEANS = Set.of("true", "false", "1", "0");
 
     private final TeamService teams;
+    private final TeamMembership membership;
 
-    TeamController(TeamService teams) {
+    TeamController(TeamService teams, TeamMembership membership) {
         this.teams = teams;
+        this.membership = membership;
     }
 
     private static Principal principal(HttpServletRequest request) {
@@ -251,5 +254,57 @@ class TeamController {
         out.put("success", true);
         out.put("message", "Team deleted successfully");
         return ResponseEntity.ok(out);
+    }
+
+    /** {@code field}: trimmed, required, a 24-hex id (mongoose isValid; other shapes: K70). */
+    private static BodyChain requiredId(String field, String required, String invalid) {
+        return body(field).trim().notEmpty().withMessage(required).custom(v -> {
+            if (!(v instanceof String t && t.length() == 24 && org.bson.types.ObjectId.isValid(t))) {
+                throw new BodyChain.JsError(invalid);
+            }
+            return true;
+        });
+    }
+
+    /** team.validator.js addPlayer / removePlayer: {@code param('id')} and {@code body('playerId')}. */
+    private static @Nullable ResponseEntity<Map<String, Object>> rosterInvalid(
+            Map<String, Object> input, HttpServletRequest request) {
+        input.put("playerId", BodyParserFilter.bodyOf(request).get("playerId"));
+        return validate(
+                input,
+                requiredId("id", "Team ID is required", "Invalid team ID format"),
+                requiredId("playerId", "Player ID is required", "Invalid player ID format"));
+    }
+
+    /** POST /teams/:id/players: the coach adds an athlete to their own active team. */
+    @PostMapping(ApiRoutes.TEAM_ADD_PLAYER)
+    @Requires(Capability.COACH)
+    ResponseEntity<Map<String, Object>> addPlayer(HttpServletRequest request, @PathVariable String id) {
+        Map<String, Object> input = params(id);
+        ResponseEntity<Map<String, Object>> invalid = rosterInvalid(input, request);
+        if (invalid != null) {
+            return invalid;
+        }
+        Object team = membership.addPlayer(
+                checkedId(input),
+                JsValues.string(Objects.requireNonNull(input.get("playerId"))),
+                TeamCoach.of(request, principal(request)));
+        return ResponseEntity.ok(answer(team, "Player added to team successfully", "team"));
+    }
+
+    /** DELETE /teams/:id/players: the coach takes an athlete off their own active team. */
+    @DeleteMapping(ApiRoutes.TEAM_REMOVE_PLAYER)
+    @Requires(Capability.COACH)
+    ResponseEntity<Map<String, Object>> removePlayer(HttpServletRequest request, @PathVariable String id) {
+        Map<String, Object> input = params(id);
+        ResponseEntity<Map<String, Object>> invalid = rosterInvalid(input, request);
+        if (invalid != null) {
+            return invalid;
+        }
+        Object team = membership.removePlayer(
+                checkedId(input),
+                JsValues.string(Objects.requireNonNull(input.get("playerId"))),
+                TeamCoach.of(request, principal(request)));
+        return ResponseEntity.ok(answer(team, "Player removed from team successfully", "team"));
     }
 }

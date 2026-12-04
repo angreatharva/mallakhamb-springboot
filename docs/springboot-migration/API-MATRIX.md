@@ -211,9 +211,9 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | registration | GET | `/api/competitions/{competitionId}/teams/{teamId}` | competitionTeamRegistration | One team's entry detail | bearerAuth, cookieAuth | EntryController.teamRegistration | None | Diff-green | contract:entries (K100) |
 | registration | POST | `/api/competitions/{competitionId}/teams/{teamId}/players` | competitionAddPlayer | Add an athlete to an entry | bearerAuth, cookieAuth | EntryController.addPlayer | None | Diff-green | contract:entries (K100) |
 | registration | DELETE | `/api/competitions/{competitionId}/teams/{teamId}/players/{playerId}` | competitionRemovePlayer | Remove an athlete from an entry | bearerAuth, cookieAuth | EntryController.removePlayer | None | Diff-green | contract:entries (K100) |
-| registration | GET | `/api/players/team` | playerTeam | The athlete's team in the current competition | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/players/team/join` | playerJoinTeam | Join a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/players/teams` | playerAvailableTeams | Teams an athlete may join | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | GET | `/api/players/team` | playerTeam | The athlete's team in the current competition | bearerAuth, cookieAuth | RoleTeamController.playerTeam | None | Diff-green | contract:playerteams (K105) |
+| registration | POST | `/api/players/team/join` | playerJoinTeam | Join a team | bearerAuth, cookieAuth | RoleTeamController.join | None | Diff-green | contract:playerteams (K105) |
+| registration | GET | `/api/players/teams` | playerAvailableTeams | Teams an athlete may join | bearerAuth, cookieAuth | RoleTeamController.available | None | Diff-green | contract:playerteams (K105) |
 | registration | GET | `/api/public/submitted-teams` | publicSubmittedTeams | Submitted teams | bearerAuth, cookieAuth | SubmittedTeamsController.scoring | None | Diff-green | contract:submitted (K104) |
 | registration | GET | `/api/superadmin/fix/entries/{competitionId}` | saEntryTeams | Teams entered in a meet | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | GET | `/api/superadmin/fix/entries/{competitionId}/{teamId}` | saEntry | One team’s entry: players, payment, paid entries | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -225,8 +225,8 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | registration | POST | `/api/superadmin/player-teams/players/{playerId}/remove-entries` | saPlayerTeamsRemoveEntries | Remove a player’s entries at a level | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | GET | `/api/superadmin/submitted-teams` | superAdminSubmittedTeamsAlias | Submitted teams (alias) | bearerAuth, cookieAuth | SubmittedTeamsController.superAdminAlias | None | Diff-green | contract:submitted (K104) |
 | registration | GET | `/api/superadmin/teams/submitted` | superAdminSubmittedTeams | Submitted teams | bearerAuth, cookieAuth | SubmittedTeamsController.superAdmin | None | Diff-green | contract:submitted (K104) |
-| registration | DELETE | `/api/teams/{id}/players` | teamRemovePlayer | Remove an athlete from a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/teams/{id}/players` | teamAddPlayer | Add an athlete to a team | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | DELETE | `/api/teams/{id}/players` | teamRemovePlayer | Remove an athlete from a team | bearerAuth, cookieAuth | TeamController.removePlayer | None | Diff-green | contract:playerteams (K105) |
+| registration | POST | `/api/teams/{id}/players` | teamAddPlayer | Add an athlete to a team | bearerAuth, cookieAuth | TeamController.addPlayer | None | Diff-green | contract:playerteams (K105) |
 | results | GET | `/api/admin/rankings/individual` | adminIndividualRankings | Individual rankings | bearerAuth, cookieAuth |  | None | Not started |  |
 | results | GET | `/api/admin/rankings/team` | adminTeamRankings | Team rankings | bearerAuth, cookieAuth |  | None | Not started |  |
 | results | GET | `/api/admin/scores/team-rankings` | adminTeamRankingsAlias | Team rankings (alias) | bearerAuth, cookieAuth |  | None | Not started |  |

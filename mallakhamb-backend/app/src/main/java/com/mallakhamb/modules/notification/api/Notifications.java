@@ -170,10 +170,10 @@ public class Notifications {
     }
 
     /**
-     * notifyCoachOfPlayerId(coachId, player, 'registered-by-coach', teamName): a player the coach registered has no
-     * email, so the Player ID goes to the coach (one with no address is skipped).
+     * notifyCoachOfPlayerId(coachId, player, reason, teamName): a player the coach registered ({@code registered}) or
+     * who joined their team has no email, so the Player ID goes to the coach (one with no address is skipped).
      */
-    public void coachRegisteredPlayer(Map<String, ?> coach, Map<String, ?> player, String teamName) {
+    public void coachPlayerId(Map<String, ?> coach, Map<String, ?> player, boolean registered, String teamName) {
         if (!JsValues.truthy(player.get("loginId")) || !JsValues.truthy(coach.get("email"))) {
             return;
         }
@@ -187,12 +187,19 @@ public class Notifications {
         String team = teamName.isEmpty() ? "" : " (" + teamName + ")";
         String message = String.join(
                 "\n",
-                "You registered " + name + team + ". They have no email address, so their sign-in details come to you:",
+                registered
+                        ? "You registered " + name + team
+                                + ". They have no email address, so their sign-in details come to you:"
+                        : name + " has joined your team" + team
+                                + ". They have no email address, so their Player ID comes to you:",
                 "",
                 "Player ID: " + JsValues.string(player.get("loginId")),
                 "",
-                "Their password is your default player password, which you can see on your profile. Please pass both"
-                        + " on to the player.");
+                registered
+                        ? "Their password is your default player password, which you can see on your profile. Please"
+                                + " pass both on to the player."
+                        : "Please keep it for them. If they forget their password, they can ask for a reset, which you"
+                                + " approve from your dashboard.");
         email.inBackground(
                 "Coach Player ID",
                 JsValues.string(coach.get("email")),

@@ -243,7 +243,7 @@ public class CoachSignUp {
                     .addKeyValue("error", e.getMessage())
                     .log("Could not write the audit log for a coach player action");
         }
-        notifications.coachRegisteredPlayer(coach, player, JsValues.string(team.get("name")));
+        notifications.coachPlayerId(coach, player, true, JsValues.string(team.get("name")));
         Map<String, Object> shown = new LinkedHashMap<>();
         for (String k : List.of("_id", "firstName", "lastName", "loginId", "gender", "dateOfBirth", "emailType")) {
             if (player.containsKey(k)) {
