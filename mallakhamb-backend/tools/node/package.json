@@ -94,6 +94,8 @@
     "contract:entries:check": "node contract/entries.js --check",
     "contract:squad": "node contract/squad.js",
     "contract:squad:check": "node contract/squad.js --check",
+    "contract:coachboard": "node contract/coachboard.js",
+    "contract:coachboard:check": "node contract/coachboard.js --check",
     "contract:email-templates": "node contract/email-templates.js",
     "contract:email-templates:check": "node contract/email-templates.js --check",
     "gen:models": "node gen/models.js",

@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import org.bson.Document;
@@ -653,6 +654,170 @@ public class EntryService {
         forget(competitionId);
         out.put("status", "registered");
         out.put("registeredTeam", entryOf(Objects.requireNonNull(meet(competitionId)), teamId));
+        return out;
+    }
+
+    /** coach.service.js ageIssueOf: an entry the COP age rule no longer allows, with where to move it. */
+    private @Nullable Map<String, Object> ageIssue(Map<String, ?> player, Map<?, ?> entry, Map<String, ?> competition) {
+        Map<String, Object> args = new LinkedHashMap<>();
+        args.put("dateOfBirth", player.get("dateOfBirth"));
+        args.put("gender", entry.get("gender"));
+        args.put("ageGroup", entry.get("ageGroup"));
+        args.put("competition", competition);
+        double year = clock.instant().atZone(ZoneOffset.UTC).getYear();
+        Map<String, Object> result = Eligibility.checkAgeGroup(rulebooks.current(), args, year);
+        if (Boolean.TRUE.equals(result.get("ok"))) {
+            return null;
+        }
+        List<Object> offered = new ArrayList<>();
+        if (competition.get("ageGroups") instanceof List<?> l) {
+            for (Object g : l) {
+                if (Objects.equals(JsValues.get(g, "gender"), entry.get("gender"))) {
+                    offered.add(JsValues.get(g, "ageGroup"));
+                }
+            }
+        }
+        List<?> eligible = (List<?>) Objects.requireNonNull(result.get("eligible"));
+        List<?> choices = offered.isEmpty()
+                ? eligible
+                : eligible.stream().filter(offered::contains).toList();
+        String problem = JsValues.string(result.get("problem"));
+        String capped =
+                problem.isEmpty() ? problem : problem.substring(0, 1).toUpperCase(Locale.ROOT) + problem.substring(1);
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("age", result.get("age"));
+        out.put("cutoffYear", result.get("cutoffYear"));
+        out.put("eligible", choices);
+        out.put(
+                "message",
+                capped + " (" + JsValues.string(result.get("age")) + " on 31 Dec "
+                        + JsValues.string(result.get("cutoffYear")) + ")"
+                        + (choices.isEmpty()
+                                ? ""
+                                : " — move to "
+                                        + Eligibility.ageGroupLabel(
+                                                choices.getFirst(), Eligibility.customAgeGroupsOf(competition))
+                                        + (choices.size() > 1 ? " or higher" : "")));
+        return out;
+    }
+
+    private static void putDefined(Map<String, Object> out, Map<?, ?> from, String key) {
+        if (from.containsKey(key)) {
+            out.put(key, from.get(key));
+        }
+    }
+
+    /**
+     * getTeamDashboard(coachId, competitionId): the coach's entry for the meet (none: {@code team} null), each
+     * athlete's details and age issue, what is paid, and the fee fields the payment page prices from.
+     */
+    public Map<String, Object> coachDashboard(Object coachId, Object competitionId, boolean discountEnabled) {
+        List<Document> teams = coachTeams(coachId);
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("competitionId", competitionId);
+        if (teams.isEmpty()) {
+            out.put("team", null);
+            out.put("totalTeams", 0);
+            return out;
+        }
+        Document competition = meet(competitionId);
+        if (competition == null) {
+            throw notFound("Competition", null);
+        }
+        String coach = JsValues.string(coachId);
+        Map<?, ?> registered = null;
+        for (Object rt : entries(competition)) {
+            if (rt instanceof Map<?, ?> m && coach.equals(JsValues.string(m.get("coach")))) {
+                registered = m;
+                break;
+            }
+        }
+        String teamId = registered == null ? null : JsValues.string(registered.get("team"));
+        Document team = teams.stream()
+                .filter(t -> JsValues.string(t.get("_id")).equals(teamId))
+                .findFirst()
+                .orElse(null);
+        if (registered == null || team == null) {
+            out.put("team", null);
+            out.put("totalTeams", teams.size());
+            return out;
+        }
+        List<?> squad = registered.get("players") instanceof List<?> l ? l : List.of();
+        List<Object> players = new ArrayList<>();
+        if (!squad.isEmpty()) {
+            List<Object> ids = new ArrayList<>();
+            for (Object e : squad) {
+                Object p = JsValues.get(e, "player");
+                if (JsValues.truthy(p)) {
+                    ids.add(p);
+                }
+            }
+            Map<String, Object> q = new LinkedHashMap<>();
+            q.put("_id", new Document("$in", ids));
+            Map<String, Document> byId = new LinkedHashMap<>();
+            for (Document p : compat.find(mongo.getDb(), "Player", compat.notDeleted("Player", q), null)) {
+                byId.put(JsValues.string(p.get("_id")), p);
+            }
+            for (Object e : squad) {
+                Map<?, ?> entry = (Map<?, ?>) e;
+                Document p = byId.get(JsValues.string(entry.get("player")));
+                if (p == null) {
+                    continue; // a squad place pointing at a deleted athlete
+                }
+                Map<String, Object> details = new LinkedHashMap<>();
+                for (String k : List.of("_id", "firstName", "lastName", "email", "dateOfBirth", "gender")) {
+                    putDefined(details, p, k);
+                }
+                Map<String, Object> row = new LinkedHashMap<>();
+                row.put("player", details);
+                putDefined(row, entry, "ageGroup");
+                putDefined(row, entry, "gender");
+                putDefined(row, entry, "apparatus");
+                row.put("ageIssue", ageIssue(p, entry, competition));
+                players.add(row);
+            }
+        }
+        Map<String, Object> discount = new LinkedHashMap<>();
+        discount.put("enabled", discountEnabled);
+        discount.put("percentOff", 100); // payment.config.js DISCOUNT_PERCENT
+        out.put("discount", discount);
+        Map<String, Object> shown = new LinkedHashMap<>();
+        for (String k : List.of("_id", "name", "coach", "description", "isActive")) {
+            putDefined(shown, team, k);
+        }
+        shown.put("maxTeamSize", competition.get("maxTeamSize"));
+        shown.put("players", players);
+        for (String k : List.of("isSubmitted", "paymentStatus", "paymentAmount", "submittedAt")) {
+            putDefined(shown, registered, k);
+        }
+        List<Object> paid = new ArrayList<>();
+        if (registered.get("paidEntries") instanceof List<?> l) {
+            for (Object e : l) {
+                Object p = JsValues.get(e, "player");
+                Object id = JsValues.get(p, "_id");
+                Map<String, Object> row = new LinkedHashMap<>();
+                row.put("player", JsValues.string(id != null ? id : p));
+                putDefined(row, (Map<?, ?>) e, "amount");
+                putDefined(row, (Map<?, ?>) e, "paidAt");
+                paid.add(row);
+            }
+        }
+        shown.put("paidEntries", paid);
+        Map<String, Object> fees = new LinkedHashMap<>();
+        for (String k : List.of(
+                "_id",
+                "name",
+                "playerFee",
+                "apparatusFees",
+                "endDate",
+                "registrationOpenDate",
+                "feeDueDate",
+                "lateFee")) {
+            putDefined(fees, competition, k);
+        }
+        shown.put("competition", fees);
+        out.put("team", shown);
+        out.put("totalTeams", teams.size());
         return out;
     }
 

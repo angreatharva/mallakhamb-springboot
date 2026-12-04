@@ -1484,7 +1484,8 @@ public final class MongooseCompat {
                     out.put(op, cast);
                 }
                 case "$ne", "$eq", "$gt", "$gte", "$lt", "$lte" -> out.put(op, castValue(model, element, v));
-                case "$exists" -> out.put(op, v);
+                // Mongoose casts a $regex pattern with String(): the callers here send strings already
+                case "$exists", "$regex", "$options" -> out.put(op, v);
                 // a condition on an array's elements: passed as written (its values here are plain strings)
                 case "$not", "$elemMatch" -> out.put(op, v);
                 default -> throw new WriteError(model.name() + ": query operator " + op + " is not ported");

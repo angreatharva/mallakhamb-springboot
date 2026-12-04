@@ -3,7 +3,7 @@
  * Browsers against Node's real server (contract/session.js, contract/register.js): a private mongod, Node in
  * production with a frozen clock (contract/login.js's settings), seeded collections, then steps by actors with their
  * own cookie jars (cookie paths honoured, cleared cookies dropped). A step is { name, actor, method, path, userType
- * (X-User-Type), body, bearer (the actor's last login token as Authorization), keepHeaders (more reply headers to
+ * (X-User-Type), sendHeaders (more request headers), body, bearer (the actor's last login token as Authorization), keepHeaders (more reply headers to
  * record, lower-case), prep }; prep copies another actor's jar
  * ({ copy }) or puts a cookie in ({ cookie: [name, value] }, value '<seed:NAME>' for a seeded refresh token or
  * '<cookie:ACTOR:NAME>' for another jar's cookie). Recorded per step: status, Set-Cookie, the rate-limit headers,
@@ -103,7 +103,9 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
       const indexes = {};
       if (recordIndexes) {
         for (const c of collections) {
-          indexes[c] = (await db.collection(c).indexes()).filter((i) => i.name !== '_id_').map(({ v, ns, ...i }) => i);
+          // a collection only the run creates (e2e_outbox) has none yet
+          const found = await db.collection(c).indexes().catch((e) => { if (e.code === 26) return []; throw e; });
+          indexes[c] = found.filter((i) => i.name !== '_id_').map(({ v, ns, ...i }) => i);
         }
       }
       let before = await dump();
@@ -142,6 +144,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         if (cookie) headers.Cookie = cookie;
         if (step.userType) headers['X-User-Type'] = step.userType;
         if (step.bearer) headers.Authorization = `Bearer ${tokens.get(step.bearer)}`;
+        Object.assign(headers, step.sendHeaders || {});
         if (step.method !== 'GET') headers['Content-Type'] = 'application/json';
         const res = await fetch(`${node.url}${step.path}`, { method: step.method, headers, body: step.method === 'GET' ? undefined : withCodes(JSON.stringify(step.body || {})) });
         let body = await res.text();

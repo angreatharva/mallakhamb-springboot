@@ -6,11 +6,14 @@ import com.mallakhamb.kernel.vocabulary.AgeGroup;
 import com.mallakhamb.kernel.vocabulary.Apparatus;
 import com.mallakhamb.kernel.vocabulary.Gender;
 import com.mallakhamb.kernel.wire.UnknownWireValueException;
+import com.mallakhamb.modules.identity.api.PlayerRules;
 import com.mallakhamb.modules.identity.api.TeamCoach;
+import com.mallakhamb.modules.registration.application.CoachSignUp;
 import com.mallakhamb.modules.registration.application.EntryService;
 import com.mallakhamb.platform.access.Capability;
 import com.mallakhamb.platform.access.CompetitionScope;
 import com.mallakhamb.platform.access.Requires;
+import com.mallakhamb.platform.config.AppProperties;
 import com.mallakhamb.platform.security.auth.Principal;
 import com.mallakhamb.platform.web.ApiController;
 import com.mallakhamb.platform.web.ApiEnvelope;
@@ -20,6 +23,7 @@ import com.mallakhamb.platform.web.query.NodeQuery;
 import com.mallakhamb.platform.web.validation.BodyChain;
 import com.mallakhamb.platform.web.validation.CommonRules;
 import jakarta.servlet.http.HttpServletRequest;
+import java.time.Clock;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -27,6 +31,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import org.jspecify.annotations.Nullable;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -42,9 +47,15 @@ class SquadController {
             Arrays.stream(Apparatus.values()).map(Apparatus::wire).toList();
 
     private final EntryService entries;
+    private final CoachSignUp signUp;
+    private final AppProperties properties;
+    private final Clock clock;
 
-    SquadController(EntryService entries) {
+    SquadController(EntryService entries, CoachSignUp signUp, AppProperties properties, Clock clock) {
         this.entries = entries;
+        this.signUp = signUp;
+        this.properties = properties;
+        this.clock = clock;
     }
 
     private static Object coach(HttpServletRequest request) {
@@ -134,5 +145,52 @@ class SquadController {
                 entries.coachRegisterTeam(
                         teamId, BodyParserFilter.bodyOf(request).get("competitionId"), coach(request)),
                 "Team registered for competition successfully.");
+    }
+
+    @GetMapping(ApiRoutes.COACH_DASHBOARD)
+    @Requires(Capability.COACH)
+    ApiEnvelope<?> dashboard(HttpServletRequest request) {
+        return ApiEnvelope.ok(entries.coachDashboard(
+                coach(request),
+                competitionId(request),
+                properties.payments().discount().enabled()));
+    }
+
+    /** coach.routes.js POST /players: createPlayer's shared chains and confirmDuplicate; 201. */
+    @PostMapping(ApiRoutes.COACH_REGISTER_PLAYER)
+    @Requires(Capability.COACH)
+    ResponseEntity<ApiEnvelope<?>> registerPlayer(HttpServletRequest request) {
+        Map<String, Object> b = BodyParserFilter.bodyOf(request);
+        BodyChain.validate(
+                b,
+                PlayerRules.firstName(),
+                PlayerRules.lastName(),
+                PlayerRules.guardianConsent(clock),
+                PlayerRules.dateOfBirth(clock),
+                PlayerRules.gender(),
+                body("confirmDuplicate")
+                        .optional()
+                        // isBoolean() then toBoolean(): 'true' 'false' '1' '0'; all but '0', 'false' and '' are true
+                        .custom(v -> {
+                            if (!List.of("true", "false", "1", "0").contains(BodyChain.stringify(v))) {
+                                throw new BodyChain.JsError("confirmDuplicate must be true or false");
+                            }
+                            return true;
+                        })
+                        .customSanitizer((v, all) -> !List.of("0", "false", "").contains(BodyChain.stringify(v))));
+        // the meet the coach works in: the token's, else the header's
+        Principal p = Objects.requireNonNull(Principal.of(request), "authenticate runs first");
+        Object meet = p.user() == null ? null : p.user().get("currentCompetition");
+        if (meet == null || !com.mallakhamb.platform.json.JsValues.truthy(meet)) {
+            meet = request.getHeader("x-competition-id");
+        }
+        Map<String, Object> data = signUp.register(coach(request), b, meet);
+        Map<?, ?> player = (Map<?, ?>) Objects.requireNonNull(data.get("player"));
+        return ResponseEntity.status(201)
+                .body(ApiEnvelope.ok(
+                        data,
+                        com.mallakhamb.platform.json.JsValues.string(player.get("firstName"))
+                                + " is registered. Player ID: "
+                                + com.mallakhamb.platform.json.JsValues.string(player.get("loginId"))));
     }
 }

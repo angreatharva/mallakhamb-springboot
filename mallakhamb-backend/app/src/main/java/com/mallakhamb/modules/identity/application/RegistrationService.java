@@ -143,7 +143,7 @@ public class RegistrationService {
      * no email; a Player ID from the name and birthday, the next free one of its siblings), then {@code create},
      * retried when a concurrent registration took the same Player ID.
      */
-    private Document createPlayer(Map<String, Object> input) {
+    public Document createPlayer(Map<String, Object> input) {
         Map<String, Object> data = new LinkedHashMap<>(input);
         if ("none".equals(data.get("emailType"))) {
             data.remove("email"); // this.email = undefined

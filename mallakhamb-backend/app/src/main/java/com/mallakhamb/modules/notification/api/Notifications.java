@@ -169,6 +169,39 @@ public class Notifications {
         }
     }
 
+    /**
+     * notifyCoachOfPlayerId(coachId, player, 'registered-by-coach', teamName): a player the coach registered has no
+     * email, so the Player ID goes to the coach (one with no address is skipped).
+     */
+    public void coachRegisteredPlayer(Map<String, ?> coach, Map<String, ?> player, String teamName) {
+        if (!JsValues.truthy(player.get("loginId")) || !JsValues.truthy(coach.get("email"))) {
+            return;
+        }
+        List<String> parts = new ArrayList<>();
+        for (String k : List.of("firstName", "lastName")) {
+            if (JsValues.truthy(player.get(k))) {
+                parts.add(JsValues.string(player.get(k)));
+            }
+        }
+        String name = String.join(" ", parts);
+        String team = teamName.isEmpty() ? "" : " (" + teamName + ")";
+        String message = String.join(
+                "\n",
+                "You registered " + name + team + ". They have no email address, so their sign-in details come to you:",
+                "",
+                "Player ID: " + JsValues.string(player.get("loginId")),
+                "",
+                "Their password is your default player password, which you can see on your profile. Please pass both"
+                        + " on to the player.");
+        email.inBackground(
+                "Coach Player ID",
+                JsValues.string(coach.get("email")),
+                EmailTemplates.notification(
+                        JsValues.truthy(coach.get("firstName")) ? coach.get("firstName") : "Coach",
+                        "Player ID for " + name,
+                        message));
+    }
+
     /** The provider's own check, for system health. */
     public String status() {
         return email.status();

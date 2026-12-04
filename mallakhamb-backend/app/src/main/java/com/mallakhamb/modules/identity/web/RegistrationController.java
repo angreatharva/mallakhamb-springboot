@@ -2,6 +2,7 @@ package com.mallakhamb.modules.identity.web;
 
 import static com.mallakhamb.platform.web.validation.BodyChain.body;
 
+import com.mallakhamb.modules.identity.api.PlayerRules;
 import com.mallakhamb.modules.identity.application.LoginService;
 import com.mallakhamb.modules.identity.application.RegistrationService;
 import com.mallakhamb.platform.access.Capability;
@@ -145,35 +146,6 @@ class RegistrationController {
         return true;
     }
 
-    /** {@code new Date(value).getTime()} for a body value: NaN where JS (or Java's JsDate) cannot read it. */
-    private static double jsTime(@org.jspecify.annotations.Nullable Object value) {
-        if (value instanceof Double d) {
-            return d;
-        }
-        if (value instanceof java.util.Date d) {
-            return d.getTime();
-        }
-        if (value instanceof String str) {
-            try {
-                return com.mallakhamb.kernel.time.JsDate.parse(str, java.time.ZoneId.systemDefault());
-            } catch (com.mallakhamb.kernel.time.JsDate.UnsupportedDateFormatException e) {
-                return Double.NaN; // V8's legacy formats: K70
-            }
-        }
-        return value == null ? 0 : Double.NaN; // new Date(null) is the epoch
-    }
-
-    /** player.validator.js ageOn(dateOfBirth, now): whole years, by UTC fields. */
-    private int ageOn(double born) {
-        java.time.ZonedDateTime b = java.time.Instant.ofEpochMilli((long) born).atZone(java.time.ZoneOffset.UTC);
-        java.time.ZonedDateTime n =
-                java.time.Instant.ofEpochMilli(clock.millis()).atZone(java.time.ZoneOffset.UTC);
-        int age = n.getYear() - b.getYear();
-        boolean beforeBirthday = n.getMonthValue() < b.getMonthValue()
-                || (n.getMonthValue() == b.getMonthValue() && n.getDayOfMonth() < b.getDayOfMonth());
-        return beforeBirthday ? age - 1 : age;
-    }
-
     private static boolean needsGuardian(@org.jspecify.annotations.Nullable Object value, Map<String, Object> body) {
         return !"self".equals(emailTypeOf(body));
     }
@@ -181,20 +153,8 @@ class RegistrationController {
     /** player.validator.js createPlayer. */
     private BodyChain[] playerRules() {
         return new BodyChain[] {
-            body("firstName")
-                    .trim()
-                    .notEmpty()
-                    .withMessage(MessageKey.FIRST_NAME_IS_REQUIRED)
-                    .isLength(2, 50)
-                    .withMessage(MessageKey.FIRST_NAME_MUST_BE_BETWEEN_2_AND)
-                    .escape(),
-            body("lastName")
-                    .trim()
-                    .notEmpty()
-                    .withMessage(MessageKey.LAST_NAME_IS_REQUIRED)
-                    .isLength(2, 50)
-                    .withMessage(MessageKey.LAST_NAME_MUST_BE_BETWEEN_2_AND)
-                    .escape(),
+            PlayerRules.firstName(),
+            PlayerRules.lastName(),
             body("emailType")
                     .optional()
                     .isIn(EMAIL_TYPES)
@@ -237,39 +197,10 @@ class RegistrationController {
                     .notEmpty()
                     .withMessage(MessageKey.PARENT_GUARDIAN_PHONE_NUMBER_IS_REQUIRED)
                     .custom(RegistrationController::phoneDigits),
-            body("guardianConsent").customWithBody((value, b) -> {
-                Object born = b.get("dateOfBirth");
-                double t = jsTime(born);
-                if (!com.mallakhamb.platform.json.JsValues.truthy(born) || Double.isNaN(t)) {
-                    return true; // reported by dateOfBirth
-                }
-                if (ageOn(t) < 18 && !(Boolean.TRUE.equals(value) || "true".equals(value))) {
-                    throw new BodyChain.JsError("A parent or guardian must consent to registering a player under 18");
-                }
-                return true;
-            }),
-            body("dateOfBirth")
-                    .trim()
-                    .notEmpty()
-                    .withMessage(MessageKey.DATE_OF_BIRTH_IS_REQUIRED)
-                    .isISO8601()
-                    .withMessage(MessageKey.DATE_OF_BIRTH_MUST_BE_A_VALID)
-                    .toDate()
-                    .custom(value -> {
-                        double years = (clock.millis() - jsTime(value)) / (365.25 * 24 * 60 * 60 * 1000);
-                        int age = (int) Math.floor(years);
-                        if (age < 5 || age > 100) {
-                            throw new BodyChain.JsError("Age must be between 5 and 100 years");
-                        }
-                        return true;
-                    }),
+            PlayerRules.guardianConsent(clock),
+            PlayerRules.dateOfBirth(clock),
             CommonRules.password("password"),
-            body("gender")
-                    .trim()
-                    .notEmpty()
-                    .withMessage("gender is required")
-                    .isIn(GENDERS)
-                    .withMessage(MessageTexts.format(MessageKey.GENDER_MUST_BE_ONE_OF, String.join(", ", GENDERS))),
+            PlayerRules.gender(),
             body("ageGroup")
                     .optional()
                     .trim()
