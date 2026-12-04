@@ -205,12 +205,12 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | registration | DELETE | `/api/coaches/remove-player/{playerId}` | coachRemovePlayer | Remove an athlete from the squad | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | GET | `/api/coaches/search-players` | coachSearchPlayers | Find registered athletes to add to a squad | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | POST | `/api/coaches/team/{teamId}/register-competition` | coachRegisterTeam | Enter a team in a competition | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/competitions/{competitionId}/register` | competitionRegisterTeam | Enter a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | DELETE | `/api/competitions/{competitionId}/register/{teamId}` | competitionUnregisterTeam | Withdraw a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/competitions/{competitionId}/registrations` | competitionRegistrations | Entries in a competition, paginated | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/competitions/{competitionId}/teams/{teamId}` | competitionTeamRegistration | One team's entry detail | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/competitions/{competitionId}/teams/{teamId}/players` | competitionAddPlayer | Add an athlete to an entry | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | DELETE | `/api/competitions/{competitionId}/teams/{teamId}/players/{playerId}` | competitionRemovePlayer | Remove an athlete from an entry | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | POST | `/api/competitions/{competitionId}/register` | competitionRegisterTeam | Enter a team | bearerAuth, cookieAuth | EntryController.register | None | Diff-green | contract:entries (K100) |
+| registration | DELETE | `/api/competitions/{competitionId}/register/{teamId}` | competitionUnregisterTeam | Withdraw a team | bearerAuth, cookieAuth | EntryController.unregister | None | Diff-green | contract:entries (K100) |
+| registration | GET | `/api/competitions/{competitionId}/registrations` | competitionRegistrations | Entries in a competition, paginated | bearerAuth, cookieAuth | EntryController.list | None | Diff-green | contract:entries (K100) |
+| registration | GET | `/api/competitions/{competitionId}/teams/{teamId}` | competitionTeamRegistration | One team's entry detail | bearerAuth, cookieAuth | EntryController.teamRegistration | None | Diff-green | contract:entries (K100) |
+| registration | POST | `/api/competitions/{competitionId}/teams/{teamId}/players` | competitionAddPlayer | Add an athlete to an entry | bearerAuth, cookieAuth | EntryController.addPlayer | None | Diff-green | contract:entries (K100) |
+| registration | DELETE | `/api/competitions/{competitionId}/teams/{teamId}/players/{playerId}` | competitionRemovePlayer | Remove an athlete from an entry | bearerAuth, cookieAuth | EntryController.removePlayer | None | Diff-green | contract:entries (K100) |
 | registration | GET | `/api/players/team` | playerTeam | The athlete's team in the current competition | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | POST | `/api/players/team/join` | playerJoinTeam | Join a team | bearerAuth, cookieAuth |  | None | Not started |  |
 | registration | GET | `/api/players/teams` | playerAvailableTeams | Teams an athlete may join | bearerAuth, cookieAuth |  | None | Not started |  |

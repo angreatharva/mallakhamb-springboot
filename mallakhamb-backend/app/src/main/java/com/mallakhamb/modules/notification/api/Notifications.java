@@ -114,6 +114,61 @@ public class Notifications {
                         String.join("\n", message)));
     }
 
+    /** A coach of a team the player has at another level, for {@link #levelTeamSet}. */
+    public record OtherCoach(Map<String, ?> coach, String teamName, String levelName) {}
+
+    /**
+     * notifyLevelTeamSet({ player, teamName, levelName, others }): to the player (their own or guardian address) and to
+     * each other coach once (the caller has looked them up; one with no address is skipped).
+     */
+    public void levelTeamSet(Map<String, ?> player, String teamName, String levelName, List<OtherCoach> others) {
+        List<String> name = new ArrayList<>();
+        for (String k : List.of("firstName", "lastName")) {
+            if (JsValues.truthy(player.get(k))) {
+                name.add(JsValues.string(player.get(k)));
+            }
+        }
+        String who = String.join(" ", name);
+        Object loginId = player.get("loginId");
+        String line = who + " (Player ID " + (JsValues.truthy(loginId) ? JsValues.string(loginId) : "—")
+                + ") is now registered with " + teamName + " for " + levelName + " competitions.";
+        String finalNote = "A team is final for each level. Their teams at other levels do not change.";
+        if (JsValues.truthy(player.get("email"))) {
+            email.inBackground(
+                    "Level team set",
+                    JsValues.string(player.get("email")),
+                    EmailTemplates.notification(
+                            JsValues.truthy(player.get("firstName")) ? player.get("firstName") : "there",
+                            levelName + " team: " + teamName,
+                            String.join(
+                                    "\n",
+                                    line,
+                                    "",
+                                    finalNote,
+                                    "",
+                                    "If this is a mistake, please contact the competition office.")));
+        }
+        for (OtherCoach other : others) {
+            Map<String, ?> coach = other.coach();
+            if (!JsValues.truthy(coach.get("email"))) {
+                continue;
+            }
+            email.inBackground(
+                    "Level team set (other coach)",
+                    JsValues.string(coach.get("email")),
+                    EmailTemplates.notification(
+                            JsValues.truthy(coach.get("firstName")) ? coach.get("firstName") : "Coach",
+                            who + ": " + levelName + " team set",
+                            String.join(
+                                    "\n",
+                                    line,
+                                    "",
+                                    "They stay with your team, " + other.teamName() + ", for " + other.levelName()
+                                            + ".",
+                                    finalNote)));
+        }
+    }
+
     /** The provider's own check, for system health. */
     public String status() {
         return email.status();

@@ -90,6 +90,8 @@
     "contract:history:check": "node contract/history.js --check",
     "contract:notifications": "node contract/notifications.js",
     "contract:notifications:check": "node contract/notifications.js --check",
+    "contract:entries": "node contract/entries.js",
+    "contract:entries:check": "node contract/entries.js --check",
     "contract:email-templates": "node contract/email-templates.js",
     "contract:email-templates:check": "node contract/email-templates.js --check",
     "gen:models": "node gen/models.js",

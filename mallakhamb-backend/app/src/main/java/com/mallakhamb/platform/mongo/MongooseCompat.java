@@ -505,7 +505,12 @@ public final class MongooseCompat {
      * schema's top-level paths in schema order, a missing one given its default as Mongoose's init does; keys the
      * schema does not have after them, as stored.
      */
-    public Map<String, Object> hydrated(String modelName, Map<String, Object> doc) {
+    /**
+     * {@code toObject()} of a document loaded with a select ({@code +password}, as {@code updateById} loads one for a
+     * password change): Mongoose builds every path in schema order first, so the stored keys take the schema's order,
+     * a missing one its default; keys the schema lacks after them.
+     */
+    public Map<String, Object> hydratedSelected(String modelName, Map<String, Object> doc) {
         Model model = model(modelName);
         Map<String, Object> out = new LinkedHashMap<>();
         for (PathSpec p : model.paths()) {
@@ -523,6 +528,89 @@ public final class MongooseCompat {
         }
         doc.forEach(out::putIfAbsent);
         return out;
+    }
+
+    /** {@code toObject()} of a document loaded without a select (see the overload). */
+    public Map<String, Object> hydrated(String modelName, Map<String, Object> doc) {
+        Model model = model(modelName);
+        return hydrated(model, model.paths(), doc);
+    }
+
+    /**
+     * Init's order: the defaults of the paths the stored document lacks first (schema order, a document array's
+     * default left for later), then the stored keys as stored, then those document-array defaults; a nested object
+     * and each subdocument the same way. A Map path is a JS Map in {@code toObject()}, which JSON writes as {}.
+     */
+    private Map<String, Object> hydrated(Model model, List<PathSpec> paths, Map<String, Object> doc) {
+        Map<String, Object> out = new LinkedHashMap<>();
+        List<PathSpec> deferred = new ArrayList<>();
+        for (PathSpec p : paths) {
+            String name = p.path();
+            if (doc.containsKey(name) || name.equals("_id")) {
+                continue;
+            }
+            if (p.nested()) {
+                out.put(name, hydratedNested(model, p, null));
+            } else if (documentArrayDefault(p)) {
+                deferred.add(p);
+            } else {
+                Object d = defaultValue(model, p);
+                // toObject() minimizes: an empty object (a Mixed default of {}) is left out
+                boolean empty = d instanceof Map<?, ?> dm && dm.isEmpty() && !"Map".equals(p.instance());
+                if (d != ABSENT && !(empty && model.minimize())) {
+                    out.put(name, d);
+                }
+            }
+        }
+        for (Map.Entry<String, Object> e : doc.entrySet()) {
+            PathSpec p = paths.stream()
+                    .filter(x -> x.path().equals(e.getKey()))
+                    .findFirst()
+                    .orElse(null);
+            Object v = e.getValue();
+            if (p != null && p.nested()) {
+                v = hydratedNested(model, p, v);
+            } else if (p != null
+                    && "Array".equals(p.instance())
+                    && p.items() != null
+                    && "Embedded".equals(p.items().instance())
+                    && v instanceof List<?> l) {
+                List<Object> subs = new ArrayList<>();
+                for (Object item : l) {
+                    subs.add(
+                            item instanceof Map<?, ?> sm
+                                    ? hydrated(model, p.items().children(), asObjectMap(sm))
+                                    : item);
+                }
+                v = subs;
+            }
+            out.put(e.getKey(), v);
+        }
+        for (PathSpec p : deferred) {
+            Object d = defaultValue(model, p);
+            if (d != ABSENT) {
+                out.put(p.path(), d);
+            }
+        }
+        for (PathSpec p : paths) {
+            if ("Map".equals(p.instance()) && out.get(p.path()) != null) {
+                out.put(p.path(), new Document());
+            }
+        }
+        return out;
+    }
+
+    private boolean emptyObjectDefault(Model model, PathSpec p) {
+        if ("Map".equals(p.instance()) || p.nested()) {
+            return false;
+        }
+        Object d = defaultValue(model, p);
+        return d instanceof Map<?, ?> m && m.isEmpty();
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> asObjectMap(Map<?, ?> m) {
+        return (Map<String, Object>) m;
     }
 
     /** A nested object as init leaves it: the stored keys in stored order, then each missing child's default. */
@@ -961,18 +1049,37 @@ public final class MongooseCompat {
     }
 
     private Document embedded(Model model, PathSpec p, Object value) {
+        return embedded(model, p, value, false);
+    }
+
+    /**
+     * A subdocument as Mongoose builds it: the sub-schema's order, {@code _id} where the schema has it, a document
+     * array's default after the rest (as {@link #document} defers it). In an update's cast ({@code $push} through
+     * {@code updateOne}) an array path that is not given is left out: Mongoose fills a pushed subdocument's plain
+     * defaults and its {@code _id}, not its arrays.
+     */
+    private Document embedded(Model model, PathSpec p, Object value, boolean update) {
         if (!(value instanceof Map<?, ?> m)) {
             throw new WriteError("Cast to Embedded failed at path \"" + model.name() + "." + p.path() + "\"");
         }
         Map<String, ?> input = asStringMap(m);
-        // the sub-schema's order, _id where the schema has it (last for a plain sub-schema), as a top-level document
         Document doc = new Document();
+        List<PathSpec> deferred = new ArrayList<>();
         for (PathSpec c : p.children()) {
             if (c.path().equals("_id")) {
                 doc.put("_id", input.containsKey("_id") ? cast(model, c, input.get("_id")) : defaultValue(model, c));
+            } else if (!input.containsKey(c.path()) && update && "Array".equals(c.instance())) {
+                continue;
+            } else if (!input.containsKey(c.path()) && model.minimize() && emptyObjectDefault(model, c)) {
+                continue; // minimize: an empty object (a Mixed default of {}) is not saved
+            } else if (!input.containsKey(c.path()) && documentArrayDefault(c)) {
+                deferred.add(c);
             } else {
                 put(model, doc, c, input);
             }
+        }
+        for (PathSpec c : deferred) {
+            put(model, doc, c, input);
         }
         return doc;
     }
@@ -1036,6 +1143,43 @@ public final class MongooseCompat {
         return found.into(new ArrayList<>());
     }
 
+    /**
+     * A subdocument pushed into a nested document array through {@code updateOne} (a positional {@code $[...]} path):
+     * cast as Mongoose casts it (the sub-schema's order, its {@code _id}, no array defaults).
+     */
+    public Document castPushedEntry(String modelName, String path, Map<String, ?> entry) {
+        return castPushedEntry(modelName, path, entry, false);
+    }
+
+    /** The same, {@code bySave} for one pushed onto a loaded document and saved (its document arrays defaulted). */
+    public Document castPushedEntry(String modelName, String path, Map<String, ?> entry, boolean bySave) {
+        Model model = model(modelName);
+        PathSpec p = dotted(model, path);
+        if (p == null || p.items() == null || !"Embedded".equals(p.items().instance())) {
+            throw new WriteError(modelName + "." + path + ": not a document array");
+        }
+        return embedded(model, p.items(), entry, !bySave);
+    }
+
+    /**
+     * What {@code save()} of a loaded document writes besides its own change: each top-level default init filled in
+     * for a path the stored document lacks (a null default is not written; nor is {@code _id}).
+     */
+    public Map<String, Object> missingDefaults(String modelName, Map<String, ?> stored) {
+        Model model = model(modelName);
+        Map<String, Object> out = new LinkedHashMap<>();
+        for (PathSpec p : model.paths()) {
+            if (stored.containsKey(p.path()) || p.path().equals("_id") || p.nested()) {
+                continue;
+            }
+            Object d = defaultValue(model, p);
+            if (d != ABSENT && d != null) {
+                out.put(p.path(), d);
+            }
+        }
+        return out;
+    }
+
     /** {@code Model.countDocuments(filter)}. */
     public long count(MongoDatabase db, String modelName, Map<String, ?> filter) {
         Model model = model(modelName);
@@ -1074,7 +1218,7 @@ public final class MongooseCompat {
     public void populate(
             MongoDatabase db, String modelName, List<Document> docs, String path, @Nullable String select) {
         Model model = model(modelName);
-        int dot = path.indexOf('.');
+        int dot = path.lastIndexOf('.');
         PathSpec p = dot < 0 ? top(model, path) : dotted(model, path);
         PathSpec ref = p != null && "Array".equals(p.instance()) && p.items() != null ? p.items() : p;
         if (ref == null || ref.ref() == null) {
@@ -1082,16 +1226,20 @@ public final class MongooseCompat {
         }
         // the documents (or subdocuments) that hold the path, and the key within them
         String key = dot < 0 ? path : path.substring(dot + 1);
-        List<Document> holders = new ArrayList<>();
-        for (Document doc : docs) {
-            if (dot < 0) {
-                holders.add(doc);
-            } else if (doc.get(path.substring(0, dot)) instanceof List<?> subs) {
-                subs.forEach(sub -> {
-                    if (sub instanceof Document d) {
-                        holders.add(d);
+        List<Document> holders = new ArrayList<>(docs);
+        if (dot >= 0) {
+            for (String part : path.substring(0, dot).split("\\.")) {
+                List<Document> next = new ArrayList<>();
+                for (Document h : holders) {
+                    if (h.get(part) instanceof List<?> subs) {
+                        subs.forEach(sub -> {
+                            if (sub instanceof Document d) {
+                                next.add(d);
+                            }
+                        });
                     }
-                });
+                }
+                holders = next;
             }
         }
         List<Object> ids = new ArrayList<>();
@@ -1401,7 +1549,7 @@ public final class MongooseCompat {
                         && "Embedded".equals(p.items().instance())
                         && v instanceof Map<?, ?> one
                         && !one.containsKey("$each")) {
-                    cast.put(k, castValue(model, p.items(), v)); // a pushed subdocument: its schema's order and _id
+                    cast.put(k, embedded(model, p.items(), v, true)); // a pushed subdocument: its schema's order, _id
                     return;
                 }
                 cast.put(
