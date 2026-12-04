@@ -2,6 +2,7 @@ package com.mallakhamb.modules.identity.application;
 
 import com.mallakhamb.modules.identity.domain.BcryptJs;
 import com.mallakhamb.modules.identity.infrastructure.UserAccounts;
+import com.mallakhamb.modules.notification.api.Notifications;
 import com.mallakhamb.platform.error.MessageKey;
 import com.mallakhamb.platform.json.JsStrings;
 import com.mallakhamb.platform.json.JsValues;
@@ -42,7 +43,15 @@ public class RegistrationService {
     private final TokenService tokens;
     private final java.time.Clock clock;
 
-    public RegistrationService(MongoTemplate mongo, MongooseCompat compat, TokenService tokens, java.time.Clock clock) {
+    private final Notifications notifications;
+
+    public RegistrationService(
+            MongoTemplate mongo,
+            MongooseCompat compat,
+            TokenService tokens,
+            java.time.Clock clock,
+            Notifications notifications) {
+        this.notifications = notifications;
         this.mongo = mongo;
         this.compat = compat;
         this.tokens = tokens;
@@ -73,8 +82,7 @@ public class RegistrationService {
         Document saved = userType.equals("player") ? createPlayer(data) : create(model, data, Map.of());
         String token = tokens.generate(String.valueOf(saved.get("_id")), userType, null, null, null);
         if (userType.equals("player") && saved.get("loginId") != null && saved.get("email") != null) {
-            // otpService.notifyPlayerLoginIds(email, [player], 'registered'): the email module is not ported yet
-            log.warn("Player ID email not sent: the email module is not ported yet (K70)");
+            notifications.playerLoginIds(saved.get("email"), List.of(saved), true);
         }
         log.info("Registration successful (userId={}, userType={})", saved.get("_id"), userType);
         Map<String, Object> result = new LinkedHashMap<>();

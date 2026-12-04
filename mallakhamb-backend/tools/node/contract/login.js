@@ -267,6 +267,8 @@ function makeMasker() {
     // data-encryption.util.js's v1:iv:tag:body (a fresh IV each time)
     .replace(/v1:[A-Za-z0-9+/]+=*:[A-Za-z0-9+/]+=*:[A-Za-z0-9+/]*=*/g, '<enc v1>')
     .replace(/"code":"(\d{6})"/g, (m, c) => (codes.has(c) ? `"code":"<${codes.get(c)}>"` : m))
+    // a recovered code in an email's text (the e2e outbox)
+    .replace(/\b(\d{6})\b/g, (m, c) => (codes.has(c) ? `<${codes.get(c)}>` : m))
     .replace(/\b[0-9a-f]{80}\b/g, (t) => name(refresh, t, 'refresh'))
     .replace(/\b[0-9a-f]{64}\b/g, (h) => (hashes.has(h) ? hashes.get(h) : h))
     .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/g, (u) => name(uuids, u, 'uuid'))

@@ -22,8 +22,8 @@
     "gen:names": "node gen/names.js",
     "gen:routes": "node gen/routes.js",
     "gen:indexes": "node gen/indexes.js",
-    "gen:all": "node gen/kernel.js && node gen/errors.js && node gen/realtime.js && node gen/fields.js && node gen/access.js && node gen/config.js && node gen/messages.js && node gen/names.js && node gen/routes.js && node gen/indexes.js && node gen/headers.js && node gen/models.js && node gen/rulebook.js",
-    "gen:all:check": "node gen/kernel.js --check && node gen/errors.js --check && node gen/realtime.js --check && node gen/fields.js --check && node gen/access.js --check && node gen/config.js --check && node gen/messages.js --check && node gen/names.js --check && node gen/routes.js --check && node gen/indexes.js --check && node gen/headers.js --check && node gen/models.js --check && node gen/rulebook.js --check",
+    "gen:all": "node gen/kernel.js && node gen/errors.js && node gen/realtime.js && node gen/fields.js && node gen/access.js && node gen/config.js && node gen/messages.js && node gen/names.js && node gen/routes.js && node gen/indexes.js && node gen/headers.js && node gen/models.js && node gen/rulebook.js && node gen/email.js",
+    "gen:all:check": "node gen/kernel.js --check && node gen/errors.js --check && node gen/realtime.js --check && node gen/fields.js --check && node gen/access.js --check && node gen/config.js --check && node gen/messages.js --check && node gen/names.js --check && node gen/routes.js --check && node gen/indexes.js --check && node gen/headers.js --check && node gen/models.js --check && node gen/rulebook.js --check && node gen/email.js --check",
     "twin:record": "node --max-old-space-size=8192 twinrun/record.js",
     "twin:replay": "node --max-old-space-size=8192 twinrun/replay.js",
     "twin:replay:java": "node --max-old-space-size=8192 twinrun/replay.js --side=java",
@@ -88,8 +88,13 @@
     "contract:competitionmenus:check": "node contract/competitionmenus.js --check",
     "contract:history": "node contract/history.js",
     "contract:history:check": "node contract/history.js --check",
+    "contract:notifications": "node contract/notifications.js",
+    "contract:notifications:check": "node contract/notifications.js --check",
+    "contract:email-templates": "node contract/email-templates.js",
+    "contract:email-templates:check": "node contract/email-templates.js --check",
     "gen:models": "node gen/models.js",
-    "gen:rulebook": "node gen/rulebook.js"
+    "gen:rulebook": "node gen/rulebook.js",
+    "gen:email": "node gen/email.js"
   },
   "devDependencies": {
     "@babel/parser": "7.29.0",

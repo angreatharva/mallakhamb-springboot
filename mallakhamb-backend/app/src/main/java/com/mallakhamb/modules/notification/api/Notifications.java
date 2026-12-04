@@ -1,0 +1,121 @@
+package com.mallakhamb.modules.notification.api;
+
+import com.mallakhamb.modules.notification.application.EmailService;
+import com.mallakhamb.modules.notification.infrastructure.EmailTemplates;
+import com.mallakhamb.platform.json.JsValues;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import org.jspecify.annotations.Nullable;
+import org.springframework.stereotype.Component;
+
+/**
+ * otp.service.js, the account mail: each email is started in the background and never fails the request that sent it
+ * ({@code _sendInBackground}). The other modules' notices (a coach told a Player ID, level teams, qualifiers) join
+ * this class with those modules.
+ */
+@Component
+public class Notifications {
+
+    private final EmailService email;
+
+    public Notifications(EmailService email) {
+        this.email = email;
+    }
+
+    /** {@code user.email || user.username}. */
+    private static String addressOf(Map<String, ?> user) {
+        return JsValues.string(JsValues.or(user.get("email"), user.get("username")));
+    }
+
+    /** {@code user.name || user.firstName || user.username || 'User'}. */
+    private static Object nameOf(Map<String, ?> user) {
+        Object name = JsValues.or(user.get("name"), user.get("firstName"), user.get("username"));
+        return name != null && JsValues.truthy(name) ? name : "User";
+    }
+
+    /** generateAndSendOTP's email: the reset code, valid for {@code expiryMinutes}. */
+    public void resetCode(Map<String, ?> user, String code, int expiryMinutes) {
+        email.inBackground("OTP", addressOf(user), EmailTemplates.otp(code, nameOf(user), expiryMinutes));
+    }
+
+    /** notifyPasswordChanged(user): the password-reset confirmation. */
+    public void passwordChanged(Map<String, ?> user) {
+        email.inBackground("password-changed notice", addressOf(user), EmailTemplates.passwordReset(nameOf(user)));
+    }
+
+    /** sendEmailChangeCode(to, { userName, code, expiryMinutes }): to the new address. */
+    public void emailChangeCode(String to, String userName, String code, int expiryMinutes) {
+        String message = String.join(
+                "\n",
+                "Your confirmation code is " + code + ".",
+                "",
+                "Enter it on your profile page within " + expiryMinutes
+                        + " minutes to use this address for your Mallakhamb account.",
+                "If you did not ask for this, ignore this email — nothing changes.");
+        email.inBackground(
+                "email-change code",
+                to,
+                EmailTemplates.notification(userName, "Confirm your new email address", message));
+    }
+
+    /** notifyEmailChanged(to, { userName, newEmail }): to the address being replaced. */
+    public void emailChanged(String to, String userName, @Nullable Object newEmail) {
+        String message = String.join(
+                "\n",
+                "The email on your Mallakhamb account is now " + JsValues.string(newEmail) + ".",
+                "",
+                "If you did not make this change, reset your password and contact the organisers.");
+        email.inBackground(
+                "email-changed notice",
+                to,
+                EmailTemplates.notification(userName, "Your email address was changed", message));
+    }
+
+    /**
+     * notifyPlayerLoginIds(to, players, reason): a new player's own Player ID ({@code registered}), or every child's
+     * under a guardian's address ({@code reminder}). Nothing when there is no address or no Player ID.
+     */
+    public void playerLoginIds(@Nullable Object to, List<? extends Map<String, ?>> players, boolean registered) {
+        List<String> lines = new ArrayList<>();
+        for (Map<String, ?> p : players) {
+            if (JsValues.truthy(p.get("loginId"))) {
+                List<String> name = new ArrayList<>();
+                for (String k : List.of("firstName", "lastName")) {
+                    if (JsValues.truthy(p.get(k))) {
+                        name.add(JsValues.string(p.get(k)));
+                    }
+                }
+                lines.add(String.join(" ", name) + ": " + JsValues.string(p.get("loginId")));
+            }
+        }
+        if (!JsValues.truthy(to) || lines.isEmpty()) {
+            return;
+        }
+        List<String> message = new ArrayList<>();
+        message.add(
+                registered
+                        ? "Your player account is ready. Sign in with this Player ID and the password you chose:"
+                        : "Someone asked for the Player IDs registered with this email address:");
+        message.add("");
+        message.addAll(lines);
+        message.add("");
+        message.add(
+                registered
+                        ? "Keep it somewhere safe. Your coach can also see it on the team roster."
+                        : "Sign in with the Player ID. To reset a password, choose \"Forgot password\" and enter the"
+                                + " Player ID.");
+        email.inBackground(
+                "Player ID",
+                JsValues.string(to),
+                EmailTemplates.notification(
+                        registered ? players.getFirst().get("firstName") : "there",
+                        registered ? "Your Player ID" : "Your Player IDs",
+                        String.join("\n", message)));
+    }
+
+    /** The provider's own check, for system health. */
+    public String status() {
+        return email.status();
+    }
+}

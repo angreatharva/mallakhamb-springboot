@@ -172,6 +172,11 @@ public abstract class LoginContractTestBase {
                     s,
                     Pattern.compile("\"code\":\"(\\d{6})\""),
                     m -> codes.containsKey(m.group(1)) ? "\"code\":\"<" + codes.get(m.group(1)) + ">\"" : m.group());
+            // a recovered code in an email's text (the e2e outbox)
+            s = replace(
+                    s,
+                    Pattern.compile("\\b(\\d{6})\\b"),
+                    m -> codes.containsKey(m.group(1)) ? "<" + codes.get(m.group(1)) + ">" : m.group());
             s = replace(s, Pattern.compile("\\b[0-9a-f]{80}\\b"), m -> name(refresh, m.group(), "refresh"));
             s = replace(s, Pattern.compile("\\b[0-9a-f]{64}\\b"), m -> hashes.getOrDefault(m.group(), m.group()));
             s = replace(

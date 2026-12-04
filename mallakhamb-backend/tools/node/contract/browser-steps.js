@@ -66,7 +66,7 @@ function maskNumbers(text, keys) {
   return keys.reduce((t, k) => t.replace(new RegExp(`"${k}":-?[0-9.e+]+`, 'g'), `"${k}":"<n>"`), text);
 }
 
-async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName, collections, seed, seeded = {}, steps, settle = () => 0, recordIndexes = false }) {
+async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName, collections, seed, seeded = {}, steps, settle = () => 0, recordIndexes = false, nodeEnv = {} }) {
   const check = process.argv.includes('--check');
   const mongo = await startMongo({ port: mongoPort, name: label });
   let json;
@@ -75,7 +75,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
     await client.connect();
     const db = client.db(dbName);
     await db.dropDatabase();
-    const node = await startNodeServer({ port: nodePort, mongoUri: mongo.uriFor(dbName), mongoPort: mongo.port, clockStart: L.CLOCK, seed: DEFAULT_SEED, name: `contract-${label}`, env: L.PRODUCTION });
+    const node = await startNodeServer({ port: nodePort, mongoUri: mongo.uriFor(dbName), mongoPort: mongo.port, clockStart: L.CLOCK, seed: DEFAULT_SEED, name: `contract-${label}`, env: { ...L.PRODUCTION, ...nodeEnv } });
     try {
       for (const [coll, docs] of Object.entries(seed)) {
         await db.collection(coll).insertMany(docs.map((d) => BSON.EJSON.parse(JSON.stringify(d), { relaxed: false })));
