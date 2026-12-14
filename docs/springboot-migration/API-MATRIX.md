@@ -137,13 +137,13 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | panel | PUT | `/api/admin/judges/{judgeId}` | adminUpdateJudge | Change who sits in a seat | bearerAuth, cookieAuth | PanelWritesController.adminUpdate | None | Diff-green | contract:panelwrites (K109) |
 | panel | POST | `/api/admin/judges/bulk` | adminSaveJudgesBulk | Seat a whole panel | bearerAuth, cookieAuth | PanelWritesController.adminBulk | None | Diff-green | contract:panelwrites (K109) |
 | panel | GET | `/api/admin/judges/summary` | adminJudgesSummary | Panel coverage across every category | bearerAuth, cookieAuth | PanelReadsController.adminSummary | None | Diff-green | contract:panelreads (K108) |
-| panel | GET | `/api/judge/assignments` | judgeAssignments | Every panel seat this account holds | bearerAuth, cookieAuth |  | None | Not started |  |
-| panel | GET | `/api/judge/competition/{competitionId}` | judgeCompetitionDetails | Competition detail for a judge | bearerAuth, cookieAuth |  | None | Not started |  |
-| panel | PUT | `/api/judge/competition/{competitionId}/set` | judgeSetCompetition | Bind the judge session to a competition | bearerAuth, cookieAuth |  | None | Not started |  |
-| panel | GET | `/api/judge/competitions` | judgeCompetitions | Competitions this judge is seated in | bearerAuth, cookieAuth |  | None | Not started |  |
+| panel | GET | `/api/judge/assignments` | judgeAssignments | Every panel seat this account holds | bearerAuth, cookieAuth | PanelJudgeController.assignments | None | Diff-green | contract:paneljudge (K110) |
+| panel | GET | `/api/judge/competition/{competitionId}` | judgeCompetitionDetails | Competition detail for a judge | bearerAuth, cookieAuth | PanelJudgeController.details | None | Diff-green | contract:paneljudge (K110) |
+| panel | PUT | `/api/judge/competition/{competitionId}/set` | judgeSetCompetition | Bind the judge session to a competition | bearerAuth, cookieAuth | PanelJudgeController.setCompetition | None | Diff-green | contract:paneljudge (K110) |
+| panel | GET | `/api/judge/competitions` | judgeCompetitions | Competitions this judge is seated in | bearerAuth, cookieAuth | PanelJudgeController.competitions | None | Diff-green | contract:paneljudge (K110) |
 | panel | GET | `/api/judge/judges` | judgePanel | The panel this judge sits on | bearerAuth, cookieAuth | PanelReadsController.judgePanel | None | Diff-green | contract:panelreads (K108) |
 | panel | GET | `/api/judge/judges/summary` | judgePanelSummary | Panel coverage summary | bearerAuth, cookieAuth | PanelReadsController.judgeSummary | None | Diff-green | contract:panelreads (K108) |
-| panel | GET | `/api/judge/teams/{teamId}/players` | judgeTeamPlayers | One team's athletes in a category | bearerAuth, cookieAuth |  | None | Not started |  |
+| panel | GET | `/api/judge/teams/{teamId}/players` | judgeTeamPlayers | One team's athletes in a category | bearerAuth, cookieAuth | PanelJudgeController.teamPlayers | None | Diff-green | contract:paneljudge (K110) |
 | panel | GET | `/api/public/judges` | publicJudges | The panel for a category | bearerAuth, cookieAuth | PanelReadsController.publicJudges | None | Diff-green | contract:panelreads (K108) |
 | panel | GET | `/api/superadmin/judge-accounts` | superAdminSearchJudgeAccounts | Search registered judges | bearerAuth, cookieAuth | PanelReadsController.superAccounts | None | Diff-green | contract:panelreads (K108) |
 | panel | GET | `/api/superadmin/judges` | superAdminGetJudges | The panel for a category | bearerAuth, cookieAuth | PanelReadsController.superJudges | None | Diff-green | contract:panelreads (K108) |

@@ -147,7 +147,7 @@ public class JudgeLoginService {
     }
 
     /** {@code toClientAssignment}: these keys, absent ones left out (JSON drops undefined). */
-    static Map<String, Object> toClientAssignment(Document a) {
+    public static Map<String, Object> toClientAssignment(Document a) {
         Map<String, Object> out = new LinkedHashMap<>();
         for (String k : List.of(
                 "_id", "competition", "gender", "ageGroup", "competitionTypes", "apparatus", "judgeType", "judgeNo")) {

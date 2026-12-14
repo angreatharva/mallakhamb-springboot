@@ -31,10 +31,10 @@ import org.springframework.stereotype.Service;
 public class TeamService {
 
     /** user-projection.util.js SUBMITTED_TEAM_COACH_FIELD_LIST: {@code name} is composed. */
-    static final List<String> COACH_FIELDS = List.of("_id", "firstName", "lastName", "isActive", "name");
+    public static final List<String> COACH_FIELDS = List.of("_id", "firstName", "lastName", "isActive", "name");
 
     /** user-projection.util.js SUBMITTED_TEAM_PLAYER_FIELDS: no email, date of birth or password (minors). */
-    static final List<String> PLAYER_FIELDS = List.of(
+    public static final List<String> PLAYER_FIELDS = List.of(
             "_id", "firstName", "lastName", "gender", "ageGroup", "isActive", "stateUnit", "registrationNumber");
 
     private static final int FIVE_MINUTES = 300;
@@ -173,7 +173,7 @@ public class TeamService {
     }
 
     /** player-team.util.js {@code rosterFilter(teamId)}: the team's players by {@code team} or a level's team. */
-    static Map<String, Object> rosterFilter(Object teamId) {
+    public static Map<String, Object> rosterFilter(Object teamId) {
         Object id = teamId instanceof String s && ObjectId.isValid(s) ? new ObjectId(s) : teamId;
         return Map.of("$or", List.of(Map.of("team", id), Map.of("levelTeams.team", id)));
     }
@@ -351,7 +351,7 @@ public class TeamService {
     }
 
     /** user-projection.util.js {@code projectFields(doc, allowedFields)}. */
-    static @Nullable Object projectFields(@Nullable Object doc, List<String> fields) {
+    public static @Nullable Object projectFields(@Nullable Object doc, List<String> fields) {
         if (!(doc instanceof Map<?, ?> source)) {
             return doc;
         }
