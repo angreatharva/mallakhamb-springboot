@@ -130,28 +130,28 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | identity | GET | `/api/superadmin/player-teams/players/{playerId}` | saPlayerTeamsDetail | A player’s team per level and their entries | bearerAuth, cookieAuth | PlayerTeamsAdminController.detail | None | Diff-green | contract:playerteamsadmin (K107) |
 | identity | POST | `/api/superadmin/player-teams/players/{playerId}/correct` | saPlayerTeamsCorrect | Correct a player’s team at a level | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | POST | `/api/superadmin/players/add` | superAdminAddPlayer | Add an athlete to an entry directly | bearerAuth, cookieAuth |  | None | Not started |  |
-| panel | GET | `/api/admin/judge-accounts` | adminSearchJudgeAccounts | Search registered judges to seat | bearerAuth, cookieAuth |  | None | Not started |  |
-| panel | GET | `/api/admin/judges` | adminGetJudges | The panel seated for a category and apparatus | bearerAuth, cookieAuth |  | None | Not started |  |
+| panel | GET | `/api/admin/judge-accounts` | adminSearchJudgeAccounts | Search registered judges to seat | bearerAuth, cookieAuth | PanelReadsController.adminAccounts | None | Diff-green | contract:panelreads (K108) |
+| panel | GET | `/api/admin/judges` | adminGetJudges | The panel seated for a category and apparatus | bearerAuth, cookieAuth | PanelReadsController.adminJudges | None | Diff-green | contract:panelreads (K108) |
 | panel | POST | `/api/admin/judges` | adminCreateJudge | Seat one judge | bearerAuth, cookieAuth |  | None | Not started |  |
 | panel | DELETE | `/api/admin/judges/{judgeId}` | adminDeleteJudge | Empty a seat | bearerAuth, cookieAuth |  | None | Not started |  |
 | panel | PUT | `/api/admin/judges/{judgeId}` | adminUpdateJudge | Change who sits in a seat | bearerAuth, cookieAuth |  | None | Not started |  |
 | panel | POST | `/api/admin/judges/bulk` | adminSaveJudgesBulk | Seat a whole panel | bearerAuth, cookieAuth |  | None | Not started |  |
-| panel | GET | `/api/admin/judges/summary` | adminJudgesSummary | Panel coverage across every category | bearerAuth, cookieAuth |  | None | Not started |  |
+| panel | GET | `/api/admin/judges/summary` | adminJudgesSummary | Panel coverage across every category | bearerAuth, cookieAuth | PanelReadsController.adminSummary | None | Diff-green | contract:panelreads (K108) |
 | panel | GET | `/api/judge/assignments` | judgeAssignments | Every panel seat this account holds | bearerAuth, cookieAuth |  | None | Not started |  |
 | panel | GET | `/api/judge/competition/{competitionId}` | judgeCompetitionDetails | Competition detail for a judge | bearerAuth, cookieAuth |  | None | Not started |  |
 | panel | PUT | `/api/judge/competition/{competitionId}/set` | judgeSetCompetition | Bind the judge session to a competition | bearerAuth, cookieAuth |  | None | Not started |  |
 | panel | GET | `/api/judge/competitions` | judgeCompetitions | Competitions this judge is seated in | bearerAuth, cookieAuth |  | None | Not started |  |
-| panel | GET | `/api/judge/judges` | judgePanel | The panel this judge sits on | bearerAuth, cookieAuth |  | None | Not started |  |
-| panel | GET | `/api/judge/judges/summary` | judgePanelSummary | Panel coverage summary | bearerAuth, cookieAuth |  | None | Not started |  |
+| panel | GET | `/api/judge/judges` | judgePanel | The panel this judge sits on | bearerAuth, cookieAuth | PanelReadsController.judgePanel | None | Diff-green | contract:panelreads (K108) |
+| panel | GET | `/api/judge/judges/summary` | judgePanelSummary | Panel coverage summary | bearerAuth, cookieAuth | PanelReadsController.judgeSummary | None | Diff-green | contract:panelreads (K108) |
 | panel | GET | `/api/judge/teams/{teamId}/players` | judgeTeamPlayers | One team's athletes in a category | bearerAuth, cookieAuth |  | None | Not started |  |
-| panel | GET | `/api/public/judges` | publicJudges | The panel for a category | bearerAuth, cookieAuth |  | None | Not started |  |
-| panel | GET | `/api/superadmin/judge-accounts` | superAdminSearchJudgeAccounts | Search registered judges | bearerAuth, cookieAuth |  | None | Not started |  |
-| panel | GET | `/api/superadmin/judges` | superAdminGetJudges | The panel for a category | bearerAuth, cookieAuth |  | None | Not started |  |
+| panel | GET | `/api/public/judges` | publicJudges | The panel for a category | bearerAuth, cookieAuth | PanelReadsController.publicJudges | None | Diff-green | contract:panelreads (K108) |
+| panel | GET | `/api/superadmin/judge-accounts` | superAdminSearchJudgeAccounts | Search registered judges | bearerAuth, cookieAuth | PanelReadsController.superAccounts | None | Diff-green | contract:panelreads (K108) |
+| panel | GET | `/api/superadmin/judges` | superAdminGetJudges | The panel for a category | bearerAuth, cookieAuth | PanelReadsController.superJudges | None | Diff-green | contract:panelreads (K108) |
 | panel | POST | `/api/superadmin/judges` | superAdminCreateJudge | Seat one judge | bearerAuth, cookieAuth |  | None | Not started |  |
 | panel | DELETE | `/api/superadmin/judges/{judgeId}` | superAdminDeleteJudge | Empty a seat | bearerAuth, cookieAuth |  | None | Not started |  |
 | panel | PUT | `/api/superadmin/judges/{judgeId}` | superAdminUpdateJudge | Change who sits in a seat | bearerAuth, cookieAuth |  | None | Not started |  |
 | panel | POST | `/api/superadmin/judges/bulk` | superAdminSaveJudgesBulk | Seat a whole panel | bearerAuth, cookieAuth |  | None | Not started |  |
-| panel | GET | `/api/superadmin/judges/summary` | superAdminJudgesSummary | Panel coverage | bearerAuth, cookieAuth |  | None | Not started |  |
+| panel | GET | `/api/superadmin/judges/summary` | superAdminJudgesSummary | Panel coverage | bearerAuth, cookieAuth | PanelReadsController.superSummary | None | Diff-green | contract:panelreads (K108) |
 | payment | GET | `/api/admin/transactions` | adminTransactions | Payments, filtered and paginated | bearerAuth, cookieAuth |  | None | Not started |  |
 | payment | GET | `/api/admin/transactions/{transactionId}` | adminTransactionDetails | One payment | bearerAuth, cookieAuth |  | None | Not started |  |
 | payment | GET | `/api/admin/transactions/summary` | adminPaymentSummary | Payment totals for a competition | bearerAuth, cookieAuth |  | None | Not started |  |
