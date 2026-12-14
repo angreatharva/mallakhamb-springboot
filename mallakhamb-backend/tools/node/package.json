@@ -108,6 +108,8 @@
     "contract:playerteamsadmin:check": "node contract/playerteamsadmin.js --check",
     "contract:panelreads": "node contract/panelreads.js",
     "contract:panelreads:check": "node contract/panelreads.js --check",
+    "contract:panelwrites": "node contract/panelwrites.js",
+    "contract:panelwrites:check": "node contract/panelwrites.js --check",
     "contract:email-templates": "node contract/email-templates.js",
     "contract:email-templates:check": "node contract/email-templates.js --check",
     "gen:models": "node gen/models.js",

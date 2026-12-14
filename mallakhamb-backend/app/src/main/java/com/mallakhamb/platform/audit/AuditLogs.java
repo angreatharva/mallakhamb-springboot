@@ -34,6 +34,11 @@ public class AuditLogs {
 
     /** {@code logAction(data)}: {@code create(data)}; throws as the insert does. */
     public Document logAction(Entry entry) {
+        return logAction(entry, null, null);
+    }
+
+    /** {@link #logAction(Entry)} with the request's {@code ipAddress} and {@code userAgent} (absent when null). */
+    public Document logAction(Entry entry, @Nullable String ipAddress, @Nullable String userAgent) {
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("adminId", entry.adminId());
         data.put("adminType", entry.adminType());
@@ -44,6 +49,12 @@ public class AuditLogs {
         }
         if (entry.details() != null) {
             data.put("details", entry.details());
+        }
+        if (ipAddress != null) {
+            data.put("ipAddress", ipAddress);
+        }
+        if (userAgent != null) {
+            data.put("userAgent", userAgent);
         }
         return compat.insertOne(mongo.getDb(), "AuditLog", data);
     }
