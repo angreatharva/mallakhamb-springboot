@@ -104,6 +104,8 @@
     "contract:playerteams:check": "node contract/playerteams.js --check",
     "contract:entriesadmin": "node contract/entriesadmin.js",
     "contract:entriesadmin:check": "node contract/entriesadmin.js --check",
+    "contract:playerteamsadmin": "node contract/playerteamsadmin.js",
+    "contract:playerteamsadmin:check": "node contract/playerteamsadmin.js --check",
     "contract:email-templates": "node contract/email-templates.js",
     "contract:email-templates:check": "node contract/email-templates.js --check",
     "gen:models": "node gen/models.js",
