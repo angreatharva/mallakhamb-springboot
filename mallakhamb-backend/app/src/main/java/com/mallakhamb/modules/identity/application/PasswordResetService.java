@@ -3,6 +3,7 @@ package com.mallakhamb.modules.identity.application;
 import com.mallakhamb.modules.identity.domain.BcryptJs;
 import com.mallakhamb.modules.identity.infrastructure.RefreshTokens;
 import com.mallakhamb.modules.identity.infrastructure.UserAccounts;
+import com.mallakhamb.modules.notification.api.Notifications;
 import com.mallakhamb.platform.config.AppProperties;
 import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
@@ -69,6 +70,8 @@ public class PasswordResetService {
     private final Clock clock;
     private final AppProperties.Security security;
 
+    private final Notifications notifications;
+
     public PasswordResetService(
             MongoTemplate mongo,
             MongooseCompat compat,
@@ -76,7 +79,9 @@ public class PasswordResetService {
             RefreshTokens refreshTokens,
             SessionRevocations revocations,
             Clock clock,
-            AppProperties properties) {
+            AppProperties properties,
+            Notifications notifications) {
+        this.notifications = notifications;
         this.mongo = mongo;
         this.compat = compat;
         this.accounts = accounts;
@@ -153,10 +158,8 @@ public class PasswordResetService {
                     "firstName lastName loginId",
                     new Document("createdAt", 1));
             if (!children.isEmpty()) {
-                log.warn(
-                        "Player ID reminder for a guardian address not sent: the email module is not ported yet"
-                                + " (players={}, K73)",
-                        children.size());
+                notifications.playerLoginIds(email.toLowerCase(java.util.Locale.ROOT), children, false);
+                log.info("Player ID reminder sent to a guardian address (players={})", children.size());
             }
         } catch (RuntimeException e) {
             log.error("Player ID reminder failed: {}", e.getMessage());
@@ -182,7 +185,7 @@ public class PasswordResetService {
         filter.put("_id", user.get("_id"));
         compat.findOneAndUpdate(mongo.getDb(), model, compat.notDeleted(model, filter), Map.of("$set", set));
         log.info("OTP generated (userId={}, userType={})", user.get("_id"), userType);
-        log.warn("Reset code not emailed: the email module is not ported yet (K73)");
+        notifications.resetCode(user, code, security.otpExpiry());
     }
 
     // ---- verify-otp and reset-password-otp
@@ -250,7 +253,7 @@ public class PasswordResetService {
             throw invalid(INVALID_CODE_MESSAGE);
         }
         endSessions(Objects.requireNonNull(user.get("_id")), found.userType());
-        log.warn("Password-changed email not sent: the email module is not ported yet (K73)");
+        notifications.passwordChanged(user);
         log.info("Password reset successful (userId={}, userType={})", user.get("_id"), found.userType());
     }
 

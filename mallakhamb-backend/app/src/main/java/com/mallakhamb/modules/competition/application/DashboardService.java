@@ -1,7 +1,6 @@
 package com.mallakhamb.modules.competition.application;
 
 import com.mallakhamb.platform.cache.NodeCache;
-import com.mallakhamb.platform.config.AppProperties;
 import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
 import com.mallakhamb.platform.json.JsValues;
@@ -31,13 +30,17 @@ public class DashboardService {
     private final MongoTemplate mongo;
     private final MongooseCompat compat;
     private final NodeCache cache;
-    private final AppProperties props;
+    private final com.mallakhamb.modules.notification.api.Notifications notifications;
 
-    public DashboardService(MongoTemplate mongo, MongooseCompat compat, NodeCache cache, AppProperties props) {
+    public DashboardService(
+            MongoTemplate mongo,
+            MongooseCompat compat,
+            NodeCache cache,
+            com.mallakhamb.modules.notification.api.Notifications notifications) {
         this.mongo = mongo;
         this.compat = compat;
         this.cache = cache;
-        this.props = props;
+        this.notifications = notifications;
     }
 
     private static List<?> list(@Nullable Object v) {
@@ -118,8 +121,8 @@ public class DashboardService {
     }
 
     /**
-     * getSystemHealth(): the database by a count, the cache by a read, the mail provider ('none' always verifies; the
-     * others wait for the notification module), this process's uptime and heap in MB.
+     * getSystemHealth(): the database by a count, the cache by a read, the mail provider's own check (a fresh Gmail
+     * token; 'none' always verifies), this process's uptime and heap in MB.
      */
     public Map<String, Object> health() {
         String database;
@@ -137,9 +140,7 @@ public class DashboardService {
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("database", database);
         out.put("cache", "healthy");
-        // shortcut: only 'none' is verified, the real providers answer 'unknown' until the notification module ports
-        // verifyConfiguration
-        out.put("email", "none".equals(props.email().provider()) ? "healthy" : "unknown");
+        out.put("email", notifications.status());
         out.put("uptime", ManagementFactory.getRuntimeMXBean().getUptime() / 1000);
         out.put("memory", memory);
         return out;

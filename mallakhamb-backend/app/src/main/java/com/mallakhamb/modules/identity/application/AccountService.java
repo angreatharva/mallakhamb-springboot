@@ -4,6 +4,7 @@ import com.mallakhamb.modules.identity.domain.BcryptJs;
 import com.mallakhamb.modules.identity.infrastructure.AccountRequests;
 import com.mallakhamb.modules.identity.infrastructure.RefreshTokens;
 import com.mallakhamb.modules.identity.infrastructure.UserAccounts;
+import com.mallakhamb.modules.notification.api.Notifications;
 import com.mallakhamb.platform.config.AppProperties;
 import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
@@ -59,6 +60,22 @@ public class AccountService {
     private final AccountRequests requests;
     private final int otpExpiry;
 
+    private final Notifications notifications;
+
+    /** account.service.js {@code displayName(user)}: the name, else first and last, else 'there'. */
+    static String displayName(Map<String, ?> user) {
+        if (JsValues.truthy(user.get("name"))) {
+            return JsValues.string(user.get("name"));
+        }
+        List<String> parts = new ArrayList<>();
+        for (String k : List.of("firstName", "lastName")) {
+            if (JsValues.truthy(user.get(k))) {
+                parts.add(JsValues.string(user.get(k)));
+            }
+        }
+        return parts.isEmpty() ? "there" : String.join(" ", parts);
+    }
+
     public AccountService(
             MongoTemplate mongo,
             MongooseCompat compat,
@@ -68,7 +85,9 @@ public class AccountService {
             TokenService tokens,
             Clock clock,
             AccountRequests requests,
-            AppProperties properties) {
+            AppProperties properties,
+            Notifications notifications) {
+        this.notifications = notifications;
         this.mongo = mongo;
         this.compat = compat;
         this.accounts = accounts;
@@ -192,7 +211,7 @@ public class AccountService {
         String token = tokens.generate(
                 JsValues.string(userId), userType, competitionId, (long) Math.ceil(clock.millis() / 1000.0), null);
         if (JsValues.truthy(user.get("email"))) {
-            log.warn("Password-changed email not sent: the email module is not ported yet (K72)");
+            notifications.passwordChanged(user);
         }
         log.info("Password changed from the account page (userId={}, userType={})", userId, userType);
         Document fresh = load(userId, userType, null);
@@ -282,7 +301,7 @@ public class AccountService {
         data.put("codeExpiresAt", new Date(now + codeExpiryMinutes() * 60L * 1000L));
         data.put("expiresAt", new Date(now + REQUEST_LIFETIME_MS));
         Document request = requests.create(data);
-        log.warn("Email-change code not emailed: the email module is not ported yet (K74)");
+        notifications.emailChangeCode(JsValues.string(address), displayName(user), code, codeExpiryMinutes());
         log.info("Email change started (userId={}, userType={})", userId, userType);
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("newEmail", request.get("newEmail"));
@@ -371,7 +390,7 @@ public class AccountService {
         }
         requests.updateById(Objects.requireNonNull(request.get("_id")), Map.of("status", "done"));
         if (JsValues.truthy(user.get("email")) && !Objects.equals(user.get("email"), request.get("newEmail"))) {
-            log.warn("Email-changed notice to the old address not sent: the email module is not ported yet (K74)");
+            notifications.emailChanged(JsValues.string(user.get("email")), displayName(user), request.get("newEmail"));
         }
         log.info("Email changed (userId={}, userType={})", user.get("_id"), userType);
         return updated;
