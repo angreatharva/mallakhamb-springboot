@@ -104,7 +104,7 @@ public final class Fees {
         out.put("lateFeePerPlayer", lateFee);
     }
 
-    static double lateFeePerPlayer(@Nullable Object competition, @Nullable Object at, double nowMillis) {
+    public static double lateFeePerPlayer(@Nullable Object competition, @Nullable Object at, double nowMillis) {
         return Js.num(resolveFeeWindow(competition, at, nowMillis).get("lateFeePerPlayer"));
     }
 

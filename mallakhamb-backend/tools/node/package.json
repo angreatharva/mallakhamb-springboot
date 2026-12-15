@@ -116,6 +116,8 @@
     "contract:walkincoach:check": "node contract/walkincoach.js --check",
     "contract:walkinteams": "node contract/walkinteams.js",
     "contract:walkinteams:check": "node contract/walkinteams.js --check",
+    "contract:walkinview": "node contract/walkinview.js",
+    "contract:walkinview:check": "node contract/walkinview.js --check",
     "contract:email-templates": "node contract/email-templates.js",
     "contract:email-templates:check": "node contract/email-templates.js --check",
     "gen:models": "node gen/models.js",

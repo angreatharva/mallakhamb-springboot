@@ -304,9 +304,9 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | walkin | PUT | `/api/desk/coaches/{coachId}/player-default-password` | deskSetCoachDefaultPassword | Set a returning coach’s default player password | bearerAuth, cookieAuth | WalkInCoachController.setDefaultPassword | None | Diff-green | contract:walkincoach (K111) |
 | walkin | POST | `/api/desk/coaches/{coachId}/team` | deskEnsureTeam | Create the coach’s team unless they have one | bearerAuth, cookieAuth | WalkInCoachController.ensureTeam | None | Diff-green | contract:walkincoach (K111) |
 | walkin | GET | `/api/desk/drafts` | deskListDrafts | Unfinished walk-in forms at a meet | bearerAuth, cookieAuth | WalkInFormsController.listDrafts | None | Diff-green | contract:walkinteams (K112) |
-| walkin | POST | `/api/desk/drafts` | deskOpenDraft | Enter the coach’s team in the meet and open (or resume) a form | bearerAuth, cookieAuth |  | None | Not started |  |
+| walkin | POST | `/api/desk/drafts` | deskOpenDraft | Enter the coach’s team in the meet and open (or resume) a form | bearerAuth, cookieAuth | WalkInFormsController.openDraft | None | Diff-green | contract:walkinview (K113) |
 | walkin | DELETE | `/api/desk/drafts/{draftId}` | deskCancelDraft | Discard a form nobody was registered from | bearerAuth, cookieAuth | WalkInFormsController.cancelDraft | None | Diff-green | contract:walkinteams (K112) |
-| walkin | GET | `/api/desk/drafts/{draftId}` | deskGetDraft | A form with each row’s age, eligible groups and issues | bearerAuth, cookieAuth |  | None | Not started |  |
+| walkin | GET | `/api/desk/drafts/{draftId}` | deskGetDraft | A form with each row’s age, eligible groups and issues | bearerAuth, cookieAuth | WalkInFormsController.getDraft | None | Diff-green | contract:walkinview (K113) |
 | walkin | POST | `/api/desk/drafts/{draftId}/excel` | deskImportExcel | Add a filled template’s players to the form for review | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/drafts/{draftId}/payment/discount` | deskDiscountRedeem | Submit the entry with the discount code | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/drafts/{draftId}/payment/discount/quote` | deskDiscountQuote | Price the entry with the discount code | bearerAuth, cookieAuth |  | None | Not started |  |

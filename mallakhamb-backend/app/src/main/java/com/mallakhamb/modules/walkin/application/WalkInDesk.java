@@ -143,7 +143,7 @@ public class WalkInDesk {
     }
 
     /** {@code _teamOf(coachId)}: the coach's newest active team, or null. */
-    private @Nullable Document teamOf(Object coachId) {
+    @Nullable Document teamOf(Object coachId) {
         Map<String, Object> q = new LinkedHashMap<>();
         q.put("coach", coachId);
         q.put("isActive", true);
@@ -151,7 +151,7 @@ public class WalkInDesk {
         return found.isEmpty() ? null : found.get(0);
     }
 
-    private Document coach(Object coachId, @Nullable String select) {
+    Document coach(Object coachId, @Nullable String select) {
         Document coach = compat.findById(mongo.getDb(), "Coach", coachId, select);
         if (coach == null) {
             throw notFound("Coach");

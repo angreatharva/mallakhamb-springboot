@@ -3,6 +3,7 @@ package com.mallakhamb.modules.walkin.web;
 import static com.mallakhamb.platform.web.validation.BodyChain.body;
 
 import com.mallakhamb.modules.walkin.application.WalkInForms;
+import com.mallakhamb.modules.walkin.application.WalkInView;
 import com.mallakhamb.platform.access.Capability;
 import com.mallakhamb.platform.access.Requires;
 import com.mallakhamb.platform.security.auth.Principal;
@@ -17,6 +18,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,9 +32,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 class WalkInFormsController {
 
     private final WalkInForms forms;
+    private final WalkInView view;
 
-    WalkInFormsController(WalkInForms forms) {
+    WalkInFormsController(WalkInForms forms, WalkInView view) {
         this.forms = forms;
+        this.view = view;
     }
 
     private static Principal actor(HttpServletRequest request) {
@@ -85,5 +89,28 @@ class WalkInFormsController {
         params.put("draftId", draftId);
         BodyChain.validate(params, CommonRules.objectId("draftId"));
         return ApiEnvelope.ok(forms.cancelDraft(actor(request), draftId), "Form discarded");
+    }
+
+    @PostMapping(ApiRoutes.DESK_OPEN_DRAFT)
+    @Requires(Capability.ADMIN)
+    ResponseEntity<?> openDraft(HttpServletRequest request) {
+        Map<String, Object> b = BodyParserFilter.bodyOf(request);
+        BodyChain.validate(b, CommonRules.objectId("competitionId"), CommonRules.objectId("coachId"));
+        return ResponseEntity.status(201)
+                .body(ApiEnvelope.ok(
+                        view.openDraft(
+                                actor(request),
+                                Objects.requireNonNull(b.get("competitionId")),
+                                Objects.requireNonNull(b.get("coachId"))),
+                        null));
+    }
+
+    @GetMapping(ApiRoutes.DESK_GET_DRAFT)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> getDraft(HttpServletRequest request, @PathVariable String draftId) {
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("draftId", draftId);
+        BodyChain.validate(params, CommonRules.objectId("draftId"));
+        return ApiEnvelope.ok(view.view(actor(request), draftId), null);
     }
 }

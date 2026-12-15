@@ -22,7 +22,7 @@ public final class TeamChampionship {
     private TeamChampionship() {}
 
     /** {@code isValidTeamSize(value)}: {@code Number(value)} is one of the rulebook's sizes. */
-    static boolean isValidTeamSize(Rulebook r, @Nullable Object value) {
+    public static boolean isValidTeamSize(Rulebook r, @Nullable Object value) {
         double n = Js.toNumber(value);
         return r.teamChampionship().countedBySize().keySet().stream().anyMatch(s -> s == n);
     }
