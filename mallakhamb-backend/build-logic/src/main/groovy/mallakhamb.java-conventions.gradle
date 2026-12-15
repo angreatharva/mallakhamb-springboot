@@ -1,0 +1,58 @@
+// Shared by every Java subproject: toolchain, formatting, tests, dependency locking.
+plugins {
+    id 'java'
+    id 'com.diffplug.spotless'
+}
+
+def libs = extensions.getByType(VersionCatalogsExtension).named('libs')
+def lib = { String alias -> libs.findLibrary(alias).orElseThrow() }
+
+group = 'com.mallakhamb'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+dependencyLocking {
+    lockAllConfigurations()
+}
+
+dependencies {
+    // Versions of test libraries come from the Spring Boot BOM, in every subproject.
+    testImplementation platform(lib('spring-boot-dependencies'))
+    testImplementation lib('junit-jupiter')
+    testImplementation lib('assertj-core')
+    testRuntimeOnly lib('junit-platform-launcher')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.add('-parameters')
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+spotless {
+    java {
+        target 'src/*/java/**/*.java'
+        palantirJavaFormat(libs.findVersion('palantirJavaFormat').orElseThrow().requiredVersion)
+        removeUnusedImports()
+        formatAnnotations()
+    }
+}
+
+// ./gradlew resolveAndLockAll --write-locks  (after any dependency change)
+tasks.register('resolveAndLockAll') {
+    notCompatibleWithConfigurationCache('resolves configurations at execution time')
+    doFirst {
+        assert gradle.startParameter.writeDependencyLocks: 'run with --write-locks'
+    }
+    doLast {
+        configurations.findAll { it.canBeResolved }.each { it.resolve() }
+    }
+}

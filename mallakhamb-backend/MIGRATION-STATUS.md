@@ -25,6 +25,9 @@ Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
 | K7 | Rev 4 stage numbering is kept; the brief's stages are mapped in 10 §5. |
 | K8 | Spring Modulith: spike only; ArchUnit by default. |
 | K9 | No OpenTelemetry. The Dockerfile is for local/CI only. Production stays on systemd. |
+| K12 | Shared Gradle setup lives in one Groovy convention plugin (`build-logic/mallakhamb.java-conventions`), loaded once by the root `build.gradle` (`apply false`) so Spotless's build service is shared. Test library versions come from the Boot BOM in every subproject. |
+| K13 | `bootWar` is the only artifact: `war` and `jar` are disabled. The executable war still deploys to a plain Tomcat 11 (lib-provided), which is what the D11 smoke test needs. |
+| K14 | Socket.IO runs `com.socketio4j:netty-socketio-core` 4.0.1 directly from a `SmartLifecycle` bean. The starter is not used: it is built for Boot 4.0.6. |
 | K10 | D4's parallel worktrees are superseded: one branch at a time, in this checkout. |
 
 ## Findings
@@ -33,10 +36,14 @@ Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
 |---|---|
 | F1 | Plan rev 4 audited `e364596`. The snapshot is `1ccade8`: 44 commits and 74 `Server/src` files later (models, routes, `cop-rules.js`, cookie/login utilities). The audit must be refreshed before porting. |
 | F2 | `tools/node/` (gen, golden, twinrun) does not exist. The npm commands in CLAUDE.md cannot run yet. |
-| F3 | The skeleton is a single project (no `:app` yet), Boot 4.2.0, `providedRuntime spring-boot-starter-tomcat-runtime`. |
+| F3 | ~~The skeleton is a single project.~~ Resolved in M3: `:kernel` / `:engines` / `:app`. Embedded Tomcat is 11.0.27. |
 | F4 | ~~The build is unverified (wrapper download timed out).~~ Resolved 2026-11-24: the network works, the build is green and the war starts. |
 | F6 | The API is **298 operations**, not 220: `207bf46` documented 75 missing routes, and features added 3 more. None were removed (01 §13.1). The spec was not re-checked against the live router (that would load `Server/.env`). |
 | F7 | **Age group is open**: 10 schema fields now accept per-competition `Custom…` keys. 08's closed `AgeGroup` enum becomes a value type (01 §13.2, 08 note). |
+| F9 | Socket.IO: token auth goes in the namespace `AuthTokenListener` (CONNECT packet). It returns CONNECT_ERROR `{message}` with no client retry, like Node. `AuthorizationListener` runs before `auth` exists; it is only for the Origin check (03 §3.1 S5). |
+| F10 | Socket.IO: the connect listener fires **before** the token check. Node's `connection` work (session registry, judge auto-join) must run on auth success (S8). |
+| F11 | Socket.IO: websocket compression is on by default and lets a message over 1 MB through (the limit applies to the compressed frame). It must be **off**, matching Node's `perMessageDeflate: false` (S13). |
+| F12 | Socket.IO: the library's Jackson 2 mapper drops nulls and writes `9.0`. Payloads are converted to plain values with the app's Jackson 3 mapper; nulls are kept (S9). Minor differences: no `maxPayload` in the handshake, an extra `io` cookie (S10). |
 | F8 | The judge unique indexes now include `competitionTypes`. `IndexReconciler` must declare the new keys. |
 | F5 | COP PDF sha256 `a59f1d50…2c2f`, 78 pages, English only. The cover says Nov 2022; the PDF was printed in Sep 2023 from "FINAL Aug. 2023". 32 pages (PDF pp. 33–66) are image-only element catalogue pages and need OCR. |
 

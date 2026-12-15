@@ -80,6 +80,28 @@ Each line must pass or have a stated workaround before Stage 5 starts.
 | S13 | Message size limit | `maxFramePayloadLength` and `maxHttpContentLength` set to 1 MB (Node's default `maxHttpBufferSize` is 1 MB) |
 | S14 | Many reconnects at once after a failover (every tablet at once) | Load test: 200 clients reconnecting within 10 s |
 
+### 3.1 Spike result (M4, 2026-11-24): **14/14 pass, no blocker, no STOMP fallback needed**
+
+Branch `spike/socketio` (`0187a6e`, never merged): a Boot 4.2.0 app with `com.socketio4j:netty-socketio-core` **4.0.1**, driven by node:test checks that use the real `socket.io-client` **4.8.1** from `Web/node_modules` (`package.json` says `^4.7.4`). Code: `mallakhamb-backend/spikes/socketio/`, results: `client/results.json`.
+
+| # | Result | What it means for Stage 5 |
+|---|---|---|
+| S0 | **Pass with a workaround.** Core 4.0.1 (2026-05-20, Apache-2.0, Netty 4.2.20, Java 8+). The **starter is built for Boot 4.0.6**, so it is not used. The core runs from our own `SmartLifecycle` bean (≈40 lines). The core uses **Jackson 2** (2.21) next to Boot's Jackson 3; they coexist (different packages) | No starter. See S9 for JSON |
+| S1 | Pass: polling first, then upgrade to websocket. **Caddy + TLS not tested** (no Caddy here) | Re-check on staging (Stage 6) |
+| S2 | Pass: with `setOrigin(null)` the library **echoes the request Origin** with `Allow-Credentials: true`. A disallowed Origin is refused at the handshake (401, connection reset, no CORS headers). So the allow-list lives in one place (S3), and Caddy does not need to answer CORS | Simpler than planned |
+| S3 | Pass: `AuthorizationListener` on the HTTP handshake = Node's `allowRequest` (no Origin allowed). It also covers a websocket-only connection. The client sees `websocket error`, as with Node | — |
+| S4 | Pass: the token comes from the v4 CONNECT `auth.token`, else the cookie named by `auth.userType` | — |
+| S5 | Pass: **token checks belong in the namespace `AuthTokenListener`** (CONNECT packet), not in `AuthorizationListener`, which runs on the Engine.IO handshake before `auth` exists. A refusal returns CONNECT_ERROR `{message}`. The client gets `err.message` (e.g. `jwt expired`), `socket.active=false`, and **no reconnect loop**, the same as Node's `next(new Error())` | `HandshakeAuthenticator` implements both listeners |
+| S6 | Pass: `getRoomOperations(room).sendEvent(name, sender, data)` excludes the sender | — |
+| S7 | Pass: collecting clients into a set across rooms → once per socket | — |
+| S8 | Pass, **after a fix**: **the connect listener fires before the token check** (`userId` is null there; it would also fire for a socket that is then refused). Everything Node does on `connection` (session registry, judge auto-join, seat cache) must run in the auth-success hook | Design §4: `SessionRegistry` and `RoomAuthorizer` auto-join are called from `HandshakeAuthenticator` on success |
+| S9 | Pass, **after a fix**: the library's Jackson 2 mapper **drops `null` fields** by default (Node keeps them: `null` vs `undefined` on the client); fixed with `Include.ALWAYS`. Dates as ISO with millis needed `JavaTimeModule` + no timestamps. Raw frames say `9.0` where Node says `9`; the client value is identical. **Recommended:** publishers convert each `RealtimeMessage` to plain maps, lists and scalars with the **app's Jackson 3 mapper** (`convertValue`), so the serializer rules (08, 02 §7) have one home and the library only writes plain values | Twin-run socket fixtures compare parsed JSON, not raw frame text |
+| S10 | Pass: `pingInterval 25000`, `pingTimeout 5000` in the handshake. **Differences:** the handshake has no `maxPayload` (Node sends `1000000`; the client then doesn't split polling batches, which is harmless at our sizes), and Java sets an `io=<sid>` cookie (Node v4 doesn't by default) | Note in the event matrix; no client impact found |
+| S11 | Pass: handlers on virtual threads behind a semaphore. A 2 s handler on one socket did not delay another (4 ms) | — |
+| S12 | Pass: stopping the server → client `disconnect` `transport close`; restarted 1 s later → reconnected in 1.75 s. **Not tested:** stop ordering during a real app shutdown (only through a stop endpoint) | Test in Stage 7's failover drill |
+| S13 | Pass, **after a fix**: **websocket compression was on by default**, so the 1 MB limit applied to the *compressed* frame, and a 1.5 MB message got through (a decompression-bomb risk). With `setWebsocketCompression(false)` (Node's `perMessageDeflate: false` default) the 1.5 MB message is refused on both transports; 500 KB passes | Compression stays off; a config test pins it |
+| S14 | Pass: 200 clients all reconnected 2.0 s after a restart | — |
+
 ## 4. Design
 
 ```text
@@ -98,7 +120,8 @@ realtime/
 │                                alternate(RoomId) (display values matched longest-first, from CompetitionType)
 │                                competition(CompetitionId) → competition_<id>
 ├── auth/
-│   ├── HandshakeAuthenticator   origin check, token from auth payload or cookie, verify, revocation, isActive
+│   ├── HandshakeAuthenticator   origin check (AuthorizationListener), token from auth payload or cookie, verify,
+│   │                            revocation, isActive (AuthTokenListener); on success: SessionRegistry + auto-join (S8)
 │   └── RoomAuthorizer           judge: seat-derived room set cached at connect; admin/superadmin: any;
 │                                others: only their own competition_<id>
 ├── handlers/                    ScoringEventHandler (join/leave scoring room, score_update relay, scores_saved),
