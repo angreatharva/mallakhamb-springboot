@@ -290,6 +290,7 @@ public final class MongooseCompat {
         Model model = model(modelName);
         Document doc = new Document();
         List<PathSpec> deferred = new ArrayList<>();
+        Map<String, FieldError> castErrors = new LinkedHashMap<>();
         for (PathSpec p : model.paths()) {
             String name = p.path();
             if (name.equals(model.createdAt()) || name.equals(model.updatedAt()) || name.equals(model.versionKey())) {
@@ -303,6 +304,20 @@ public final class MongooseCompat {
                 deferred.add(p);
                 continue;
             }
+            if ("Number".equals(String.valueOf(p.instance())) && input.get(name) instanceof String s) {
+                try {
+                    put(model, doc, p, input);
+                } catch (WriteError e) {
+                    // Mongoose keeps a failed cast as that path's validation error, reported first
+                    castErrors.put(
+                            name,
+                            new FieldError(
+                                    "Number",
+                                    "Cast to Number failed for value \"" + s + "\" (type string) at path \"" + name
+                                            + "\""));
+                }
+                continue;
+            }
             put(model, doc, p, input);
         }
         for (PathSpec p : deferred) {
@@ -312,7 +327,17 @@ public final class MongooseCompat {
             PathSpec p = top(model, k);
             doc.put(k, p == null ? v : cast(model, p, v));
         });
-        validate(model, doc);
+        if (castErrors.isEmpty()) {
+            validate(model, doc);
+        } else {
+            Map<String, FieldError> errors = new LinkedHashMap<>(castErrors);
+            try {
+                validate(model, doc);
+            } catch (ValidationFailed e) {
+                e.errors().forEach(errors::putIfAbsent);
+            }
+            throw new ValidationFailed(model.name(), errors);
+        }
         Date now = Date.from(clock.instant());
         if (model.createdAt() != null) {
             doc.put(model.createdAt(), now);
