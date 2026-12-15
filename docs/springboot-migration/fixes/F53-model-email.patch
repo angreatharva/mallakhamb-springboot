@@ -1,0 +1,68 @@
+diff --git a/Server/src/models/Coach.js b/Server/src/models/Coach.js
+index c39d9b7..c4c03cb 100644
+--- a/Server/src/models/Coach.js
++++ b/Server/src/models/Coach.js
+@@ -30,7 +30,7 @@ const coachSchema = new mongoose.Schema({
+     trim: true,
+     validate: {
+       validator: function(v) {
+-        return /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(v);
++        return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[A-Za-z]{2,}$/.test(v);
+       },
+       message: 'Please enter a valid email'
+     }
+diff --git a/Server/src/models/JudgeAccount.js b/Server/src/models/JudgeAccount.js
+index 47d7d1f..05a7de5 100644
+--- a/Server/src/models/JudgeAccount.js
++++ b/Server/src/models/JudgeAccount.js
+@@ -36,7 +36,7 @@ const judgeAccountSchema = new mongoose.Schema({
+     trim: true,
+     validate: {
+       validator: function(v) {
+-        return /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(v);
++        return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[A-Za-z]{2,}$/.test(v);
+       },
+       message: 'Please enter a valid email'
+     }
+diff --git a/Server/src/models/Player.js b/Server/src/models/Player.js
+index 92a339f..e7579fe 100644
+--- a/Server/src/models/Player.js
++++ b/Server/src/models/Player.js
+@@ -53,7 +53,7 @@ const playerSchema = new mongoose.Schema({
+     default: undefined,
+     validate: {
+       validator: function(v) {
+-        return v == null || /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(v);
++        return v == null || /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[A-Za-z]{2,}$/.test(v);
+       },
+       message: 'Please enter a valid email'
+     }
+diff --git a/Server/tests/unit/model-email.test.js b/Server/tests/unit/model-email.test.js
+new file mode 100644
+index 0000000..72f30b9
+--- /dev/null
++++ b/Server/tests/unit/model-email.test.js
+@@ -0,0 +1,23 @@
++/**
++ * F53: the models accept email addresses whose top-level domain has four or
++ * more letters (.info, .email, .online), which the routes' isEmail already
++ * accepts; before, such a coach could not sign up or be created at the desk.
++ */
++const Coach = require('../../src/models/Coach');
++const Player = require('../../src/models/Player');
++const JudgeAccount = require('../../src/models/JudgeAccount');
++
++const emailError = (Model, email) => new Model({ email }).validateSync()?.errors?.email?.message;
++
++describe('model email validation (F53)', () => {
++  for (const Model of [Coach, Player, JudgeAccount]) {
++    describe(Model.modelName, () => {
++      it.each(['coach@club.info', 'a.b-c@mail.example.email', 'x+y@site.online', 'neo@desk.com', 'k@school.co.in'])('accepts %s', (email) => {
++        expect(emailError(Model, email)).toBeUndefined();
++      });
++      it.each(['no-at.com', 'a@b', 'a@b.c', 'a b@c.com', 'a@b..com', 'a@.com', 'a@b.c0m'])('refuses %s', (email) => {
++        expect(emailError(Model, email)).toBe('Please enter a valid email');
++      });
++    });
++  }
++});
