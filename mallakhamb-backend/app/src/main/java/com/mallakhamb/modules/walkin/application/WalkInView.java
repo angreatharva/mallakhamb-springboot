@@ -888,6 +888,53 @@ public class WalkInView {
         return out;
     }
 
+    /** {@code slip(actor, draftId)}: the printable summary of a form, built from its view. */
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> slip(Principal actor, Object draftId) {
+        Map<String, Object> view = view(actor, draftId);
+        Map<String, Object> meet = (Map<String, Object>) Objects.requireNonNull(view.get("competition"));
+        Map<String, Object> competition = new LinkedHashMap<>();
+        copy(meet, competition, "name", "place", "startDate");
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("competition", competition);
+        out.put("coach", view.get("coach"));
+        out.put("team", view.get("team"));
+        out.put("status", view.get("status"));
+        if (view.get("registration") instanceof Map<?, ?> reg) {
+            Map<String, Object> payment = new LinkedHashMap<>();
+            if (reg.containsKey("paymentStatus")) {
+                payment.put("status", reg.get("paymentStatus"));
+            }
+            payment.put("amount", reg.get("paymentAmount"));
+            payment.put("paymentId", reg.get("paymentId"));
+            out.put("payment", payment);
+        } else {
+            out.put("payment", null);
+        }
+        out.put("paidAt", view.get("paidAt"));
+        List<Map<String, Object>> players = new ArrayList<>();
+        for (Object row : WalkInForms.list(view.get("rows"))) {
+            if (!JsValues.truthy(JsValues.get(row, "player"))) {
+                continue;
+            }
+            Map<String, Object> p = new LinkedHashMap<>();
+            p.put("name", titleCase(JsValues.get(row, "firstName")) + " " + titleCase(JsValues.get(row, "lastName")));
+            copy((Map<?, ?>) row, p, "loginId", "gender", "ageGroup", "apparatus", "dateOfBirth");
+            players.add(p);
+        }
+        out.put("players", players);
+        return out;
+    }
+
+    /** Copies the keys {@code from} has; JSON drops a JS {@code undefined}, so a missing key stays missing. */
+    private static void copy(Map<?, ?> from, Map<String, Object> to, String... keys) {
+        for (String key : keys) {
+            if (from.containsKey(key)) {
+                to.put(key, from.get(key));
+            }
+        }
+    }
+
     /**
      * {@code saveRows(actor, draftId, { rows, guardianConsent })}: the form's rows as the desk sends them. A row
      * already registered keeps what it was (and is put back when dropped); a known row keeps its scan and Excel facts.

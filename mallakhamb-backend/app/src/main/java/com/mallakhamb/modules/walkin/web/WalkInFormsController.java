@@ -16,6 +16,7 @@ import com.mallakhamb.platform.web.query.NodeQuery;
 import com.mallakhamb.platform.web.validation.BodyChain;
 import com.mallakhamb.platform.web.validation.CommonRules;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -116,6 +117,16 @@ class WalkInFormsController {
         params.put("draftId", draftId);
         BodyChain.validate(params, CommonRules.objectId("draftId"));
         return ApiEnvelope.ok(view.view(actor(request), draftId), null);
+    }
+
+    @GetMapping(ApiRoutes.DESK_SLIP)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> slip(HttpServletRequest request, HttpServletResponse response, @PathVariable String draftId) {
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("draftId", draftId);
+        BodyChain.validate(params, CommonRules.objectId("draftId"));
+        response.setHeader("Cache-Control", "no-store");
+        return ApiEnvelope.ok(view.slip(actor(request), draftId), null);
     }
 
     /** validator.js {@code isBoolean} (strict): true, false, 1 or 0. */

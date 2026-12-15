@@ -315,7 +315,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | walkin | POST | `/api/desk/drafts/{draftId}/payment/verify` | deskPaymentVerify | Verify the checkout and submit the team | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | PUT | `/api/desk/drafts/{draftId}/rows` | deskSaveRows | Save the review grid | bearerAuth, cookieAuth | WalkInFormsController.saveRows | None | Diff-green | contract:walkinsave (K114) |
 | walkin | POST | `/api/desk/drafts/{draftId}/scan` | deskScanPage | Read one photographed page into the form | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | GET | `/api/desk/drafts/{draftId}/slip` | deskSlip | The slip to hand the coach: Player IDs and payment | bearerAuth, cookieAuth |  | None | Not started |  |
+| walkin | GET | `/api/desk/drafts/{draftId}/slip` | deskSlip | The slip to hand the coach: Player IDs and payment | bearerAuth, cookieAuth | WalkInFormsController.slip | None | Diff-green | contract:walkinslip (K116) |
 | walkin | POST | `/api/desk/drafts/{draftId}/submit` | deskSubmit | Create and enter every player (resumable) | bearerAuth, cookieAuth | WalkInFormsController.submit | None | Diff-green | contract:walkinsubmit (K115) |
 | walkin | GET | `/api/desk/excel-template` | deskExcelTemplate | The walk-in Excel template (.xlsx): Coach, Players and Read me sheets | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/excel/parse` | deskParseExcel | Read a filled template without saving anything | bearerAuth, cookieAuth |  | None | Not started |  |

@@ -122,6 +122,8 @@
     "contract:walkinsave:check": "node contract/walkinsave.js --check",
     "contract:walkinsubmit": "node contract/walkinsubmit.js",
     "contract:walkinsubmit:check": "node contract/walkinsubmit.js --check",
+    "contract:walkinslip": "node contract/walkinslip.js",
+    "contract:walkinslip:check": "node contract/walkinslip.js --check",
     "contract:email-templates": "node contract/email-templates.js",
     "contract:email-templates:check": "node contract/email-templates.js --check",
     "gen:models": "node gen/models.js",
