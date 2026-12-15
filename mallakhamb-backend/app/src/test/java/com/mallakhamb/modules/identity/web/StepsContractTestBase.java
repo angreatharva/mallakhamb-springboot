@@ -93,7 +93,9 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                 for (Map.Entry<String, JsonNode> e : root.get("indexes").properties()) {
                     List<Document> specs = new ArrayList<>();
                     e.getValue().forEach(i -> specs.add(Document.parse(i.toString())));
-                    db.runCommand(new Document("createIndexes", e.getKey()).append("indexes", specs));
+                    if (!specs.isEmpty()) { // a collection only the run creates (e2e_outbox) has none
+                        db.runCommand(new Document("createIndexes", e.getKey()).append("indexes", specs));
+                    }
                 }
             }
             for (Map.Entry<String, JsonNode> e : root.get("seed").properties()) {
@@ -164,6 +166,12 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                 if (step.has("userType")) {
                     headers.add(
                             new String[] {"X-User-Type", step.get("userType").asString()});
+                }
+                if (step.has("sendHeaders")) {
+                    step.get("sendHeaders")
+                            .properties()
+                            .forEach(h -> headers.add(
+                                    new String[] {h.getKey(), h.getValue().asString()}));
                 }
                 if (step.has("bearer")) {
                     headers.add(new String[] {

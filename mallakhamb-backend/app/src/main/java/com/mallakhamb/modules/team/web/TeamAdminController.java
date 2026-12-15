@@ -4,6 +4,7 @@ import static com.mallakhamb.platform.web.validation.BodyChain.body;
 
 import com.mallakhamb.modules.team.application.TeamAdminService;
 import com.mallakhamb.platform.access.Capability;
+import com.mallakhamb.platform.access.CompetitionScope;
 import com.mallakhamb.platform.access.Requires;
 import com.mallakhamb.platform.audit.Corrections;
 import com.mallakhamb.platform.json.JsValues;
@@ -15,8 +16,11 @@ import com.mallakhamb.platform.web.body.BodyParserFilter;
 import com.mallakhamb.platform.web.query.NodeQuery;
 import com.mallakhamb.platform.web.validation.BodyChain;
 import com.mallakhamb.platform.web.validation.CommonRules;
+import com.mallakhamb.platform.web.validation.QueryRules;
 import jakarta.servlet.http.HttpServletRequest;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -30,9 +34,11 @@ import org.springframework.web.bind.annotation.PutMapping;
 class TeamAdminController {
 
     private final TeamAdminService teams;
+    private final java.time.Clock clock;
 
-    TeamAdminController(TeamAdminService teams) {
+    TeamAdminController(TeamAdminService teams, java.time.Clock clock) {
         this.teams = teams;
+        this.clock = clock;
     }
 
     /** {@code actorOf(req)}: the super admin's id and name. */
@@ -153,5 +159,130 @@ class TeamAdminController {
                         coachId,
                         BodyParserFilter.bodyOf(request).get("reason")),
                 null);
+    }
+
+    // ---- admin.routes.js: the meet's teams (admin.service.js) ------------------------------------------------------
+
+    /** {@code String(v).slice(0, 100)}, matched literally, case-insensitive. */
+    private static Map<String, Object> literal(Object v) {
+        String s = JsValues.string(v);
+        s = s.length() > 100 ? s.substring(0, 100) : s;
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("$regex", s.replaceAll("[.*+?^${}()|\\[\\]\\\\]", "\\\\$0"));
+        out.put("$options", "i");
+        return out;
+    }
+
+    /** admin.controller.js getAllTeams: the meet's entered teams, by category and name, a page at a time. */
+    @GetMapping(ApiRoutes.ADMIN_LIST_TEAMS)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> adminTeams(HttpServletRequest request) {
+        List<BodyChain> chains = new ArrayList<>(QueryRules.pagination());
+        chains.add(QueryRules.ageGroup());
+        chains.add(QueryRules.gender());
+        chains.add(body("status")
+                .optional()
+                .trim()
+                .isIn(List.of("pending", "approved", "rejected", "submitted"))
+                .withMessage("Invalid status"));
+        chains.add(body("coachName")
+                .optional()
+                .trim()
+                .isLength(1, 100)
+                .withMessage("Coach name must be between 1 and 100 characters"));
+        chains.add(body("teamName")
+                .optional()
+                .trim()
+                .isLength(1, 100)
+                .withMessage("Team name must be between 1 and 100 characters"));
+        Map<String, Object> q = QueryRules.validated(NodeQuery.of(request), chains);
+        Map<String, Object> names = new LinkedHashMap<>();
+        // `status` is read and passed on; the service spreads it into the Team query, where nothing has it
+        if (JsValues.truthy(q.get("status"))) {
+            names.put("status", q.get("status"));
+        }
+        if (JsValues.truthy(q.get("coachName"))) {
+            names.put("coachName", literal(Objects.requireNonNull(q.get("coachName"))));
+        }
+        if (JsValues.truthy(q.get("teamName"))) {
+            names.put("name", literal(Objects.requireNonNull(q.get("teamName"))));
+        }
+        return ApiEnvelope.ok(
+                teams.adminTeams(
+                        Objects.requireNonNull(CompetitionScope.competitionId(request)),
+                        JsValues.truthy(q.get("gender")) ? q.get("gender") : null,
+                        JsValues.truthy(q.get("ageGroup")) ? q.get("ageGroup") : null,
+                        names,
+                        QueryRules.intOr(q.get("page"), 1),
+                        QueryRules.intOr(q.get("limit"), 10)),
+                null);
+    }
+
+    /** admin.controller.js getTeamDetails: the meet the caller named (checked by the chain), else their own. */
+    @GetMapping(ApiRoutes.ADMIN_TEAM_DETAILS)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> adminTeam(HttpServletRequest request, @PathVariable String teamId) {
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("teamId", teamId);
+        BodyChain.validate(params, CommonRules.objectId("teamId"));
+        Map<String, Object> q = NodeQuery.of(request);
+        Object competition =
+                JsValues.truthy(q.get("competition")) ? q.get("competition") : CompetitionScope.competitionId(request);
+        return ApiEnvelope.ok(
+                teams.teamDetails(
+                        teamId,
+                        JsValues.truthy(q.get("gender")) ? q.get("gender") : null,
+                        JsValues.truthy(q.get("ageGroup")) ? q.get("ageGroup") : null,
+                        JsValues.truthy(competition) ? competition : null),
+                null);
+    }
+
+    private static String reviewer(HttpServletRequest request) {
+        return JsValues.string(Objects.requireNonNull(Principal.of(request)).id());
+    }
+
+    @PutMapping(ApiRoutes.ADMIN_APPROVE_TEAM)
+    @Requires(Capability.SUPERADMIN)
+    ApiEnvelope<?> approve(HttpServletRequest request, @PathVariable String teamId) {
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("teamId", teamId);
+        BodyChain.validate(params, CommonRules.objectId("teamId"));
+        BodyChain.validate(
+                BodyParserFilter.bodyOf(request),
+                body("notes")
+                        .optional()
+                        .trim()
+                        .isLength(0, 500)
+                        .withMessage("Notes must not exceed 500 characters")
+                        .escape());
+        Map<String, Object> set = new LinkedHashMap<>();
+        set.put("status", "approved");
+        set.put("approvedBy", reviewer(request));
+        set.put("approvedAt", new java.util.Date(clock.millis()));
+        return ApiEnvelope.ok(teams.review(teamId, set), "Team approved successfully");
+    }
+
+    @PutMapping(ApiRoutes.ADMIN_REJECT_TEAM)
+    @Requires(Capability.SUPERADMIN)
+    ApiEnvelope<?> reject(HttpServletRequest request, @PathVariable String teamId) {
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("teamId", teamId);
+        BodyChain.validate(params, CommonRules.objectId("teamId"));
+        Map<String, Object> b = BodyParserFilter.bodyOf(request);
+        BodyChain.validate(
+                b,
+                body("reason")
+                        .trim()
+                        .notEmpty()
+                        .withMessage("Rejection reason is required")
+                        .isLength(10, 500)
+                        .withMessage("Reason must be between 10 and 500 characters")
+                        .escape());
+        Map<String, Object> set = new LinkedHashMap<>();
+        set.put("status", "rejected");
+        set.put("rejectionReason", b.get("reason"));
+        set.put("rejectedBy", reviewer(request));
+        set.put("rejectedAt", new java.util.Date(clock.millis()));
+        return ApiEnvelope.ok(teams.review(teamId, set), "Team rejected");
     }
 }

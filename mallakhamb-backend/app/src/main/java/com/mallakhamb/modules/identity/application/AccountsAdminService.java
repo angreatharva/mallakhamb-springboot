@@ -292,7 +292,7 @@ public class AccountsAdminService {
     /** {@code get(type, id)}: the view, a player's squad entries with it. */
     public Map<String, Object> get(String type, String id) {
         Document doc = load(type, id);
-        Map<String, Object> out = view(type, compat.hydrated(modelOf(type), doc));
+        Map<String, Object> out = view(type, compat.hydratedSelected(modelOf(type), doc));
         if (type.equals("player")) {
             out.put("entries", entries(doc));
         }
@@ -485,7 +485,7 @@ public class AccountsAdminService {
         }
         Document doc = load(type, id);
         String model = modelOf(type);
-        Map<String, Object> before = compat.hydrated(model, doc);
+        Map<String, Object> before = compat.hydratedSelected(model, doc);
         List<String> fields = new ArrayList<>();
         for (String f : editable(type)) {
             if (payload.containsKey(f)) {

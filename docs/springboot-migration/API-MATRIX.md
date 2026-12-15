@@ -127,7 +127,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | identity | PUT | `/api/superadmin/coaches/{coachId}/status` | superAdminCoachStatus | Activate a coach | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | POST | `/api/superadmin/login` | loginSuperAdmin | Super admin login | none |  | None | Not started |  |
 | identity | GET | `/api/superadmin/player-teams/players` | saPlayerTeamsSearch | Find players and their team at each level | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | GET | `/api/superadmin/player-teams/players/{playerId}` | saPlayerTeamsDetail | A player’s team per level and their entries | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | GET | `/api/superadmin/player-teams/players/{playerId}` | saPlayerTeamsDetail | A player’s team per level and their entries | bearerAuth, cookieAuth | PlayerTeamsAdminController.detail | None | Diff-green | contract:playerteamsadmin (K107) |
 | identity | POST | `/api/superadmin/player-teams/players/{playerId}/correct` | saPlayerTeamsCorrect | Correct a player’s team at a level | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | POST | `/api/superadmin/players/add` | superAdminAddPlayer | Add an athlete to an entry directly | bearerAuth, cookieAuth |  | None | Not started |  |
 | panel | GET | `/api/admin/judge-accounts` | adminSearchJudgeAccounts | Search registered judges to seat | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -189,44 +189,44 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | qualification | POST | `/api/superadmin/finals/{finalId}/withdraw` | apisuperadminWithdrawFinalist | Withdraw a qualifier (the next one moves up) | bearerAuth, cookieAuth |  | None | Not started |  |
 | qualification | POST | `/api/superadmin/finals/finalize-all` | apisuperadminFinalizeAllFinals | Finalize every final that is ready: enter the qualifiers | bearerAuth, cookieAuth |  | None | Not started |  |
 | qualification | POST | `/api/superadmin/finals/recompute` | apisuperadminRecomputeFinals | Recompute qualifiers from published Competition I scores (unfinalized finals only) | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/admin/players` | adminListPlayers | Athletes entered in the competition, filtered and paginated | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/admin/players/{playerId}` | adminPlayerDetails | Athlete detail with scores | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | PUT | `/api/admin/players/{playerId}/status` | adminUpdatePlayerStatus | Activate or deactivate an athlete | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | PUT | `/api/admin/players/{playerId}/team` | adminAssignPlayerTeam | Move an athlete to a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/admin/teams` | adminListTeams | Entered teams, filtered and paginated | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/admin/teams/{teamId}` | adminTeamDetails | Team detail | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | PUT | `/api/admin/teams/{teamId}/approve` | adminApproveTeam | Approve a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | PUT | `/api/admin/teams/{teamId}/reject` | adminRejectTeam | Reject a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/admin/teams/submitted` | adminSubmittedTeams | Submitted teams with per-athlete scoring state | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/coaches/add-player` | coachAddPlayer | Add an athlete to a squad place | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/coaches/dashboard` | coachDashboard | Squad dashboard | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/coaches/paper-form/draft/{draftId}/submit` | paperFormSubmit | Register and enter every player | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/coaches/players` | coachRegisterPlayer | Register a player with no email onto this coach’s team | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | DELETE | `/api/coaches/remove-player/{playerId}` | coachRemovePlayer | Remove an athlete from the squad | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/coaches/search-players` | coachSearchPlayers | Find registered athletes to add to a squad | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/coaches/team/{teamId}/register-competition` | coachRegisterTeam | Enter a team in a competition | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/competitions/{competitionId}/register` | competitionRegisterTeam | Enter a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | DELETE | `/api/competitions/{competitionId}/register/{teamId}` | competitionUnregisterTeam | Withdraw a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/competitions/{competitionId}/registrations` | competitionRegistrations | Entries in a competition, paginated | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/competitions/{competitionId}/teams/{teamId}` | competitionTeamRegistration | One team's entry detail | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/competitions/{competitionId}/teams/{teamId}/players` | competitionAddPlayer | Add an athlete to an entry | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | DELETE | `/api/competitions/{competitionId}/teams/{teamId}/players/{playerId}` | competitionRemovePlayer | Remove an athlete from an entry | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/players/team` | playerTeam | The athlete's team in the current competition | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/players/team/join` | playerJoinTeam | Join a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/players/teams` | playerAvailableTeams | Teams an athlete may join | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/public/submitted-teams` | publicSubmittedTeams | Submitted teams | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/superadmin/fix/entries/{competitionId}` | saEntryTeams | Teams entered in a meet | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/superadmin/fix/entries/{competitionId}/{teamId}` | saEntry | One team’s entry: players, payment, paid entries | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/superadmin/fix/entries/{competitionId}/{teamId}/money` | saEntryMoney | Record money that moved outside the app (cash, bank, refund) | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/superadmin/fix/entries/{competitionId}/{teamId}/players` | saEntryAddPlayer | Add an athlete to the squad (COP age rule and squad size apply unless overridden) | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | PUT | `/api/superadmin/fix/entries/{competitionId}/{teamId}/players/{playerId}` | saEntryUpdatePlayer | Change an athlete’s age group, gender or apparatus | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/superadmin/fix/entries/{competitionId}/{teamId}/players/{playerId}/remove` | saEntryRemovePlayer | Remove an athlete from the squad (a paid entry is not refunded) | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/superadmin/fix/entries/{competitionId}/{teamId}/status` | saEntryStatus | Correct submitted / payment status (unsubmitting a paid team records its players as paid) | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/superadmin/player-teams/players/{playerId}/remove-entries` | saPlayerTeamsRemoveEntries | Remove a player’s entries at a level | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/superadmin/submitted-teams` | superAdminSubmittedTeamsAlias | Submitted teams (alias) | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | GET | `/api/superadmin/teams/submitted` | superAdminSubmittedTeams | Submitted teams | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | DELETE | `/api/teams/{id}/players` | teamRemovePlayer | Remove an athlete from a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| registration | POST | `/api/teams/{id}/players` | teamAddPlayer | Add an athlete to a team | bearerAuth, cookieAuth |  | None | Not started |  |
+| registration | GET | `/api/admin/players` | adminListPlayers | Athletes entered in the competition, filtered and paginated | bearerAuth, cookieAuth | AdminPlayersController.list | None | Diff-green | contract:adminroster (K103) |
+| registration | GET | `/api/admin/players/{playerId}` | adminPlayerDetails | Athlete detail with scores | bearerAuth, cookieAuth | AdminPlayersController.details | None | Diff-green | contract:adminroster (K103) |
+| registration | PUT | `/api/admin/players/{playerId}/status` | adminUpdatePlayerStatus | Activate or deactivate an athlete | bearerAuth, cookieAuth | AdminPlayersController.status | None | Diff-green | contract:adminroster (K103) |
+| registration | PUT | `/api/admin/players/{playerId}/team` | adminAssignPlayerTeam | Move an athlete to a team | bearerAuth, cookieAuth | AdminPlayersController.assign | None | Diff-green | contract:adminroster (K103) |
+| registration | GET | `/api/admin/teams` | adminListTeams | Entered teams, filtered and paginated | bearerAuth, cookieAuth | TeamAdminController.adminTeams | None | Diff-green | contract:adminroster (K103) |
+| registration | GET | `/api/admin/teams/{teamId}` | adminTeamDetails | Team detail | bearerAuth, cookieAuth | TeamAdminController.adminTeam | None | Diff-green | contract:adminroster (K103) |
+| registration | PUT | `/api/admin/teams/{teamId}/approve` | adminApproveTeam | Approve a team | bearerAuth, cookieAuth | TeamAdminController.approve | None | Diff-green | contract:adminroster (K103) |
+| registration | PUT | `/api/admin/teams/{teamId}/reject` | adminRejectTeam | Reject a team | bearerAuth, cookieAuth | TeamAdminController.reject | None | Diff-green | contract:adminroster (K103) |
+| registration | GET | `/api/admin/teams/submitted` | adminSubmittedTeams | Submitted teams with per-athlete scoring state | bearerAuth, cookieAuth | SubmittedTeamsController.admin | None | Diff-green | contract:submitted (K104) |
+| registration | POST | `/api/coaches/add-player` | coachAddPlayer | Add an athlete to a squad place | bearerAuth, cookieAuth | SquadController.addPlayer | None | Diff-green | contract:squad (K101) |
+| registration | GET | `/api/coaches/dashboard` | coachDashboard | Squad dashboard | bearerAuth, cookieAuth | SquadController.dashboard | None | Diff-green | contract:coachboard (K102) |
+| walkin | POST | `/api/coaches/paper-form/draft/{draftId}/submit` | paperFormSubmit | Register and enter every player | bearerAuth, cookieAuth |  | None | Not started | moved to walkin (K107) |
+| registration | POST | `/api/coaches/players` | coachRegisterPlayer | Register a player with no email onto this coach’s team | bearerAuth, cookieAuth | SquadController.registerPlayer | None | Diff-green | contract:coachboard (K102) |
+| registration | DELETE | `/api/coaches/remove-player/{playerId}` | coachRemovePlayer | Remove an athlete from the squad | bearerAuth, cookieAuth | SquadController.removePlayer | None | Diff-green | contract:squad (K101) |
+| registration | GET | `/api/coaches/search-players` | coachSearchPlayers | Find registered athletes to add to a squad | bearerAuth, cookieAuth | SquadController.search | None | Diff-green | contract:squad (K101) |
+| registration | POST | `/api/coaches/team/{teamId}/register-competition` | coachRegisterTeam | Enter a team in a competition | bearerAuth, cookieAuth | SquadController.register | None | Diff-green | contract:squad (K101) |
+| registration | POST | `/api/competitions/{competitionId}/register` | competitionRegisterTeam | Enter a team | bearerAuth, cookieAuth | EntryController.register | None | Diff-green | contract:entries (K100) |
+| registration | DELETE | `/api/competitions/{competitionId}/register/{teamId}` | competitionUnregisterTeam | Withdraw a team | bearerAuth, cookieAuth | EntryController.unregister | None | Diff-green | contract:entries (K100) |
+| registration | GET | `/api/competitions/{competitionId}/registrations` | competitionRegistrations | Entries in a competition, paginated | bearerAuth, cookieAuth | EntryController.list | None | Diff-green | contract:entries (K100) |
+| registration | GET | `/api/competitions/{competitionId}/teams/{teamId}` | competitionTeamRegistration | One team's entry detail | bearerAuth, cookieAuth | EntryController.teamRegistration | None | Diff-green | contract:entries (K100) |
+| registration | POST | `/api/competitions/{competitionId}/teams/{teamId}/players` | competitionAddPlayer | Add an athlete to an entry | bearerAuth, cookieAuth | EntryController.addPlayer | None | Diff-green | contract:entries (K100) |
+| registration | DELETE | `/api/competitions/{competitionId}/teams/{teamId}/players/{playerId}` | competitionRemovePlayer | Remove an athlete from an entry | bearerAuth, cookieAuth | EntryController.removePlayer | None | Diff-green | contract:entries (K100) |
+| registration | GET | `/api/players/team` | playerTeam | The athlete's team in the current competition | bearerAuth, cookieAuth | RoleTeamController.playerTeam | None | Diff-green | contract:playerteams (K105) |
+| registration | POST | `/api/players/team/join` | playerJoinTeam | Join a team | bearerAuth, cookieAuth | RoleTeamController.join | None | Diff-green | contract:playerteams (K105) |
+| registration | GET | `/api/players/teams` | playerAvailableTeams | Teams an athlete may join | bearerAuth, cookieAuth | RoleTeamController.available | None | Diff-green | contract:playerteams (K105) |
+| registration | GET | `/api/public/submitted-teams` | publicSubmittedTeams | Submitted teams | bearerAuth, cookieAuth | SubmittedTeamsController.scoring | None | Diff-green | contract:submitted (K104) |
+| registration | GET | `/api/superadmin/fix/entries/{competitionId}` | saEntryTeams | Teams entered in a meet | bearerAuth, cookieAuth | EntriesAdminController.teams | None | Diff-green | contract:entriesadmin (K106) |
+| registration | GET | `/api/superadmin/fix/entries/{competitionId}/{teamId}` | saEntry | One team’s entry: players, payment, paid entries | bearerAuth, cookieAuth | EntriesAdminController.entry | None | Diff-green | contract:entriesadmin (K106) |
+| registration | POST | `/api/superadmin/fix/entries/{competitionId}/{teamId}/money` | saEntryMoney | Record money that moved outside the app (cash, bank, refund) | bearerAuth, cookieAuth | EntriesAdminController.money | None | Diff-green | contract:entriesadmin (K106) |
+| registration | POST | `/api/superadmin/fix/entries/{competitionId}/{teamId}/players` | saEntryAddPlayer | Add an athlete to the squad (COP age rule and squad size apply unless overridden) | bearerAuth, cookieAuth | EntriesAdminController.addPlayer | None | Diff-green | contract:entriesadmin (K106) |
+| registration | PUT | `/api/superadmin/fix/entries/{competitionId}/{teamId}/players/{playerId}` | saEntryUpdatePlayer | Change an athlete’s age group, gender or apparatus | bearerAuth, cookieAuth | EntriesAdminController.updatePlayer | None | Diff-green | contract:entriesadmin (K106) |
+| registration | POST | `/api/superadmin/fix/entries/{competitionId}/{teamId}/players/{playerId}/remove` | saEntryRemovePlayer | Remove an athlete from the squad (a paid entry is not refunded) | bearerAuth, cookieAuth | EntriesAdminController.removePlayer | None | Diff-green | contract:entriesadmin (K106) |
+| registration | POST | `/api/superadmin/fix/entries/{competitionId}/{teamId}/status` | saEntryStatus | Correct submitted / payment status (unsubmitting a paid team records its players as paid) | bearerAuth, cookieAuth | EntriesAdminController.status | None | Diff-green | contract:entriesadmin (K106) |
+| registration | POST | `/api/superadmin/player-teams/players/{playerId}/remove-entries` | saPlayerTeamsRemoveEntries | Remove a player’s entries at a level | bearerAuth, cookieAuth | PlayerTeamsAdminController.removeEntries | None | Diff-green | contract:playerteamsadmin (K107) |
+| registration | GET | `/api/superadmin/submitted-teams` | superAdminSubmittedTeamsAlias | Submitted teams (alias) | bearerAuth, cookieAuth | SubmittedTeamsController.superAdminAlias | None | Diff-green | contract:submitted (K104) |
+| registration | GET | `/api/superadmin/teams/submitted` | superAdminSubmittedTeams | Submitted teams | bearerAuth, cookieAuth | SubmittedTeamsController.superAdmin | None | Diff-green | contract:submitted (K104) |
+| registration | DELETE | `/api/teams/{id}/players` | teamRemovePlayer | Remove an athlete from a team | bearerAuth, cookieAuth | TeamController.removePlayer | None | Diff-green | contract:playerteams (K105) |
+| registration | POST | `/api/teams/{id}/players` | teamAddPlayer | Add an athlete to a team | bearerAuth, cookieAuth | TeamController.addPlayer | None | Diff-green | contract:playerteams (K105) |
 | results | GET | `/api/admin/rankings/individual` | adminIndividualRankings | Individual rankings | bearerAuth, cookieAuth |  | None | Not started |  |
 | results | GET | `/api/admin/rankings/team` | adminTeamRankings | Team rankings | bearerAuth, cookieAuth |  | None | Not started |  |
 | results | GET | `/api/admin/scores/team-rankings` | adminTeamRankingsAlias | Team rankings (alias) | bearerAuth, cookieAuth |  | None | Not started |  |

@@ -94,7 +94,7 @@ public class SuperAdminService {
                     set.put("password", BcryptJs.hash(pw, RegistrationService.SAVE_HOOK_ROUNDS));
                 }
             });
-            Map<String, Object> plain = compat.hydrated(model, doc);
+            Map<String, Object> plain = compat.hydratedSelected(model, doc);
             plain.remove("password");
             return plain;
         }

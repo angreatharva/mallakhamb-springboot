@@ -4,8 +4,10 @@ import static com.mallakhamb.platform.web.validation.BodyChain.body;
 
 import com.mallakhamb.kernel.vocabulary.CompetitionLevel;
 import com.mallakhamb.modules.identity.api.TeamCoach;
+import com.mallakhamb.modules.team.application.TeamMembership;
 import com.mallakhamb.modules.team.application.TeamService;
 import com.mallakhamb.platform.access.Capability;
+import com.mallakhamb.platform.access.CompetitionScope;
 import com.mallakhamb.platform.access.Requires;
 import com.mallakhamb.platform.security.auth.Principal;
 import com.mallakhamb.platform.web.ApiController;
@@ -36,9 +38,16 @@ class RoleTeamController {
     private static final List<String> LEVELS = levels();
 
     private final TeamService teams;
+    private final TeamMembership membership;
 
-    RoleTeamController(TeamService teams) {
+    RoleTeamController(TeamService teams, TeamMembership membership) {
         this.teams = teams;
+        this.membership = membership;
+    }
+
+    private static String levelMessage() {
+        return "Level must be " + String.join(", ", LEVELS.subList(0, LEVELS.size() - 1)) + ", or "
+                + LEVELS.get(LEVELS.size() - 1);
     }
 
     private static List<String> levels() {
@@ -89,5 +98,55 @@ class RoleTeamController {
                                 + ", or " + LEVELS.get(LEVELS.size() - 1)));
         return ApiEnvelope.ok(
                 teams.teamAtLevel(Objects.requireNonNull(principal(request).id()), query.get("level")));
+    }
+
+    /** GET /players/teams: teams to choose from ({@code level} only when the query gives one string). */
+    @GetMapping(ApiRoutes.PLAYER_AVAILABLE_TEAMS)
+    @Requires(Capability.PLAYER)
+    ApiEnvelope<?> available(HttpServletRequest request) {
+        Object level = NodeQuery.of(request).get("level");
+        return ApiEnvelope.ok(membership.availableTeams(level instanceof String s ? s : null));
+    }
+
+    /** GET /players/team: the athlete's team in the meet of the context. */
+    @GetMapping(ApiRoutes.PLAYER_TEAM)
+    @Requires(Capability.PLAYER)
+    ApiEnvelope<?> playerTeam(HttpServletRequest request) {
+        return ApiEnvelope.ok(membership.playerTeam(
+                Objects.requireNonNull(principal(request).id()), CompetitionScope.competitionId(request)));
+    }
+
+    /** POST /players/team/join: player.validator.js joinTeam. */
+    @PostMapping(ApiRoutes.PLAYER_JOIN_TEAM)
+    @Requires(Capability.PLAYER)
+    ApiEnvelope<?> join(HttpServletRequest request) {
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
+        BodyChain.validate(
+                body,
+                body("teamId")
+                        .trim()
+                        .notEmpty()
+                        .withMessage("Team ID is required")
+                        .custom(v -> {
+                            if (!(v instanceof String t && t.length() == 24 && org.bson.types.ObjectId.isValid(t))) {
+                                throw new BodyChain.JsError("Invalid team ID format");
+                            }
+                            return true;
+                        }),
+                body("competitionId").optional().trim().custom(v -> {
+                    if (com.mallakhamb.platform.json.JsValues.truthy(v)
+                            && !(v instanceof String t && t.length() == 24 && org.bson.types.ObjectId.isValid(t))) {
+                        throw new BodyChain.JsError("Invalid competition ID format");
+                    }
+                    return true;
+                }),
+                body("level").optional(BodyChain.Optional.FALSY).isIn(LEVELS).withMessage(levelMessage()));
+        return ApiEnvelope.ok(
+                membership.join(
+                        Objects.requireNonNull(principal(request).id()),
+                        Objects.requireNonNull(body.get("teamId")),
+                        body.get("competitionId"),
+                        body.get("level")),
+                "Successfully joined team.");
     }
 }

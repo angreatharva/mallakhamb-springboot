@@ -624,6 +624,151 @@ public class TeamAdminService {
         return out;
     }
 
+    /** pagination.util.js {@code pageMeta(total, page, limit)}. */
+    private static Map<String, Object> page(List<?> rows, int total, int page, int limit) {
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("teams", rows);
+        out.put("total", total);
+        out.put("page", page);
+        out.put("pages", (int) Math.ceil((double) total / limit));
+        return out;
+    }
+
+    /**
+     * admin.service.js {@code getAllTeams(competitionId, filters, { page, limit })}: the meet's active entries (those
+     * with a player of the category, when one is asked), the teams matching {@code nameFilters} newest first, one page
+     * of them with their entered athletes (the category's only).
+     */
+    public Map<String, Object> adminTeams(
+            Object competitionId,
+            @Nullable Object gender,
+            @Nullable Object ageGroup,
+            Map<String, Object> nameFilters,
+            int pageNo,
+            int limit) {
+        Document comp = competition(competitionId);
+        if (comp == null || !JsValues.truthy(comp.get("registeredTeams"))) {
+            Map<String, Object> none = page(List.of(), 0, pageNo, limit);
+            none.put("pages", 0);
+            return none;
+        }
+        boolean category = JsValues.truthy(gender) || JsValues.truthy(ageGroup);
+        List<Map<?, ?>> regs = new ArrayList<>();
+        for (Object r : list(comp.get("registeredTeams"))) {
+            Map<?, ?> rt = (Map<?, ?>) r;
+            if (JsValues.truthy(rt.get("isActive"))
+                    && (!category
+                            || list(rt.get("players")).stream()
+                                    .anyMatch(p -> matches((Map<?, ?>) p, gender, ageGroup)))) {
+                regs.add(rt);
+            }
+        }
+        if (regs.isEmpty()) {
+            Map<String, Object> none = page(List.of(), 0, pageNo, limit);
+            none.put("pages", 0);
+            return none;
+        }
+        List<Object> teamIds = new ArrayList<>();
+        regs.forEach(rt -> teamIds.add(rt.get("team")));
+        Map<String, Object> q = new LinkedHashMap<>();
+        q.put("_id", new Document("$in", teamIds));
+        q.putAll(nameFilters); // coachName too: a path Team has not, so it matches nothing (strictQuery off)
+        List<Document> matching = new ArrayList<>();
+        mongo.getDb()
+                .getCollection("teams")
+                .find(new Document(compat.notDeleted("Team", q)))
+                .projection(new Document("_id", 1))
+                .sort(new Document("createdAt", -1))
+                .into(matching);
+        int total = matching.size();
+        int skip = (pageNo - 1) * limit;
+        List<Object> pageIds = new ArrayList<>();
+        for (int i = Math.max(skip, 0); i < Math.min(skip + limit, total); i++) {
+            pageIds.add(matching.get(i).get("_id"));
+        }
+        if (pageIds.isEmpty()) {
+            return page(List.of(), total, pageNo, limit);
+        }
+        List<Document> teams = compat.find(
+                mongo.getDb(),
+                "Team",
+                compat.notDeleted("Team", Map.of("_id", Map.of("$in", pageIds))),
+                null,
+                new Document("createdAt", -1));
+        Map<String, Document> coaches = coachesOf(teams);
+        Map<String, Map<?, ?>> regByTeam = new LinkedHashMap<>();
+        regs.forEach(rt -> regByTeam.put(JsValues.string(rt.get("team")), rt));
+        List<Object> playerIds = new ArrayList<>();
+        for (Document team : teams) {
+            Map<?, ?> rt = regByTeam.get(JsValues.string(team.get("_id")));
+            if (rt != null) {
+                list(rt.get("players")).forEach(p -> playerIds.add(((Map<?, ?>) p).get("player")));
+            }
+        }
+        Map<String, Document> playerById = new LinkedHashMap<>();
+        if (!playerIds.isEmpty()) {
+            for (Document p : compat.find(
+                    mongo.getDb(),
+                    "Player",
+                    compat.notDeleted("Player", Map.of("_id", Map.of("$in", playerIds))),
+                    null)) {
+                playerById.put(JsValues.string(p.get("_id")), p);
+            }
+        }
+        List<Object> rows = new ArrayList<>();
+        for (Document team : teams) {
+            Map<?, ?> rt = regByTeam.get(JsValues.string(team.get("_id")));
+            List<Object> players = new ArrayList<>();
+            for (Object e : rt == null ? List.of() : list(rt.get("players"))) {
+                Map<?, ?> entry = (Map<?, ?>) e;
+                Document player = playerById.get(JsValues.string(entry.get("player")));
+                if (player == null) {
+                    continue;
+                }
+                Map<String, Object> card = new LinkedHashMap<>(); // enteredPlayerCard
+                card.put("_id", player.get("_id"));
+                putDefined(card, "firstName", player);
+                putDefined(card, "lastName", player);
+                putDefined(card, "email", player);
+                putIfPresent(card, "ageGroup", entered(entry, player, "ageGroup"));
+                putIfPresent(card, "gender", entered(entry, player, "gender"));
+                if (!category || matches(card, gender, ageGroup)) {
+                    players.add(card);
+                }
+            }
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("_id", team.get("_id"));
+            putDefined(row, "name", team);
+            row.put("coach", coachCard(coaches.get(JsValues.string(team.get("coach")))));
+            row.put("playerCount", players.size());
+            row.put("players", players);
+            putDefined(row, "description", team);
+            putDefined(row, "isActive", team);
+            if (rt != null) {
+                putIfPresent(row, "isSubmitted", rt.get("isSubmitted"));
+                putIfPresent(row, "paymentStatus", rt.get("paymentStatus"));
+            }
+            putDefined(row, "createdAt", team);
+            putDefined(row, "updatedAt", team);
+            rows.add(row);
+        }
+        return page(rows, total, pageNo, limit);
+    }
+
+    /**
+     * admin.service.js {@code approveTeam} / {@code rejectTeam}: the team (not deleted) updated through updateById.
+     * Team has none of {@code status}, {@code approvedBy}, {@code rejectionReason}..., so the strict {@code $set} keeps
+     * only {@code updatedAt}, and "already approved" never happens (F48). The TEAM_APPROVED / TEAM_REJECTED events
+     * went to {@code competition_undefined} (Team has no competition), a room no client joins; not sent.
+     */
+    public Document review(String teamId, Map<String, Object> set) {
+        if (compat.findOne(mongo.getDb(), "Team", compat.notDeleted("Team", Map.of("_id", teamId)), null) == null) {
+            throw notFound("Team");
+        }
+        return Objects.requireNonNull(compat.findOneAndUpdate(
+                mongo.getDb(), "Team", compat.notDeleted("Team", Map.of("_id", teamId)), Map.of("$set", set)));
+    }
+
     /**
      * admin.service.js {@code getTeamDetails(teamId, { gender, ageGroup, competition })}: the team (deleted ones too)
      * with its roster (narrowed to a meet's entered players when one is named and found), whether it has a completed

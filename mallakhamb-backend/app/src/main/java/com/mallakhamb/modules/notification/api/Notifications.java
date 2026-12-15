@@ -114,6 +114,101 @@ public class Notifications {
                         String.join("\n", message)));
     }
 
+    /** A coach of a team the player has at another level, for {@link #levelTeamSet}. */
+    public record OtherCoach(Map<String, ?> coach, String teamName, String levelName) {}
+
+    /**
+     * notifyLevelTeamSet({ player, teamName, levelName, others }): to the player (their own or guardian address) and to
+     * each other coach once (the caller has looked them up; one with no address is skipped).
+     */
+    public void levelTeamSet(Map<String, ?> player, String teamName, String levelName, List<OtherCoach> others) {
+        List<String> name = new ArrayList<>();
+        for (String k : List.of("firstName", "lastName")) {
+            if (JsValues.truthy(player.get(k))) {
+                name.add(JsValues.string(player.get(k)));
+            }
+        }
+        String who = String.join(" ", name);
+        Object loginId = player.get("loginId");
+        String line = who + " (Player ID " + (JsValues.truthy(loginId) ? JsValues.string(loginId) : "—")
+                + ") is now registered with " + teamName + " for " + levelName + " competitions.";
+        String finalNote = "A team is final for each level. Their teams at other levels do not change.";
+        if (JsValues.truthy(player.get("email"))) {
+            email.inBackground(
+                    "Level team set",
+                    JsValues.string(player.get("email")),
+                    EmailTemplates.notification(
+                            JsValues.truthy(player.get("firstName")) ? player.get("firstName") : "there",
+                            levelName + " team: " + teamName,
+                            String.join(
+                                    "\n",
+                                    line,
+                                    "",
+                                    finalNote,
+                                    "",
+                                    "If this is a mistake, please contact the competition office.")));
+        }
+        for (OtherCoach other : others) {
+            Map<String, ?> coach = other.coach();
+            if (!JsValues.truthy(coach.get("email"))) {
+                continue;
+            }
+            email.inBackground(
+                    "Level team set (other coach)",
+                    JsValues.string(coach.get("email")),
+                    EmailTemplates.notification(
+                            JsValues.truthy(coach.get("firstName")) ? coach.get("firstName") : "Coach",
+                            who + ": " + levelName + " team set",
+                            String.join(
+                                    "\n",
+                                    line,
+                                    "",
+                                    "They stay with your team, " + other.teamName() + ", for " + other.levelName()
+                                            + ".",
+                                    finalNote)));
+        }
+    }
+
+    /**
+     * notifyCoachOfPlayerId(coachId, player, reason, teamName): a player the coach registered ({@code registered}) or
+     * who joined their team has no email, so the Player ID goes to the coach (one with no address is skipped).
+     */
+    public void coachPlayerId(Map<String, ?> coach, Map<String, ?> player, boolean registered, String teamName) {
+        if (!JsValues.truthy(player.get("loginId")) || !JsValues.truthy(coach.get("email"))) {
+            return;
+        }
+        List<String> parts = new ArrayList<>();
+        for (String k : List.of("firstName", "lastName")) {
+            if (JsValues.truthy(player.get(k))) {
+                parts.add(JsValues.string(player.get(k)));
+            }
+        }
+        String name = String.join(" ", parts);
+        String team = teamName.isEmpty() ? "" : " (" + teamName + ")";
+        String message = String.join(
+                "\n",
+                registered
+                        ? "You registered " + name + team
+                                + ". They have no email address, so their sign-in details come to you:"
+                        : name + " has joined your team" + team
+                                + ". They have no email address, so their Player ID comes to you:",
+                "",
+                "Player ID: " + JsValues.string(player.get("loginId")),
+                "",
+                registered
+                        ? "Their password is your default player password, which you can see on your profile. Please"
+                                + " pass both on to the player."
+                        : "Please keep it for them. If they forget their password, they can ask for a reset, which you"
+                                + " approve from your dashboard.");
+        email.inBackground(
+                "Coach Player ID",
+                JsValues.string(coach.get("email")),
+                EmailTemplates.notification(
+                        JsValues.truthy(coach.get("firstName")) ? coach.get("firstName") : "Coach",
+                        "Player ID for " + name,
+                        message));
+    }
+
     /** The provider's own check, for system health. */
     public String status() {
         return email.status();
