@@ -10,9 +10,23 @@
     "golden:gen": "node golden/generate.js --set committed",
     "golden:verify": "node golden/verify.js",
     "golden:full": "node golden/generate.js --set full",
-    "gen": "node gen/report.js"
+    "gen": "node gen/report.js",
+    "gen:kernel": "node gen/kernel.js",
+    "gen:kernel:check": "node gen/kernel.js --check",
+    "gen:errors": "node gen/errors.js",
+    "gen:realtime": "node gen/realtime.js",
+    "gen:fields": "node gen/fields.js",
+    "gen:access": "node gen/access.js",
+    "gen:config": "node gen/config.js",
+    "gen:messages": "node gen/messages.js",
+    "gen:names": "node gen/names.js",
+    "gen:routes": "node gen/routes.js",
+    "gen:all": "node gen/kernel.js && node gen/errors.js && node gen/realtime.js && node gen/fields.js && node gen/access.js && node gen/config.js && node gen/messages.js && node gen/names.js && node gen/routes.js",
+    "gen:all:check": "node gen/kernel.js --check && node gen/errors.js --check && node gen/realtime.js --check && node gen/fields.js --check && node gen/access.js --check && node gen/config.js --check && node gen/messages.js --check && node gen/names.js --check && node gen/routes.js --check"
   },
   "devDependencies": {
+    "@babel/parser": "7.29.0",
+    "@babel/traverse": "7.29.0",
     "fast-check": "4.11.0"
   }
 }

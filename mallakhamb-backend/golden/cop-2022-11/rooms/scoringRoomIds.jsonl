@@ -1,0 +1,1004 @@
+{"op":"scoringRoomIds","args":["Male","Under14","competition_1"],"out":["scoring_Male_Under14_competition_1","scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition I"],"out":["scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14",{"$u":1}],"out":["scoring_Male_Under14_undefined","scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["","Under14","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":[{"$u":1},"AllAges","competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_1"],"out":["scoring_Female_Under10_competition_1","scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["male","CustomOpen","competition_3"],"out":["scoring_male_CustomOpen_competition_3","scoring_male_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["male","CustomCompetitionI","Competition II"],"out":["scoring_male_CustomCompetitionI_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_1"],"out":["scoring_Male_AllAges_competition_1","scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen",null],"out":["scoring_Male_CustomOpen_null","scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomCompetitionI","Competition III"],"out":["scoring_Female_CustomCompetitionI_Competition III"]}
+{"op":"scoringRoomIds","args":["male","Under14","competition_1"],"out":["scoring_male_Under14_competition_1","scoring_male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_2"],"out":["scoring_Male_Under14_competition_2","scoring_Male_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_2"],"out":["scoring_Male_AllAges_competition_2","scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_1"],"out":["scoring_Female_Under10_competition_1","scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_1"],"out":["scoring_Female_Under10_competition_1","scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":[null,"CustomOpen","Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomCompetitionI","competition_2"],"out":["scoring_Male_CustomCompetitionI_competition_2","scoring_Male_CustomCompetitionI_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition III"],"out":["scoring_Male_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition II"],"out":["scoring_Male_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Female",{"$u":1},"competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition I"],"out":["scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_1"],"out":["scoring_Male_Under10_competition_1","scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition II"],"out":["scoring_Female_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_1"],"out":["scoring_Female_Under10_competition_1","scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"Above18","Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","",null],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition II"],"out":["scoring_Female_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_3"],"out":["scoring_Male_CustomMasters35_competition_3","scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"AllAges","competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition II"],"out":["scoring_Female_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_3"],"out":["scoring_Male_Above18_competition_3","scoring_Male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomCompetitionI","competition_4"],"out":["scoring_Male_CustomCompetitionI_competition_4"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":[null,null,"Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition III"],"out":["scoring_Female_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["","CustomMasters35","Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_2"],"out":["scoring_Male_AllAges_competition_2","scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_2"],"out":["scoring_Female_CustomMasters35_competition_2","scoring_Female_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_1"],"out":["scoring_Female_CustomMasters35_competition_1","scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":[null,"CustomMasters35","competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition IV"],"out":["scoring_Female_Under10_Competition IV"]}
+{"op":"scoringRoomIds","args":[{"$u":1},{"$u":1},"Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition III"],"out":["scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition II"],"out":["scoring_Male_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"Under14","competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition III"],"out":["scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_2"],"out":["scoring_Female_CustomOpen_competition_2","scoring_Female_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition III"],"out":["scoring_Female_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_3"],"out":["scoring_Female_Under14_competition_3","scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition I"],"out":["scoring_Female_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition III"],"out":["scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition II"],"out":["scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_3"],"out":["scoring_Female_Above18_competition_3","scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomCompetitionI","competition_2"],"out":["scoring_Male_CustomCompetitionI_competition_2","scoring_Male_CustomCompetitionI_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition III"],"out":["scoring_Male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition I"],"out":["scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition II"],"out":["scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_2"],"out":["scoring_Male_Under14_competition_2","scoring_Male_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["male","CustomOpen","competition_3"],"out":["scoring_male_CustomOpen_competition_3","scoring_male_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition II"],"out":["scoring_Female_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_4"],"out":["scoring_Female_Under10_competition_4"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_2"],"out":["scoring_Male_Under10_competition_2","scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition II"],"out":["scoring_Female_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition III"],"out":["scoring_Male_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition III"],"out":["scoring_Female_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomCompetitionI","Competition IV"],"out":["scoring_Male_CustomCompetitionI_Competition IV"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_2"],"out":["scoring_Male_CustomOpen_competition_2","scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_1"],"out":["scoring_Male_CustomMasters35_competition_1","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_3"],"out":["scoring_Male_CustomMasters35_competition_3","scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_1"],"out":["scoring_Male_Under10_competition_1","scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_1"],"out":["scoring_Male_AllAges_competition_1","scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_3"],"out":["scoring_Female_Under10_competition_3","scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_1"],"out":["scoring_Male_Above18_competition_1","scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition I"],"out":["scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition III"],"out":["scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition III"],"out":["scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Female",{"$u":1},"Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition II"],"out":["scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition III"],"out":["scoring_Female_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_2"],"out":["scoring_Female_CustomMasters35_competition_2","scoring_Female_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition III"],"out":["scoring_Male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_3"],"out":["scoring_Female_CustomOpen_competition_3","scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition I"],"out":["scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_1"],"out":["scoring_Male_Under14_competition_1","scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["male","CustomOpen","Competition II"],"out":["scoring_male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_3"],"out":["scoring_Female_Under14_competition_3","scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_2"],"out":["scoring_Female_Above18_competition_2","scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_3"],"out":["scoring_Male_CustomOpen_competition_3","scoring_Male_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_4"],"out":["scoring_Female_CustomOpen_competition_4"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35",""],"out":["scoring_Male_CustomMasters35_","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"Above18","Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":[{"$u":1},"CustomOpen","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_3"],"out":["scoring_Female_CustomOpen_competition_3","scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition III"],"out":["scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Female",{"$u":1},"Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Female",{"$u":1},"Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_3"],"out":["scoring_Male_AllAges_competition_3","scoring_Male_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_2"],"out":["scoring_Female_CustomMasters35_competition_2","scoring_Female_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["male","Above18","Competition III"],"out":["scoring_male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_2"],"out":["scoring_Male_CustomMasters35_competition_2","scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition II"],"out":["scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Customcompetition","competition_1"],"out":["scoring_Female_Customcompetition_competition_1","scoring_Female_Customcompetition_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_2"],"out":["scoring_Male_CustomOpen_competition_2","scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition IV"],"out":["scoring_Female_AllAges_Competition IV"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male",{"$u":1},null],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomCompetitionI","competition_1"],"out":["scoring_Male_CustomCompetitionI_competition_1","scoring_Male_CustomCompetitionI_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_3"],"out":["scoring_Female_Under10_competition_3","scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":[null,"Above18","Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":[{"$u":1},"AllAges","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_3"],"out":["scoring_Male_Above18_competition_3","scoring_Male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_4"],"out":["scoring_Male_CustomOpen_competition_4"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition I"],"out":["scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Customcompetition","Competition II"],"out":["scoring_Female_Customcompetition_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition I"],"out":["scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition II"],"out":["scoring_Female_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition III"],"out":["scoring_Male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition III"],"out":["scoring_Male_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomCompetitionI","competition_3"],"out":["scoring_Male_CustomCompetitionI_competition_3","scoring_Male_CustomCompetitionI_Competition III"]}
+{"op":"scoringRoomIds","args":["Female",{"$u":1},{"$u":1}],"out":[]}
+{"op":"scoringRoomIds","args":["Male","","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Male",{"$u":1},"Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_1"],"out":["scoring_Male_Above18_competition_1","scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male",null,"competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Customcompetition","competition_3"],"out":["scoring_Female_Customcompetition_competition_3","scoring_Female_Customcompetition_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_2"],"out":["scoring_Female_AllAges_competition_2","scoring_Female_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_3"],"out":["scoring_Female_CustomOpen_competition_3","scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35",{"$u":1}],"out":["scoring_Male_CustomMasters35_undefined","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition IV"],"out":["scoring_Male_AllAges_Competition IV"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_2"],"out":["scoring_Female_CustomOpen_competition_2","scoring_Female_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under10",""],"out":["scoring_Male_Under10_","scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition II"],"out":["scoring_Female_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition III"],"out":["scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomCompetitionI",{"$u":1}],"out":["scoring_Male_CustomCompetitionI_undefined","scoring_Male_CustomCompetitionI_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_2"],"out":["scoring_Female_Under10_competition_2","scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Customcompetition","competition_3"],"out":["scoring_Male_Customcompetition_competition_3","scoring_Male_Customcompetition_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_2"],"out":["scoring_Male_CustomMasters35_competition_2","scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_1"],"out":["scoring_Male_CustomMasters35_competition_1","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomCompetitionI","competition_1"],"out":["scoring_Female_CustomCompetitionI_competition_1","scoring_Female_CustomCompetitionI_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_4"],"out":["scoring_Male_Under10_competition_4"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition II"],"out":["scoring_Male_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35",null],"out":["scoring_Male_CustomMasters35_null","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition I"],"out":["scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_1"],"out":["scoring_Female_CustomOpen_competition_1","scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35",{"$u":1}],"out":["scoring_Male_CustomMasters35_undefined","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["","AllAges","competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male",{"$u":1},"competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_3"],"out":["scoring_Male_Above18_competition_3","scoring_Male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"CustomOpen","competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_1"],"out":["scoring_Female_AllAges_competition_1","scoring_Female_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_3"],"out":["scoring_Female_Under14_competition_3","scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition III"],"out":["scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":[null,"Above18","competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_1"],"out":["scoring_Male_Under14_competition_1","scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition III"],"out":["scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Customcompetition","Competition II"],"out":["scoring_Female_Customcompetition_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","AllAges",null],"out":["scoring_Male_AllAges_null","scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition II"],"out":["scoring_Female_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_3"],"out":["scoring_Male_Under14_competition_3","scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male",{"$u":1},"Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Above18",{"$u":1}],"out":["scoring_Female_Above18_undefined","scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_3"],"out":["scoring_Female_AllAges_competition_3","scoring_Female_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition I"],"out":["scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition II"],"out":["scoring_Male_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition II"],"out":["scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_3"],"out":["scoring_Male_CustomMasters35_competition_3","scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition II"],"out":["scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":[null,{"$u":1},""],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_2"],"out":["scoring_Male_CustomMasters35_competition_2","scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_1"],"out":["scoring_Male_AllAges_competition_1","scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_3"],"out":["scoring_Male_CustomMasters35_competition_3","scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_2"],"out":["scoring_Male_CustomMasters35_competition_2","scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition II"],"out":["scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["","","Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_1"],"out":["scoring_Female_Above18_competition_1","scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female",null,"competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","",{"$u":1}],"out":[]}
+{"op":"scoringRoomIds","args":[null,"CustomMasters35","Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition I"],"out":["scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition IV"],"out":["scoring_Female_CustomMasters35_Competition IV"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_2"],"out":["scoring_Male_Under10_competition_2","scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition II"],"out":["scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_1"],"out":["scoring_Male_CustomMasters35_competition_1","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition III"],"out":["scoring_Female_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Customcompetition","Competition III"],"out":["scoring_Male_Customcompetition_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomCompetitionI","competition_1"],"out":["scoring_Female_CustomCompetitionI_competition_1","scoring_Female_CustomCompetitionI_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition II"],"out":["scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_3"],"out":["scoring_Male_Under14_competition_3","scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition III"],"out":["scoring_Female_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition II"],"out":["scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition II"],"out":["scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Customcompetition","competition_2"],"out":["scoring_Male_Customcompetition_competition_2","scoring_Male_Customcompetition_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Customcompetition","competition_4"],"out":["scoring_Female_Customcompetition_competition_4"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_3"],"out":["scoring_Male_AllAges_competition_3","scoring_Male_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_3"],"out":["scoring_Female_AllAges_competition_3","scoring_Female_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"Under10","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_2"],"out":["scoring_Male_Above18_competition_2","scoring_Male_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition II"],"out":["scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_3"],"out":["scoring_Male_Under14_competition_3","scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition III"],"out":["scoring_Male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_2"],"out":["scoring_Male_CustomMasters35_competition_2","scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["","AllAges","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition I"],"out":["scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_2"],"out":["scoring_Female_Above18_competition_2","scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_1"],"out":["scoring_Male_AllAges_competition_1","scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_3"],"out":["scoring_Male_Under10_competition_3","scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_4"],"out":["scoring_Female_Above18_competition_4"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_3"],"out":["scoring_Female_CustomMasters35_competition_3","scoring_Female_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","AllAges",""],"out":["scoring_Female_AllAges_","scoring_Female_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10",{"$u":1}],"out":["scoring_Male_Under10_undefined","scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition I"],"out":["scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition II"],"out":["scoring_Female_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Male",{"$u":1},"Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":[{"$u":1},"AllAges","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition I"],"out":["scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges",""],"out":["scoring_Male_AllAges_","scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition I"],"out":["scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_2"],"out":["scoring_Male_CustomMasters35_competition_2","scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition II"],"out":["scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["male","CustomOpen","competition_2"],"out":["scoring_male_CustomOpen_competition_2","scoring_male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_2"],"out":["scoring_Female_Under10_competition_2","scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_2"],"out":["scoring_Male_Under10_competition_2","scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_2"],"out":["scoring_Female_Above18_competition_2","scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_2"],"out":["scoring_Female_CustomOpen_competition_2","scoring_Female_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition I"],"out":["scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition III"],"out":["scoring_Female_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition I"],"out":["scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Above18",null],"out":["scoring_Male_Above18_null","scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_2"],"out":["scoring_Male_CustomMasters35_competition_2","scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen",""],"out":["scoring_Male_CustomOpen_","scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["male","CustomOpen","Competition III"],"out":["scoring_male_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_1"],"out":["scoring_Female_CustomOpen_competition_1","scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["male","Above18",{"$u":1}],"out":["scoring_male_Above18_undefined","scoring_male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["","Under14","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["","Under14","Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_3"],"out":["scoring_Female_Above18_competition_3","scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition IV"],"out":["scoring_Female_Under10_Competition IV"]}
+{"op":"scoringRoomIds","args":["Female","CustomCompetitionI","Competition I"],"out":["scoring_Female_CustomCompetitionI_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_2"],"out":["scoring_Male_AllAges_competition_2","scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["","CustomMasters35","competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_2"],"out":["scoring_Male_AllAges_competition_2","scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomCompetitionI","competition_3"],"out":["scoring_Female_CustomCompetitionI_competition_3","scoring_Female_CustomCompetitionI_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_2"],"out":["scoring_Female_Under10_competition_2","scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition II"],"out":["scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Male",null,"competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_1"],"out":["scoring_Male_Above18_competition_1","scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition III"],"out":["scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_2"],"out":["scoring_Female_Above18_competition_2","scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition II"],"out":["scoring_Female_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_3"],"out":["scoring_Female_Under14_competition_3","scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition II"],"out":["scoring_Male_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition III"],"out":["scoring_Female_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition I"],"out":["scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_2"],"out":["scoring_Male_CustomOpen_competition_2","scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["","CustomMasters35","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_1"],"out":["scoring_Female_Under14_competition_1","scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_3"],"out":["scoring_Male_Above18_competition_3","scoring_Male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":[null,"Above18","competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_1"],"out":["scoring_Male_CustomOpen_competition_1","scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_1"],"out":["scoring_Female_Above18_competition_1","scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_2"],"out":["scoring_Male_Under14_competition_2","scoring_Male_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_2"],"out":["scoring_Male_CustomOpen_competition_2","scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition III"],"out":["scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_2"],"out":["scoring_Male_CustomOpen_competition_2","scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Male",{"$u":1},"competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35",{"$u":1}],"out":["scoring_Male_CustomMasters35_undefined","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_1"],"out":["scoring_Male_AllAges_competition_1","scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition II"],"out":["scoring_Female_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"CustomMasters35","competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":[null,"Under14","Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Female",{"$u":1},{"$u":1}],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_2"],"out":["scoring_Female_Under14_competition_2","scoring_Female_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition III"],"out":["scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["","AllAges","competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition III"],"out":["scoring_Female_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition III"],"out":["scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition I"],"out":["scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_3"],"out":["scoring_Male_CustomMasters35_competition_3","scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_1"],"out":["scoring_Male_Under14_competition_1","scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Above18",null],"out":["scoring_Male_Above18_null","scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_2"],"out":["scoring_Male_AllAges_competition_2","scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_4"],"out":["scoring_Female_AllAges_competition_4"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition II"],"out":["scoring_Female_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Female",null,"Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":[null,"AllAges","competition_4"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_1"],"out":["scoring_Female_CustomMasters35_competition_1","scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_2"],"out":["scoring_Male_AllAges_competition_2","scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","","Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_3"],"out":["scoring_Male_CustomMasters35_competition_3","scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["","CustomOpen","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_2"],"out":["scoring_Male_Under10_competition_2","scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_2"],"out":["scoring_Male_Under14_competition_2","scoring_Male_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_1"],"out":["scoring_Male_AllAges_competition_1","scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition III"],"out":["scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition I"],"out":["scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition II"],"out":["scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_2"],"out":["scoring_Male_AllAges_competition_2","scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female",{"$u":1},"competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["","Under14","competition_4"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition I"],"out":["scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female",{"$u":1},"competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male",null,"Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_1"],"out":["scoring_Female_AllAges_competition_1","scoring_Female_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14",null],"out":["scoring_Male_Under14_null","scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["male","Under14","competition_3"],"out":["scoring_male_Under14_competition_3","scoring_male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition III"],"out":["scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["","Under14","Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_2"],"out":["scoring_Male_CustomOpen_competition_2","scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Customcompetition","competition_3"],"out":["scoring_Male_Customcompetition_competition_3","scoring_Male_Customcompetition_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_4"],"out":["scoring_Female_AllAges_competition_4"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_1"],"out":["scoring_Female_CustomOpen_competition_1","scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["male","CustomOpen","Competition IV"],"out":["scoring_male_CustomOpen_Competition IV"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_1"],"out":["scoring_Female_CustomOpen_competition_1","scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_2"],"out":["scoring_Female_AllAges_competition_2","scoring_Female_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition III"],"out":["scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_3"],"out":["scoring_Female_CustomOpen_competition_3","scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition I"],"out":["scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition I"],"out":["scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["male","Under10","Competition I"],"out":["scoring_male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_1"],"out":["scoring_Female_CustomOpen_competition_1","scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition III"],"out":["scoring_Male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition I"],"out":["scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["male","CustomMasters35","Competition III"],"out":["scoring_male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition III"],"out":["scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Customcompetition","competition_3"],"out":["scoring_Male_Customcompetition_competition_3","scoring_Male_Customcompetition_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition I"],"out":["scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10",""],"out":["scoring_Female_Under10_","scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition I"],"out":["scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":[null,"Under14","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition I"],"out":["scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"Under14","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition II"],"out":["scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition II"],"out":["scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition II"],"out":["scoring_Female_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Male",null,"competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_3"],"out":["scoring_Male_Under10_competition_3","scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["","CustomOpen","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomCompetitionI","Competition III"],"out":["scoring_Female_CustomCompetitionI_Competition III"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"CustomCompetitionI",{"$u":1}],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition I"],"out":["scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition I"],"out":["scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition I"],"out":["scoring_Female_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","","Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition I"],"out":["scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_1"],"out":["scoring_Male_AllAges_competition_1","scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition I"],"out":["scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male",{"$u":1},"Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition II"],"out":["scoring_Female_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_3"],"out":["scoring_Male_Above18_competition_3","scoring_Male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male",null,"competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition I"],"out":["scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["male","CustomMasters35","Competition III"],"out":["scoring_male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male",{"$u":1},"competition_4"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition II"],"out":["scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35",""],"out":["scoring_Female_CustomMasters35_","scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"AllAges","Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition II"],"out":["scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Above18",{"$u":1}],"out":["scoring_Male_Above18_undefined","scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen",{"$u":1}],"out":["scoring_Female_CustomOpen_undefined","scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition III"],"out":["scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Customcompetition","Competition III"],"out":["scoring_Female_Customcompetition_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_3"],"out":["scoring_Male_Under14_competition_3","scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition II"],"out":["scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_1"],"out":["scoring_Female_Under14_competition_1","scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10",{"$u":1}],"out":["scoring_Female_Under10_undefined","scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_3"],"out":["scoring_Male_CustomMasters35_competition_3","scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Above18",""],"out":["scoring_Male_Above18_","scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"CustomCompetitionI","Competition IV"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Above18",{"$u":1}],"out":["scoring_Female_Above18_undefined","scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition II"],"out":["scoring_Male_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["male","Under10","Competition III"],"out":["scoring_male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition IV"],"out":["scoring_Male_CustomOpen_Competition IV"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition II"],"out":["scoring_Male_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition I"],"out":["scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_1"],"out":["scoring_Male_AllAges_competition_1","scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_1"],"out":["scoring_Male_Under10_competition_1","scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under14",{"$u":1}],"out":["scoring_Female_Under14_undefined","scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_3"],"out":["scoring_Male_Under14_competition_3","scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Customcompetition","Competition III"],"out":["scoring_Male_Customcompetition_Competition III"]}
+{"op":"scoringRoomIds","args":["male","CustomOpen","competition_2"],"out":["scoring_male_CustomOpen_competition_2","scoring_male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_3"],"out":["scoring_Female_Under14_competition_3","scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male",null,"competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition I"],"out":["scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition II"],"out":["scoring_Female_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["","CustomOpen","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Male",{"$u":1},{"$u":1}],"out":[]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_2"],"out":["scoring_Female_AllAges_competition_2","scoring_Female_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_3"],"out":["scoring_Female_Under14_competition_3","scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Above18",{"$u":1}],"out":["scoring_Female_Above18_undefined","scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition I"],"out":["scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female",{"$u":1},"competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["","CustomMasters35","Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition III"],"out":["scoring_Male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition I"],"out":["scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition II"],"out":["scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Customcompetition","Competition III"],"out":["scoring_Male_Customcompetition_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under10",null],"out":["scoring_Female_Under10_null","scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_1"],"out":["scoring_Female_Under10_competition_1","scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["","",{"$u":1}],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_1"],"out":["scoring_Male_CustomMasters35_competition_1","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomCompetitionI","competition_3"],"out":["scoring_Male_CustomCompetitionI_competition_3","scoring_Male_CustomCompetitionI_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_3"],"out":["scoring_Female_Under10_competition_3","scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition I"],"out":["scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_4"],"out":["scoring_Female_AllAges_competition_4"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_1"],"out":["scoring_Male_Above18_competition_1","scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition III"],"out":["scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen",""],"out":["scoring_Female_CustomOpen_","scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition I"],"out":["scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition I"],"out":["scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","","competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_1"],"out":["scoring_Male_Above18_competition_1","scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition II"],"out":["scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_2"],"out":["scoring_Female_CustomMasters35_competition_2","scoring_Female_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition I"],"out":["scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_1"],"out":["scoring_Male_CustomOpen_competition_1","scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_1"],"out":["scoring_Male_CustomOpen_competition_1","scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_2"],"out":["scoring_Female_Above18_competition_2","scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35",{"$u":1}],"out":["scoring_Male_CustomMasters35_undefined","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition I"],"out":["scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"AllAges","Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition III"],"out":["scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_3"],"out":["scoring_Male_AllAges_competition_3","scoring_Male_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["male","CustomMasters35","competition_2"],"out":["scoring_male_CustomMasters35_competition_2","scoring_male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","","Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":[null,"Customcompetition","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_3"],"out":["scoring_Male_Under10_competition_3","scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition I"],"out":["scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_2"],"out":["scoring_Male_Under10_competition_2","scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition I"],"out":["scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"AllAges","competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_1"],"out":["scoring_Female_Under10_competition_1","scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition III"],"out":["scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition I"],"out":["scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_3"],"out":["scoring_Female_Under10_competition_3","scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition III"],"out":["scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_3"],"out":["scoring_Male_Above18_competition_3","scoring_Male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition III"],"out":["scoring_Male_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["male","CustomMasters35","competition_1"],"out":["scoring_male_CustomMasters35_competition_1","scoring_male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition III"],"out":["scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_2"],"out":["scoring_Female_AllAges_competition_2","scoring_Female_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_1"],"out":["scoring_Male_CustomOpen_competition_1","scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_3"],"out":["scoring_Male_Above18_competition_3","scoring_Male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_1"],"out":["scoring_Female_CustomMasters35_competition_1","scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomCompetitionI","Competition I"],"out":["scoring_Male_CustomCompetitionI_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_2"],"out":["scoring_Female_Above18_competition_2","scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition II"],"out":["scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition III"],"out":["scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_4"],"out":["scoring_Male_AllAges_competition_4"]}
+{"op":"scoringRoomIds","args":["Male","","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition III"],"out":["scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_3"],"out":["scoring_Female_CustomMasters35_competition_3","scoring_Female_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition II"],"out":["scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition IV"],"out":["scoring_Female_Under10_Competition IV"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_2"],"out":["scoring_Male_CustomOpen_competition_2","scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition I"],"out":["scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_2"],"out":["scoring_Female_Above18_competition_2","scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_1"],"out":["scoring_Male_Under10_competition_1","scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_1"],"out":["scoring_Female_CustomOpen_competition_1","scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition III"],"out":["scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition I"],"out":["scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":[null,"CustomOpen","Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_1"],"out":["scoring_Female_Under14_competition_1","scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition IV"],"out":["scoring_Male_CustomOpen_Competition IV"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition I"],"out":["scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_1"],"out":["scoring_Male_Above18_competition_1","scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition III"],"out":["scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_1"],"out":["scoring_Female_Under14_competition_1","scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Female",{"$u":1},"competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Above18",{"$u":1}],"out":["scoring_Male_Above18_undefined","scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_3"],"out":["scoring_Male_CustomOpen_competition_3","scoring_Male_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition II"],"out":["scoring_Female_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition I"],"out":["scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"Above18","competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35",""],"out":["scoring_Male_CustomMasters35_","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_2"],"out":["scoring_Male_Under10_competition_2","scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition II"],"out":["scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition III"],"out":["scoring_Female_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_2"],"out":["scoring_Female_CustomOpen_competition_2","scoring_Female_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_3"],"out":["scoring_Female_Under14_competition_3","scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition I"],"out":["scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition II"],"out":["scoring_Female_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["male","Under14","competition_3"],"out":["scoring_male_Under14_competition_3","scoring_male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_3"],"out":["scoring_Female_Under10_competition_3","scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_2"],"out":["scoring_Female_AllAges_competition_2","scoring_Female_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Customcompetition","Competition II"],"out":["scoring_Female_Customcompetition_Competition II"]}
+{"op":"scoringRoomIds","args":["Male",null,"Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["","Under10",{"$u":1}],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under10",{"$u":1}],"out":["scoring_Female_Under10_undefined","scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_2"],"out":["scoring_Female_Under10_competition_2","scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_2"],"out":["scoring_Female_CustomMasters35_competition_2","scoring_Female_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition III"],"out":["scoring_Male_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female",null,{"$u":1}],"out":[]}
+{"op":"scoringRoomIds","args":[{"$u":1},"Under14","Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":[{"$u":1},"Above18","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition I"],"out":["scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_3"],"out":["scoring_Female_Under10_competition_3","scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_1"],"out":["scoring_Female_AllAges_competition_1","scoring_Female_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition I"],"out":["scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Male",{"$u":1},"Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition I"],"out":["scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_2"],"out":["scoring_Male_CustomMasters35_competition_2","scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18",null],"out":["scoring_Female_Above18_null","scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_3"],"out":["scoring_Female_Above18_competition_3","scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":[null,"CustomOpen","Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Female",null,"Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Above18",null],"out":["scoring_Male_Above18_null","scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"Under14","Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Customcompetition",null],"out":["scoring_Female_Customcompetition_null","scoring_Female_Customcompetition_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition I"],"out":["scoring_Female_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":[null,"Under14","competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Customcompetition","Competition II"],"out":["scoring_Male_Customcompetition_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition I"],"out":["scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_1"],"out":["scoring_Female_CustomOpen_competition_1","scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition I"],"out":["scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomCompetitionI","competition_2"],"out":["scoring_Male_CustomCompetitionI_competition_2","scoring_Male_CustomCompetitionI_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_3"],"out":["scoring_Male_Under10_competition_3","scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_1"],"out":["scoring_Female_CustomOpen_competition_1","scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition III"],"out":["scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition I"],"out":["scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition II"],"out":["scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":[null,"Above18","competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition II"],"out":["scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition II"],"out":["scoring_Female_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition II"],"out":["scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition II"],"out":["scoring_Female_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition I"],"out":["scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition II"],"out":["scoring_Female_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["",null,"Competition IV"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_1"],"out":["scoring_Female_CustomMasters35_competition_1","scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18",""],"out":["scoring_Female_Above18_","scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition III"],"out":["scoring_Male_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"CustomOpen","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":[null,null,"competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":[null,"AllAges","competition_4"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_1"],"out":["scoring_Male_CustomOpen_competition_1","scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomCompetitionI","competition_2"],"out":["scoring_Male_CustomCompetitionI_competition_2","scoring_Male_CustomCompetitionI_Competition II"]}
+{"op":"scoringRoomIds","args":["","Under14","Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Customcompetition","competition_1"],"out":["scoring_Male_Customcompetition_competition_1","scoring_Male_Customcompetition_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition III"],"out":["scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["","Under10","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["","Under14","Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition IV"],"out":["scoring_Male_CustomMasters35_Competition IV"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_2"],"out":["scoring_Female_AllAges_competition_2","scoring_Female_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_3"],"out":["scoring_Male_CustomMasters35_competition_3","scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition I"],"out":["scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male",null,"competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition I"],"out":["scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition I"],"out":["scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_3"],"out":["scoring_Male_CustomMasters35_competition_3","scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition I"],"out":["scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["male","Under10","Competition IV"],"out":["scoring_male_Under10_Competition IV"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition I"],"out":["scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_2"],"out":["scoring_Female_AllAges_competition_2","scoring_Female_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition III"],"out":["scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition III"],"out":["scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition I"],"out":["scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition I"],"out":["scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_3"],"out":["scoring_Male_Above18_competition_3","scoring_Male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["male","Above18","Competition II"],"out":["scoring_male_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["","Customcompetition","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_3"],"out":["scoring_Male_Under10_competition_3","scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition III"],"out":["scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_1"],"out":["scoring_Male_CustomOpen_competition_1","scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition I"],"out":["scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_3"],"out":["scoring_Male_CustomMasters35_competition_3","scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition I"],"out":["scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition I"],"out":["scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_1"],"out":["scoring_Male_Under10_competition_1","scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition I"],"out":["scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["","Under14","Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition I"],"out":["scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","",""],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition I"],"out":["scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","","competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition III"],"out":["scoring_Male_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_2"],"out":["scoring_Male_Under10_competition_2","scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition II"],"out":["scoring_Female_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition I"],"out":["scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_2"],"out":["scoring_Female_CustomMasters35_competition_2","scoring_Female_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_1"],"out":["scoring_Female_Above18_competition_1","scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition I"],"out":["scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_1"],"out":["scoring_Female_Under14_competition_1","scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition III"],"out":["scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"CustomMasters35","Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition I"],"out":["scoring_Female_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_3"],"out":["scoring_Female_Above18_competition_3","scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["","CustomOpen","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition III"],"out":["scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_2"],"out":["scoring_Male_CustomMasters35_competition_2","scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_3"],"out":["scoring_Male_Above18_competition_3","scoring_Male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_3"],"out":["scoring_Female_CustomOpen_competition_3","scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition II"],"out":["scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition II"],"out":["scoring_Male_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition II"],"out":["scoring_Female_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_3"],"out":["scoring_Male_Under14_competition_3","scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_1"],"out":["scoring_Male_AllAges_competition_1","scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female",{"$u":1},{"$u":1}],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_1"],"out":["scoring_Male_Under14_competition_1","scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["male","Above18","Competition IV"],"out":["scoring_male_Above18_Competition IV"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition I"],"out":["scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition III"],"out":["scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition I"],"out":["scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["male","Customcompetition","competition_2"],"out":["scoring_male_Customcompetition_competition_2","scoring_male_Customcompetition_Competition II"]}
+{"op":"scoringRoomIds","args":["","CustomOpen","Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["","CustomMasters35","Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_1"],"out":["scoring_Male_Under14_competition_1","scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_3"],"out":["scoring_Female_Under14_competition_3","scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_1"],"out":["scoring_Male_Above18_competition_1","scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition III"],"out":["scoring_Female_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male",{"$u":1},"competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition II"],"out":["scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Male",null,"competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male",null,"Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition I"],"out":["scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female",null,"Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35",null],"out":["scoring_Female_CustomMasters35_null","scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition III"],"out":["scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition II"],"out":["scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18",""],"out":["scoring_Female_Above18_","scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"Under10","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition III"],"out":["scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","AllAges",""],"out":["scoring_Male_AllAges_","scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition III"],"out":["scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition III"],"out":["scoring_Male_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_3"],"out":["scoring_Female_CustomMasters35_competition_3","scoring_Female_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_1"],"out":["scoring_Male_CustomOpen_competition_1","scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_2"],"out":["scoring_Male_CustomMasters35_competition_2","scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition III"],"out":["scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition III"],"out":["scoring_Female_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition I"],"out":["scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_2"],"out":["scoring_Female_Under10_competition_2","scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition I"],"out":["scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition II"],"out":["scoring_Female_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_3"],"out":["scoring_Female_Under10_competition_3","scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["","Under10","Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Female",{"$u":1},"Competition IV"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_3"],"out":["scoring_Female_AllAges_competition_3","scoring_Female_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Male",{"$u":1},"competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomCompetitionI","Competition III"],"out":["scoring_Female_CustomCompetitionI_Competition III"]}
+{"op":"scoringRoomIds","args":["male","Under10","competition_1"],"out":["scoring_male_Under10_competition_1","scoring_male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition III"],"out":["scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_4"],"out":["scoring_Male_Under10_competition_4"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen",{"$u":1}],"out":["scoring_Male_CustomOpen_undefined","scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_3"],"out":["scoring_Male_Under14_competition_3","scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_1"],"out":["scoring_Male_CustomMasters35_competition_1","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition I"],"out":["scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"AllAges","Competition IV"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35",""],"out":["scoring_Female_CustomMasters35_","scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female",null,"Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Male",null,"competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition III"],"out":["scoring_Male_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition II"],"out":["scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_1"],"out":["scoring_Female_Under10_competition_1","scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition II"],"out":["scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_1"],"out":["scoring_Female_CustomOpen_competition_1","scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_3"],"out":["scoring_Female_AllAges_competition_3","scoring_Female_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_3"],"out":["scoring_Male_CustomOpen_competition_3","scoring_Male_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition I"],"out":["scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition II"],"out":["scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","","competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_3"],"out":["scoring_Male_CustomOpen_competition_3","scoring_Male_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female",{"$u":1},"competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition I"],"out":["scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomCompetitionI","Competition III"],"out":["scoring_Male_CustomCompetitionI_Competition III"]}
+{"op":"scoringRoomIds","args":["","CustomMasters35","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition I"],"out":["scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomCompetitionI","competition_1"],"out":["scoring_Female_CustomCompetitionI_competition_1","scoring_Female_CustomCompetitionI_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition I"],"out":["scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition III"],"out":["scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Customcompetition","competition_2"],"out":["scoring_Female_Customcompetition_competition_2","scoring_Female_Customcompetition_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition IV"],"out":["scoring_Male_Above18_Competition IV"]}
+{"op":"scoringRoomIds","args":["male","Under14","competition_3"],"out":["scoring_male_Under14_competition_3","scoring_male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_2"],"out":["scoring_Female_CustomOpen_competition_2","scoring_Female_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_2"],"out":["scoring_Female_Above18_competition_2","scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition II"],"out":["scoring_Female_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_1"],"out":["scoring_Male_CustomMasters35_competition_1","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition I"],"out":["scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Female",null,"Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition III"],"out":["scoring_Female_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_2"],"out":["scoring_Male_CustomOpen_competition_2","scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition III"],"out":["scoring_Male_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition I"],"out":["scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition II"],"out":["scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Customcompetition","Competition III"],"out":["scoring_Female_Customcompetition_Competition III"]}
+{"op":"scoringRoomIds","args":["male","AllAges","competition_3"],"out":["scoring_male_AllAges_competition_3","scoring_male_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_1"],"out":["scoring_Male_CustomOpen_competition_1","scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_3"],"out":["scoring_Male_CustomMasters35_competition_3","scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":[null,"Under10","competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Customcompetition","competition_4"],"out":["scoring_Male_Customcompetition_competition_4"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_3"],"out":["scoring_Female_Above18_competition_3","scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition II"],"out":["scoring_Male_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition III"],"out":["scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"CustomCompetitionI","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Customcompetition","Competition II"],"out":["scoring_Male_Customcompetition_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition III"],"out":["scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition III"],"out":["scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition I"],"out":["scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_1"],"out":["scoring_Male_CustomMasters35_competition_1","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen",""],"out":["scoring_Male_CustomOpen_","scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition III"],"out":["scoring_Female_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition III"],"out":["scoring_Male_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition I"],"out":["scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition III"],"out":["scoring_Female_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_1"],"out":["scoring_Male_CustomOpen_competition_1","scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition III"],"out":["scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under10",{"$u":1}],"out":["scoring_Female_Under10_undefined","scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition III"],"out":["scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomCompetitionI","competition_3"],"out":["scoring_Female_CustomCompetitionI_competition_3","scoring_Female_CustomCompetitionI_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition III"],"out":["scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_1"],"out":["scoring_Male_Under10_competition_1","scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_2"],"out":["scoring_Male_CustomMasters35_competition_2","scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen",{"$u":1}],"out":["scoring_Female_CustomOpen_undefined","scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":[null,"CustomMasters35","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition I"],"out":["scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":[null,"CustomOpen","competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition IV"],"out":["scoring_Male_Under10_Competition IV"]}
+{"op":"scoringRoomIds","args":[null,"Under10","competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_2"],"out":["scoring_Male_Under14_competition_2","scoring_Male_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition III"],"out":["scoring_Male_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition II"],"out":["scoring_Male_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":[{"$u":1},null,"competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition IV"],"out":["scoring_Male_Under14_Competition IV"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_2"],"out":["scoring_Male_AllAges_competition_2","scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition III"],"out":["scoring_Male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_1"],"out":["scoring_Male_CustomMasters35_competition_1","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition III"],"out":["scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_3"],"out":["scoring_Female_Above18_competition_3","scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Above18",""],"out":["scoring_Female_Above18_","scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_3"],"out":["scoring_Male_Under10_competition_3","scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomCompetitionI","Competition III"],"out":["scoring_Male_CustomCompetitionI_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","","competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":[{"$u":1},null,"Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition I"],"out":["scoring_Female_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition II"],"out":["scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_2"],"out":["scoring_Male_CustomOpen_competition_2","scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition IV"],"out":["scoring_Male_AllAges_Competition IV"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition I"],"out":["scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition I"],"out":["scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition III"],"out":["scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition I"],"out":["scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_2"],"out":["scoring_Female_Above18_competition_2","scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition I"],"out":["scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition II"],"out":["scoring_Female_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_3"],"out":["scoring_Female_CustomOpen_competition_3","scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_1"],"out":["scoring_Female_Above18_competition_1","scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_1"],"out":["scoring_Female_CustomMasters35_competition_1","scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition II"],"out":["scoring_Female_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_1"],"out":["scoring_Male_Under10_competition_1","scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","AllAges",""],"out":["scoring_Female_AllAges_","scoring_Female_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition II"],"out":["scoring_Female_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"AllAges","Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomCompetitionI","competition_4"],"out":["scoring_Male_CustomCompetitionI_competition_4"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_1"],"out":["scoring_Male_Under10_competition_1","scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_3"],"out":["scoring_Male_Under14_competition_3","scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_3"],"out":["scoring_Male_Under10_competition_3","scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_1"],"out":["scoring_Male_Under10_competition_1","scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition II"],"out":["scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female",null,"competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition II"],"out":["scoring_Male_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition III"],"out":["scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Female",{"$u":1},"Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_1"],"out":["scoring_Female_Under10_competition_1","scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_1"],"out":["scoring_Female_Above18_competition_1","scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition II"],"out":["scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["","CustomMasters35","competition_4"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition I"],"out":["scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_4"],"out":["scoring_Male_Under14_competition_4"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition II"],"out":["scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_3"],"out":["scoring_Male_Under14_competition_3","scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition II"],"out":["scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_1"],"out":["scoring_Female_Under14_competition_1","scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_2"],"out":["scoring_Female_Under10_competition_2","scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_4"],"out":["scoring_Male_CustomOpen_competition_4"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_3"],"out":["scoring_Male_Under10_competition_3","scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_2"],"out":["scoring_Male_Under14_competition_2","scoring_Male_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_2"],"out":["scoring_Female_Under10_competition_2","scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["","CustomMasters35","competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Customcompetition","competition_1"],"out":["scoring_Female_Customcompetition_competition_1","scoring_Female_Customcompetition_Competition I"]}
+{"op":"scoringRoomIds","args":["","Under14","competition_4"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_3"],"out":["scoring_Female_CustomOpen_competition_3","scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_4"],"out":["scoring_Male_AllAges_competition_4"]}
+{"op":"scoringRoomIds","args":["Male","Under14",null],"out":["scoring_Male_Under14_null","scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition II"],"out":["scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition I"],"out":["scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","","competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition III"],"out":["scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition I"],"out":["scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_3"],"out":["scoring_Female_Under14_competition_3","scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_1"],"out":["scoring_Female_AllAges_competition_1","scoring_Female_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_3"],"out":["scoring_Male_CustomMasters35_competition_3","scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition I"],"out":["scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Customcompetition","competition_2"],"out":["scoring_Male_Customcompetition_competition_2","scoring_Male_Customcompetition_Competition II"]}
+{"op":"scoringRoomIds","args":["","Above18","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition I"],"out":["scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition IV"],"out":["scoring_Male_AllAges_Competition IV"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition III"],"out":["scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition III"],"out":["scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition IV"],"out":["scoring_Male_Under14_Competition IV"]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_2"],"out":["scoring_Male_Above18_competition_2","scoring_Male_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition I"],"out":["scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomCompetitionI","competition_3"],"out":["scoring_Male_CustomCompetitionI_competition_3","scoring_Male_CustomCompetitionI_Competition III"]}
+{"op":"scoringRoomIds","args":["Male",{"$u":1},"Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_1"],"out":["scoring_Female_CustomOpen_competition_1","scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_3"],"out":["scoring_Female_Above18_competition_3","scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male",{"$u":1},"Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_2"],"out":["scoring_Male_Under10_competition_2","scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under14",""],"out":["scoring_Male_Under14_","scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["","CustomMasters35","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_1"],"out":["scoring_Male_CustomMasters35_competition_1","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition II"],"out":["scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Customcompetition","competition_2"],"out":["scoring_Female_Customcompetition_competition_2","scoring_Female_Customcompetition_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_2"],"out":["scoring_Female_CustomMasters35_competition_2","scoring_Female_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_2"],"out":["scoring_Female_Above18_competition_2","scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition I"],"out":["scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_1"],"out":["scoring_Male_Above18_competition_1","scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_2"],"out":["scoring_Male_CustomMasters35_competition_2","scoring_Male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_3"],"out":["scoring_Male_CustomOpen_competition_3","scoring_Male_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female",{"$u":1},"competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":[null,"","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_2"],"out":["scoring_Male_AllAges_competition_2","scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition II"],"out":["scoring_Male_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_3"],"out":["scoring_Male_Under14_competition_3","scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_1"],"out":["scoring_Female_CustomMasters35_competition_1","scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_3"],"out":["scoring_Male_Under10_competition_3","scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under14",""],"out":["scoring_Male_Under14_","scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_2"],"out":["scoring_Female_Under10_competition_2","scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition I"],"out":["scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomCompetitionI","competition_2"],"out":["scoring_Female_CustomCompetitionI_competition_2","scoring_Female_CustomCompetitionI_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_1"],"out":["scoring_Female_Under10_competition_1","scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14","Competition I"],"out":["scoring_Male_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["male","Under14","competition_3"],"out":["scoring_male_Under14_competition_3","scoring_male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition II"],"out":["scoring_Female_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_2"],"out":["scoring_Male_Under10_competition_2","scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_2"],"out":["scoring_Female_Above18_competition_2","scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_4"],"out":["scoring_Female_Under14_competition_4"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition IV"],"out":["scoring_Female_Under10_Competition IV"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_4"],"out":["scoring_Male_CustomOpen_competition_4"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_1"],"out":["scoring_Male_CustomOpen_competition_1","scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition I"],"out":["scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"AllAges","competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition III"],"out":["scoring_Female_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Female",null,"competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_3"],"out":["scoring_Female_CustomOpen_competition_3","scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female",null,"Competition III"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition I"],"out":["scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_3"],"out":["scoring_Female_Under14_competition_3","scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["","Under10",null],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_2"],"out":["scoring_Male_Under10_competition_2","scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition II"],"out":["scoring_Male_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition I"],"out":["scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_3"],"out":["scoring_Female_CustomOpen_competition_3","scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition I"],"out":["scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition III"],"out":["scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"Under14","competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_4"],"out":["scoring_Male_CustomOpen_competition_4"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_2"],"out":["scoring_Male_AllAges_competition_2","scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_1"],"out":["scoring_Male_Under10_competition_1","scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition III"],"out":["scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition III"],"out":["scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition II"],"out":["scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":[null,null,""],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition III"],"out":["scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_3"],"out":["scoring_Female_Above18_competition_3","scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":[null,"Customcompetition","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","Above18","Competition I"],"out":["scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"CustomMasters35","competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition II"],"out":["scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["male","CustomMasters35","competition_2"],"out":["scoring_male_CustomMasters35_competition_2","scoring_male_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Customcompetition","Competition II"],"out":["scoring_Female_Customcompetition_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_3"],"out":["scoring_Female_CustomOpen_competition_3","scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35",{"$u":1}],"out":["scoring_Male_CustomMasters35_undefined","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","",{"$u":1}],"out":[]}
+{"op":"scoringRoomIds","args":["Female",{"$u":1},"competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_2"],"out":["scoring_Female_Under14_competition_2","scoring_Female_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_1"],"out":["scoring_Female_Under14_competition_1","scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":[null,"Under14","competition_3"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition I"],"out":["scoring_Male_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition II"],"out":["scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition III"],"out":["scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_2"],"out":["scoring_Female_CustomMasters35_competition_2","scoring_Female_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":["male","CustomMasters35","competition_3"],"out":["scoring_male_CustomMasters35_competition_3","scoring_male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_1"],"out":["scoring_Female_Above18_competition_1","scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_2"],"out":["scoring_Female_AllAges_competition_2","scoring_Female_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition III"],"out":["scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_1"],"out":["scoring_Female_Under10_competition_1","scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition III"],"out":["scoring_Male_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_2"],"out":["scoring_Female_Above18_competition_2","scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","Competition II"],"out":["scoring_Female_CustomMasters35_Competition II"]}
+{"op":"scoringRoomIds","args":[null,"Under14",null],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomCompetitionI","Competition III"],"out":["scoring_Female_CustomCompetitionI_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_3"],"out":["scoring_Female_Under10_competition_3","scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition III"],"out":["scoring_Male_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_2"],"out":["scoring_Female_Under14_competition_2","scoring_Female_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_1"],"out":["scoring_Female_AllAges_competition_1","scoring_Female_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen",null],"out":["scoring_Male_CustomOpen_null","scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","AllAges",""],"out":["scoring_Female_AllAges_","scoring_Female_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition II"],"out":["scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_1"],"out":["scoring_Female_CustomMasters35_competition_1","scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_3"],"out":["scoring_Male_Under14_competition_3","scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition II"],"out":["scoring_Female_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition IV"],"out":["scoring_Female_Under14_Competition IV"]}
+{"op":"scoringRoomIds","args":["Female","CustomCompetitionI","competition_3"],"out":["scoring_Female_CustomCompetitionI_competition_3","scoring_Female_CustomCompetitionI_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition I"],"out":["scoring_Female_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_2"],"out":["scoring_Female_CustomOpen_competition_2","scoring_Female_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_2"],"out":["scoring_Male_Under10_competition_2","scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_3"],"out":["scoring_Female_Under10_competition_3","scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition III"],"out":["scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomMasters35","competition_1"],"out":["scoring_Female_CustomMasters35_competition_1","scoring_Female_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_1"],"out":["scoring_Female_CustomOpen_competition_1","scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","","competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition II"],"out":["scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Customcompetition","competition_1"],"out":["scoring_Male_Customcompetition_competition_1","scoring_Male_Customcompetition_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_3"],"out":["scoring_Male_Above18_competition_3","scoring_Male_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition I"],"out":["scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_2"],"out":["scoring_Male_Under14_competition_2","scoring_Male_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_3"],"out":["scoring_Female_CustomOpen_competition_3","scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_1"],"out":["scoring_Male_Under10_competition_1","scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_3"],"out":["scoring_Female_Above18_competition_3","scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_3"],"out":["scoring_Male_Under14_competition_3","scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition IV"],"out":["scoring_Female_Under14_Competition IV"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_3"],"out":["scoring_Female_Above18_competition_3","scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["","Under14","Competition IV"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition II"],"out":["scoring_Female_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_3"],"out":["scoring_Male_Under14_competition_3","scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition III"],"out":["scoring_Male_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_2"],"out":["scoring_Female_AllAges_competition_2","scoring_Female_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","","competition_1"],"out":[]}
+{"op":"scoringRoomIds","args":["","","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_1"],"out":["scoring_Male_CustomOpen_competition_1","scoring_Male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition III"],"out":["scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition I"],"out":["scoring_Female_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_3"],"out":["scoring_Female_Under10_competition_3","scoring_Female_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","Competition II"],"out":["scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_1"],"out":["scoring_Female_AllAges_competition_1","scoring_Female_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_2"],"out":["scoring_Female_Under14_competition_2","scoring_Female_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition II"],"out":["scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under10","Competition II"],"out":["scoring_Male_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_2"],"out":["scoring_Female_Under10_competition_2","scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["","AllAges","Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Male","AllAges","competition_2"],"out":["scoring_Male_AllAges_competition_2","scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition IV"],"out":["scoring_Male_CustomMasters35_Competition IV"]}
+{"op":"scoringRoomIds","args":["Female","Above18","Competition I"],"out":["scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen",""],"out":["scoring_Female_CustomOpen_","scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen",{"$u":1}],"out":["scoring_Female_CustomOpen_undefined","scoring_Female_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition I"],"out":["scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35",null],"out":["scoring_Male_CustomMasters35_null","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_1"],"out":["scoring_Male_Under10_competition_1","scoring_Male_Under10_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_3"],"out":["scoring_Male_Under14_competition_3","scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomOpen","competition_2"],"out":["scoring_Male_CustomOpen_competition_2","scoring_Male_CustomOpen_Competition II"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"Above18","Competition I"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","CustomCompetitionI","Competition II"],"out":["scoring_Female_CustomCompetitionI_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","competition_1"],"out":["scoring_Male_CustomMasters35_competition_1","scoring_Male_CustomMasters35_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition III"],"out":["scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_1"],"out":["scoring_Female_Above18_competition_1","scoring_Female_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_4"],"out":["scoring_Female_CustomOpen_competition_4"]}
+{"op":"scoringRoomIds","args":["Male","Above18","competition_1"],"out":["scoring_Male_Above18_competition_1","scoring_Male_Above18_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition IV"],"out":["scoring_Male_AllAges_Competition IV"]}
+{"op":"scoringRoomIds","args":["Male","AllAges","Competition II"],"out":["scoring_Male_AllAges_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_3"],"out":["scoring_Male_Under14_competition_3","scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","AllAges",""],"out":["scoring_Female_AllAges_","scoring_Female_AllAges_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_3"],"out":["scoring_Female_CustomOpen_competition_3","scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","competition_3"],"out":["scoring_Female_CustomOpen_competition_3","scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_2"],"out":["scoring_Female_Under10_competition_2","scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Under14","competition_3"],"out":["scoring_Female_Under14_competition_3","scoring_Female_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Female",null,"competition_2"],"out":[]}
+{"op":"scoringRoomIds","args":[null,"AllAges","Competition II"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under10","competition_2"],"out":["scoring_Female_Under10_competition_2","scoring_Female_Under10_Competition II"]}
+{"op":"scoringRoomIds","args":["Male","Under10","competition_3"],"out":["scoring_Male_Under10_competition_3","scoring_Male_Under10_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under14","Competition I"],"out":["scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":[{"$u":1},"CustomOpen","Competition IV"],"out":[]}
+{"op":"scoringRoomIds","args":["Female","Under14",""],"out":["scoring_Female_Under14_","scoring_Female_Under14_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_3"],"out":["scoring_Female_Above18_competition_3","scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_2"],"out":["scoring_Male_Under14_competition_2","scoring_Male_Under14_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","competition_3"],"out":["scoring_Female_AllAges_competition_3","scoring_Female_AllAges_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","CustomOpen","Competition III"],"out":["scoring_Female_CustomOpen_Competition III"]}
+{"op":"scoringRoomIds","args":["male","CustomOpen","competition_1"],"out":["scoring_male_CustomOpen_competition_1","scoring_male_CustomOpen_Competition I"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_2"],"out":["scoring_Female_Above18_competition_2","scoring_Female_Above18_Competition II"]}
+{"op":"scoringRoomIds","args":["Female","Above18","competition_3"],"out":["scoring_Female_Above18_competition_3","scoring_Female_Above18_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","Under14","competition_3"],"out":["scoring_Male_Under14_competition_3","scoring_Male_Under14_Competition III"]}
+{"op":"scoringRoomIds","args":["Male","CustomCompetitionI",{"$u":1}],"out":["scoring_Male_CustomCompetitionI_undefined","scoring_Male_CustomCompetitionI_Competition I"]}
+{"op":"scoringRoomIds","args":["Male","CustomMasters35","Competition III"],"out":["scoring_Male_CustomMasters35_Competition III"]}
+{"op":"scoringRoomIds","args":["Female","Under10","Competition IV"],"out":["scoring_Female_Under10_Competition IV"]}
+{"op":"scoringRoomIds","args":["Female","AllAges","Competition II"],"out":["scoring_Female_AllAges_Competition II"]}

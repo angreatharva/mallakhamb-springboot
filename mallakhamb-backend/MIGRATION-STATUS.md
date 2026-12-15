@@ -11,6 +11,7 @@ Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
 | O1 | COP admin inside the app (upload, review, publish, roll back; editions in MongoDB) vs rev 4's file rulebook + skill | Both, in order: runtime in Stage 3, then the skill after cutover, then the in-app admin as an additive post-cutover feature | **Approved** → D10 |
 | O2 | Deploy the war to an external servlet container? | No: `java -jar` under systemd. One CI smoke test deploys it to a throwaway Tomcat 11 | **Approved** → D11 |
 | O3 | Local, unpushed migration code before 21 Dec? | Yes, it touches nothing shared | **Approved** → D12 |
+| 2a | Freeze milestone 2a (doc 12)? | Yes | **Approved** → D13 (2026-11-24) |
 | O4 | **What time zone do the production VMs (and Render) run in?** No systemd unit sets `TZ`, so Node uses the system zone. JS reads a date-time without a zone (`2026-12-12T05:30:00`) in that zone (fee windows, ages). The Java JVM must use the same one. | Check with `timedatectl` on each VM. The vectors assume UTC; if a VM says Asia/Kolkata, regenerate in that zone | Open (owner: VM access) |
 
 ## Local decisions (2026-11-24)
@@ -34,6 +35,15 @@ Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
 | K17 | Golden vectors are computed at a frozen clock (`2026-11-24T06:30:00Z`) in `TZ=UTC` (`golden/env.js`, recorded in MANIFEST). Committed counts are trimmed per operation where inputs are large; the full set carries 50k–200k per operation. |
 | K18 | `stage/2-standards` continues the stack: master ← stage/2-foundation ← stage/1-kit ← stage/2-standards. Merge in that order. |
 | K19 | Agent kit: no project `code-review` skill (it would shadow the built-in one; the `port-reviewer` agent reviews diffs). The brief's `implement-feature` skill is the `mallakhamb-backend` skill. The "each rule in one file" rule is enforced by `tools/node/test/standards.test.js`. |
+| K20 | Generated Java goes in `src/generated/java` (a second source directory, excluded from Spotless); hand-written code stays in `src/main/java`. The `spotless:off` toggle didn't protect whole files in Spotless 8. |
+| K21 | `stage/2-kernel` continues the stack (after `stage/2-standards`). |
+| K22 | `JsNumber` lives in the kernel (`kernel.number`), not `engines.scoring` as 04 §3 sketched: it is JDK-only, and both the engines and the JSON layer need it. |
+| K23 | Generated `:app` catalogues go to `app/src/generated/java` (same rule as K20). `*Fields` classes sit in `platform.mongo.fields` until the documents generator places them next to their documents. |
+| K24 | Rate-limit policies, cache keys, audit actions and email templates are catalogued with the module that owns them, from the checklist in `generated/NAMES.md`; generating them now would freeze names nobody uses yet. |
+| K25 | The kit may load the real Node app only through `lib/sandbox.js` (child process, empty environment plus fake settings, `dotenv` stubbed, outbound network blocked), proven by `test/sandbox.test.js`. `requireServer` still refuses the config manager outside it. |
+| K26 | Messages are formatted by `MessageTexts` (`{n}` placeholders, `{{`/`}}` for literal braces), not `MessageFormat`, whose apostrophe rules would change Node's texts. |
+| K27 | `PageQuery`, `PlayerLoginId`, `EmailAddress`, `Category`, `ScoreIdentity` are kernel value objects; `Rooms`/`RoomId` live in `:app` `realtime.api` (a transport concept). `RealtimeMessage` stays a plain interface until its records exist. |
+| K28 | `JsDate.parse` reproduces V8 for ISO-shaped strings only and throws `UnsupportedDateFormatException` for V8's legacy formats, so a guess never passes for a parse. |
 | K10 | D4's parallel worktrees are superseded: one branch at a time, in this checkout. |
 
 ## Findings
@@ -57,6 +67,15 @@ Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
 | F17 | `localeCompare` is used at 7 sites (running order, team apparatus order, all-round fallback, admin lists). It is ICU collation, not code-point order. Java needs an ICU collator matched to V8's ICU (04 §3). |
 | F18 | Custom age-group labels: JS `s` (Unicode spaces), UTF-16 `slice`, locale-free `toLowerCase`. Java regexes need `UNICODE_CHARACTER_CLASS` (or an explicit class) to match. |
 | F19 | `scripts/seed/panel-plan.json` holds personal-looking judge e-mail addresses; the vectors use synthetic ones. Worth checking in the old repo whether those are real people. |
+| F20 | Ids: Node's `isValidObjectId` util requires 24 hex characters, but about 54 sites call Mongoose's raw `ObjectId.isValid`, which also accepts **any 12-character string**. At those routes a 12-character id reaches the database ("not found") where a strict typed id would answer "invalid id" (a different status). The kernel stays strict. Each such route is handled at port time and confirmed by the twin-run. |
+| F21 | Error details: Node sends 14 upper-case values in `error.details.reason` (or `.code` for `EDIT_LIMIT_REACHED`) that clients branch on; they are a catalogue of their own (`ErrorDetailValue`), not error codes. The M5 scan had misfiled five of them as codes and missed `OCR_UNAVAILABLE`. |
+| F22 | Socket events: Node sends 29 outbound events, of which the Web app listens to 10. The rest go to nobody today but are kept (wire contract; a future client may listen). |
+| F23 | `NotFoundError(resource)` is given a whole sentence at about 30 sites (`new NotFoundError('Competition not found')`, `` `${userType} not found` ``), so clients receive "Competition not found not found". The port keeps it byte for byte; the fix belongs in the old repo (then re-sync). |
+| F24 | Access: 298 operations use 25 distinct guard chains = 10 role capabilities × competition scope × the after-the-meet lock. The lock (`requireUnlockedCompetition`, sometimes keyed on a path param) is an inline closure, found only by inspecting middleware source. `requireRole` admits on `userType` **or** the admin's `role` field; refusals put `requiredRoles` on `error` itself. |
+| F25 | Metrics: Node already uses Micrometer-style names (`http_server_requests_seconds`, …), so Java can keep the dashboards' 16 app series; panels on Node runtime metrics (`nodejs_*`, `process_*`) need JVM equivalents at cutover. |
+| F26 | Node has two performance-time parsers that disagree: the tie-break reads `"1:05:00"` as h:m:s (3900 s), the time deduction as `parseFloat` (1). No shared `PerformanceTime`; each engine keeps Node's own (golden-pinned). |
+| F27 | Date strings reach `new Date(s)` both validated (`isISO8601`, 10 sites) and unvalidated (other fields, Mongoose casting). V8 accepts legacy formats (`2014/05/01`, US `01/05/2014`) and rolls over days (`2014-04-31` is 1 May). Java reproduces every ISO-shaped case and refuses legacy formats (K28); whether any legacy format arrives in practice is a twin-run question. |
+| F28 | `pagination.util` calls `parseInt(x)` without a radix, so `page=0x10` is page 16; config reads use `parseInt(x, 10)`. Both are in `JsNumber` (`parseInt`, `parseInt10`) and used where Node uses each. |
 | F8 | The judge unique indexes now include `competitionTypes`. `IndexReconciler` must declare the new keys. |
 | F5 | COP PDF sha256 `a59f1d50…2c2f`, 78 pages, English only. The cover says Nov 2022; the PDF was printed in Sep 2023 from "FINAL Aug. 2023". 32 pages (PDF pp. 33–66) are image-only element catalogue pages and need OCR. |
 

@@ -8,6 +8,7 @@ plugins {
 dependencies {
     implementation project(':engines')
     implementation libs.spring.boot.starter.webmvc
+    implementation libs.spring.boot.starter.data.mongodb
     providedRuntime libs.spring.boot.starter.tomcat.runtime
 
     testImplementation libs.spring.boot.starter.test
@@ -37,4 +38,20 @@ dependencies {
 tasks.named('test') {
     def agent = configurations.mockitoAgent
     jvmArgumentProviders.add({ ["-javaagent:${agent.singleFile}"] } as CommandLineArgumentProvider)
+}
+
+// Catalogues generated from the Node reference by tools/node/gen (npm run gen:errors, ...).
+sourceSets {
+    main {
+        java {
+            srcDir 'src/generated/java'
+        }
+    }
+}
+
+// Tests compare JSON rendering with Node's golden vectors (golden/<edition>/jsnumber).
+tasks.named('test') {
+    def golden = rootProject.file('golden')
+    inputs.dir(golden).withPropertyName('goldenVectors')
+    systemProperty 'golden.dir', golden.absolutePath
 }

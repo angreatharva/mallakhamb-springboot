@@ -58,6 +58,7 @@ with a Spring Boot backend. These stay the same:
 | D10 | COP updates come in three steps: the rulebook runtime in Stage 3, the `cop-update` reader skill right after cutover, then an in-app COP admin (upload, review, publish, roll back; editions in MongoDB) as an additive post-cutover feature. | Owner, 2026-11-24 ([10](10-BRIEF-RECONCILIATION.md) O1) |
 | D11 | Production runs `java -jar` under systemd. An external servlet container is not a deployment target. One CI smoke test loads the war into a throwaway Tomcat 11, with Socket.IO off. | Owner, 2026-11-24 (O2) |
 | D12 | Local, unpushed migration work is allowed before 21 Dec. D2 still freezes everything shared: the old repo, CI, VMs, deploys, Atlas and real data. | Owner, 2026-11-24 (O3) |
+| D13 | Milestone 2a frozen as described in [12](12-MILESTONE-2A-REVIEW.md): kernel, catalogues, conversions, value objects, `Rooms`; decisions in doc 11 and K22–K28 confirmed. | Owner, 2026-11-24 |
 
 ## Documents
 
@@ -75,6 +76,8 @@ with a Spring Boot backend. These stay the same:
 | Agent kit (moved 2026-11-24, M6) | Standards and recipes: `mallakhamb-backend/engineering/`; skills `port-unit`, `cop-update`, `mallakhamb-backend` and agents `port-builder`, `port-reviewer`: repo-root `.claude/` | — |
 | [REVIEW-2026-11-14.md](REVIEW-2026-11-14.md) | The revision-4 review: every flaw found and how it was fixed, plus the Gradle changes | — |
 | [10-BRIEF-RECONCILIATION.md](10-BRIEF-RECONCILIATION.md) | The 2026-11-23 master brief compared with this plan: conflicts, local decisions K1–K11, owner questions O1–O3, COP PDF assessment, audit staleness | — |
+| [11-VOCABULARY-DECISIONS.md](11-VOCABULARY-DECISIONS.md) | Milestone 2a part 1: a decision for every vocabulary drift row (enums, error codes, socket events), and two corrections to 08 | — |
+| [12-MILESTONE-2A-REVIEW.md](12-MILESTONE-2A-REVIEW.md) | Review pack for freezing the kernel and catalogues: what exists, its Node source, its proof; what is deferred and why | — |
 | [ADRS.md](ADRS.md) | Architecture Decision Records 001–015 | 14 |
 
 ## Timeline at a glance

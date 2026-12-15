@@ -40,6 +40,7 @@ tasks.withType(Test).configureEach {
 spotless {
     java {
         target 'src/*/java/**/*.java'
+        targetExclude 'src/generated/**' // generated sources: the generator owns their layout
         palantirJavaFormat(libs.findVersion('palantirJavaFormat').orElseThrow().requiredVersion)
         removeUnusedImports()
         formatAnnotations()

@@ -22,3 +22,11 @@ test('gen-catalogues sees the registries and the literals around them', () => {
   assert.ok(r.socketEvents.defined.includes('score_updated'));
   assert.ok(r.socketEvents.webEvents.includes('join_scoring_room'));
 });
+
+for (const gen of ['kernel', 'errors', 'realtime', 'fields', 'access', 'config', 'messages', 'names', 'routes']) {
+  test(`the generated ${gen} files match what gen-${gen} produces from Node now`, () => {
+    const { execFileSync } = require('node:child_process');
+    const out = execFileSync(process.execPath, [require.resolve(`../gen/${gen}.js`), '--check'], { encoding: 'utf8' });
+    assert.match(out, /up to date/);
+  });
+}

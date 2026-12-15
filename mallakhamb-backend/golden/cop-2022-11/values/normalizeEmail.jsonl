@@ -1,0 +1,2000 @@
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ot"],"out":"ot"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["val"],"out":"val"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["\"Q"],"out":"\"q"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["w|[]LyV0{^"],"out":"w|[]lyv0{^"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["D6~I"],"out":"d6~i"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["callJ&w!#b"],"out":"callj&w!#b"}
+{"op":"normalizeEmail","args":["{\\[fYo)"],"out":"{\\[fyo)"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["gH3"],"out":"gh3"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["[Lx"],"out":"[lx"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["%!!& b"],"out":"%!!& b"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["TG2c"],"out":"tg2c"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["9[{99Z"],"out":"9[{99z"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["("],"out":"("}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["]IXa[G|"],"out":"]ixa[g|"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["H\\rC-\\`"],"out":"h\\rc-\\`"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["[M}~i"],"out":"[m}~i"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["\"Tz6m"],"out":"\"tz6m"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["V&'j*5N~%"],"out":"v&'j*5n~%"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["MlEbb_xb"],"out":"mlebb_xb"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["q}-u-1"],"out":"q}-u-1"}
+{"op":"normalizeEmail","args":["RyT"],"out":"ryt"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["uaa+"],"out":"uaa+"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["RP9"],"out":"rp9"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["jj"],"out":"jj"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[";e(Hr<|"],"out":";e(hr<|"}
+{"op":"normalizeEmail","args":["?|JD"],"out":"?|jd"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[" XFn$R"],"out":"xfn$r"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["L"],"out":"l"}
+{"op":"normalizeEmail","args":["kL9.8"],"out":"kl9.8"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["N{u"],"out":"n{u"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["(6f)qX"],"out":"(6f)qx"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[":n"],"out":":n"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["=r"],"out":"=r"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["V\\w"],"out":"v\\w"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["af"],"out":"af"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["h'qpg#L)"],"out":"h'qpg#l)"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["W"],"out":"w"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["t5ThJr|>"],"out":"t5thjr|>"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["[Mrca=<"],"out":"[mrca=<"}
+{"op":"normalizeEmail","args":["E3g"],"out":"e3g"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["na"],"out":"na"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["p0"],"out":"p0"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["|J,blOS"],"out":"|j,blos"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["UVXp"],"out":"uvxp"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Mc"],"out":"mc"}
+{"op":"normalizeEmail","args":["{Q~5@"],"out":"{q~5@"}
+{"op":"normalizeEmail","args":["YS1"],"out":"ys1"}
+{"op":"normalizeEmail","args":["aT[8j"],"out":"at[8j"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["5^P=_tL"],"out":"5^p=_tl"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["@{R*%+.H&%"],"out":"@{r*%+.h&%"}
+{"op":"normalizeEmail","args":["~On0:q$T"],"out":"~on0:q$t"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["GC>qG=V`p"],"out":"gc>qg=v`p"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["g0)`4i"],"out":"g0)`4i"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["XqO+Ed}q@)"],"out":"xqo+ed}q@)"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[">{N*h6uF}"],"out":">{n*h6uf}"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["j%%{ Kz"],"out":"j%%{ kz"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["KYdC"],"out":"kydc"}
+{"op":"normalizeEmail","args":["k\\[{[c|LA9"],"out":"k\\[{[c|la9"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["+zy7|d"],"out":"+zy7|d"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["$|"],"out":"$|"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["!;gI"],"out":"!;gi"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["6#D(w."],"out":"6#d(w."}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["V7\\b#m"],"out":"v7\\b#m"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["/r>bWT33))"],"out":"/r>bwt33))"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["q(#qn7c"],"out":"q(#qn7c"}
+{"op":"normalizeEmail","args":["-b"],"out":"-b"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["tx"],"out":"tx"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["{Nso|v-lm"],"out":"{nso|v-lm"}
+{"op":"normalizeEmail","args":["{p[XYr69"],"out":"{p[xyr69"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[":[&rh4d4z"],"out":":[&rh4d4z"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["`O"],"out":"`o"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["02-Ff 59"],"out":"02-ff 59"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["{jCO-"],"out":"{jco-"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[";u sI"],"out":";u si"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["%i-#,f"],"out":"%i-#,f"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["7'x]mH,ki"],"out":"7'x]mh,ki"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["L#bwee9Ci["],"out":"l#bwee9ci["}
+{"op":"normalizeEmail","args":["LXadqq"],"out":"lxadqq"}
+{"op":"normalizeEmail","args":["'oTW/-"],"out":"'otw/-"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["&>r\"["],"out":"&>r\"["}
+{"op":"normalizeEmail","args":["5jy)6Af=v"],"out":"5jy)6af=v"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[" TlCu"],"out":"tlcu"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[":hQ-**/|_8"],"out":":hq-**/|_8"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["]l^6!](&"],"out":"]l^6!](&"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["bx"],"out":"bx"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["%%L+Q!+"],"out":"%%l+q!+"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["-g@E!CU^1\""],"out":"-g@e!cu^1\""}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["=S/jJ1Jb+"],"out":"=s/jj1jb+"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["+iGv0xJ0s"],"out":"+igv0xj0s"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["9jLZ3BEk]B"],"out":"9jlz3bek]b"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["_zc}zC##-\""],"out":"_zc}zc##-\""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["OM\"t"],"out":"om\"t"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["s[[@c3:n"],"out":"s[[@c3:n"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["]_vT"],"out":"]_vt"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["8"],"out":"8"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["_Q/Em"],"out":"_q/em"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["Ug()C"],"out":"ug()c"}
+{"op":"normalizeEmail","args":["~-r#`w5__"],"out":"~-r#`w5__"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["S"],"out":"s"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["1"],"out":"1"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["f"],"out":"f"}
+{"op":"normalizeEmail","args":["mqRR8IG6x"],"out":"mqrr8ig6x"}
+{"op":"normalizeEmail","args":["d"],"out":"d"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["&djx"],"out":"&djx"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["#A*x]|!JW"],"out":"#a*x]|!jw"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["7O@4qF\\%y"],"out":"7o@4qf\\%y"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["#N"],"out":"#n"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["d~D]"],"out":"d~d]"}
+{"op":"normalizeEmail","args":["o6"],"out":"o6"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["0"],"out":"0"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["]W!M0fo`-"],"out":"]w!m0fo`-"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["yYKhQ"],"out":"yykhq"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["^<d?5;s"],"out":"^<d?5;s"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["~"],"out":"~"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["!Y)h;nR;>"],"out":"!y)h;nr;>"}
+{"op":"normalizeEmail","args":["'6H347"],"out":"'6h347"}
+{"op":"normalizeEmail","args":["}L6YvLSPg"],"out":"}l6yvlspg"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["}&9r4M"],"out":"}&9r4m"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["{4(Bk]Oy"],"out":"{4(bk]oy"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["M-<a_Ob?g"],"out":"m-<a_ob?g"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["L9!@ro5"],"out":"l9!@ro5"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["/r"],"out":"/r"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["NAf4}@I"],"out":"naf4}@i"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["5%?'Bu"],"out":"5%?'bu"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["I%BDRH>"],"out":"i%bdrh>"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["W`m6[SUD"],"out":"w`m6[sud"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ha}?'`d!;N"],"out":"ha}?'`d!;n"}
+{"op":"normalizeEmail","args":["V^"],"out":"v^"}
+{"op":"normalizeEmail","args":["'9./H\\2I"],"out":"'9./h\\2i"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["bn\""],"out":"bn\""}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["\"qi!c&O!"],"out":"\"qi!c&o!"}
+{"op":"normalizeEmail","args":["BNdO/:|$"],"out":"bndo/:|$"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["{~<:o5"],"out":"{~<:o5"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[")t1JcoVQF"],"out":")t1jcovqf"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["0#p"],"out":"0#p"}
+{"op":"normalizeEmail","args":["UZuXETB-"],"out":"uzuxetb-"}
+{"op":"normalizeEmail","args":["qD\"*bNf"],"out":"qd\"*bnf"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["]HIjxVPs4"],"out":"]hijxvps4"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["G#n~|%~/"],"out":"g#n~|%~/"}
+{"op":"normalizeEmail","args":["kfk~8 x0"],"out":"kfk~8 x0"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["C}Ql"],"out":"c}ql"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["xCdX>"],"out":"xcdx>"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["IU"],"out":"iu"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["<i"],"out":"<i"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[".%,>**"],"out":".%,>**"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["p\\gf"],"out":"p\\gf"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["?"],"out":"?"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["&"],"out":"&"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["~]ma3XK fv"],"out":"~]ma3xk fv"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["\\"],"out":"\\"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["Qwj"],"out":"qwj"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["YE"],"out":"ye"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["8p9 yb"],"out":"8p9 yb"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["H>Z4E#u<"],"out":"h>z4e#u<"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["L"],"out":"l"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["m"],"out":"m"}
+{"op":"normalizeEmail","args":["E1Hjq"],"out":"e1hjq"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["W(Ck W)"],"out":"w(ck w)"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["yui{YmRt"],"out":"yui{ymrt"}
+{"op":"normalizeEmail","args":["q3]L+U"],"out":"q3]l+u"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["/A7\\>Dfi"],"out":"/a7\\>dfi"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["x"],"out":"x"}
+{"op":"normalizeEmail","args":["j_70J^~"],"out":"j_70j^~"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["'/p6A7"],"out":"'/p6a7"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[")w"],"out":")w"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["C-_z"],"out":"c-_z"}
+{"op":"normalizeEmail","args":[" p$}Yv"],"out":"p$}yv"}
+{"op":"normalizeEmail","args":["/%Aj!/P\""],"out":"/%aj!/p\""}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["@3"],"out":"@3"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[";kt>4x)I&a"],"out":";kt>4x)i&a"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["%%} "],"out":"%%}"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["]!9a*g@"],"out":"]!9a*g@"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["{U"],"out":"{u"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["{F$g"],"out":"{f$g"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["[y]b"],"out":"[y]b"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["{__proto__"],"out":"{__proto__"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["\"|y&7N"],"out":"\"|y&7n"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["LM&mr?#K"],"out":"lm&mr?#k"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["tIYAU|V>iD"],"out":"tiyau|v>id"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["_mW`#F"],"out":"_mw`#f"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["=,6-"],"out":"=,6-"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["3oc"],"out":"3oc"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["iv_f[%"],"out":"iv_f[%"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["_"],"out":"_"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["LwOonxzz"],"out":"lwoonxzz"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["`k8[O&f$"],"out":"`k8[o&f$"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["_Wy_@8?Ig"],"out":"_wy_@8?ig"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["~`yz@^~\"bk"],"out":"~`yz@^~\"bk"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["f"],"out":"f"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["v67K&z7uZ"],"out":"v67k&z7uz"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["\"7KZ7"],"out":"\"7kz7"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["'X;kQ~24J~"],"out":"'x;kq~24j~"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["qq^F.D"],"out":"qq^f.d"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["V"],"out":"v"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["o"],"out":"o"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["{aYf"],"out":"{ayf"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["q0)C#!L3N"],"out":"q0)c#!l3n"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["G-1xNd"],"out":"g-1xnd"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["krB+"],"out":"krb+"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["`\"u|hR"],"out":"`\"u|hr"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["%"],"out":"%"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["H(E!J-i"],"out":"h(e!j-i"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["Qzk8"],"out":"qzk8"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["j/_$B4C"],"out":"j/_$b4c"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["~&7{"],"out":"~&7{"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["#V"],"out":"#v"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["8-J"],"out":"8-j"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["\\+)"],"out":"\\+)"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["%A_G:l{l"],"out":"%a_g:l{l"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["6biG0"],"out":"6big0"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["y%u3f"],"out":"y%u3f"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["_#^R_2!f5"],"out":"_#^r_2!f5"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[";G2`}"],"out":";g2`}"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["P%HlvP>"],"out":"p%hlvp>"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["_.^"],"out":"_.^"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["8nHc= a"],"out":"8nhc= a"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["_O]cL]K\"d"],"out":"_o]cl]k\"d"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["*xs->!$p49"],"out":"*xs->!$p49"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["Iay.0YtbQ"],"out":"iay.0ytbq"}
+{"op":"normalizeEmail","args":["["],"out":"["}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["5\\^bau"],"out":"5\\^bau"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["__"],"out":"__"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["pS<2=y.A"],"out":"ps<2=y.a"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["#&fa\"~\""],"out":"#&fa\"~\""}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["pC!Lt?T)]~"],"out":"pc!lt?t)]~"}
+{"op":"normalizeEmail","args":["\"no0sKN"],"out":"\"no0skn"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["_M9k*Xvz&%"],"out":"_m9k*xvz&%"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["1[4eI!wac:"],"out":"1[4ei!wac:"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["%TR"],"out":"%tr"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["_k"],"out":"_k"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Pv#%2o\""],"out":"pv#%2o\""}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["V\\w*hV;Pa"],"out":"v\\w*hv;pa"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["W1|t`\\8"],"out":"w1|t`\\8"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["#"],"out":"#"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["V&g#"],"out":"v&g#"}
+{"op":"normalizeEmail","args":[":L?a6"],"out":":l?a6"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["t%za6O&Yl"],"out":"t%za6o&yl"}
+{"op":"normalizeEmail","args":["*!oSG9q6"],"out":"*!osg9q6"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["d/"],"out":"d/"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["Z[0"],"out":"z[0"}
+{"op":"normalizeEmail","args":["rR"],"out":"rr"}
+{"op":"normalizeEmail","args":["\"@p3"],"out":"\"@p3"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["sTs"],"out":"sts"}
+{"op":"normalizeEmail","args":["O=xJ0>V&|p"],"out":"o=xj0>v&|p"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["iWlMS%y#"],"out":"iwlms%y#"}
+{"op":"normalizeEmail","args":["{9u[)`\""],"out":"{9u[)`\""}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["1J?rmAB@"],"out":"1j?rmab@"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["W"],"out":"w"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["7+HO0BF j&"],"out":"7+ho0bf j&"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["9WuX;w]Y_"],"out":"9wux;w]y_"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["((keyJleng"],"out":"((keyjleng"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["b%PX"],"out":"b%px"}
+{"op":"normalizeEmail","args":["V~*"],"out":"v~*"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["LZ< V0m\\C"],"out":"lz< v0m\\c"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["BT"],"out":"bt"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["cZfj|@][%"],"out":"czfj|@][%"}
+{"op":"normalizeEmail","args":["PqaTd;0.^"],"out":"pqatd;0.^"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["W"],"out":"w"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Kg||%"],"out":"kg||%"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["Py3Kv|"],"out":"py3kv|"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["kU<Cr|p+8t"],"out":"ku<cr|p+8t"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["KSz30.H"],"out":"ksz30.h"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["eDs"],"out":"eds"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["9Jy-!"],"out":"9jy-!"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["f&cBi!G&%x"],"out":"f&cbi!g&%x"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["*"],"out":"*"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["B+"],"out":"b+"}
+{"op":"normalizeEmail","args":["vn$lh!,)'"],"out":"vn$lh!,)'"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["]?"],"out":"]?"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["uFlDRbzQ;"],"out":"ufldrbzq;"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["(8DM,p'+9"],"out":"(8dm,p'+9"}
+{"op":"normalizeEmail","args":["   !\\,m$"],"out":"!\\,m$"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["aNvWv"],"out":"anvwv"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["z"],"out":"z"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[",\\9DN5vm1"],"out":",\\9dn5vm1"}
+{"op":"normalizeEmail","args":["`iA"],"out":"`ia"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["|N$!/mzj~p"],"out":"|n$!/mzj~p"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["Cp<\"L-\""],"out":"cp<\"l-\""}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["6~4m8"],"out":"6~4m8"}
+{"op":"normalizeEmail","args":["}rv^QC\""],"out":"}rv^qc\""}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["of7!WWTH1\""],"out":"of7!wwth1\""}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["i=-p$z5k@b"],"out":"i=-p$z5k@b"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["y.vG?"],"out":"y.vg?"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["<IE"],"out":"<ie"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["$A}!!"],"out":"$a}!!"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["00B3APvbKA"],"out":"00b3apvbka"}
+{"op":"normalizeEmail","args":[";k|si8t |"],"out":";k|si8t |"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["2Y)l2x"],"out":"2y)l2x"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["+VD!A;Jw@]"],"out":"+vd!a;jw@]"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["jeCW#Ai[f"],"out":"jecw#ai[f"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["1_"],"out":"1_"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["QxFDPOc2A_"],"out":"qxfdpoc2a_"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["gu1)<9=r0"],"out":"gu1)<9=r0"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[";]joAB 3x"],"out":";]joab 3x"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["y{/P:F0r6"],"out":"y{/p:f0r6"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["_"],"out":"_"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[";= |kk"],"out":";= |kk"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["_=&]"],"out":"_=&]"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["|e\"0at+"],"out":"|e\"0at+"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["r8"],"out":"r8"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["\"t1Tfh#1V<"],"out":"\"t1tfh#1v<"}
+{"op":"normalizeEmail","args":["!E}$*%#A"],"out":"!e}$*%#a"}
+{"op":"normalizeEmail","args":["3H`i*9|n"],"out":"3h`i*9|n"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["dnT"],"out":"dnt"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["l"],"out":"l"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["j6%-R*`"],"out":"j6%-r*`"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Z"],"out":"z"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["(Ur"],"out":"(ur"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["q`y/KmXMoD"],"out":"q`y/kmxmod"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["2"],"out":"2"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["v9>:&k#'I"],"out":"v9>:&k#'i"}
+{"op":"normalizeEmail","args":["#}"],"out":"#}"}
+{"op":"normalizeEmail","args":[",6U.>9^XB"],"out":",6u.>9^xb"}
+{"op":"normalizeEmail","args":["KI-"],"out":"ki-"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["J?oMfi</R["],"out":"j?omfi</r["}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["D3`"],"out":"d3`"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["V"],"out":"v"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["2 Ui{X"],"out":"2 ui{x"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["esN"],"out":"esn"}
+{"op":"normalizeEmail","args":["OvJJ-C,l"],"out":"ovjj-c,l"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["srS`j2As("],"out":"srs`j2as("}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["\"_8|BW!#p"],"out":"\"_8|bw!#p"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["]Bsz^x"],"out":"]bsz^x"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["E!7"],"out":"e!7"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["u;A"],"out":"u;a"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["."],"out":"."}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["jwa"],"out":"jwa"}
+{"op":"normalizeEmail","args":["ch3#^}CHQs"],"out":"ch3#^}chqs"}
+{"op":"normalizeEmail","args":[",$%f"],"out":",$%f"}
+{"op":"normalizeEmail","args":["#4I(:J"],"out":"#4i(:j"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ly%dT"],"out":"ly%dt"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["^K(*oneW"],"out":"^k(*onew"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["CIfl-%8,<q"],"out":"cifl-%8,<q"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["[2x(hPt-4"],"out":"[2x(hpt-4"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["(=tj>h"],"out":"(=tj>h"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["[bN)?m>/hS"],"out":"[bn)?m>/hs"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["%7;"],"out":"%7;"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["]:D"],"out":"]:d"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["$(JA37bU"],"out":"$(ja37bu"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["2o"],"out":"2o"}
+{"op":"normalizeEmail","args":["XQ%__Ko"],"out":"xq%__ko"}
+{"op":"normalizeEmail","args":["Dp"],"out":"dp"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["A3BckCOcS"],"out":"a3bckcocs"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["M/"],"out":"m/"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["vwLP: y("],"out":"vwlp: y("}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["rgumen<l"],"out":"rgumen<l"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["DOr2T"],"out":"dor2t"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" 'K+c>"],"out":"'k+c>"}
+{"op":"normalizeEmail","args":[" toString"],"out":"tostring"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["[/@i9"],"out":"[/@i9"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["D"],"out":"d"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["!IDe"],"out":"!ide"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["'u"],"out":"'u"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["x?[B!J"],"out":"x?[b!j"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["xt"],"out":"xt"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[" G-(1=JaWB"],"out":"g-(1=jawb"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["8Hi#[ @VgS"],"out":"8hi#[ @vgs"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[">[_"],"out":">[_"}
+{"op":"normalizeEmail","args":["("],"out":"("}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["v"],"out":"v"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["W"],"out":"w"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["\"\\R"],"out":"\"\\r"}
+{"op":"normalizeEmail","args":["AV["],"out":"av["}
+{"op":"normalizeEmail","args":["Xgz"],"out":"xgz"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["~^48|$"],"out":"~^48|$"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["}h"],"out":"}h"}
+{"op":"normalizeEmail","args":["{`'2O_'"],"out":"{`'2o_'"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["}d9_8O/Z"],"out":"}d9_8o/z"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["_A,_u~R6"],"out":"_a,_u~r6"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["MF"],"out":"mf"}
+{"op":"normalizeEmail","args":[",3S"],"out":",3s"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["no-at-sign"],"out":"no-at-sign"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["&{\"oh"],"out":"&{\"oh"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["PH5\\&4"],"out":"ph5\\&4"}
+{"op":"normalizeEmail","args":["k\"#p.')"],"out":"k\"#p.')"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["Rohit.Patil@Gmail.com"],"out":"rohit.patil@gmail.com"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["qw$ub^n1"],"out":"qw$ub^n1"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[" +a"],"out":"+a"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[null],"out":null}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[":q0_ql@(6"],"out":":q0_ql@(6"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["a@b.com"],"out":"a@b.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["{f."],"out":"{f."}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["\"A"],"out":"\"a"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["$o"],"out":"$o"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["wzu1!<G}7H"],"out":"wzu1!<g}7h"}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["I"],"out":"i"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":[",<!>K\\F$4`"],"out":",<!>k\\f$4`"}
+{"op":"normalizeEmail","args":["   "],"out":""}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ylm3Ax/9"],"out":"ylm3ax/9"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":["ﬁ@x.com"],"out":"ﬁ@x.com"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":["gN"],"out":"gn"}
+{"op":"normalizeEmail","args":["azSRZA%"],"out":"azsrza%"}
+{"op":"normalizeEmail","args":[" x@y.z﻿"],"out":"x@y.z"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["]z=$n"],"out":"]z=$n"}
+{"op":"normalizeEmail","args":["straße@x.de"],"out":"straße@x.de"}
+{"op":"normalizeEmail","args":[""],"out":""}
+{"op":"normalizeEmail","args":["{j'3y,( V"],"out":"{j'3y,( v"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["İlkay@x.com"],"out":"i̇lkay@x.com"}
+{"op":"normalizeEmail","args":["ΣΟΦΙΑΣ@x.gr"],"out":"σοφιας@x.gr"}
+{"op":"normalizeEmail","args":["C/(R3aQ3n"],"out":"c/(r3aq3n"}
+{"op":"normalizeEmail","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"normalizeEmail","args":[12],"out":12}
+{"op":"normalizeEmail","args":["  A@B.COM "],"out":"a@b.com"}
+{"op":"normalizeEmail","args":["5@Ud"],"out":"5@ud"}
