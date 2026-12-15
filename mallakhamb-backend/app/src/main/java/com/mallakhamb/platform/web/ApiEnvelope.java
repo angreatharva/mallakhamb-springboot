@@ -19,7 +19,7 @@ public record ApiEnvelope<T>(
         return new ApiEnvelope<>(true, data, null);
     }
 
-    public static <T> ApiEnvelope<T> ok(@Nullable T data, String message) {
+    public static <T> ApiEnvelope<T> ok(@Nullable T data, @Nullable String message) {
         return new ApiEnvelope<>(true, data, message);
     }
 }

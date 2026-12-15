@@ -270,10 +270,11 @@ public class AccountRequestService {
         open.forEach(r -> users.add(r.get("user")));
         Map<String, Object> pq = new LinkedHashMap<>();
         pq.put("_id", Map.of("$in", users));
+        List<Document> players = compat.find(
+                mongo.getDb(), "Player", compat.notDeleted("Player", pq), "firstName lastName loginId team");
+        compat.populate(mongo.getDb(), "Player", players, "team");
         Map<String, Document> byId = new LinkedHashMap<>();
-        for (Document p : compat.find(
-                mongo.getDb(), "Player", compat.notDeleted("Player", pq), "firstName lastName loginId team")) {
-            compat.populate(mongo.getDb(), "Player", p, "team");
+        for (Document p : players) {
             byId.put(JsValues.string(p.get("_id")), p);
         }
         List<Map<String, Object>> out = new ArrayList<>();

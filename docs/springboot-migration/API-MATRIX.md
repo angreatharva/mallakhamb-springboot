@@ -279,25 +279,25 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | stats | GET | `/api/stats/judge` | statsJudge | The signed-in judge's marking pattern | bearerAuth, cookieAuth |  | None | Not started |  |
 | stats | GET | `/api/stats/judge-fairness` | statsJudgeFairness | Judge × team leans for a meet | bearerAuth, cookieAuth |  | None | Not started |  |
 | stats | GET | `/api/stats/player` | statsPlayer | The signed-in player's published performances | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | POST | `/api/coaches/team` | coachCreateTeam | Create a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | GET | `/api/coaches/teams` | coachTeams | Own teams | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | GET | `/api/players/team/level` | playerTeamAtLevel | The player’s team at one competition level (final per level) | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | GET | `/api/superadmin/fix/teams` | saSearchTeams | Find teams by name or coach | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | GET | `/api/superadmin/fix/teams/{teamId}` | saTeamDetail | A team with its coaches, players and entries | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | PUT | `/api/superadmin/fix/teams/{teamId}` | saRenameTeam | Rename a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | POST | `/api/superadmin/fix/teams/{teamId}/change-coach` | saChangeCoach | Give the team a new main coach | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | POST | `/api/superadmin/fix/teams/{teamId}/co-coaches/{coachId}/remove` | saRemoveCoCoach | Remove a co-coach | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | POST | `/api/superadmin/fix/teams/{teamId}/delete` | saDeleteTeam | Delete (hide) a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | POST | `/api/superadmin/fix/teams/{teamId}/restore` | saRestoreTeam | Restore a deleted team | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | GET | `/api/superadmin/teams` | superAdminListTeams | All teams | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | DELETE | `/api/superadmin/teams/{teamId}` | superAdminDeleteTeam | Delete a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | GET | `/api/superadmin/teams/{teamId}` | superAdminTeamDetails | Team detail | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | GET | `/api/teams` | listTeams | The calling coach's teams | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | POST | `/api/teams` | createTeam | Create a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | DELETE | `/api/teams/{id}` | deleteTeam | Delete a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | GET | `/api/teams/{id}` | getTeam | Team detail with roster | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | PUT | `/api/teams/{id}` | updateTeam | Update a team | bearerAuth, cookieAuth |  | None | Not started |  |
-| team | GET | `/api/teams/{id}/stats` | teamStats | Team statistics | bearerAuth, cookieAuth |  | None | Not started |  |
+| team | POST | `/api/coaches/team` | coachCreateTeam | Create a team | bearerAuth, cookieAuth | RoleTeamController.create | None | Diff-green | contract:teams (K87) |
+| team | GET | `/api/coaches/teams` | coachTeams | Own teams | bearerAuth, cookieAuth | RoleTeamController.list | None | Diff-green | contract:teams (K87) |
+| team | GET | `/api/players/team/level` | playerTeamAtLevel | The player’s team at one competition level (final per level) | bearerAuth, cookieAuth | RoleTeamController.atLevel | None | Diff-green | contract:teams (K87) |
+| team | GET | `/api/superadmin/fix/teams` | saSearchTeams | Find teams by name or coach | bearerAuth, cookieAuth | TeamAdminController.search | None | Diff-green | contract:teamadmin (K88) |
+| team | GET | `/api/superadmin/fix/teams/{teamId}` | saTeamDetail | A team with its coaches, players and entries | bearerAuth, cookieAuth | TeamAdminController.detail | None | Diff-green | contract:teamadmin (K88) |
+| team | PUT | `/api/superadmin/fix/teams/{teamId}` | saRenameTeam | Rename a team | bearerAuth, cookieAuth | TeamAdminController.rename | None | Diff-green | contract:teamadmin (K88) |
+| team | POST | `/api/superadmin/fix/teams/{teamId}/change-coach` | saChangeCoach | Give the team a new main coach | bearerAuth, cookieAuth | TeamAdminController.changeCoach | None | Diff-green | contract:teamadmin (K88) |
+| team | POST | `/api/superadmin/fix/teams/{teamId}/co-coaches/{coachId}/remove` | saRemoveCoCoach | Remove a co-coach | bearerAuth, cookieAuth | TeamAdminController.removeCoCoach | None | Diff-green | contract:teamadmin (K88) |
+| team | POST | `/api/superadmin/fix/teams/{teamId}/delete` | saDeleteTeam | Delete (hide) a team | bearerAuth, cookieAuth | TeamAdminController.delete | None | Diff-green | contract:teamadmin (K88) |
+| team | POST | `/api/superadmin/fix/teams/{teamId}/restore` | saRestoreTeam | Restore a deleted team | bearerAuth, cookieAuth | TeamAdminController.restore | None | Diff-green | contract:teamadmin (K88) |
+| team | GET | `/api/superadmin/teams` | superAdminListTeams | All teams | bearerAuth, cookieAuth | TeamAdminController.listTeams | None | Diff-green | contract:teamadmin (K89) |
+| team | DELETE | `/api/superadmin/teams/{teamId}` | superAdminDeleteTeam | Delete a team | bearerAuth, cookieAuth | TeamAdminController.hideTeam | None | Diff-green | contract:teamadmin (K89) |
+| team | GET | `/api/superadmin/teams/{teamId}` | superAdminTeamDetails | Team detail | bearerAuth, cookieAuth | TeamAdminController.teamDetails | None | Diff-green | contract:teamadmin (K89) |
+| team | GET | `/api/teams` | listTeams | The calling coach's teams | bearerAuth, cookieAuth | TeamController.list | None | Diff-green | contract:teams (K86) |
+| team | POST | `/api/teams` | createTeam | Create a team | bearerAuth, cookieAuth | TeamController.create | None | Diff-green | contract:teams (K86) |
+| team | DELETE | `/api/teams/{id}` | deleteTeam | Delete a team | bearerAuth, cookieAuth | TeamController.delete | None | Diff-green | contract:teams (K86) |
+| team | GET | `/api/teams/{id}` | getTeam | Team detail with roster | bearerAuth, cookieAuth | TeamController.get | None | Diff-green | contract:teams (K86) |
+| team | PUT | `/api/teams/{id}` | updateTeam | Update a team | bearerAuth, cookieAuth | TeamController.update | None | Diff-green | contract:teams (K86) |
+| team | GET | `/api/teams/{id}/stats` | teamStats | Team statistics | bearerAuth, cookieAuth | TeamController.stats | None | Diff-green | contract:teams (K86) |
 | walkin | GET | `/api/desk/coaches` | deskFindCoach | Find returning coaches by name, email, phone or team name | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/coaches` | deskCreateCoach | Create a coach account at the desk | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | GET | `/api/desk/coaches/{coachId}/player-default-password` | deskGetCoachDefaultPassword | The coach’s default player password, for the coach to read at the desk | bearerAuth, cookieAuth |  | None | Not started |  |

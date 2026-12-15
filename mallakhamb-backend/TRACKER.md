@@ -97,6 +97,15 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 - [x] S3-7 (K84) Team championship (4), qualification (2), running order (4), every committed and full vector; rooms (3) and values (6) were already held in `:app` and `:kernel`. `localeCompare` is ICU4J 77.1 (F17).
 - [x] (K85) Lift the identity refusals that wait on eligibility: K70 player `ageGroup` and K78 squad entries plus `fixAgeGroups`, both oracles replayed exactly.
 - [x] Gate (K84, 2026-11-30, local): every golden vector exact for every engine through cop-2022-11, committed and full sets; `RulebookTest` (schema, semantics, immutability) and `gen:rulebook --check` green. The owner approves stage gates (06 §1). cop-2022-11 stays unpublished until then, so its hash can still move.
+## Stage 4 — business modules (started 2026-11-30; local only, the stage 2 and 3 gates still wait on the owner)
+
+Wave 4a (06 §Stage 4): `team`, `competition`, `notification`, `audit`. One `module/<name>` branch at a time.
+
+- [x] `team` (19 ops). T1 (K86): `/api/teams` list, detail, stats, create, update, delete (6 ops), `contract:teams` 57 steps replayed exactly, 21/21 mutations caught; `platform.cache.NodeCache`; `identity.api.TeamCoach`. T2 (K87): `coachCreateTeam`, `coachTeams`, `playerTeamAtLevel` Diff-green, the oracle at 75 steps, 33/33 team mutations on the fixed harness. T3a (K88): the seven `/superadmin/fix/teams` routes Diff-green (`contract:teamadmin`, 40 steps, 21/21 mutations). T3b (K89): `superAdminListTeams`, `superAdminTeamDetails`, `superAdminDeleteTeam` Diff-green (59 steps). All 19 team operations are Diff-green; the History undo of a rename waits for the History route. `/api/teams/{id}/players` belongs to `registration` (4b).
+- [ ] `competition` (41 ops)
+- [ ] `notification`
+- [ ] `audit`
+
 ## Log
 
 | Date | Task | Note |
@@ -129,6 +138,11 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 | 2026-11-27 | Skeleton slice 3b | `MigrationLog`: Node's step-3 report from the `migrations` collection, runs nothing (ADR-008). The Migration model's index joins the catalogue and the oracle (a real start builds it). Mongo tests 3/3 on a real mongod; Gradle check + smoke, kit 64/64, generators up to date. |
 | 2026-11-30 | S3-5..S3-7, gate | Panel, ranking (on a port of V8's sort), team, qualification, running order: every committed and full vector. Rulebook gains `teamChampionship`; ICU4J for localeCompare (F17). Generators widened where a mutant survived (team exclusion, sort run stacks). Stage 3 gate met locally (K84). Gradle 277 tests + smoke. |
 | 2026-11-30 | K85 | Eligibility refusals lifted: registration's own age group (4 new `register` steps) and the owner's account tools' squad entries and `fixAgeGroups` (a second player in five meets in `accounts`). Both replays exact; 16/16 mutations caught. Entries check against the current edition, as Node does. |
+| 2026-11-30 | team T1 (K86) | Stage 4 begins on `module/team`: `/api/teams` (6 ops) Diff-green, 57 oracle steps, 21/21 mutations. Node's cache ported as written (`NodeCache`), including its stale reads. Compat enum now passes null, as Mongoose does. |
+| 2026-11-30 | team T2 (K87) | Coach and player team routes Diff-green (75 steps). F45 raised: the coach route saves any team field from the body, `coCoaches` included. Mutation harness fixed (`--no-watch-fs`, restored files re-stamped); all team mutants re-run, 33/33. |
+| 2026-12-03 | team T3a (K88) | Super Admin team tools (7 ops) Diff-green, 40 steps, 21/21 mutations; a coach change moves entries, paper forms and both coaches' team. |
+| 2026-12-03 | ponytail audit, team T3b (K89, K90) | Audit of the Spring Boot code: a bad id answered 500 where Node answers 400 (fixed: `CastFailed`); F45 is three routes, not one; five open items in K90. T3b: the last three team routes Diff-green; `team` complete (19/19). T3b mutations 17/18 caught, 1 equivalent. |
+| 2026-12-03 | audit fixes (K91) | K90 items 3–7: batched populate, `NodeCache` unit test (6/6 mutations), shared `bodyOf`/`isMongoId`/`ApiEnvelope.ok`/`personName`, dead code removed; −100 lines net. |
 | 2026-11-29 | I5b, S3-1..S3-4 | Twin-run against Java (`--side=java`): identity 0 diffs through `judges`; the rest are knock-ons of modules not ported (K79). Rulebook runtime (K80). Eligibility, scoring and fee engines: every committed and full vector, 21 mutations caught (K81). Gradle 235+ tests. |
 | 2026-11-29 | Identity I6g-2 | `AccountsAdminService` (search, view, edits through save, temporary password, sign-out, active), `AccountsAdminController` (six routes), `MongooseCompat.setAndSave`. New oracle `contract:accounts` (36 steps); Java matches all; seven mutations caught with the new `build/mutate.py` (K78). Players with squad entries refused until the eligibility engine. Gradle 215 tests + smoke. |
 | 2026-11-28 | Identity I6g-1 | `SuperAdminService` (admins CRUD, coaches list and status), `SuperAdminController` (six routes), `Corrections` with the diff and undo, `MongooseCompat.hydrated`. New oracle `contract:superadmins` (26 steps); Java matches all; six mutations caught, one equivalent (K77). Gradle 214 tests + smoke. |

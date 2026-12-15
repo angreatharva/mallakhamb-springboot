@@ -117,7 +117,7 @@ public final class CompetitionLock {
     }
 
     /** {@code lockInstant}: the end of the end date's UTC day, or null with no (valid) end date. */
-    static @Nullable Instant lockInstant(@Nullable Object endDate) {
+    public static @Nullable Instant lockInstant(@Nullable Object endDate) {
         Instant at = toInstant(endDate);
         if (at == null) {
             return null;

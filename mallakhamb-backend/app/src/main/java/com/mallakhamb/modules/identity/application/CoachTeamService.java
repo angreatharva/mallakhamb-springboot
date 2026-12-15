@@ -127,24 +127,6 @@ public class CoachTeamService {
 
     // ---- co-coaches ------------------------------------------------------------------------------------------------
 
-    /** team-admin.service.js {@code personName(p)}. */
-    static String personName(@Nullable Map<String, Object> p) {
-        if (p == null) {
-            return "Unknown";
-        }
-        List<String> parts = new ArrayList<>();
-        for (String k : List.of("firstName", "lastName")) {
-            if (JsValues.truthy(p.get(k))) {
-                parts.add(JsValues.string(p.get(k)));
-            }
-        }
-        String joined = String.join(" ", parts);
-        if (!joined.isEmpty()) {
-            return joined;
-        }
-        return JsValues.truthy(p.get("name")) ? JsValues.string(p.get("name")) : "Unknown";
-    }
-
     /**
      * {@code coCoachesFor(coachId, coCoachOf)}: every active team the coach leads (newest first) with its co-coaches,
      * or, for a co-coach, the team they co-coach (read-only).
@@ -198,7 +180,7 @@ public class CoachTeamService {
         if (id != null) {
             c.put("_id", id);
         }
-        c.put("name", personName(p));
+        c.put("name", Corrections.personName(p));
         Object email = p == null ? null : p.get("email");
         c.put("email", JsValues.truthy(email) ? email : null);
         return c;
@@ -242,7 +224,7 @@ public class CoachTeamService {
         Document removed = compat.findById(mongo.getDb(), "Coach", coCoach, "firstName lastName");
         Map<String, Object> extra = new LinkedHashMap<>();
         extra.put("coCoach", coCoachId);
-        extra.put("coCoachName", personName(removed));
+        extra.put("coCoachName", Corrections.personName(removed));
         extra.put("byCoach", true);
         corrections.record(
                 new Corrections.Actor(actorId, actorName.isEmpty() ? "Main coach" : actorName, null),

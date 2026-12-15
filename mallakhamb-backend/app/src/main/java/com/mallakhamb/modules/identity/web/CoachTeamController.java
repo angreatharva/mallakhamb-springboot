@@ -9,6 +9,7 @@ import com.mallakhamb.platform.access.Requires;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.security.auth.Principal;
 import com.mallakhamb.platform.web.ApiController;
+import com.mallakhamb.platform.web.ApiEnvelope;
 import com.mallakhamb.platform.web.ApiRoutes;
 import com.mallakhamb.platform.web.body.BodyParserFilter;
 import com.mallakhamb.platform.web.validation.BodyChain;
@@ -20,7 +21,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.regex.Pattern;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -34,9 +34,6 @@ import org.springframework.web.bind.annotation.PutMapping;
  */
 @ApiController
 class CoachTeamController {
-
-    /** validator.js {@code isMongoId}: {@code isHexadecimal} (an optional 0x/0h prefix) and 24 characters. */
-    private static final Pattern MONGO_ID = Pattern.compile("(?i)(0x|0h)?[0-9a-f]+");
 
     private final CoachTeamService service;
 
@@ -53,36 +50,20 @@ class CoachTeamController {
         return SessionExtensions.teamCoachOf(request, p.userType(), Objects.requireNonNull(p.id()));
     }
 
-    @SuppressWarnings("unchecked")
-    private static Map<String, Object> reqBody(HttpServletRequest request) {
-        Object b = request.getAttribute(BodyParserFilter.BODY);
-        return b instanceof Map<?, ?> m ? (Map<String, Object>) m : new LinkedHashMap<>();
-    }
-
-    private static Map<String, Object> ok(Object data, @org.jspecify.annotations.Nullable String message) {
-        Map<String, Object> out = new LinkedHashMap<>();
-        out.put("success", true);
-        out.put("data", data);
-        if (message != null) {
-            out.put("message", message);
-        }
-        return out;
-    }
-
     /** coach-player.controller.js getDefaultPassword. */
     @GetMapping(ApiRoutes.COACH_GET_PLAYER_DEFAULT_PASSWORD)
     @Requires(Capability.COACH)
-    Map<String, Object> getDefaultPassword(HttpServletRequest request, HttpServletResponse response) {
+    ApiEnvelope<?> getDefaultPassword(HttpServletRequest request, HttpServletResponse response) {
         Map<String, Object> data = service.getDefaultPassword(teamCoach(request));
         response.setHeader("Cache-Control", "no-store");
-        return ok(data, null);
+        return ApiEnvelope.ok(data, null);
     }
 
     /** coach.routes.js: passwordRule('password'), currentPassword required; coach-player.controller.js. */
     @PutMapping(ApiRoutes.COACH_SET_PLAYER_DEFAULT_PASSWORD)
     @Requires(Capability.COACH)
-    Map<String, Object> setDefaultPassword(HttpServletRequest request, HttpServletResponse response) {
-        Map<String, Object> body = reqBody(request);
+    ApiEnvelope<?> setDefaultPassword(HttpServletRequest request, HttpServletResponse response) {
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
         BodyChain.validate(
                 body,
                 CommonRules.password("password"),
@@ -90,15 +71,15 @@ class CoachTeamController {
         Map<String, Object> data =
                 service.setDefaultPassword(teamCoach(request), body.get("password"), body.get("currentPassword"));
         response.setHeader("Cache-Control", "no-store");
-        return ok(data, "Default player password saved. Players you register from now on start with it.");
+        return ApiEnvelope.ok(data, "Default player password saved. Players you register from now on start with it.");
     }
 
     /** coach.routes.js GET /co-coaches. */
     @GetMapping(ApiRoutes.COACH_LIST_CO_COACHES)
     @Requires(Capability.COACH)
-    Map<String, Object> listCoCoaches(HttpServletRequest request) {
+    ApiEnvelope<?> listCoCoaches(HttpServletRequest request) {
         Principal p = principal(request);
-        return ok(
+        return ApiEnvelope.ok(
                 service.coCoachesFor(
                         Objects.requireNonNull(p.id()), request.getAttribute(SessionExtensions.CO_COACH_OF)),
                 null);
@@ -107,13 +88,10 @@ class CoachTeamController {
     /** coach.routes.js POST /co-coaches/:coachId/remove: {@code param('coachId').isMongoId()}, main coach only. */
     @PostMapping(ApiRoutes.COACH_REMOVE_CO_COACH)
     @Requires(Capability.COACH)
-    ResponseEntity<Map<String, Object>> removeCoCoach(HttpServletRequest request, @PathVariable String coachId) {
+    ResponseEntity<?> removeCoCoach(HttpServletRequest request, @PathVariable String coachId) {
         Map<String, Object> params = new LinkedHashMap<>();
         params.put("coachId", coachId);
-        BodyChain.validate(
-                params,
-                body("coachId")
-                        .matches(s -> s.length() == 24 && MONGO_ID.matcher(s).matches()));
+        BodyChain.validate(params, body("coachId").matches(CommonRules::isMongoId));
         if (request.getAttribute(SessionExtensions.CO_COACH_OF) != null) {
             Map<String, Object> error = new LinkedHashMap<>();
             error.put("message", "Only the team’s main coach can remove a co-coach");
@@ -129,8 +107,8 @@ class CoachTeamController {
                 name.add(JsValues.string(p.user().get(k)));
             }
         }
-        Object reason = reqBody(request).get("reason");
-        return ResponseEntity.ok(ok(
+        Object reason = BodyParserFilter.bodyOf(request).get("reason");
+        return ResponseEntity.ok(ApiEnvelope.ok(
                 service.removeOwnCoCoach(
                         JsValues.string(Objects.requireNonNull(p.id())), String.join(" ", name), coachId, reason),
                 null));

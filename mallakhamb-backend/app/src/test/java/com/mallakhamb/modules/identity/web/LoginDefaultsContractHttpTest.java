@@ -38,12 +38,12 @@ class LoginDefaultsContractHttpTest extends LoginContractTestBase {
     }
 
     @Override
-    int run() {
+    protected int run() {
         return 0;
     }
 
     @Override
-    String mongoUri() {
+    protected String mongoUri() {
         return mongod.uri(DB);
     }
 

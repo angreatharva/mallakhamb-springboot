@@ -33,12 +33,6 @@ class SuperAdminController {
         this.service = service;
     }
 
-    @SuppressWarnings("unchecked")
-    private static Map<String, Object> reqBody(HttpServletRequest request) {
-        Object b = request.getAttribute(BodyParserFilter.BODY);
-        return b instanceof Map<?, ?> m ? (Map<String, Object>) m : new LinkedHashMap<>();
-    }
-
     private static Object actorId(HttpServletRequest request) {
         return Objects.requireNonNull(Objects.requireNonNull(Principal.of(request), "authenticate runs first")
                 .id());
@@ -70,14 +64,16 @@ class SuperAdminController {
     @Requires(Capability.SUPERADMIN)
     ResponseEntity<Map<String, Object>> createAdmin(HttpServletRequest request) {
         return ResponseEntity.status(201)
-                .body(ok(service.createAdmin(reqBody(request)), "Admin created successfully.", true));
+                .body(ok(service.createAdmin(BodyParserFilter.bodyOf(request)), "Admin created successfully.", true));
     }
 
     @PutMapping(ApiRoutes.SUPER_ADMIN_UPDATE_ADMIN)
     @Requires(Capability.SUPERADMIN)
     Map<String, Object> updateAdmin(HttpServletRequest request, @PathVariable String adminId) {
         return ok(
-                service.updateAdmin(adminId, reqBody(request), actorId(request)), "Admin updated successfully.", true);
+                service.updateAdmin(adminId, BodyParserFilter.bodyOf(request), actorId(request)),
+                "Admin updated successfully.",
+                true);
     }
 
     @DeleteMapping(ApiRoutes.SUPER_ADMIN_DELETE_ADMIN)
@@ -97,7 +93,7 @@ class SuperAdminController {
     @Requires(Capability.SUPERADMIN)
     Map<String, Object> coachStatus(HttpServletRequest request, @PathVariable String coachId) {
         return ok(
-                service.activateCoach(coachId, reqBody(request).get("isActive"), actorId(request)),
+                service.activateCoach(coachId, BodyParserFilter.bodyOf(request).get("isActive"), actorId(request)),
                 "Coach status updated successfully.",
                 true);
     }

@@ -40,7 +40,7 @@ class SuperAdminsContractHttpTest extends StepsContractTestBase {
     }
 
     @Override
-    String mongoUri() {
+    protected String mongoUri() {
         return mongod.uri(DB);
     }
 
