@@ -30,7 +30,7 @@ trusted.
 | 4 | Database inventory | [01 §4](01-AUDIT.md), `Server/MEMORY/04-DATA-MODEL.md` | Refresh: 10 models changed |
 | 5 | Socket.IO event inventory | [01 §6](01-AUDIT.md), [03 §5](03-REALTIME.md) | Re-check |
 | 6 | Auth and authorization report | [01 §5](01-AUDIT.md), `Server/MEMORY/06-AUTH-AND-SECURITY.md` | Refresh: cookie and login utilities changed |
-| 7 | AI skills and scripts audit | [07](07-CODEGEN-AND-AGENT-KIT.md), [agent-kit/](agent-kit/) | Done in §4 below |
+| 7 | AI skills and scripts audit | [07](07-CODEGEN-AND-AGENT-KIT.md), agent-kit (now `mallakhamb-backend/engineering/` + `.claude/`) | Done in §4 below |
 | 8 | Code quality assessment | [01 §8, §11](01-AUDIT.md) | Re-check |
 | 9 | COP document assessment | [09 §1](09-COP-RULEBOOK-ENGINE.md) + §3 below | **New facts in §3** |
 | 10 | Migration dependency graph | [06 §3](06-ROADMAP.md) | OK |

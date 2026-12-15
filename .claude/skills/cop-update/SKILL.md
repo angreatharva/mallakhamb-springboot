@@ -11,15 +11,27 @@ A person approves every change against the PDF.
 
 Design reference: `docs/springboot-migration/09-COP-RULEBOOK-ENGINE.md`.
 
+> **Status (2026-11-24):** the rulebook schema, `cop-2022-11.json`, `cop/diff.js`
+> and `:tools:copCheck` are built in Stage 3 and don't exist yet. Per D10 this
+> skill is used after cutover; before then, a new COP is applied to Node by hand
+> (09 §8). If the files below are missing, stop and say so.
+
+**What we know about the current PDF** (`Server/docs/COP Mallakhamb.pdf`,
+sha256 `a59f1d50…2c2f`): 78 pages, English only, cover "EDITION – November, 2022",
+printed Sept 2023 from a file titled "FINAL Aug. 2023". 46 pages have a text
+layer; **PDF pages 33–66 are scanned images** (the element catalogue: A/B/C
+element names under drawings) and need OCR. Don't treat an empty text layer as
+an empty page.
+
 ## Inputs
 - The COP PDF path (ask for it if not given).
-- The current edition: the newest file in `backend/engines/src/main/resources/rulebooks/`.
-- The schema: `backend/engines/src/main/resources/rulebooks/rulebook.schema.json`.
+- The current edition: the newest file in `mallakhamb-backend/engines/src/main/resources/rulebooks/`.
+- The schema: `mallakhamb-backend/engines/src/main/resources/rulebooks/rulebook.schema.json`.
 
 ## Steps
 
 1. **Extract.** Use the `pdf` skill to pull text and tables page by page into
-   `backend/.cop/<sha256-prefix>/pages/`. Record the file's sha256. List any
+   `mallakhamb-backend/.cop/<sha256-prefix>/pages/`. Record the file's sha256. List any
    page you can't read confidently (scans, broken tables); don't guess them.
 2. **Read, section by section.** For each section of the rulebook schema, find
    the matching COP section and fill the fields. **Every value needs
@@ -37,14 +49,14 @@ Design reference: `docs/springboot-migration/09-COP-RULEBOOK-ENGINE.md`.
    the pages and the schema (not your draft). Compare field by field. List
    every disagreement with both quotes.
 4. **Diff** against the current edition:
-   `node backend/tools/node/cop/diff.js <current.json> <draft.json>` (numbers,
+   `node mallakhamb-backend/tools/node/cop/diff.js <current.json> <draft.json>` (numbers,
    lists, and word-level text).
 5. **Check:**
-   `./gradlew :tools:copCheck --rulebook=<draft.json>` (from `backend/`) runs the schema, the semantic checks,
+   `./gradlew :tools:copCheck --rulebook=<draft.json>` (from `mallakhamb-backend/`) runs the schema, the semantic checks,
    the COP's worked examples (extract each example's inputs and stated answer
    into `examples.json` with its page), and the impact run on past score
    sheets **from a restored backup or staging copy, never production**. Report failures as they are; never adjust a value to make a check pass.
-6. **Report.** Write `backend/.cop/<sha256-prefix>/COP-CHANGE-REPORT.md`:
+6. **Report.** Write `mallakhamb-backend/.cop/<sha256-prefix>/COP-CHANGE-REPORT.md`:
    - a summary line: N changes (kind 1: x, kind 2: y, kind 3: z), M unresolved;
    - a table: field, old → new, kind, COP page and section, quote, affected engines and screens;
    - disagreements between the two reads;

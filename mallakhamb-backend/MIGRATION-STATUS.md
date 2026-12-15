@@ -32,6 +32,8 @@ Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
 | K15 | Golden vectors live in `mallakhamb-backend/golden/<edition>/<engine>/<op>.jsonl` (LF pinned): curated edges + 2,000 fast-check cases per operation committed. The full set (200,000 per operation) is rebuilt into `build/golden-full` and checked against the hashes in `MANIFEST.json`. A codec keeps -0, NaN, ±Infinity and `undefined` arguments. |
 | K16 | `stage/1-kit` is stacked on `stage/2-foundation`, because the Stage 0 docs and tracker live there. Merge order into master: stage/2-foundation, then stage/1-kit. |
 | K17 | Golden vectors are computed at a frozen clock (`2026-11-24T06:30:00Z`) in `TZ=UTC` (`golden/env.js`, recorded in MANIFEST). Committed counts are trimmed per operation where inputs are large; the full set carries 50k–200k per operation. |
+| K18 | `stage/2-standards` continues the stack: master ← stage/2-foundation ← stage/1-kit ← stage/2-standards. Merge in that order. |
+| K19 | Agent kit: no project `code-review` skill (it would shadow the built-in one; the `port-reviewer` agent reviews diffs). The brief's `implement-feature` skill is the `mallakhamb-backend` skill. The "each rule in one file" rule is enforced by `tools/node/test/standards.test.js`. |
 | K10 | D4's parallel worktrees are superseded: one branch at a time, in this checkout. |
 
 ## Findings

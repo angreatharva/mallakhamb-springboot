@@ -1,11 +1,12 @@
-# Recipes (draft; final version lives at backend/RECIPES.md)
+# Recipes
+
+> Part of the engineering standards ([README](README.md)). Snippets name catalogues generated at milestone 2a; they are finalised against the exemplar module `team`.
 
 Each recipe is the one approved way to do a recurring thing. The context pack
 tags each unit with the recipes it needs. **Every snippet uses the single
 sources from 08**: typed ids, kernel enums and value objects, `*Fields`,
 `ErrorCode`, `MessageKey`, `Rooms`, `RealtimeMessage`, `Capability`. A recipe
-that needs a raw string is a broken recipe. Snippets are finalised against
-the exemplar module in Stage 2.
+that needs a raw string is a broken recipe. 
 
 ---
 

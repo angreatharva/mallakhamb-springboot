@@ -72,7 +72,7 @@ with a Spring Boot backend. These stay the same:
 | [08-SINGLE-SOURCE-DESIGN.md](08-SINGLE-SOURCE-DESIGN.md) | **One definition per concept:** the shared kernel (enums with behaviour, typed ids, value objects), generated catalogues (errors, messages, events, rooms, fields, routes, config, capabilities), state machines, and the tests that keep it that way | 2, 4, 6, 13 |
 | [09-COP-RULEBOOK-ENGINE.md](09-COP-RULEBOOK-ENGINE.md) | **Adapting to a new Code of Points:** the COP as versioned rulebook data per edition, engines that take it as input, competitions pinned to an edition, and the `cop-update` skill that reads a COP PDF and proposes the next edition for approval | 2, 4 |
 | [07-CODEGEN-AND-AGENT-KIT.md](07-CODEGEN-AND-AGENT-KIT.md) | How the code gets written: generators, context packs, the `port-unit` skill, `portCheck`, recipes, model tiering, token budget, pilot | — |
-| [agent-kit/](agent-kit/) | Drafts of the `port-unit` and `cop-update` skills, the builder and reviewer agents, CONVENTIONS and RECIPES (moved into `.claude/` and `backend/` in Stage 2) | — |
+| Agent kit (moved 2026-11-24, M6) | Standards and recipes: `mallakhamb-backend/engineering/`; skills `port-unit`, `cop-update`, `mallakhamb-backend` and agents `port-builder`, `port-reviewer`: repo-root `.claude/` | — |
 | [REVIEW-2026-11-14.md](REVIEW-2026-11-14.md) | The revision-4 review: every flaw found and how it was fixed, plus the Gradle changes | — |
 | [10-BRIEF-RECONCILIATION.md](10-BRIEF-RECONCILIATION.md) | The 2026-11-23 master brief compared with this plan: conflicts, local decisions K1–K11, owner questions O1–O3, COP PDF assessment, audit staleness | — |
 | [ADRS.md](ADRS.md) | Architecture Decision Records 001–015 | 14 |

@@ -54,7 +54,7 @@ into `master` only at cutover. Until then `master` stays Node-deployable.
 - [ ] `identity` module: all 5 logins, refresh rotation, logout, `me`, set-competition (the first module, because everything else needs a principal).
 - [ ] Health endpoints; Prometheus with Node's metric names; CI workflows (05 §4).
 - [ ] ArchUnit rules (04 §6) in place from the first commit.
-- [ ] Port kit, part 2 (07 §9): `portCheck`, the formatting hook, `CONVENTIONS.md` + `RECIPES.md`, the exemplar module `team` (pulled forward from wave 4a and built by the lead; it shows P0, P1, P2, P6), the skill and agents installed from `agent-kit/`.
+- [ ] Port kit, part 2 (07 §9): `portCheck`, the formatting hook, `engineering/standards/` + `engineering/recipes.md` (written in M6; finalised after the exemplar), the exemplar module `team` (pulled forward from wave 4a and built by the lead; it shows P0, P1, P2, P6), the skills and agents (installed in `.claude/` in M6).
 - [ ] **Kit pilot 1** on 12 units from identity, competition and team (07 §7); tune the kit until its targets are met.
 - **Gate:** kernel and catalogues reviewed and frozen, every drift row decided; the **real Web app** logs in as all five roles against Java locally (cookies, CSRF, refresh, logout); identity routes `Diff-green`; CI green (including single-source tests); kit pilot targets met.
 
