@@ -8,6 +8,7 @@ import com.mallakhamb.engines.rulebook.RulebookRegistry;
 import com.mallakhamb.engines.team.TeamChampionship;
 import com.mallakhamb.kernel.vocabulary.AgeGroup;
 import com.mallakhamb.kernel.vocabulary.Gender;
+import com.mallakhamb.modules.payment.application.TeamPayments;
 import com.mallakhamb.modules.registration.application.CoachSignUp;
 import com.mallakhamb.modules.registration.application.EntryService;
 import com.mallakhamb.modules.registration.application.PlayerTeams;
@@ -64,6 +65,7 @@ public class WalkInView {
     private final CoachSignUp signUp;
     private final PlayerTeams playerTeams;
     private final RulebookRegistry rulebooks;
+    private final TeamPayments payments;
     private final Clock clock;
 
     public WalkInView(
@@ -75,6 +77,7 @@ public class WalkInView {
             CoachSignUp signUp,
             PlayerTeams playerTeams,
             RulebookRegistry rulebooks,
+            TeamPayments payments,
             Clock clock) {
         this.mongo = mongo;
         this.compat = compat;
@@ -84,6 +87,7 @@ public class WalkInView {
         this.signUp = signUp;
         this.playerTeams = playerTeams;
         this.rulebooks = rulebooks;
+        this.payments = payments;
         this.clock = clock;
     }
 
@@ -885,6 +889,61 @@ public class WalkInView {
         out.put("imports", JsValues.or(draft.get("imports"), List.of()));
         out.put("submittedAt", JsValues.or(draft.get("submittedAt"), null));
         out.put("paidAt", JsValues.or(draft.get("paidAt"), null));
+        return out;
+    }
+
+    // ---- payment (the coach's own checkout, taken by the admin)
+
+    private record Payable(String coachId, String competitionId) {}
+
+    /** {@code _payable(actor, draftId)}: a submitted form, never the coach's own (they pay from the dashboard). */
+    private Payable payable(Principal actor, Object draftId) {
+        if (WalkInForms.isCoach(actor)) {
+            throw ApiException.of(ErrorCode.BUSINESS_RULE_VIOLATION, "Pay from your dashboard (Pay Fees).", Map.of());
+        }
+        Document draft = forms.draftFor(actor, draftId, true);
+        if (!"submitted".equals(draft.get("status"))) {
+            throw ApiException.of(
+                    ErrorCode.BUSINESS_RULE_VIOLATION, "Submit the form before taking payment.", Map.of());
+        }
+        return new Payable(
+                Objects.requireNonNull(WalkInForms.idOf(draft.get("coach"))),
+                Objects.requireNonNull(WalkInForms.idOf(draft.get("competition"))));
+    }
+
+    /** {@code resubmitPaid(actor, draftId)}: a reopened team with nobody new to pay for, locked again at no charge. */
+    public Map<String, Object> resubmitPaid(Principal actor, Object draftId) {
+        Payable p = payable(actor, draftId);
+        Map<String, Object> out = payments.resubmit(p.coachId(), p.competitionId());
+        return paid(actor, draftId, "already-paid", out);
+    }
+
+    /** {@code quoteDiscount(actor, draftId, code)}. */
+    public Map<String, Object> quoteDiscount(Principal actor, Object draftId, @Nullable Object code) {
+        Payable p = payable(actor, draftId);
+        return payments.quote(p.coachId(), p.competitionId(), code);
+    }
+
+    /** {@code redeemDiscount(actor, draftId, code)}. */
+    public Map<String, Object> redeemDiscount(Principal actor, Object draftId, @Nullable Object code) {
+        Payable p = payable(actor, draftId);
+        Map<String, Object> out = payments.redeem(p.coachId(), p.competitionId(), code, JsValues.string(actor.id()));
+        return paid(actor, draftId, "discount", out);
+    }
+
+    /** {@code _markPaid(actor, draftId, method)}, then {@code { ...result, draft: view }}. */
+    private Map<String, Object> paid(Principal actor, Object draftId, String method, Map<String, Object> result) {
+        Map<String, Object> set = new LinkedHashMap<>();
+        set.put("status", "paid");
+        set.put("paidAt", new Date(clock.millis()));
+        compat.findOneAndUpdate(mongo.getDb(), WalkInForms.MODEL, Map.of("_id", draftId), Map.of("$set", set));
+        Document draft = Objects.requireNonNull(compat.findById(mongo.getDb(), WalkInForms.MODEL, draftId, null));
+        Map<String, Object> details = new LinkedHashMap<>();
+        details.put("draft", JsValues.string(draftId));
+        details.put("method", method);
+        desk.audit(actor, "WALK_IN_PAID", "competition", Objects.requireNonNull(draft.get("competition")), details);
+        Map<String, Object> out = new LinkedHashMap<>(result);
+        out.put("draft", view(actor, draftId));
         return out;
     }
 

@@ -308,10 +308,10 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | walkin | DELETE | `/api/desk/drafts/{draftId}` | deskCancelDraft | Discard a form nobody was registered from | bearerAuth, cookieAuth | WalkInFormsController.cancelDraft | None | Diff-green | contract:walkinteams (K112) |
 | walkin | GET | `/api/desk/drafts/{draftId}` | deskGetDraft | A form with each row’s age, eligible groups and issues | bearerAuth, cookieAuth | WalkInFormsController.getDraft | None | Diff-green | contract:walkinview (K113) |
 | walkin | POST | `/api/desk/drafts/{draftId}/excel` | deskImportExcel | Add a filled template’s players to the form for review | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/drafts/{draftId}/payment/discount` | deskDiscountRedeem | Submit the entry with the discount code | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/drafts/{draftId}/payment/discount/quote` | deskDiscountQuote | Price the entry with the discount code | bearerAuth, cookieAuth |  | None | Not started |  |
+| walkin | POST | `/api/desk/drafts/{draftId}/payment/discount` | deskDiscountRedeem | Submit the entry with the discount code | bearerAuth, cookieAuth | WalkInFormsController.redeemDiscount | None | Diff-green | contract:walkinpay (K117) |
+| walkin | POST | `/api/desk/drafts/{draftId}/payment/discount/quote` | deskDiscountQuote | Price the entry with the discount code | bearerAuth, cookieAuth | WalkInFormsController.quoteDiscount | None | Diff-green | contract:walkinpay (K117) |
 | walkin | POST | `/api/desk/drafts/{draftId}/payment/order` | deskPaymentOrder | Razorpay order for the coach’s entry | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/drafts/{draftId}/payment/resubmit` | deskResubmitPaid | Submit a reopened team whose players are all paid for (nothing to charge) | bearerAuth, cookieAuth |  | None | Not started |  |
+| walkin | POST | `/api/desk/drafts/{draftId}/payment/resubmit` | deskResubmitPaid | Submit a reopened team whose players are all paid for (nothing to charge) | bearerAuth, cookieAuth | WalkInFormsController.resubmitPaid | None | Diff-green | contract:walkinpay (K117) |
 | walkin | POST | `/api/desk/drafts/{draftId}/payment/verify` | deskPaymentVerify | Verify the checkout and submit the team | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | PUT | `/api/desk/drafts/{draftId}/rows` | deskSaveRows | Save the review grid | bearerAuth, cookieAuth | WalkInFormsController.saveRows | None | Diff-green | contract:walkinsave (K114) |
 | walkin | POST | `/api/desk/drafts/{draftId}/scan` | deskScanPage | Read one photographed page into the form | bearerAuth, cookieAuth |  | None | Not started |  |

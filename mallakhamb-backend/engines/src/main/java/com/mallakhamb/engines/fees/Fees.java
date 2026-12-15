@@ -306,7 +306,7 @@ public final class Fees {
     // ---- the discount code ---------------------------------------------------------------------------------------
 
     /** {@code isDiscountCodeValid(submitted, config)}: enabled exactly, both non-empty, equal by SHA-256 digest. */
-    static boolean isDiscountCodeValid(@Nullable Object submitted, @Nullable Object config) {
+    public static boolean isDiscountCodeValid(@Nullable Object submitted, @Nullable Object config) {
         if (!Js.truthy(config) || !Boolean.TRUE.equals(Js.get(config, "enabled"))) {
             return false;
         }

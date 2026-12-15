@@ -119,6 +119,45 @@ class WalkInFormsController {
         return ApiEnvelope.ok(view.view(actor(request), draftId), null);
     }
 
+    @PostMapping(ApiRoutes.DESK_RESUBMIT_PAID)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> resubmitPaid(HttpServletRequest request, @PathVariable String draftId) {
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("draftId", draftId);
+        BodyChain.validate(params, CommonRules.objectId("draftId"));
+        return ApiEnvelope.ok(view.resubmitPaid(actor(request), draftId), "Entry submitted — nothing new to pay");
+    }
+
+    @PostMapping(ApiRoutes.DESK_DISCOUNT_QUOTE)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> quoteDiscount(HttpServletRequest request, @PathVariable String draftId) {
+        Map<String, Object> params = discount(request, draftId);
+        return ApiEnvelope.ok(view.quoteDiscount(actor(request), draftId, params.get("discountCode")), null);
+    }
+
+    @PostMapping(ApiRoutes.DESK_DISCOUNT_REDEEM)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> redeemDiscount(HttpServletRequest request, @PathVariable String draftId) {
+        Map<String, Object> params = discount(request, draftId);
+        return ApiEnvelope.ok(
+                view.redeemDiscount(actor(request), draftId, params.get("discountCode")), "Entry submitted");
+    }
+
+    /** walk-in.validator.js {@code discount()}. */
+    private static Map<String, Object> discount(HttpServletRequest request, String draftId) {
+        Map<String, Object> params = new LinkedHashMap<>(BodyParserFilter.bodyOf(request));
+        params.put("draftId", draftId);
+        BodyChain.validate(
+                params,
+                CommonRules.objectId("draftId"),
+                body("discountCode")
+                        .trim()
+                        .notEmpty()
+                        .withMessage("Enter a discount code")
+                        .isLength(0, 128));
+        return params;
+    }
+
     @GetMapping(ApiRoutes.DESK_SLIP)
     @Requires(Capability.ADMIN)
     ApiEnvelope<?> slip(HttpServletRequest request, HttpServletResponse response, @PathVariable String draftId) {
