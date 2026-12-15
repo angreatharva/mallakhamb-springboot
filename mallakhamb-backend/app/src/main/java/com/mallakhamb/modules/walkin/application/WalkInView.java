@@ -13,6 +13,7 @@ import com.mallakhamb.modules.registration.application.PlayerTeams;
 import com.mallakhamb.modules.registration.application.SquadApparatus;
 import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
+import com.mallakhamb.platform.json.JsStrings;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.mongo.MongooseCompat;
 import com.mallakhamb.platform.security.auth.Principal;
@@ -48,6 +49,7 @@ public class WalkInView {
     private static final Pattern DATE_PATTERN = Pattern.compile("^(\\d{4})-(\\d{2})-(\\d{2})$");
     private static final Pattern TITLE = Pattern.compile("(^|[ '-])([a-z])");
     private static final int CONSENT_AGE = 18;
+    private static final int MAX_ROWS = 120;
     private static final int SECTIONS_PER_PAGE = 3;
     private static final String MATCH_FIELDS = "firstName lastName dateOfBirth loginId gender team levelTeams";
 
@@ -81,8 +83,7 @@ public class WalkInView {
     /** {@code tidyName(value)}: upper case, single spaces, trimmed. */
     static String tidyName(@Nullable Object value) {
         String s = JsValues.truthy(value) ? JsValues.string(value) : "";
-        return com.mallakhamb.platform.json.JsStrings.trim(
-                s.toUpperCase(java.util.Locale.ROOT).replaceAll("\\s+", " "));
+        return JsStrings.trim(s.toUpperCase(java.util.Locale.ROOT).replaceAll("\\s+", " "));
     }
 
     /** {@code titleCase(value)}: "D'SOUZA" is "D'Souza". */
@@ -876,6 +877,123 @@ public class WalkInView {
         out.put("submittedAt", JsValues.or(draft.get("submittedAt"), null));
         out.put("paidAt", JsValues.or(draft.get("paidAt"), null));
         return out;
+    }
+
+    /**
+     * {@code saveRows(actor, draftId, { rows, guardianConsent })}: the form's rows as the desk sends them. A row
+     * already registered keeps what it was (and is put back when dropped); a known row keeps its scan and Excel facts.
+     */
+    public Map<String, Object> saveRows(
+            Principal actor, Object draftId, Object rows, @Nullable Object guardianConsent) {
+        Document draft = forms.draftFor(actor, draftId, true);
+        if (!"draft".equals(draft.get("status"))) {
+            throw ApiException.of(ErrorCode.BUSINESS_RULE_VIOLATION, "This form is already submitted.", Map.of());
+        }
+        Document competition = forms.meetFor(actor, Objects.requireNonNull(draft.get("competition")), false);
+        Map<?, ?> registration = WalkInForms.registrationOf(competition, draft.get("coach"));
+        if (registration != null && JsValues.truthy(registration.get("isSubmitted"))) {
+            throw ApiException.of(
+                    ErrorCode.CONFLICT,
+                    WalkInForms.isCoach(actor)
+                            ? "Your squad for this competition is already submitted. Contact the competition office to"
+                                    + " add players to it."
+                            : "This coach's team is already submitted for this competition.",
+                    Map.of());
+        }
+        if (!(rows instanceof List<?> sent) || sent.size() > MAX_ROWS) {
+            throw ApiException.of(ErrorCode.VALIDATION_ERROR, "Send between 0 and " + MAX_ROWS + " rows", Map.of());
+        }
+        Rulebook r = rulebooks.current();
+        List<String> apparatusNames = new ArrayList<>();
+        r.apparatus().all().forEach(a -> apparatusNames.add(a.wire()));
+        List<?> current = WalkInForms.list(draft.get("rows"));
+        Map<String, Object> locked = new LinkedHashMap<>();
+        for (Object row : current) {
+            if (JsValues.truthy(JsValues.get(row, "player"))) {
+                locked.put(JsValues.string(JsValues.get(row, "_id")), row);
+            }
+        }
+        List<Object> next = new ArrayList<>();
+        for (Object item : sent) {
+            Object rawId = JsValues.get(item, "_id");
+            String id = JsValues.truthy(rawId) ? JsValues.string(rawId) : null;
+            if (id != null && locked.containsKey(id)) {
+                next.add(locked.get(id));
+                continue;
+            }
+            Map<?, ?> known = null;
+            for (Object row : current) {
+                if (id != null && id.equals(JsValues.string(JsValues.get(row, "_id")))) {
+                    known = (Map<?, ?>) row;
+                    break;
+                }
+            }
+            Map<String, Object> out = new LinkedHashMap<>();
+            if (known != null) {
+                out.put("_id", known.get("_id"));
+            }
+            Object source = known == null ? null : known.get("source");
+            out.put("source", JsValues.truthy(source) ? source : "manual");
+            if (known != null && JsValues.truthy(known.get("excelRow"))) {
+                out.put("excelRow", known.get("excelRow"));
+            }
+            out.put("page", known == null ? null : known.get("page"));
+            out.put("rowNo", known == null ? null : known.get("rowNo"));
+            if (known != null && known.get("confidence") != null) {
+                out.put("confidence", known.get("confidence"));
+            }
+            Object ageGroup = JsValues.get(item, "ageGroup");
+            Object written = known == null ? null : known.get("writtenAgeGroup");
+            out.put(
+                    "writtenAgeGroup",
+                    "excel".equals(source)
+                            ? written
+                            : written != null ? written : JsValues.truthy(ageGroup) ? ageGroup : null);
+            out.put("firstName", tidyName(JsValues.get(item, "firstName")));
+            out.put("lastName", tidyName(JsValues.get(item, "lastName")));
+            Object dob = JsValues.get(item, "dateOfBirth");
+            out.put("dateOfBirth", JsStrings.trim(JsValues.truthy(dob) ? JsValues.string(dob) : ""));
+            Object dobRaw = known == null ? null : known.get("dobRaw");
+            out.put("dobRaw", JsValues.truthy(dobRaw) ? dobRaw : "");
+            Object gender = JsValues.get(item, "gender");
+            out.put("gender", brackets(r, gender) != null ? gender : null);
+            out.put("ageGroup", JsValues.truthy(ageGroup) ? ageGroup : null);
+            List<Object> apparatus = new ArrayList<>();
+            if (JsValues.get(item, "apparatus") instanceof List<?> l) {
+                for (Object a : l) {
+                    if (apparatusNames.contains(a)) {
+                        apparatus.add(a);
+                    }
+                }
+            }
+            out.put("apparatus", apparatus);
+            out.put("confirmDuplicate", Boolean.TRUE.equals(JsValues.get(item, "confirmDuplicate")));
+            Object choice = JsValues.get(item, "matchChoice");
+            out.put("matchChoice", "existing".equals(choice) || "new".equals(choice) ? choice : null);
+            Object matchPlayer = JsValues.get(item, "matchPlayer");
+            out.put("matchPlayer", "existing".equals(choice) && JsValues.truthy(matchPlayer) ? matchPlayer : null);
+            next.add(out);
+        }
+        // a registered row the client dropped is put back: it cannot be un-registered from here
+        for (Map.Entry<String, Object> e : locked.entrySet()) {
+            boolean kept = false;
+            for (Object row : next) {
+                if (e.getKey().equals(JsValues.string(JsValues.get(row, "_id")))) {
+                    kept = true;
+                    break;
+                }
+            }
+            if (!kept) {
+                next.add(e.getValue());
+            }
+        }
+        Map<String, Object> set = new LinkedHashMap<>();
+        set.put("rows", next);
+        if (guardianConsent instanceof Boolean b) {
+            set.put("guardianConsent", b);
+        }
+        compat.findOneAndUpdate(mongo.getDb(), WalkInForms.MODEL, Map.of("_id", draft.get("_id")), Map.of("$set", set));
+        return view(actor, draftId);
     }
 
     /**

@@ -6,6 +6,7 @@ import com.mallakhamb.modules.walkin.application.WalkInForms;
 import com.mallakhamb.modules.walkin.application.WalkInView;
 import com.mallakhamb.platform.access.Capability;
 import com.mallakhamb.platform.access.Requires;
+import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.security.auth.Principal;
 import com.mallakhamb.platform.web.ApiController;
 import com.mallakhamb.platform.web.ApiEnvelope;
@@ -16,13 +17,16 @@ import com.mallakhamb.platform.web.validation.BodyChain;
 import com.mallakhamb.platform.web.validation.CommonRules;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.jspecify.annotations.Nullable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 
 /**
  * walk-in.routes.js / walk-in.controller.js at /api/desk: a coach's team status and unlocking it, the forms at a meet
@@ -112,5 +116,53 @@ class WalkInFormsController {
         params.put("draftId", draftId);
         BodyChain.validate(params, CommonRules.objectId("draftId"));
         return ApiEnvelope.ok(view.view(actor(request), draftId), null);
+    }
+
+    /** validator.js {@code isBoolean} (strict): true, false, 1 or 0. */
+    private static boolean isBoolean(String v) {
+        return List.of("true", "false", "1", "0").contains(v);
+    }
+
+    /** validator.js {@code toBoolean} (loose): anything but '0', 'false' and ''. */
+    private static Object toBoolean(@Nullable Object v, Map<String, Object> body) {
+        String s = v == null ? "" : JsValues.string(v);
+        return !(s.equals("0") || s.equals("false") || s.isEmpty());
+    }
+
+    @PutMapping(ApiRoutes.DESK_SAVE_ROWS)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> saveRows(HttpServletRequest request, @PathVariable String draftId) {
+        Map<String, Object> b = BodyParserFilter.bodyOf(request);
+        Map<String, Object> params = new LinkedHashMap<>(b);
+        params.put("draftId", draftId);
+        BodyChain.Optional nul = BodyChain.Optional.NULLABLE;
+        BodyChain.validate(
+                params,
+                CommonRules.objectId("draftId"),
+                body("rows").isArray(0, 120).withMessage("rows must be a list of at most 120 players"),
+                body("rows.*._id").optional(nul).matches(CommonRules::isMongoId),
+                body("rows.*.firstName").optional().isString().isLength(0, 60),
+                body("rows.*.lastName").optional().isString().isLength(0, 60),
+                body("rows.*.dateOfBirth").optional().isString().isLength(0, 10),
+                body("rows.*.gender").optional(nul).isString(),
+                body("rows.*.ageGroup").optional(nul).isString(),
+                body("rows.*.apparatus").optional().isArray(0, 3),
+                body("rows.*.confirmDuplicate")
+                        .optional()
+                        .matches(WalkInFormsController::isBoolean)
+                        .customSanitizer(WalkInFormsController::toBoolean),
+                body("rows.*.matchChoice").optional(nul).isIn(List.of("existing", "new")),
+                body("rows.*.matchPlayer").optional(nul).matches(CommonRules::isMongoId),
+                body("guardianConsent")
+                        .optional()
+                        .matches(WalkInFormsController::isBoolean)
+                        .customSanitizer(WalkInFormsController::toBoolean));
+        return ApiEnvelope.ok(
+                view.saveRows(
+                        actor(request),
+                        draftId,
+                        Objects.requireNonNull(params.get("rows")),
+                        params.get("guardianConsent")),
+                null);
     }
 }

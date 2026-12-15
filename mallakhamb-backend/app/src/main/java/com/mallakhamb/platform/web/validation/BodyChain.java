@@ -293,8 +293,45 @@ public final class BodyChain {
         return this;
     }
 
-    /** Runs the chain on {@code body}, which it may change, adding failures to {@code errors}. */
+    /**
+     * Runs the chain on {@code body}, which it may change, adding failures to {@code errors}. A {@code *} segment
+     * runs it once per element (express-validator's wildcard), each reported under its own path ({@code rows[0].x}).
+     */
     public void run(Map<String, Object> body, List<FieldError> errors) {
+        if (!path.contains("*")) {
+            runAt(body, path, errors);
+            return;
+        }
+        List<String> concrete = new ArrayList<>();
+        expand(body, "", path.split("\\.", -1), 0, concrete);
+        for (String at : concrete) {
+            runAt(body, at, errors);
+        }
+    }
+
+    /** The wildcard's concrete paths: an array's indices as {@code [i]}, an object's keys; nothing under a scalar. */
+    private static void expand(Map<String, Object> body, String prefix, String[] parts, int i, List<String> out) {
+        if (i == parts.length) {
+            out.add(prefix);
+            return;
+        }
+        if (!parts[i].equals("*")) {
+            expand(body, prefix.isEmpty() ? parts[i] : prefix + "." + parts[i], parts, i + 1, out);
+            return;
+        }
+        Object at = prefix.isEmpty() ? body : get(body, prefix);
+        if (at instanceof List<?> l) {
+            for (int k = 0; k < l.size(); k++) {
+                expand(body, prefix + "[" + k + "]", parts, i + 1, out);
+            }
+        } else if (at instanceof Map<?, ?> m) {
+            for (Object key : m.keySet()) {
+                expand(body, prefix.isEmpty() ? String.valueOf(key) : prefix + "." + key, parts, i + 1, out);
+            }
+        }
+    }
+
+    private void runAt(Map<String, Object> body, String path, List<FieldError> errors) {
         Object value = get(body, path);
         if (optional != null && skips(optional, value)) {
             return;
@@ -374,29 +411,76 @@ public final class BodyChain {
     /** lodash {@code _.get(req.body, path)}: undefined when any step is missing or not an object. */
     static @Nullable Object get(Map<String, Object> body, String path) {
         Object at = body;
-        for (String part : path.split("\\.", -1)) {
-            if (!(at instanceof Map<?, ?> m) || !m.containsKey(part)) {
+        for (String part : steps(path)) {
+            if (at instanceof List<?> l && isIndex(part)) {
+                int k = Integer.parseInt(part);
+                if (k >= l.size()) {
+                    return UNDEFINED;
+                }
+                at = l.get(k);
+            } else if (at instanceof Map<?, ?> m && m.containsKey(part)) {
+                at = m.get(part);
+            } else {
                 return UNDEFINED;
             }
-            at = m.get(part);
         }
         return at;
+    }
+
+    /** lodash {@code toPath}: {@code rows[0].x} is rows, 0, x. */
+    private static List<String> steps(String path) {
+        List<String> out = new ArrayList<>();
+        for (String part : path.split("\\.", -1)) {
+            int b = part.indexOf('[');
+            if (b < 0) {
+                out.add(part);
+                continue;
+            }
+            if (b > 0) {
+                out.add(part.substring(0, b));
+            }
+            for (String idx : part.substring(b + 1, part.length() - 1).split("\\]\\[", -1)) {
+                out.add(idx);
+            }
+        }
+        return out;
+    }
+
+    private static boolean isIndex(String part) {
+        return !part.isEmpty() && part.chars().allMatch(Character::isDigit);
     }
 
     /** lodash {@code _.set(req.body, path, value)}: missing (or non-object) steps become new objects. */
     @SuppressWarnings("unchecked")
     static void set(Map<String, Object> body, String path, @Nullable Object value) {
-        String[] parts = path.split("\\.", -1);
-        Map<String, Object> at = body;
-        for (int i = 0; i < parts.length - 1; i++) {
-            Object next = at.get(parts[i]);
-            if (!(next instanceof Map<?, ?>)) {
+        List<String> parts = steps(path);
+        Object at = body;
+        for (int i = 0; i < parts.size() - 1; i++) {
+            Object next = child(at, parts.get(i));
+            if (!(next instanceof Map<?, ?>) && !(next instanceof List<?>)) {
                 next = new com.mallakhamb.platform.web.body.V8Json.JsObject();
-                at.put(parts[i], next);
+                put(at, parts.get(i), next);
             }
-            at = (Map<String, Object>) next;
+            at = next;
         }
-        at.put(parts[parts.length - 1], value);
+        put(at, parts.get(parts.size() - 1), value);
+    }
+
+    private static @Nullable Object child(Object at, String part) {
+        if (at instanceof List<?> l && isIndex(part)) {
+            int k = Integer.parseInt(part);
+            return k < l.size() ? l.get(k) : null;
+        }
+        return at instanceof Map<?, ?> m ? m.get(part) : null;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void put(Object at, String part, @Nullable Object value) {
+        if (at instanceof List<?> l && isIndex(part) && Integer.parseInt(part) < l.size()) {
+            ((List<Object>) l).set(Integer.parseInt(part), value);
+        } else if (at instanceof Map<?, ?> m) {
+            ((Map<String, Object>) m).put(part, value);
+        }
     }
 
     /** validator.js {@code escape}. */
