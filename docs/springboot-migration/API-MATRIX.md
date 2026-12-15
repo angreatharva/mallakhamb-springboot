@@ -298,11 +298,11 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | team | GET | `/api/teams/{id}` | getTeam | Team detail with roster | bearerAuth, cookieAuth | TeamController.get | None | Diff-green | contract:teams (K86) |
 | team | PUT | `/api/teams/{id}` | updateTeam | Update a team | bearerAuth, cookieAuth | TeamController.update | None | Diff-green | contract:teams (K86) |
 | team | GET | `/api/teams/{id}/stats` | teamStats | Team statistics | bearerAuth, cookieAuth | TeamController.stats | None | Diff-green | contract:teams (K86) |
-| walkin | GET | `/api/desk/coaches` | deskFindCoach | Find returning coaches by name, email, phone or team name | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/coaches` | deskCreateCoach | Create a coach account at the desk | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | GET | `/api/desk/coaches/{coachId}/player-default-password` | deskGetCoachDefaultPassword | The coach’s default player password, for the coach to read at the desk | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | PUT | `/api/desk/coaches/{coachId}/player-default-password` | deskSetCoachDefaultPassword | Set a returning coach’s default player password | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/coaches/{coachId}/team` | deskEnsureTeam | Create the coach’s team unless they have one | bearerAuth, cookieAuth |  | None | Not started |  |
+| walkin | GET | `/api/desk/coaches` | deskFindCoach | Find returning coaches by name, email, phone or team name | bearerAuth, cookieAuth | WalkInCoachController.findCoach | None | Diff-green | contract:walkincoach (K111) |
+| walkin | POST | `/api/desk/coaches` | deskCreateCoach | Create a coach account at the desk | bearerAuth, cookieAuth | WalkInCoachController.createCoach | None | Diff-green | contract:walkincoach (K111) |
+| walkin | GET | `/api/desk/coaches/{coachId}/player-default-password` | deskGetCoachDefaultPassword | The coach’s default player password, for the coach to read at the desk | bearerAuth, cookieAuth | WalkInCoachController.getDefaultPassword | None | Diff-green | contract:walkincoach (K111) |
+| walkin | PUT | `/api/desk/coaches/{coachId}/player-default-password` | deskSetCoachDefaultPassword | Set a returning coach’s default player password | bearerAuth, cookieAuth | WalkInCoachController.setDefaultPassword | None | Diff-green | contract:walkincoach (K111) |
+| walkin | POST | `/api/desk/coaches/{coachId}/team` | deskEnsureTeam | Create the coach’s team unless they have one | bearerAuth, cookieAuth | WalkInCoachController.ensureTeam | None | Diff-green | contract:walkincoach (K111) |
 | walkin | GET | `/api/desk/drafts` | deskListDrafts | Unfinished walk-in forms at a meet | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/drafts` | deskOpenDraft | Enter the coach’s team in the meet and open (or resume) a form | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | DELETE | `/api/desk/drafts/{draftId}` | deskCancelDraft | Discard a form nobody was registered from | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -320,7 +320,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | walkin | GET | `/api/desk/excel-template` | deskExcelTemplate | The walk-in Excel template (.xlsx): Coach, Players and Read me sheets | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/excel/parse` | deskParseExcel | Read a filled template without saving anything | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | GET | `/api/desk/form` | deskFormPdf | The printable walk-in form (A4 PDF) — one form for every competition | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | GET | `/api/desk/meets` | deskOpenMeets | Meets whose fee window is open now | bearerAuth, cookieAuth |  | None | Not started |  |
+| walkin | GET | `/api/desk/meets` | deskOpenMeets | Meets whose fee window is open now | bearerAuth, cookieAuth | WalkInCoachController.meets | None | Diff-green | contract:walkincoach (K111) |
 | walkin | GET | `/api/desk/ocr/status` | deskOcrStatus | Is the form reader configured and answering? | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | GET | `/api/desk/teams/status` | deskTeamStatus | Is the coach’s team entered / submitted / paid at this meet? | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/teams/unlock` | deskUnlockTeam | Unlock a submitted team so players can be added | bearerAuth, cookieAuth |  | None | Not started |  |
