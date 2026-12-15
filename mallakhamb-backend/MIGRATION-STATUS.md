@@ -2,7 +2,7 @@
 
 Node reference: old-repo `master` at **`1ccade8`** (2026-11-23).
 Plan: revision 4 + [10-BRIEF-RECONCILIATION](../docs/springboot-migration/10-BRIEF-RECONCILIATION.md).
-Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
+Current stage: **4 — business modules**; Stages 2 and 3 signed off 2026-12-16 (O5, O6). See [TRACKER.md](TRACKER.md).
 
 ## Owner decisions
 
@@ -13,6 +13,10 @@ Current stage: **0 — audit refresh** (see [TRACKER.md](TRACKER.md)).
 | O3 | Local, unpushed migration code before 21 Dec? | Yes, it touches nothing shared | **Approved** → D12 |
 | 2a | Freeze milestone 2a (doc 12)? | Yes | **Approved** → D13 (2026-11-24) |
 | O4 | **What time zone do the production VMs (and Render) run in?** No systemd unit sets `TZ`, so Node uses the system zone. JS reads a date-time without a zone (`2026-12-12T05:30:00`) in that zone (fee windows, ages). The Java JVM must use the same one. | Check with `timedatectl` on each VM. The vectors assume UTC; if a VM says Asia/Kolkata, regenerate in that zone | Open (owner: VM access) |
+| O5 | Sign off the Stage 2 gate (06 §2)? Met: kernel and catalogues frozen (D13); the real Web app signs in as all five roles against Java (K67); identity's 52 routes Diff-green (K64-K78; the matrix rows were brought up to date 2026-12-16), its other 11 moved to walkin and registration (K79); identity twin-run clean through `judges` (K79). Not met, carried over: CI green (no CI before 21 Dec, D2: moves to Stage 6) and the `portCheck` kit pilot (replaced by the per-slice oracle, replay and mutation check every module has used since K86) | Sign off with the two carry-overs | **Approved** (Owner, 2026-12-16, on the list of these four items: "we need correct these … take the right decision and keep working") |
+| O6 | Sign off the Stage 3 gate (K84) and publish `cop-2022-11`? | Yes: every golden vector exact; the edition's hash is frozen from now on (`RulebookTest.PUBLISHED`); a correction is a new edition id | **Approved** (Owner, 2026-12-16, on the list of these four items: "we need correct these … take the right decision and keep working") |
+| O7 | Fix F45 (any coach made a co-coach) and F53 (4+ letter email domains refused) in the old repo? | Yes, after 21 Dec (D2), as the prepared patches in `docs/springboot-migration/fixes/`; then re-sync `Server/`, re-record the oracles that pin the old behaviour, and change Java to match | **Approved** (Owner, 2026-12-16, on the list of these four items: "we need correct these … take the right decision and keep working"); waits for 21 Dec |
+| O8 | Merge the stage and finished module branches into `master` (local, no push)? | Yes, in order, with merge commits; `module/walkin` stays open until walkin is done | **Approved** (Owner, 2026-12-16, on the list of these four items: "we need correct these … take the right decision and keep working") |
 
 ## Local decisions (2026-11-24)
 

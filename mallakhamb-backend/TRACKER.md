@@ -50,21 +50,21 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 
 - [x] `:app` / `:kernel` / `:engines` build, catalog, locking + verification, Spotless, ArchUnit (M3)
 - [x] Error Prone + NullAway in the convention plugin: works on Java 25 (K43)
-- [ ] `:tools` subproject for `portCheck` / `copCheck` (when the port kit needs it)
+- [>] `:tools` subproject for `portCheck` / `copCheck`: not needed; replaced by the per-slice oracle, replay and mutation check (O5)
 - [x] Socket.IO spike (M4): 14/14 pass, results in 03 §3.1; branch `spike/socketio` kept, not merged
 - [ ] Re-check S1 (Caddy + TLS) on staging, and S12 stop ordering in a real shutdown (Stage 6/7)
 - [x] Milestone 2a: kernel + catalogues **frozen 2026-11-24 (D13)**; review pack [doc 12](../docs/springboot-migration/12-MILESTONE-2A-REVIEW.md). Deferred items listed there move to their stages
-- [~] Skeleton: config, envelope, errors, Mongo compat, security, `identity` module. Slices done: 1 web platform (K45), 2 configuration at startup (K46), 3a Mongo collections + indexes at startup (K47), 3b migration log (K48), fixes (K49, K50), 4 body parsing + Express send (K51, K52), 5a edge: Helmet, compression, HTTPS backstop, CORS (K53), review fixes (K54), 5b cookies + CSRF (K55), 5c JWT auth + route guards (K56), 5d route chains + competition scope + lock (K57), query parser qs (K58), 5e rate limiters (K59); the security slice is complete. Identity in progress (I1-I5 below)
+- [x] Skeleton: config, envelope, errors, Mongo compat, security, `identity` module. Slices done: 1 web platform (K45), 2 configuration at startup (K46), 3a Mongo collections + indexes at startup (K47), 3b migration log (K48), fixes (K49, K50), 4 body parsing + Express send (K51, K52), 5a edge: Helmet, compression, HTTPS backstop, CORS (K53), review fixes (K54), 5b cookies + CSRF (K55), 5c JWT auth + route guards (K56), 5d route chains + competition scope + lock (K57), query parser qs (K58), 5e rate limiters (K59); the security slice is complete. Identity in progress (I1-I5 below)
   - [x] Identity I1 MongooseCompat: Node's Mongoose writes recorded (`contract:mongoose`, K60); `gen-models` + `MongooseCompat` insert/update held to it document by document (K61).
   - [x] Identity I2 User stores: `UserAccounts` (four collections, Mongoose's default projection with `+path` opt-ins, the player own-email clause, login id), `IdentityUserDirectory` replacing `MongoUserDirectory`, a bcryptjs-exact password check, and lockout counters behind ACCOUNT_RATE_LIMIT_ENABLED (K62). Found F39 (bcryptjs DoS, owner action).
   - [x] Identity I3 Logins from their context packs: `sendLoginResponse` (cookies, refresh record), `stripSensitiveFields`, the timing equaliser, the validators.
     - [x] I3a `loginAdmin`, `loginSuperAdmin`, `loginCoach`, `loginPlayer`: all 66 `contract:login` cases match (K64).
     - [x] I3b `loginJudge`: judge accounts, panel seats, the competitions it returns, its validator; all 87 `contract:login` cases match (K65).
   - [x] Identity I4 `authRefresh` (rotation, reuse revokes the family, 30-day cap), `authLogout`, `authMe`, `setCompetition`: all 42 `contract:session` steps match (K66).
-  - [~] Identity I5 Gate: the real Web app logs in as all five roles against Java locally; identity routes diff-green in the twin-run.
+  - [x] Identity I5 Gate: the real Web app logs in as all five roles against Java locally; identity routes diff-green in the twin-run.
     - [x] I5a The real Web app against Java (launch configs `java-identity-gate`, `web-java-gate`): all five roles sign in through their own login pages; CSRF, me, refresh and logout (the super admin through the app's Logout button) work; no server errors (K67).
     - [x] I5b (K79) Twin-run against Java: `replay.js --side=java`. Through step `judges` every identity exchange matches (0 diffs). The rest of the season's identity diffs are knock-ons of modules not ported yet, and the twin-run is re-run as they land.
-  - [~] Identity I6 The other 55 identity routes (F40), in slices ordered by what they unblock:
+  - [x] Identity I6 The other 55 identity routes (F40), in slices ordered by what they unblock:
     - [x] I6a Registrations. Foundation: Mongoose schema validation in MongooseCompat (K68).
       - [x] I6a-1 `registerCoach`, `registerJudge`, `registerAdmin`: all 30 `contract:register` steps match (K69). Found F42 (mass assignment, owner decision).
       - [x] I6a-2 `registerPlayer`: all 52 `contract:register` steps match (K70). Waiting on other work: the Player ID email (email module) and the `ageGroup` check (eligibility engine, Stage 3).
@@ -82,8 +82,9 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
     - [>] I6h Super-admin player teams: search, detail, correct, add a player. **Moved to the `team` module (K79):** they are team-per-level corrections (level teams, squad entries, conflicts) and need the eligibility engine.
     - [>] I6i Coach paper form (8 routes, OCR sidecar). **Moved to the `team` module (K79):** it registers players onto a team and its squads.
 - [x] Standards (10 files) + recipes, `AGENTS.md`, skills `mallakhamb-backend` / `port-unit` / `cop-update`, agents `port-builder` / `port-reviewer` (M6); `npm test` fails on a duplicated rule
-- [ ] `portCheck`, the formatting hook, exemplar module `team`, kit pilot
+- [>] `portCheck`, the formatting hook, exemplar module `team`, kit pilot: replaced by the oracle, replay and mutation check every module uses (O5); `team` was the exemplar (K86)
 - [x] Tomcat 11 smoke test for the war (D11), local: `./gradlew :app:tomcatSmoke` green (K44). The CI job waits for 21 Dec
+- [x] **Gate signed off (O5, 2026-12-16).** Carried over: CI green (Stage 6, after 21 Dec) and the S1/S12 re-checks above.
 
 
 ## Stage 3 — engines (started 2026-11-29, after milestone 2a)
@@ -96,8 +97,8 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 - [x] S3-6 (K83) Ranking + tie-break: 8 operations, every committed and full vector (1.15M), draws as input; V8's sort ported (`JsSort`, held to new `jssort` vectors up to ~1,500 elements).
 - [x] S3-7 (K84) Team championship (4), qualification (2), running order (4), every committed and full vector; rooms (3) and values (6) were already held in `:app` and `:kernel`. `localeCompare` is ICU4J 77.1 (F17).
 - [x] (K85) Lift the identity refusals that wait on eligibility: K70 player `ageGroup` and K78 squad entries plus `fixAgeGroups`, both oracles replayed exactly.
-- [x] Gate (K84, 2026-11-30, local): every golden vector exact for every engine through cop-2022-11, committed and full sets; `RulebookTest` (schema, semantics, immutability) and `gen:rulebook --check` green. The owner approves stage gates (06 §1). cop-2022-11 stays unpublished until then, so its hash can still move.
-## Stage 4 — business modules (started 2026-11-30; local only, the stage 2 and 3 gates still wait on the owner)
+- [x] Gate (K84, 2026-11-30, local): every golden vector exact for every engine through cop-2022-11, committed and full sets; `RulebookTest` (schema, semantics, immutability) and `gen:rulebook --check` green. The owner approves stage gates (06 §1). **Signed off (O6, 2026-12-16): cop-2022-11 is published and its hash is frozen.**
+## Stage 4 — business modules (started 2026-11-30; local only; Stages 2 and 3 signed off 2026-12-16)
 
 Wave 4a (06 §Stage 4): `team`, `competition`, `notification`, `audit`. One `module/<name>` branch at a time.
 
@@ -171,6 +172,7 @@ Wave 4b: `registration` (38 ops, plus the 5 moved from competition), `panel`.
 | 2026-12-15 | walkin W1 (K111) | Desk coach steps (meets, find, create, default password, team), 42 steps Diff-green, 33/35 mutations caught, 2 equivalent: the route's toLowerCase sanitizer already lower-cases the email, and getDefaultPassword's own lookup answers the same 404. F53 (email TLD rule). |
 | 2026-12-15 | walkin W2 (K112) | Team status, unlock (reopen through EntriesAdmin), forms list and discard, 37 steps Diff-green, 34/35 mutations caught, 1 equivalent: the route's trim sanitizer has already trimmed the reason the audit records. |
 | 2026-12-15 | walkin W3 (K113) | Open and view a form, the row checks and player matching, 19 steps Diff-green, 64 mutants, 62 caught, 2 equivalent (the team roster is read first, so sorting this team's players first changes nothing; the coach's own-form check cannot run on admin-only routes). |
+| 2026-12-16 | Gates O5-O8 | Owner signed off Stages 2 and 3 (cop-2022-11 published, hash frozen) and approved the F45/F53 fixes for after 21 Dec and the local merge into `master`. API-MATRIX: the 51 ported identity routes marked Diff-green with their oracles (K64-K78), never updated before. |
 | 2026-11-29 | I5b, S3-1..S3-4 | Twin-run against Java (`--side=java`): identity 0 diffs through `judges`; the rest are knock-ons of modules not ported (K79). Rulebook runtime (K80). Eligibility, scoring and fee engines: every committed and full vector, 21 mutations caught (K81). Gradle 235+ tests. |
 | 2026-11-29 | Identity I6g-2 | `AccountsAdminService` (search, view, edits through save, temporary password, sign-out, active), `AccountsAdminController` (six routes), `MongooseCompat.setAndSave`. New oracle `contract:accounts` (36 steps); Java matches all; seven mutations caught with the new `build/mutate.py` (K78). Players with squad entries refused until the eligibility engine. Gradle 215 tests + smoke. |
 | 2026-11-28 | Identity I6g-1 | `SuperAdminService` (admins CRUD, coaches list and status), `SuperAdminController` (six routes), `Corrections` with the diff and undo, `MongooseCompat.hydrated`. New oracle `contract:superadmins` (26 steps); Java matches all; six mutations caught, one equivalent (K77). Gradle 214 tests + smoke. |
