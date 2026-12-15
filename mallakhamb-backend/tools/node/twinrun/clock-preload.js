@@ -10,6 +10,9 @@ const start = process.env.TWINRUN_CLOCK_START;
 if (!start || Number.isNaN(Date.parse(start))) {
   throw new Error('twinrun clock: TWINRUN_CLOCK_START must be an ISO instant');
 }
-const clock = FakeTimers.install({ now: Date.parse(start), toFake: ['Date'], shouldAdvanceTime: true, advanceTimeDelta: 5 });
+// TWINRUN_CLOCK_FROZEN=true (contract oracles): the clock never moves, so tokens and cookie dates are the same on
+// every run; the twin-run itself leaves it unset.
+const frozen = process.env.TWINRUN_CLOCK_FROZEN === 'true';
+const clock = FakeTimers.install({ now: Date.parse(start), toFake: ['Date'], shouldAdvanceTime: !frozen, advanceTimeDelta: 5 });
 // The interval that moves the clock must not keep a finished script alive.
 clock.attachedInterval?.unref?.();

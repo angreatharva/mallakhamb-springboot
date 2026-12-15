@@ -12,4 +12,5 @@ module.exports = {
   runningOrder: () => require('./running-order'),
   values: () => require('./values'),
   rooms: () => require('./rooms'),
+  jssort: () => require('./jssort'),
 };

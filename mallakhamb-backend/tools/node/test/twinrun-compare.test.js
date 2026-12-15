@@ -68,10 +68,10 @@ test('bodies: compressed bodies are compared decoded, the encoding itself must m
   assert.match(compare((c) => c.body('', gz, encodeBody(Buffer.from(text), 'application/json'))).diffs[0].why, /encoding/);
 });
 
-test('headers: names and order exact, values through the same rules', () => {
-  const rec = [['X-Correlation-ID', '1796115601675-13cdef13b7e6d5fc'], ['Content-Type', 'application/json']];
-  assert.equal(compare((c) => c.headers('', rec, [['X-Correlation-ID', '1796115609999-23cdef13b7e6d5fc'], ['Content-Type', 'application/json']])).diffs.length, 0);
-  assert.match(compare((c) => c.headers('', rec, [rec[1], rec[0]])).diffs[0].why, /header names/);
+test('headers: names and order exact (Content-Type aside), values through the same rules', () => {
+  const rec = [['X-Correlation-ID', '1796115601675-13cdef13b7e6d5fc'], ['Vary', 'Origin'], ['Content-Type', 'application/json']];
+  assert.equal(compare((c) => c.headers('', rec, [['X-Correlation-ID', '1796115609999-23cdef13b7e6d5fc'], ['Vary', 'Origin'], ['Content-Type', 'application/json']])).diffs.length, 0);
+  assert.match(compare((c) => c.headers('', rec, [rec[1], rec[0], rec[2]])).diffs[0].why, /header names/);
 });
 
 test('JWTs re-pair: one second, one token on one side and two on the other', () => {
@@ -90,6 +90,14 @@ test('sealed values, rate-limit seconds, stored key order and zips', () => {
   const sealed = (iv) => `v1:${iv}:jVVSSqd7Z0oAePgni423kA==:po20eFkFqKfuuvWGE6A=`;
   assert.equal(compare((c) => c.string('', sealed('hFv6sOAWm21WdTVj'), sealed('TsWNC+3hd8zudwn+'))).diffs.length, 0);
   assert.equal(compare((c) => c.headers('', [['RateLimit-Reset', '59']], [['RateLimit-Reset', '60']])).diffs.length, 0);
+  // Tomcat drops the space before the charset (K52); anything else in Content-Type still counts.
+  assert.equal(compare((c) => c.headers('', [['Content-Type', 'application/json; charset=utf-8']], [['Content-Type', 'application/json;charset=utf-8']])).diffs.length, 0);
+  assert.equal(compare((c) => c.headers('', [['Content-Type', 'application/json; charset=utf-8']], [['Content-Type', 'text/html;charset=utf-8']])).diffs.length, 1);
+  // ... and by value, not by place (Tomcat writes it last, K53); the other headers keep their order.
+  const node = [['X-Correlation-ID', '1796115609999-23cdef13b7e6d5fc'], ['Content-Type', 'application/json; charset=utf-8'], ['ETag', 'W/"2-abc"']];
+  const java = [['X-Correlation-ID', '1796115609999-23cdef13b7e6d5fc'], ['ETag', 'W/"2-abc"'], ['Content-Type', 'application/json;charset=utf-8']];
+  assert.equal(compare((c) => c.headers('', node, java)).diffs.length, 0);
+  assert.match(compare((c) => c.headers('', node, [java[1], java[0], java[2]])).diffs[0].why, /header names/);
   assert.equal(compare((c) => c.json('', { a: 1, b: 2 }, { b: 2, a: 1 }, true)).diffs.length, 0);
   assert.match(compare((c) => c.json('', { a: 1 }, { a: 1, b: 2 }, true)).diffs[0].why, /keys differ/);
 });

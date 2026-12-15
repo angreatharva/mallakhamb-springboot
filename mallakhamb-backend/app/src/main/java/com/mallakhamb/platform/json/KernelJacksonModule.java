@@ -80,6 +80,19 @@ public final class KernelJacksonModule extends SimpleModule {
                 gen.writeString(JsDate.toJson(value));
             }
         });
+        // BSON values off a lean read, as res.json writes them: an ObjectId's toJSON is its hex, a Date's toISOString
+        addSerializer(org.bson.types.ObjectId.class, new ValueSerializer<org.bson.types.ObjectId>() {
+            @Override
+            public void serialize(org.bson.types.ObjectId value, JsonGenerator gen, SerializationContext ctxt) {
+                gen.writeString(value.toHexString());
+            }
+        });
+        addSerializer(java.util.Date.class, new ValueSerializer<java.util.Date>() {
+            @Override
+            public void serialize(java.util.Date value, JsonGenerator gen, SerializationContext ctxt) {
+                gen.writeString(JsDate.toJson(value.toInstant()));
+            }
+        });
 
         for (Class<? extends WireEnum> type : wireEnumTypes()) {
             addWireEnumDeserializer(type);

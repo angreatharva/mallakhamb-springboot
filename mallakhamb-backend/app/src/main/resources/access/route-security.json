@@ -7,7 +7,19 @@
       "path": "/api/admin/age-groups/status",
       "capability": "ADMIN",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
     },
     {
       "operationId": "adminApproveTeam",
@@ -17,7 +29,28 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminAssignPlayerTeam",
@@ -27,7 +60,28 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminClearTieBreakDraw",
@@ -37,7 +91,40 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminCreateJudge",
@@ -47,7 +134,50 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "other",
+          "name": "<anonymous>"
+        }
+      ]
     },
     {
       "operationId": "adminDashboard",
@@ -55,7 +185,19 @@
       "path": "/api/admin/dashboard",
       "capability": "ADMIN",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
     },
     {
       "operationId": "adminDashboardStats",
@@ -63,7 +205,19 @@
       "path": "/api/admin/dashboard/stats",
       "capability": "ADMIN",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
     },
     {
       "operationId": "adminDeleteJudge",
@@ -73,7 +227,32 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "other",
+          "name": "<anonymous>"
+        }
+      ]
     },
     {
       "operationId": "adminDrawLots",
@@ -83,7 +262,37 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminEndAgeGroup",
@@ -93,7 +302,28 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminGetJudges",
@@ -101,7 +331,19 @@
       "path": "/api/admin/judges",
       "capability": "ADMIN_OR_SCORER",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN_OR_SCORER"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
     },
     {
       "operationId": "adminGetLots",
@@ -109,7 +351,31 @@
       "path": "/api/admin/lots",
       "capability": "ADMIN",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminIndividualRankings",
@@ -117,7 +383,25 @@
       "path": "/api/admin/rankings/individual",
       "capability": "ADMIN",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminIndividualScores",
@@ -125,7 +409,25 @@
       "path": "/api/admin/scores/individual",
       "capability": "ADMIN",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminJudgesSummary",
@@ -133,7 +435,19 @@
       "path": "/api/admin/judges/summary",
       "capability": "ADMIN_OR_SCORER",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN_OR_SCORER"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
     },
     {
       "operationId": "adminListPlayers",
@@ -141,7 +455,40 @@
       "path": "/api/admin/players",
       "capability": "ADMIN",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminListTeams",
@@ -149,7 +496,43 @@
       "path": "/api/admin/teams",
       "capability": "ADMIN",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminLockScores",
@@ -159,7 +542,28 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminPaymentSummary",
@@ -167,7 +571,19 @@
       "path": "/api/admin/transactions/summary",
       "capability": "ADMIN",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
     },
     {
       "operationId": "adminPlayerDetails",
@@ -175,7 +591,22 @@
       "path": "/api/admin/players/{playerId}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminRecalculateScores",
@@ -185,7 +616,28 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminRecordTieBreakDraw",
@@ -195,7 +647,46 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminRejectTeam",
@@ -205,7 +696,28 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminSaveJudgesBulk",
@@ -215,7 +727,55 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminSaveScores",
@@ -225,7 +785,22 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        }
+      ]
     },
     {
       "operationId": "adminSearchJudgeAccounts",
@@ -233,7 +808,16 @@
       "path": "/api/admin/judge-accounts",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "adminSetPlayerOrder",
@@ -243,7 +827,43 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminSetTeamOrder",
@@ -253,7 +873,40 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminStartAgeGroup",
@@ -263,7 +916,34 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminSubmittedTeams",
@@ -271,7 +951,19 @@
       "path": "/api/admin/teams/submitted",
       "capability": "ADMIN",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
     },
     {
       "operationId": "adminSystemHealth",
@@ -279,7 +971,16 @@
       "path": "/api/admin/system/health",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "adminTeamDetails",
@@ -287,7 +988,29 @@
       "path": "/api/admin/teams/{teamId}",
       "capability": "ADMIN",
       "competitionScope": "validateCompetitionContext+requireCompetitionAccess",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "competitionAccess",
+          "query": "competition"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminTeamRankings",
@@ -295,7 +1018,25 @@
       "path": "/api/admin/rankings/team",
       "capability": "ADMIN",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminTeamRankingsAlias",
@@ -303,7 +1044,25 @@
       "path": "/api/admin/scores/team-rankings",
       "capability": "ADMIN",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminTeamScores",
@@ -311,7 +1070,25 @@
       "path": "/api/admin/scores/team",
       "capability": "ADMIN",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminTransactionDetails",
@@ -319,7 +1096,25 @@
       "path": "/api/admin/transactions/{transactionId}",
       "capability": "ADMIN",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminTransactions",
@@ -327,7 +1122,43 @@
       "path": "/api/admin/transactions",
       "capability": "ADMIN",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "adminUnlockPlayerForJudges",
@@ -337,7 +1168,26 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "other",
+          "name": "<anonymous>"
+        }
+      ]
     },
     {
       "operationId": "adminUnlockScore",
@@ -347,7 +1197,32 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "other",
+          "name": "<anonymous>"
+        }
+      ]
     },
     {
       "operationId": "adminUpdateJudge",
@@ -357,7 +1232,38 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "other",
+          "name": "<anonymous>"
+        }
+      ]
     },
     {
       "operationId": "adminUpdatePlayerStatus",
@@ -367,7 +1273,28 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "apiadminDrawFinal",
@@ -377,7 +1304,37 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "apiadminFinalizeAllFinals",
@@ -387,7 +1344,22 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        }
+      ]
     },
     {
       "operationId": "apiadminFinalizeFinal",
@@ -397,7 +1369,28 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "apiadminListFinals",
@@ -405,7 +1398,19 @@
       "path": "/api/admin/finals",
       "capability": "ADMIN",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
     },
     {
       "operationId": "apiadminRecomputeFinals",
@@ -415,7 +1420,22 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        }
+      ]
     },
     {
       "operationId": "apiadminReinstateFinalist",
@@ -425,7 +1445,31 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "apiadminRestoreSlipEdits",
@@ -435,7 +1479,26 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "other",
+          "name": "<anonymous>"
+        }
+      ]
     },
     {
       "operationId": "apiadminWithdrawFinalist",
@@ -445,7 +1508,34 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "apisuperadminDrawFinal",
@@ -453,7 +1543,33 @@
       "path": "/api/superadmin/finals/{finalId}/draw",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "middleware"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "other",
+          "name": "meetOf"
+        }
+      ]
     },
     {
       "operationId": "apisuperadminFinalizeAllFinals",
@@ -461,7 +1577,27 @@
       "path": "/api/superadmin/finals/finalize-all",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "middleware"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "other",
+          "name": "meetOf"
+        }
+      ]
     },
     {
       "operationId": "apisuperadminFinalizeFinal",
@@ -469,7 +1605,30 @@
       "path": "/api/superadmin/finals/{finalId}/finalize",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "middleware"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "other",
+          "name": "meetOf"
+        }
+      ]
     },
     {
       "operationId": "apisuperadminListFinals",
@@ -477,7 +1636,27 @@
       "path": "/api/superadmin/finals",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "middleware"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "other",
+          "name": "meetOf"
+        }
+      ]
     },
     {
       "operationId": "apisuperadminRecomputeFinals",
@@ -485,7 +1664,27 @@
       "path": "/api/superadmin/finals/recompute",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "middleware"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "other",
+          "name": "meetOf"
+        }
+      ]
     },
     {
       "operationId": "apisuperadminReinstateFinalist",
@@ -493,7 +1692,33 @@
       "path": "/api/superadmin/finals/{finalId}/reinstate",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "middleware"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "other",
+          "name": "meetOf"
+        }
+      ]
     },
     {
       "operationId": "apisuperadminRestoreSlipEdits",
@@ -501,7 +1726,16 @@
       "path": "/api/superadmin/scores/{scoreId}/players/{playerId}/restore-edits",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "apisuperadminWithdrawFinalist",
@@ -509,7 +1743,33 @@
       "path": "/api/superadmin/finals/{finalId}/withdraw",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "middleware"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "other",
+          "name": "meetOf"
+        }
+      ]
     },
     {
       "operationId": "assignedCompetitions",
@@ -517,7 +1777,12 @@
       "path": "/api/auth/competitions/assigned",
       "capability": "AUTHENTICATED",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        }
+      ]
     },
     {
       "operationId": "authLogout",
@@ -525,7 +1790,12 @@
       "path": "/api/auth/logout",
       "capability": "AUTHENTICATED",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        }
+      ]
     },
     {
       "operationId": "authMe",
@@ -533,7 +1803,12 @@
       "path": "/api/auth/me",
       "capability": "AUTHENTICATED",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        }
+      ]
     },
     {
       "operationId": "authRefresh",
@@ -541,7 +1816,8 @@
       "path": "/api/auth/refresh",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": []
     },
     {
       "operationId": "cancelOwnEmailChange",
@@ -549,7 +1825,12 @@
       "path": "/api/auth/me/email",
       "capability": "AUTHENTICATED",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        }
+      ]
     },
     {
       "operationId": "changeOwnPassword",
@@ -557,7 +1838,21 @@
       "path": "/api/auth/me/password",
       "capability": "AUTHENTICATED",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "coachAccountRequests",
@@ -565,7 +1860,20 @@
       "path": "/api/coaches/account-requests",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        }
+      ]
     },
     {
       "operationId": "coachAddPlayer",
@@ -575,7 +1883,41 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "coachApproveAccountRequest",
@@ -583,7 +1925,26 @@
       "path": "/api/coaches/account-requests/{requestId}/approve",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "coachCreateOrder",
@@ -593,7 +1954,26 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        }
+      ]
     },
     {
       "operationId": "coachCreateTeam",
@@ -601,7 +1981,29 @@
       "path": "/api/coaches/team",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "coachDashboard",
@@ -609,7 +2011,23 @@
       "path": "/api/coaches/dashboard",
       "capability": "COACH",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
     },
     {
       "operationId": "coachFinals",
@@ -617,7 +2035,23 @@
       "path": "/api/coaches/finals",
       "capability": "COACH",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
     },
     {
       "operationId": "coachGetPlayerDefaultPassword",
@@ -625,7 +2059,20 @@
       "path": "/api/coaches/player-default-password",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        }
+      ]
     },
     {
       "operationId": "coachListCoCoaches",
@@ -633,7 +2080,20 @@
       "path": "/api/coaches/co-coaches",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        }
+      ]
     },
     {
       "operationId": "coachOpenCompetitions",
@@ -641,7 +2101,20 @@
       "path": "/api/coaches/competitions/open",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        }
+      ]
     },
     {
       "operationId": "coachProfile",
@@ -649,7 +2122,20 @@
       "path": "/api/coaches/profile",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        }
+      ]
     },
     {
       "operationId": "coachRedeemDiscount",
@@ -659,7 +2145,36 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user@coach.routes"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "coachRegisterPlayer",
@@ -667,7 +2182,45 @@
       "path": "/api/coaches/players",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user@coach.routes"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "coachRegisterTeam",
@@ -677,7 +2230,23 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "lock"
+        }
+      ]
     },
     {
       "operationId": "coachRejectAccountRequest",
@@ -685,7 +2254,26 @@
       "path": "/api/coaches/account-requests/{requestId}/reject",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "coachRemoveCoCoach",
@@ -693,7 +2281,26 @@
       "path": "/api/coaches/co-coaches/{coachId}/remove",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "coachRemovePlayer",
@@ -703,7 +2310,26 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        }
+      ]
     },
     {
       "operationId": "coachResubmitPaidTeam",
@@ -713,7 +2339,26 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        }
+      ]
     },
     {
       "operationId": "coachSearchPlayers",
@@ -721,7 +2366,23 @@
       "path": "/api/coaches/search-players",
       "capability": "COACH",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
     },
     {
       "operationId": "coachSelectCompetition",
@@ -731,7 +2392,23 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "lock"
+        }
+      ]
     },
     {
       "operationId": "coachSetPlayerDefaultPassword",
@@ -739,7 +2416,33 @@
       "path": "/api/coaches/player-default-password",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user@coach.routes"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "coachStatus",
@@ -747,7 +2450,20 @@
       "path": "/api/coaches/status",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        }
+      ]
     },
     {
       "operationId": "coachTeams",
@@ -755,7 +2471,20 @@
       "path": "/api/coaches/teams",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        }
+      ]
     },
     {
       "operationId": "coachTeamStatus",
@@ -763,7 +2492,23 @@
       "path": "/api/coaches/competition/team-status",
       "capability": "COACH",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
     },
     {
       "operationId": "coachValidateDiscount",
@@ -773,7 +2518,36 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user@coach.routes"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "coachVerifyAndSubmit",
@@ -783,7 +2557,26 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        }
+      ]
     },
     {
       "operationId": "competitionAddPlayer",
@@ -793,7 +2586,42 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": "competitionId"
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "lock",
+          "param": "competitionId"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "competitionAssignAdmin",
@@ -803,7 +2631,24 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": "id"
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "lock",
+          "param": "id"
+        }
+      ]
     },
     {
       "operationId": "competitionRegisterTeam",
@@ -813,7 +2658,36 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": "competitionId"
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "lock",
+          "param": "competitionId"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "competitionRegistrations",
@@ -821,7 +2695,24 @@
       "path": "/api/competitions/{competitionId}/registrations",
       "capability": "ADMIN",
       "competitionScope": "requireCompetitionAccess",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionAccess",
+          "param": "competitionId"
+        }
+      ]
     },
     {
       "operationId": "competitionRemoveAdmin",
@@ -831,7 +2722,24 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": "id"
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "lock",
+          "param": "id"
+        }
+      ]
     },
     {
       "operationId": "competitionRemovePlayer",
@@ -841,7 +2749,24 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": "competitionId"
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "lock",
+          "param": "competitionId"
+        }
+      ]
     },
     {
       "operationId": "competitionsByStatus",
@@ -849,7 +2774,16 @@
       "path": "/api/competitions/status/{status}",
       "capability": "AUTHENTICATED",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        }
+      ]
     },
     {
       "operationId": "competitionTeamRegistration",
@@ -857,7 +2791,16 @@
       "path": "/api/competitions/{competitionId}/teams/{teamId}",
       "capability": "AUTHENTICATED",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        }
+      ]
     },
     {
       "operationId": "competitionUnregisterTeam",
@@ -867,7 +2810,24 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": "competitionId"
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "lock",
+          "param": "competitionId"
+        }
+      ]
     },
     {
       "operationId": "confirmOwnEmailChange",
@@ -875,7 +2835,18 @@
       "path": "/api/auth/me/email/confirm",
       "capability": "AUTHENTICATED",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "createCompetition",
@@ -883,7 +2854,65 @@
       "path": "/api/competitions",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "createTeam",
@@ -891,7 +2920,36 @@
       "path": "/api/teams",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "other",
+          "name": "validate"
+        }
+      ]
     },
     {
       "operationId": "csrfToken",
@@ -899,7 +2957,8 @@
       "path": "/api/csrf-token",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": []
     },
     {
       "operationId": "deleteCompetition",
@@ -909,7 +2968,30 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": "id"
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "lock",
+          "param": "id"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deleteTeam",
@@ -917,7 +2999,27 @@
       "path": "/api/teams/{id}",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "other",
+          "name": "validate"
+        }
+      ]
     },
     {
       "operationId": "deskCancelDraft",
@@ -925,7 +3027,22 @@
       "path": "/api/desk/drafts/{draftId}",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskCreateCoach",
@@ -933,7 +3050,41 @@
       "path": "/api/desk/coaches",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user@walk-in.routes"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskDiscountQuote",
@@ -941,7 +3092,29 @@
       "path": "/api/desk/drafts/{draftId}/payment/discount/quote",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user@walk-in.routes"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskDiscountRedeem",
@@ -949,7 +3122,29 @@
       "path": "/api/desk/drafts/{draftId}/payment/discount",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user@walk-in.routes"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskEnsureTeam",
@@ -957,7 +3152,28 @@
       "path": "/api/desk/coaches/{coachId}/team",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskExcelTemplate",
@@ -965,7 +3181,16 @@
       "path": "/api/desk/excel-template",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "deskFindCoach",
@@ -973,7 +3198,25 @@
       "path": "/api/desk/coaches",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskFormPdf",
@@ -981,7 +3224,16 @@
       "path": "/api/desk/form",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "deskGetCoachDefaultPassword",
@@ -989,7 +3241,26 @@
       "path": "/api/desk/coaches/{coachId}/player-default-password",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user@walk-in.routes"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskGetDraft",
@@ -997,7 +3268,22 @@
       "path": "/api/desk/drafts/{draftId}",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskImportExcel",
@@ -1005,7 +3291,30 @@
       "path": "/api/desk/drafts/{draftId}/excel",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user@walk-in.routes"
+        },
+        {
+          "step": "other",
+          "name": "rawParser"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskListDrafts",
@@ -1013,7 +3322,22 @@
       "path": "/api/desk/drafts",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskOcrStatus",
@@ -1021,7 +3345,16 @@
       "path": "/api/desk/ocr/status",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "deskOpenDraft",
@@ -1029,7 +3362,25 @@
       "path": "/api/desk/drafts",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskOpenMeets",
@@ -1037,7 +3388,16 @@
       "path": "/api/desk/meets",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "deskParseExcel",
@@ -1045,7 +3405,24 @@
       "path": "/api/desk/excel/parse",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user@walk-in.routes"
+        },
+        {
+          "step": "other",
+          "name": "rawParser"
+        }
+      ]
     },
     {
       "operationId": "deskPaymentOrder",
@@ -1053,7 +3430,22 @@
       "path": "/api/desk/drafts/{draftId}/payment/order",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskPaymentVerify",
@@ -1061,7 +3453,31 @@
       "path": "/api/desk/drafts/{draftId}/payment/verify",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskResubmitPaid",
@@ -1069,7 +3485,22 @@
       "path": "/api/desk/drafts/{draftId}/payment/resubmit",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskSaveRows",
@@ -1077,7 +3508,58 @@
       "path": "/api/desk/drafts/{draftId}/rows",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskScanPage",
@@ -1085,7 +3567,29 @@
       "path": "/api/desk/drafts/{draftId}/scan",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "rawParser"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskSetCoachDefaultPassword",
@@ -1093,7 +3597,32 @@
       "path": "/api/desk/coaches/{coachId}/player-default-password",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user@walk-in.routes"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskSlip",
@@ -1101,7 +3630,22 @@
       "path": "/api/desk/drafts/{draftId}/slip",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskSubmit",
@@ -1109,7 +3653,22 @@
       "path": "/api/desk/drafts/{draftId}/submit",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskTeamStatus",
@@ -1117,7 +3676,25 @@
       "path": "/api/desk/teams/status",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "deskUnlockTeam",
@@ -1125,7 +3702,32 @@
       "path": "/api/desk/teams/unlock",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user@walk-in.routes"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "forgotPassword",
@@ -1133,7 +3735,26 @@
       "path": "/api/auth/forgot-password",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "account.resetRequest"
+        },
+        {
+          "step": "limiter",
+          "limiter": "auth"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "getCompetition",
@@ -1141,7 +3762,22 @@
       "path": "/api/competitions/{id}",
       "capability": "AUTHENTICATED",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "getOwnAccount",
@@ -1149,7 +3785,12 @@
       "path": "/api/auth/me/account",
       "capability": "AUTHENTICATED",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        }
+      ]
     },
     {
       "operationId": "getTeam",
@@ -1157,7 +3798,23 @@
       "path": "/api/teams/{id}",
       "capability": "AUTHENTICATED",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "other",
+          "name": "validate"
+        }
+      ]
     },
     {
       "operationId": "health",
@@ -1165,7 +3822,8 @@
       "path": "/api/health",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": []
     },
     {
       "operationId": "healthLegacy",
@@ -1173,7 +3831,8 @@
       "path": "/api/health-legacy",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": []
     },
     {
       "operationId": "healthLive",
@@ -1181,7 +3840,8 @@
       "path": "/api/health/live",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": []
     },
     {
       "operationId": "healthPing",
@@ -1189,7 +3849,8 @@
       "path": "/api/health/ping",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": []
     },
     {
       "operationId": "healthReady",
@@ -1197,7 +3858,8 @@
       "path": "/api/health/ready",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": []
     },
     {
       "operationId": "judgeAssignments",
@@ -1205,7 +3867,16 @@
       "path": "/api/judge/assignments",
       "capability": "JUDGE",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_JUDGE"
+        }
+      ]
     },
     {
       "operationId": "judgeChangePassword",
@@ -1213,7 +3884,25 @@
       "path": "/api/judge/profile/password",
       "capability": "JUDGE",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_JUDGE"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "judgeCompetitionDetails",
@@ -1221,7 +3910,22 @@
       "path": "/api/judge/competition/{competitionId}",
       "capability": "JUDGE",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_JUDGE"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "judgeCompetitions",
@@ -1229,7 +3933,16 @@
       "path": "/api/judge/competitions",
       "capability": "JUDGE",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_JUDGE"
+        }
+      ]
     },
     {
       "operationId": "judgeGetLots",
@@ -1237,7 +3950,28 @@
       "path": "/api/judge/lots",
       "capability": "JUDGE",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_JUDGE"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "judgePanel",
@@ -1245,7 +3979,19 @@
       "path": "/api/judge/judges",
       "capability": "JUDGE",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_JUDGE"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
     },
     {
       "operationId": "judgePanelSummary",
@@ -1253,7 +3999,19 @@
       "path": "/api/judge/judges/summary",
       "capability": "JUDGE",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_JUDGE"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
     },
     {
       "operationId": "judgeProfile",
@@ -1261,7 +4019,16 @@
       "path": "/api/judge/profile",
       "capability": "JUDGE",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_JUDGE"
+        }
+      ]
     },
     {
       "operationId": "judgeRestoreSlipEdits",
@@ -1271,7 +4038,19 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_JUDGE"
+        },
+        {
+          "step": "lock"
+        }
+      ]
     },
     {
       "operationId": "judgeSaveScores",
@@ -1281,7 +4060,19 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_JUDGE"
+        },
+        {
+          "step": "lock"
+        }
+      ]
     },
     {
       "operationId": "judgeSetCompetition",
@@ -1289,7 +4080,22 @@
       "path": "/api/judge/competition/{competitionId}/set",
       "capability": "JUDGE",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_JUDGE"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "judgeSetPlayerOrder",
@@ -1299,7 +4105,44 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_JUDGE"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SEQUENCE_MANAGER"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "judgeSetTeamOrder",
@@ -1309,7 +4152,41 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_JUDGE"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SEQUENCE_MANAGER"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "judgeTeamPlayers",
@@ -1317,7 +4194,22 @@
       "path": "/api/judge/teams/{teamId}/players",
       "capability": "JUDGE",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_JUDGE"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "judgeTeamScores",
@@ -1325,7 +4217,19 @@
       "path": "/api/judge/scores/team",
       "capability": "JUDGE",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_JUDGE"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
     },
     {
       "operationId": "judgeUpdateProfile",
@@ -1333,7 +4237,43 @@
       "path": "/api/judge/profile",
       "capability": "JUDGE",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_JUDGE"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "listCompetitions",
@@ -1341,7 +4281,16 @@
       "path": "/api/competitions",
       "capability": "AUTHENTICATED",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        }
+      ]
     },
     {
       "operationId": "listTeams",
@@ -1349,7 +4298,20 @@
       "path": "/api/teams",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        }
+      ]
     },
     {
       "operationId": "loginAdmin",
@@ -1357,7 +4319,17 @@
       "path": "/api/admin/login",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "account.failedLogin"
+        },
+        {
+          "step": "limiter",
+          "limiter": "auth"
+        }
+      ]
     },
     {
       "operationId": "loginCoach",
@@ -1365,7 +4337,30 @@
       "path": "/api/coaches/login",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "account.failedLogin"
+        },
+        {
+          "step": "limiter",
+          "limiter": "auth"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "loginJudge",
@@ -1373,7 +4368,26 @@
       "path": "/api/judge/login",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "account.failedLogin"
+        },
+        {
+          "step": "limiter",
+          "limiter": "judgeLogin"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "loginPlayer",
@@ -1381,7 +4395,30 @@
       "path": "/api/players/login",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "account.failedLogin"
+        },
+        {
+          "step": "limiter",
+          "limiter": "auth"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "loginSuperAdmin",
@@ -1389,7 +4426,17 @@
       "path": "/api/superadmin/login",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "account.failedLogin"
+        },
+        {
+          "step": "limiter",
+          "limiter": "auth"
+        }
+      ]
     },
     {
       "operationId": "paperFormCancel",
@@ -1399,7 +4446,36 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "featureGate",
+          "feature": "coachPaperForm"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "paperFormCurrent",
@@ -1407,7 +4483,27 @@
       "path": "/api/coaches/paper-form/draft",
       "capability": "COACH",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "featureGate",
+          "feature": "coachPaperForm"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
     },
     {
       "operationId": "paperFormGet",
@@ -1415,7 +4511,33 @@
       "path": "/api/coaches/paper-form/draft/{draftId}",
       "capability": "COACH",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "featureGate",
+          "feature": "coachPaperForm"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "paperFormOcrStatus",
@@ -1423,7 +4545,24 @@
       "path": "/api/coaches/paper-form/ocr/status",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "featureGate",
+          "feature": "coachPaperForm"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        }
+      ]
     },
     {
       "operationId": "paperFormOpen",
@@ -1433,7 +4572,30 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "featureGate",
+          "feature": "coachPaperForm"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        }
+      ]
     },
     {
       "operationId": "paperFormPdf",
@@ -1441,7 +4603,24 @@
       "path": "/api/coaches/paper-form/form",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "featureGate",
+          "feature": "coachPaperForm"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        }
+      ]
     },
     {
       "operationId": "paperFormSaveRows",
@@ -1451,7 +4630,72 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "featureGate",
+          "feature": "coachPaperForm"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "paperFormScan",
@@ -1461,7 +4705,47 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "featureGate",
+          "feature": "coachPaperForm"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user@coach.routes"
+        },
+        {
+          "step": "other",
+          "name": "rawParser"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "paperFormSlip",
@@ -1469,7 +4753,33 @@
       "path": "/api/coaches/paper-form/draft/{draftId}/slip",
       "capability": "COACH",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "featureGate",
+          "feature": "coachPaperForm"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "paperFormSubmit",
@@ -1479,7 +4789,36 @@
       "competitionScope": "validateCompetitionContext",
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "featureGate",
+          "feature": "coachPaperForm"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "playerAvailableTeams",
@@ -1487,7 +4826,20 @@
       "path": "/api/players/teams",
       "capability": "PLAYER",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_PLAYER"
+        }
+      ]
     },
     {
       "operationId": "playerFinals",
@@ -1495,7 +4847,20 @@
       "path": "/api/players/finals",
       "capability": "PLAYER",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_PLAYER"
+        }
+      ]
     },
     {
       "operationId": "playerJoinTeam",
@@ -1505,7 +4870,35 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_PLAYER"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "playerOpenCompetitions",
@@ -1513,7 +4906,20 @@
       "path": "/api/players/competitions/open",
       "capability": "PLAYER",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_PLAYER"
+        }
+      ]
     },
     {
       "operationId": "playerProfile",
@@ -1521,7 +4927,20 @@
       "path": "/api/players/profile",
       "capability": "PLAYER",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_PLAYER"
+        }
+      ]
     },
     {
       "operationId": "playerTeam",
@@ -1529,7 +4948,23 @@
       "path": "/api/players/team",
       "capability": "PLAYER",
       "competitionScope": "validateCompetitionContext",
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_PLAYER"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
     },
     {
       "operationId": "playerTeamAtLevel",
@@ -1537,7 +4972,26 @@
       "path": "/api/players/team/level",
       "capability": "PLAYER",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_PLAYER"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "publicCompetitions",
@@ -1545,7 +4999,8 @@
       "path": "/api/public/competitions",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": []
     },
     {
       "operationId": "publicCopRules",
@@ -1553,7 +5008,8 @@
       "path": "/api/public/cop-rules",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": []
     },
     {
       "operationId": "publicFinals",
@@ -1561,7 +5017,15 @@
       "path": "/api/public/finals",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "publicJudges",
@@ -1569,7 +5033,16 @@
       "path": "/api/public/judges",
       "capability": "JUDGE_OR_ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ROLE_JUDGE_ADMIN_SUPERADMIN"
+        }
+      ]
     },
     {
       "operationId": "publicSaveScore",
@@ -1579,7 +5052,19 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": null
-      }
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ROLE_JUDGE_ADMIN_SUPERADMIN"
+        },
+        {
+          "step": "lock"
+        }
+      ]
     },
     {
       "operationId": "publicScores",
@@ -1587,7 +5072,18 @@
       "path": "/api/public/scores",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "publicSubmittedTeams",
@@ -1595,7 +5091,16 @@
       "path": "/api/public/submitted-teams",
       "capability": "JUDGE_OR_ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ROLE_JUDGE_ADMIN_SUPERADMIN"
+        }
+      ]
     },
     {
       "operationId": "publicTeamChampionship",
@@ -1603,7 +5108,21 @@
       "path": "/api/public/team-championship",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "publicTeams",
@@ -1611,7 +5130,15 @@
       "path": "/api/public/teams",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "razorpayWebhook",
@@ -1619,7 +5146,8 @@
       "path": "/api/webhooks/razorpay",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": []
     },
     {
       "operationId": "razorpayWebhookPublic",
@@ -1627,7 +5155,8 @@
       "path": "/api/public/payments/razorpay/webhook",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": []
     },
     {
       "operationId": "registerAdmin",
@@ -1635,7 +5164,20 @@
       "path": "/api/admin/register",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "auth"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "registerCoach",
@@ -1643,7 +5185,35 @@
       "path": "/api/coaches/register",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "auth"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "registerJudge",
@@ -1651,7 +5221,40 @@
       "path": "/api/judge/register",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "auth"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "registerPlayer",
@@ -1659,7 +5262,62 @@
       "path": "/api/players/register",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "auth"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "requestOwnEmailChange",
@@ -1667,7 +5325,24 @@
       "path": "/api/auth/me/email",
       "capability": "AUTHENTICATED",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "resetPasswordCoach",
@@ -1675,7 +5350,29 @@
       "path": "/api/auth/reset-password-coach",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "account.resetGuess"
+        },
+        {
+          "step": "limiter",
+          "limiter": "auth"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "resetPasswordOtp",
@@ -1683,7 +5380,32 @@
       "path": "/api/auth/reset-password-otp",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "account.resetGuess"
+        },
+        {
+          "step": "limiter",
+          "limiter": "auth"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saChangeCoach",
@@ -1691,7 +5413,22 @@
       "path": "/api/superadmin/fix/teams/{teamId}/change-coach",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saCorrectScore",
@@ -1699,7 +5436,28 @@
       "path": "/api/superadmin/fix/scores/{scoreId}/rows/{rowId}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saDeletedCompetitions",
@@ -1707,7 +5465,16 @@
       "path": "/api/superadmin/competitions-deleted",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "saDeleteTeam",
@@ -1715,7 +5482,22 @@
       "path": "/api/superadmin/fix/teams/{teamId}/delete",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saEntry",
@@ -1723,7 +5505,28 @@
       "path": "/api/superadmin/fix/entries/{competitionId}/{teamId}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saEntryAddPlayer",
@@ -1731,7 +5534,28 @@
       "path": "/api/superadmin/fix/entries/{competitionId}/{teamId}/players",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saEntryMoney",
@@ -1739,7 +5563,28 @@
       "path": "/api/superadmin/fix/entries/{competitionId}/{teamId}/money",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saEntryRemovePlayer",
@@ -1747,7 +5592,34 @@
       "path": "/api/superadmin/fix/entries/{competitionId}/{teamId}/players/{playerId}/remove",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saEntryStatus",
@@ -1755,7 +5627,28 @@
       "path": "/api/superadmin/fix/entries/{competitionId}/{teamId}/status",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saEntryTeams",
@@ -1763,7 +5656,22 @@
       "path": "/api/superadmin/fix/entries/{competitionId}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saEntryUpdatePlayer",
@@ -1771,7 +5679,34 @@
       "path": "/api/superadmin/fix/entries/{competitionId}/{teamId}/players/{playerId}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saGetAccount",
@@ -1779,7 +5714,25 @@
       "path": "/api/superadmin/accounts/{type}/{accountId}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saHistory",
@@ -1787,7 +5740,16 @@
       "path": "/api/superadmin/history",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "saListScores",
@@ -1795,7 +5757,16 @@
       "path": "/api/superadmin/fix/scores",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "saPlayerTeamsConflicts",
@@ -1803,7 +5774,16 @@
       "path": "/api/superadmin/player-teams/conflicts",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "saPlayerTeamsCorrect",
@@ -1811,7 +5791,31 @@
       "path": "/api/superadmin/player-teams/players/{playerId}/correct",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saPlayerTeamsDetail",
@@ -1819,7 +5823,22 @@
       "path": "/api/superadmin/player-teams/players/{playerId}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saPlayerTeamsHistory",
@@ -1827,7 +5846,31 @@
       "path": "/api/superadmin/player-teams/history",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saPlayerTeamsRemoveEntries",
@@ -1835,7 +5878,25 @@
       "path": "/api/superadmin/player-teams/players/{playerId}/remove-entries",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saPlayerTeamsResolve",
@@ -1843,7 +5904,25 @@
       "path": "/api/superadmin/player-teams/conflicts/{conflictId}/resolve",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saPlayerTeamsSearch",
@@ -1851,7 +5930,22 @@
       "path": "/api/superadmin/player-teams/players",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saRemoveCoCoach",
@@ -1859,7 +5953,28 @@
       "path": "/api/superadmin/fix/teams/{teamId}/co-coaches/{coachId}/remove",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saRenameTeam",
@@ -1867,7 +5982,22 @@
       "path": "/api/superadmin/fix/teams/{teamId}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saResetPassword",
@@ -1875,7 +6005,25 @@
       "path": "/api/superadmin/accounts/{type}/{accountId}/reset-password",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saRestoreCompetition",
@@ -1883,7 +6031,22 @@
       "path": "/api/superadmin/competitions/{id}/restore",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saRestoreTeam",
@@ -1891,7 +6054,22 @@
       "path": "/api/superadmin/fix/teams/{teamId}/restore",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saSearchAccounts",
@@ -1899,7 +6077,16 @@
       "path": "/api/superadmin/accounts",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "saSearchTeams",
@@ -1907,7 +6094,16 @@
       "path": "/api/superadmin/fix/teams",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "saSetActive",
@@ -1915,7 +6111,25 @@
       "path": "/api/superadmin/accounts/{type}/{accountId}/active",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saSignOutEverywhere",
@@ -1923,7 +6137,25 @@
       "path": "/api/superadmin/accounts/{type}/{accountId}/sign-out",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saTeamDetail",
@@ -1931,7 +6163,22 @@
       "path": "/api/superadmin/fix/teams/{teamId}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saTransfer",
@@ -1939,7 +6186,16 @@
       "path": "/api/superadmin/fix/transfer",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "saTransferPreview",
@@ -1947,7 +6203,16 @@
       "path": "/api/superadmin/fix/transfer/preview",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "saUndo",
@@ -1955,7 +6220,22 @@
       "path": "/api/superadmin/history/{logId}/undo",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saUnlockForJudges",
@@ -1963,7 +6243,28 @@
       "path": "/api/superadmin/fix/scores/{scoreId}/players/{playerId}/unlock",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "saUpdateAccount",
@@ -1971,7 +6272,25 @@
       "path": "/api/superadmin/accounts/{type}/{accountId}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "setCompetition",
@@ -1979,7 +6298,12 @@
       "path": "/api/auth/set-competition",
       "capability": "AUTHENTICATED",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        }
+      ]
     },
     {
       "operationId": "statsCoach",
@@ -1987,7 +6311,20 @@
       "path": "/api/stats/coach",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        }
+      ]
     },
     {
       "operationId": "statsJudge",
@@ -1995,7 +6332,26 @@
       "path": "/api/stats/judge",
       "capability": "JUDGE",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_JUDGE"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "statsJudgeFairness",
@@ -2003,7 +6359,26 @@
       "path": "/api/stats/judge-fairness",
       "capability": "ADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "statsPlayer",
@@ -2011,7 +6386,20 @@
       "path": "/api/stats/player",
       "capability": "PLAYER",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_PLAYER"
+        }
+      ]
     },
     {
       "operationId": "superAdminAccountRequests",
@@ -2019,7 +6407,16 @@
       "path": "/api/superadmin/account-requests",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminAddPlayer",
@@ -2027,7 +6424,16 @@
       "path": "/api/superadmin/players/add",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminApproveAccountRequest",
@@ -2035,7 +6441,22 @@
       "path": "/api/superadmin/account-requests/{requestId}/approve",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "superAdminAssignAdmin",
@@ -2043,7 +6464,16 @@
       "path": "/api/superadmin/competitions/{id}/admins",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminClearTieBreakDraw",
@@ -2051,7 +6481,34 @@
       "path": "/api/superadmin/tie-break/draws",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "superAdminCoachStatus",
@@ -2059,7 +6516,16 @@
       "path": "/api/superadmin/coaches/{coachId}/status",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminCreateAdmin",
@@ -2067,7 +6533,16 @@
       "path": "/api/superadmin/admins",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminCreateCompetition",
@@ -2075,7 +6550,16 @@
       "path": "/api/superadmin/competitions",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminCreateJudge",
@@ -2083,7 +6567,16 @@
       "path": "/api/superadmin/judges",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminCreatePlayerPayment",
@@ -2091,7 +6584,16 @@
       "path": "/api/superadmin/players/payment/create",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminDashboard",
@@ -2099,7 +6601,16 @@
       "path": "/api/superadmin/dashboard",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminDeleteAdmin",
@@ -2107,7 +6618,16 @@
       "path": "/api/superadmin/admins/{adminId}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminDeleteCompetition",
@@ -2115,7 +6635,16 @@
       "path": "/api/superadmin/competitions/{id}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminDeleteJudge",
@@ -2123,7 +6652,16 @@
       "path": "/api/superadmin/judges/{judgeId}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminDeleteTeam",
@@ -2131,7 +6669,16 @@
       "path": "/api/superadmin/teams/{teamId}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminDrawLots",
@@ -2139,7 +6686,31 @@
       "path": "/api/superadmin/lots/draw",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "superAdminGetCompetition",
@@ -2147,7 +6718,16 @@
       "path": "/api/superadmin/competitions/{id}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminGetJudges",
@@ -2155,7 +6735,16 @@
       "path": "/api/superadmin/judges",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminGetLots",
@@ -2163,7 +6752,28 @@
       "path": "/api/superadmin/lots",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "superAdminIndividualScores",
@@ -2171,7 +6781,16 @@
       "path": "/api/superadmin/scores/individual",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminJudgesSummary",
@@ -2179,7 +6798,16 @@
       "path": "/api/superadmin/judges/summary",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminListAdmins",
@@ -2187,7 +6815,16 @@
       "path": "/api/superadmin/admins",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminListCoaches",
@@ -2195,7 +6832,16 @@
       "path": "/api/superadmin/coaches",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminListCompetitions",
@@ -2203,7 +6849,16 @@
       "path": "/api/superadmin/competitions",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminListTeams",
@@ -2211,7 +6866,16 @@
       "path": "/api/superadmin/teams",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminLockScore",
@@ -2219,7 +6883,16 @@
       "path": "/api/superadmin/scores/{scoreId}/lock",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminRecalculateScores",
@@ -2227,7 +6900,16 @@
       "path": "/api/superadmin/scores/recalculate",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminRecordTieBreakDraw",
@@ -2235,7 +6917,40 @@
       "path": "/api/superadmin/tie-break/draws",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "superAdminRejectAccountRequest",
@@ -2243,7 +6958,22 @@
       "path": "/api/superadmin/account-requests/{requestId}/reject",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "superAdminRemoveAdmin",
@@ -2251,7 +6981,16 @@
       "path": "/api/superadmin/competitions/{id}/admins/{adminId}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superadminReopenFinal",
@@ -2259,7 +6998,30 @@
       "path": "/api/superadmin/finals/{finalId}/reopen",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "middleware"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        },
+        {
+          "step": "other",
+          "name": "meetOf"
+        }
+      ]
     },
     {
       "operationId": "superAdminSaveJudgesBulk",
@@ -2267,7 +7029,16 @@
       "path": "/api/superadmin/judges/bulk",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminSaveScores",
@@ -2275,7 +7046,16 @@
       "path": "/api/superadmin/scores/save",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminSearchJudgeAccounts",
@@ -2283,7 +7063,16 @@
       "path": "/api/superadmin/judge-accounts",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminSetPlayerOrder",
@@ -2291,7 +7080,37 @@
       "path": "/api/superadmin/lots/players",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "superAdminSetTeamOrder",
@@ -2299,7 +7118,34 @@
       "path": "/api/superadmin/lots/teams",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "superAdminStartAgeGroup",
@@ -2307,7 +7153,16 @@
       "path": "/api/superadmin/age-groups/start",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminStartAgeGroupAlias",
@@ -2315,7 +7170,16 @@
       "path": "/api/superadmin/competition/age-group/start",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminStats",
@@ -2323,7 +7187,16 @@
       "path": "/api/superadmin/stats",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminSubmittedTeams",
@@ -2331,7 +7204,16 @@
       "path": "/api/superadmin/teams/submitted",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminSubmittedTeamsAlias",
@@ -2339,7 +7221,16 @@
       "path": "/api/superadmin/submitted-teams",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminTeamDetails",
@@ -2347,7 +7238,16 @@
       "path": "/api/superadmin/teams/{teamId}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminTeamRankings",
@@ -2355,7 +7255,16 @@
       "path": "/api/superadmin/scores/team-rankings",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminTeamScores",
@@ -2363,7 +7272,16 @@
       "path": "/api/superadmin/scores/team",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminTransactions",
@@ -2371,7 +7289,16 @@
       "path": "/api/superadmin/transactions",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminUnlockPlayerForJudges",
@@ -2379,7 +7306,16 @@
       "path": "/api/superadmin/scores/{scoreId}/players/{playerId}/unlock",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminUnlockScore",
@@ -2387,7 +7323,16 @@
       "path": "/api/superadmin/scores/{scoreId}/unlock",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminUpdateAdmin",
@@ -2395,7 +7340,16 @@
       "path": "/api/superadmin/admins/{adminId}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminUpdateCompetition",
@@ -2403,7 +7357,16 @@
       "path": "/api/superadmin/competitions/{id}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminUpdateJudge",
@@ -2411,7 +7374,16 @@
       "path": "/api/superadmin/judges/{judgeId}",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "superAdminVerifyPlayerPayment",
@@ -2419,7 +7391,16 @@
       "path": "/api/superadmin/players/payment/verify",
       "capability": "SUPERADMIN",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
     },
     {
       "operationId": "teamAddPlayer",
@@ -2427,7 +7408,30 @@
       "path": "/api/teams/{id}/players",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "other",
+          "name": "validate"
+        }
+      ]
     },
     {
       "operationId": "teamRemovePlayer",
@@ -2435,7 +7439,30 @@
       "path": "/api/teams/{id}/players",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "other",
+          "name": "validate"
+        }
+      ]
     },
     {
       "operationId": "teamStats",
@@ -2443,7 +7470,23 @@
       "path": "/api/teams/{id}/stats",
       "capability": "AUTHENTICATED",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "other",
+          "name": "validate"
+        }
+      ]
     },
     {
       "operationId": "upcomingCompetitions",
@@ -2451,7 +7494,13 @@
       "path": "/api/competitions/upcoming",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        }
+      ]
     },
     {
       "operationId": "updateCompetition",
@@ -2461,7 +7510,69 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": "id"
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "lock",
+          "param": "id"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "updateCompetitionStatus",
@@ -2471,7 +7582,33 @@
       "competitionScope": null,
       "lockedAfterEnd": {
         "param": "id"
-      }
+      },
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "lock",
+          "param": "id"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "updateOwnAccount",
@@ -2479,7 +7616,48 @@
       "path": "/api/auth/me",
       "capability": "AUTHENTICATED",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     },
     {
       "operationId": "updateTeam",
@@ -2487,7 +7665,33 @@
       "path": "/api/teams/{id}",
       "capability": "COACH",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "other",
+          "name": "validate"
+        }
+      ]
     },
     {
       "operationId": "verifyOtp",
@@ -2495,7 +7699,29 @@
       "path": "/api/auth/verify-otp",
       "capability": "PUBLIC",
       "competitionScope": null,
-      "lockedAfterEnd": null
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "account.resetGuess"
+        },
+        {
+          "step": "limiter",
+          "limiter": "auth"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
     }
   ]
 }

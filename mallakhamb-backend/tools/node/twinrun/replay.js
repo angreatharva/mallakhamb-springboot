@@ -13,7 +13,12 @@
  * twinrun/allowed-diffs.json (by step, method, route pattern and where) are reported but do not fail the run.
  * Report: build/twinrun/replay-<name>-<run>.json.
  *
- * Stage 2 adds `--side=java`: the same, with the Spring Boot war as the server.
+ * Stage 2 adds `--side=java`: the same, with the Spring Boot war as the server (java-server.js; build it first with
+ * ./gradlew :app:bootWar). While Java has only some modules, an exchange Java answers with ROUTE_NOT_FOUND is counted
+ * as not ported (report.notPorted) instead of as diffs; what follows from it (state Java never built) still diffs.
+ * `--until=<step>` stops after that corpus step.
+ *
+ *   node twinrun/replay.js --name=season --side=java --until=players
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -21,6 +26,7 @@ const zlib = require('node:zlib');
 const crypto = require('node:crypto');
 const { startMongo } = require('../lib/mongo');
 const { startNodeServer } = require('./node-server');
+const { startJavaServer } = require('./java-server');
 const { watchChanges } = require('./changes');
 const { send, decodeBody, bodyOf } = require('./proxy');
 const { Bindings, Comparer } = require('./compare');
@@ -66,11 +72,16 @@ function loadCorpus(name) {
 
 function loadAllowed() {
   if (!fs.existsSync(ALLOWED)) return [];
-  return JSON.parse(fs.readFileSync(ALLOWED, 'utf8')).allowed.map((a) => ({ ...a, route: new RegExp(a.route), where: new RegExp(a.where) }));
+  return JSON.parse(fs.readFileSync(ALLOWED, 'utf8')).allowed.map((a) => {
+    if (!a.finding) throw new Error(`twinrun: allowed diff for ${a.route} names no finding or decision`);
+    return { ...a, route: new RegExp(a.route), where: new RegExp(a.where) };
+  });
 }
 
-const isAllowed = (allowed, entry, diff) =>
-  allowed.some((a) => (!a.step || a.step === entry.step)
+const isAllowed = (allowed, entry, diff, side = 'node') =>
+  allowed.some((a) => (!a.side || a.side === side)
+    && (!a.seqs || a.seqs.includes(entry.seq))
+    && (!a.step || a.step === entry.step)
     && (!a.method || a.method === entry.request?.method)
     && a.route.test(entry.request?.path ?? `<${entry.kind}>`)
     && a.where.test(diff.where));
@@ -115,16 +126,70 @@ function compareEntry(cmp, entry, got) {
   compareSockets(cmp, entry.sockets, got.sockets);
 }
 
+/** One entry compared and classified; on the Java side, what is not ported yet is counted instead (see forJava). */
+function evaluate({ report, allowed, cmp, entry, got, side }) {
+  if (side === 'java' && entry.kind === 'http' && notPortedOnJava(got)) {
+    const route = `${entry.request.method} ${entry.request.path.split('?')[0].replace(/[0-9a-f]{24}/g, ':id')}`;
+    report.notPorted[route] = (report.notPorted[route] || 0) + 1;
+    return;
+  }
+  const held = side === 'java' ? forJava(entry, report) : entry;
+  compareEntry(cmp, held, got);
+  // Java has no realtime module yet: its socket frames are counted, not compared
+  const diffs = side === 'java' ? cmp.diffs.filter((d) => !String(d.where).startsWith('sockets')) : cmp.diffs;
+  report.socketDiffs += cmp.diffs.length - diffs.length;
+  classify(report, allowed, held, diffs);
+}
+
 /** Diffs of one entry as report rows, split into allowed and not. */
 function classify(report, allowed, entry, diffs) {
   for (const d of diffs) {
     const row = { seq: entry.seq, step: entry.step, request: entry.request ? `${entry.request.method} ${entry.request.path}` : `<${entry.kind}>`, ...d };
-    (isAllowed(allowed, entry, d) ? report.allowedDiffs : report.diffs).push(row);
+    (isAllowed(allowed, entry, d, report.side) ? report.allowedDiffs : report.diffs).push(row);
   }
 }
 
-async function replayOnce({ name, run, corpus }) {
-  const { meta, entries } = corpus;
+/**
+ * What Java is held to, from what Node recorded (counted in the report, each tied to a decision):
+ * - the email Node captured (e2e_outbox, EMAIL_CAPTURE) is not compared: the email module is not ported (K79);
+ * - Node in development adds `stack` and `name` to an error body; Java never sends a stack trace (K79, drift).
+ */
+function forJava(entry, report) {
+  let out = entry;
+  if (Array.isArray(entry.db) && entry.db.some((c) => c.coll === 'e2e_outbox')) {
+    report.emailNotPorted += entry.db.filter((c) => c.coll === 'e2e_outbox').length;
+    out = { ...out, db: entry.db.filter((c) => c.coll !== 'e2e_outbox') };
+  }
+  const text = entry.response?.body?.text;
+  if (typeof text === 'string' && text.includes('"stack"')) {
+    try {
+      const body = JSON.parse(text);
+      if (body?.error && typeof body.error === 'object' && 'stack' in body.error) {
+        delete body.error.stack;
+        delete body.error.name;
+        report.devStackStripped += 1;
+        out = { ...out, response: { ...out.response, body: { ...out.response.body, text: JSON.stringify(body) } } };
+      }
+    } catch {
+      /* not JSON */
+    }
+  }
+  return out;
+}
+
+/** Did Java answer this exchange as a route it does not have? */
+const notPortedOnJava = (got) => {
+  if (got.status !== 404 || typeof got.body?.text !== 'string') return false;
+  try {
+    return JSON.parse(got.body.text)?.error?.code === 'ROUTE_NOT_FOUND';
+  } catch {
+    return false;
+  }
+};
+
+async function replayOnce({ name, run, corpus, side = 'node', until = null }) {
+  const { meta } = corpus;
+  const entries = stepsUntil(meta, corpus.entries, until);
   const db = `twin_test_${name.replace(/-/g, '_')}_replay_e2e`;
   const mongo = await startMongo({ port: MONGO_PORT, name: `replay-${name}` });
   const logDir = path.join(BACKEND, 'build', 'twinrun', `replay-${name}`);
@@ -133,14 +198,15 @@ async function replayOnce({ name, run, corpus }) {
   const rules = loadRules();
   const bindings = new Bindings();
   const received = [];
-  const report = { name, run, reference: referenceDigest(), recordedFrom: meta.reference, entries: entries.length, diffs: [], allowedDiffs: [] };
+  const report = { name, run, side, until, reference: referenceDigest(), recordedFrom: meta.reference, entries: entries.length, diffs: [], allowedDiffs: [], notPorted: {}, socketDiffs: 0, emailNotPorted: 0, devStackStripped: 0 };
   let node;
   let client;
   let changes;
   let observers;
   const started = Date.now();
   try {
-    node = await startNodeServer({ port: PORT, mongoUri: mongo.uriFor(db), mongoPort: mongo.port, clockStart: meta.clockStart, seed: meta.seed, name: `replay-${name}-${run}` });
+    const start = side === 'java' ? startJavaServer : startNodeServer;
+    node = await start({ port: PORT, mongoUri: mongo.uriFor(db), mongoPort: mongo.port, clockStart: meta.clockStart, seed: meta.seed, name: `replay-${name}-${side}-${run}` });
     client = mongo.client(db);
     await client.connect();
     changes = await watchChanges(client, db);
@@ -169,8 +235,7 @@ async function replayOnce({ name, run, corpus }) {
         withSockets(got, await observers.after({ method: entry.request.method, response: got, db: got.db }));
       }
       received.push({ seq: entry.seq, ...got });
-      compareEntry(cmp, entry, got);
-      classify(report, allowed, entry, cmp.diffs);
+      evaluate({ report, allowed, cmp, entry, got, side });
     }
   } finally {
     if (observers) observers.close();
@@ -185,43 +250,53 @@ async function replayOnce({ name, run, corpus }) {
   // What the server answered, so a change to the comparison can be re-checked offline (twinrun/recompare.js).
   // Line by line: the season's answers do not fit in one string.
   const gzip = zlib.createGzip();
-  const done = new Promise((resolve, reject) => gzip.pipe(fs.createWriteStream(receivedFile(name, run))).on('finish', resolve).on('error', reject));
+  const done = new Promise((resolve, reject) => gzip.pipe(fs.createWriteStream(receivedFile(name, run, side))).on('finish', resolve).on('error', reject));
   for (const r of received) if (!gzip.write(`${JSON.stringify(r)}\n`)) await new Promise((resolve) => gzip.once('drain', resolve));
   gzip.end();
   await done;
   return report;
 }
 
-const receivedFile = (name, run) => path.join(BACKEND, 'build', 'twinrun', `replay-${name}-${run}.received.jsonl.gz`);
+const receivedFile = (name, run, side = 'node') => path.join(BACKEND, 'build', 'twinrun', `replay-${name}${side === 'node' ? '' : `-${side}`}-${run}.received.jsonl.gz`);
 const writeReport = (report) =>
-  fs.writeFileSync(path.join(BACKEND, 'build', 'twinrun', `replay-${report.name}-${report.run}.json`), `${JSON.stringify(report, null, 2)}\n`);
+  fs.writeFileSync(path.join(BACKEND, 'build', 'twinrun', `replay-${report.name}${!report.side || report.side === 'node' ? '' : `-${report.side}`}-${report.run}.json`), `${JSON.stringify(report, null, 2)}\n`);
 
 /** Compare a saved replay again (after a change to compare.js): no servers, same bindings logic. */
-function recompare({ name, run }) {
-  const { meta, entries } = loadCorpus(name);
-  const received = readJsonl(zlib.gunzipSync(fs.readFileSync(receivedFile(name, run))));
+function stepsUntil(meta, entries, until) {
+  if (!until) return entries;
+  const last = meta.steps.indexOf(until);
+  if (last === -1) throw new Error(`twinrun: --until=${until} is not a step of ${meta.name} (${meta.steps.join(', ')})`);
+  return entries.filter((e) => meta.steps.indexOf(e.step) !== -1 && meta.steps.indexOf(e.step) <= last);
+}
+
+function recompare({ name, run, side = 'node', until = null }) {
+  const corpus = loadCorpus(name);
+  const { meta } = corpus;
+  const entries = stepsUntil(meta, corpus.entries, until);
+  const received = readJsonl(zlib.gunzipSync(fs.readFileSync(receivedFile(name, run, side))));
   if (received.length !== entries.length) throw new Error(`twinrun: saved replay has ${received.length} entries, corpus ${entries.length}`);
   const allowed = loadAllowed();
   const rules = loadRules();
   const bindings = new Bindings();
-  const report = { name, run, recompared: true, recordedFrom: meta.reference, entries: entries.length, diffs: [], allowedDiffs: [] };
+  const report = { name, run, side, until, recompared: true, recordedFrom: meta.reference, entries: entries.length, diffs: [], allowedDiffs: [], notPorted: {}, socketDiffs: 0, emailNotPorted: 0, devStackStripped: 0 };
   entries.forEach((entry, i) => {
     const cmp = new Comparer(bindings, rulesFor(rules, entry));
-    compareEntry(cmp, entry, received[i]);
-    classify(report, allowed, entry, cmp.diffs);
+    evaluate({ report, allowed, cmp, entry, got: received[i], side });
   });
   report.bindings = bindings.forward.size;
   writeReport(report);
   return report;
 }
 
-async function replay({ name, runs }) {
+async function replay({ name, runs, side = 'node', until = null }) {
   const corpus = loadCorpus(name);
   const reports = [];
   for (let run = 1; run <= runs; run++) {
-    const report = await replayOnce({ name, run, corpus });
+    const report = await replayOnce({ name, run, corpus, side, until });
     reports.push(report);
-    console.log(`  run ${run}: ${report.entries} entries, ${report.diffs.length} diffs, ${report.allowedDiffs.length} allowed, ${report.bindings} identities bound, ${report.seconds}s`);
+    const notPorted = Object.values(report.notPorted).reduce((a, b) => a + b, 0);
+    console.log(`  run ${run} (${side}${until ? `, until ${until}` : ''}): ${report.entries} entries, ${report.diffs.length} diffs, ${report.allowedDiffs.length} allowed, ${notPorted} not ported${side === 'java' ? `, ${report.socketDiffs} socket diffs (realtime not ported), ${report.emailNotPorted} captured emails not compared, ${report.devStackStripped} dev stack traces stripped` : ''}, ${report.bindings} identities bound, ${report.seconds}s`);
+    for (const [route, n] of Object.entries(report.notPorted)) console.log(`    not ported: ${route} x${n}`);
     if (report.reference !== report.recordedFrom) console.log('  note: Node reference changed since the corpus was recorded');
     for (const d of report.diffs.slice(0, 20)) {
       console.log(`    #${d.seq} ${d.step} ${d.request} ${d.where}: ${d.why}\n      recorded ${JSON.stringify(d.recorded)?.slice(0, 200)}\n      replayed ${JSON.stringify(d.replayed)?.slice(0, 200)}`);
@@ -231,11 +306,11 @@ async function replay({ name, runs }) {
 }
 
 if (require.main === module && arg('recompare')) {
-  const report = recompare({ name: arg('name') || 'season', run: Number(arg('recompare')) });
-  console.log(`  recompared run ${report.run}: ${report.diffs.length} diffs, ${report.allowedDiffs.length} allowed, ${report.bindings} identities bound`);
+  const report = recompare({ name: arg('name') || 'season', run: Number(arg('recompare')), side: arg('side') || 'node', until: arg('until') || null });
+  console.log(`  recompared run ${report.run} (${report.side}): ${report.diffs.length} diffs, ${report.allowedDiffs.length} allowed, ${Object.values(report.notPorted).reduce((a, b) => a + b, 0)} not ported, ${report.bindings} identities bound`);
   if (report.diffs.length) process.exitCode = 1;
 } else if (require.main === module) {
-  replay({ name: arg('name') || 'season', runs: Number(arg('runs') || 1) })
+  replay({ name: arg('name') || 'season', runs: Number(arg('runs') || 1), side: arg('side') || 'node', until: arg('until') || null })
     .then((reports) => { if (reports.some((r) => r.diffs.length)) process.exitCode = 1; })
     .catch((error) => {
       console.error(error.stack || error.message);

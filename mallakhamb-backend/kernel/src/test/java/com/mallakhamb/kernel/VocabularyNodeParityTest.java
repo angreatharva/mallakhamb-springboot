@@ -52,7 +52,8 @@ class VocabularyNodeParityTest {
         for (String wire : row.subList(1, row.size())) {
             assertThat(((WireEnum) fromWire.invoke(null, wire)).wire()).isEqualTo(wire);
         }
-        for (String bad : new String[] {null, "", " " + row.get(1), row.get(1).toUpperCase() + "x"}) {
+        for (String bad :
+                new String[] {null, "", " " + row.get(1), row.get(1).toUpperCase(java.util.Locale.ROOT) + "x"}) {
             assertThatThrownBy(() -> {
                         try {
                             fromWire.invoke(null, bad);
@@ -67,7 +68,7 @@ class VocabularyNodeParityTest {
     @ParameterizedTest(name = "{0}")
     @MethodSource("subsets")
     void namedSubsetsHoldExactlyTheFieldsValues(List<String> row) throws Exception {
-        String[] name = row.getFirst().split("\\.");
+        String[] name = row.getFirst().split("\\.", -1);
         Set<?> subset =
                 (Set<?>) Class.forName(PACKAGE + name[0]).getField(name[1]).get(null);
         Set<String> wires = subset.stream().map(c -> ((WireEnum) c).wire()).collect(Collectors.toSet());

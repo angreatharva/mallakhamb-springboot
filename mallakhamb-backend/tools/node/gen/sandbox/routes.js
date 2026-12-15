@@ -24,7 +24,10 @@ function labelModule(file, { factories = {}, guards = [] }) {
   const wrapFactory = (name, f) =>
     function labelledFactory(...args) {
       const shown = args.filter((a) => typeof a === 'string' || typeof a === 'number').join(',');
-      return label(f.apply(this, args), args.some((a) => typeof a === 'string') ? `${name}(${shown})` : name);
+      const fn = label(f.apply(this, args), args.some((a) => typeof a === 'string') ? `${name}(${shown})` : name);
+      const options = args.find((a) => a && typeof a === 'object' && !Array.isArray(a) && typeof a.resolve !== 'function');
+      if (typeof fn === 'function' && options) Object.defineProperty(fn, '__options', { value: options, configurable: true });
+      return fn;
     };
   let exported = mod;
   if (typeof mod === 'function' && factories.default) {
@@ -50,6 +53,33 @@ labelModule(src('middleware', 'competition-context.middleware.js'), {
   guards: ['validateCompetitionContext'],
 });
 
+// Rate limiters (security.middleware.js), as createApp builds them: labelled as limiters, not guards.
+{
+  const file = require.resolve(src('middleware', 'security.middleware.js'));
+  const sec = require(file);
+  const mark = (fn, name) => {
+    if (typeof fn === 'function') Object.defineProperty(fn, '__limiter', { value: name, configurable: true });
+    return fn;
+  };
+  const wrapped = { ...sec };
+  // Each call makes its own store: a limiter made anywhere but createApp (which gates them on RATE_LIMIT_ENABLED) is
+  // named after the file that made it, so the chain tells the instances apart.
+  const site = () => {
+    const frame = new Error().stack.split('\n').slice(2).find((l) => /[\\/]src[\\/]/.test(l) && !/security\.middleware/.test(l)) || '';
+    const m = /[\\/]src[\\/](?:.*[\\/])?([^\\/]+)\.js/.exec(frame);
+    return m && m[1] !== 'createApp' ? `@${m[1]}` : '';
+  };
+  for (const [prop, name] of [['createAuthRateLimitMiddleware', 'auth'], ['createUserRateLimitMiddleware', 'user'], ['createJudgeLoginRateLimitMiddleware', 'judgeLogin']]) {
+    wrapped[prop] = (...args) => mark(sec[prop](...args), name + site());
+  }
+  wrapped.createAccountGuessLimiters = (...args) => {
+    const limiters = sec.createAccountGuessLimiters(...args);
+    for (const k of Object.keys(limiters || {})) mark(limiters[k], `account.${k}`);
+    return limiters;
+  };
+  require.cache[file].exports = wrapped;
+}
+
 // The competition lock is two factories deep: createCompetitionLockGuard(container) -> requireUnlockedCompetition(options).
 {
   const file = require.resolve(src('middleware', 'competition-lock.middleware.js'));
@@ -61,7 +91,9 @@ labelModule(src('middleware', 'competition-context.middleware.js'), {
       const inner = original(container);
       return function requireUnlockedCompetition(options = {}) {
         const keys = Object.keys(options || {}).sort();
-        return label(inner(options), keys.length ? `requireUnlockedCompetition(${keys.map((k) => `${k}=${JSON.stringify(options[k])}`).join(',')})` : 'requireUnlockedCompetition');
+        const fn = inner(options);
+        Object.defineProperty(fn, '__options', { value: options || {}, configurable: true });
+        return label(fn, keys.length ? `requireUnlockedCompetition(${keys.map((k) => `${k}=${JSON.stringify(options[k])}`).join(',')})` : 'requireUnlockedCompetition');
       };
     },
   };
@@ -82,9 +114,21 @@ function mountPathOf(regexp) {
     .replace(/\(\?:\(\[\^\\?\/]\+\?\)\)/g, ':param');
 }
 
+/** One middleware as a chain step: its guard label (with a factory's options), else its function name. */
+function step(fn) {
+  const out = fn.__guard ? { guard: fn.__guard } : fn.__limiter ? { limiter: fn.__limiter } : { name: fn.name || '<anonymous>' };
+  if (fn.__options) out.options = fn.__options;
+  if (!fn.__guard && typeof fn.builder === 'object') out.kind = 'validator'; // an express-validator chain
+  // An inline feature gate (coach.routes.js paper-form): next() when config features.<name> is true, else 404.
+  const gate = /get\('features\.(\w+)'\) === true\) return next\(\);\s*return res\.status\(404\)/.exec(String(fn));
+  if (gate) out.feature = gate[1];
+  return out;
+}
+
 /** Same walk as Server/scripts/perf/extract-routes.js, keeping router-level guards (router.use(authenticate)). */
-function walk(stack, prefix, inherited, out) {
+function walk(stack, prefix, inherited, out, inheritedSteps = []) {
   const guards = [...inherited];
+  const steps = [...inheritedSteps];
   for (const layer of stack) {
     if (layer.route) {
       const own = layer.route.stack.map((s) => s.handle.__guard).filter(Boolean);
@@ -96,20 +140,64 @@ function walk(stack, prefix, inherited, out) {
         .filter((s) => /status\(\s*40[13]\s*\)|AuthorizationError|AuthenticationError|userType|\.role\b|isSuperAdmin/.test(String(s.handle)))
         .map((s) => `${s.name || '<anonymous>'}: ${String(s.handle).replace(/\s+/g, ' ').slice(0, 160)}`);
       for (const method of Object.keys(layer.route.methods).filter((m) => m !== '_all')) {
-        out.push({ method: method.toUpperCase(), path: (prefix + layer.route.path).replace(/\/{2,}/g, '/'), guards: [...guards, ...own], other: unlabelled, suspects });
+        out.push({
+          method: method.toUpperCase(),
+          path: (prefix + layer.route.path).replace(/\/{2,}/g, '/'),
+          guards: [...guards, ...own],
+          other: unlabelled,
+          suspects,
+          steps: [...steps, ...layer.route.stack.slice(0, -1).map((s) => step(s.handle))],
+        });
       }
     } else if (layer.handle?.stack) {
-      walk(layer.handle.stack, prefix + mountPathOf(layer.regexp), guards, out);
+      walk(layer.handle.stack, prefix + mountPathOf(layer.regexp), guards, out, steps);
     } else if (layer.handle?.__guard) {
       guards.push(layer.handle.__guard); // router.use(guard): applies to every later route on this router
+      steps.push(step(layer.handle));
+    } else if (prefix && layer.handle) {
+      steps.push({ ...step(layer.handle), mount: prefix + mountPathOf(layer.regexp) }); // router.use(mw)
     }
   }
+}
+
+/**
+ * The middleware a request for `method url` passes through below the app's own layers, as Express's router
+ * dispatches it: every layer whose path matches (a router recursed into with the matched prefix removed, a route only
+ * if it handles the method, each of its functions in order). The last one is the route's handler.
+ */
+function dispatch(stack, method, url, out) {
+  for (const layer of stack) {
+    if (!layer.match(url)) continue;
+    if (layer.route) {
+      if (!layer.route._handles_method(method)) continue;
+      const fns = layer.route.stack.filter((s) => !s.method || s.method === method.toLowerCase()).map((s) => s.handle);
+      for (const fn of fns) out.push(step(fn));
+      // A route that ends in a handler answers the request; one that only rate-limits (accounts.post(path, limiter))
+      // calls next() and dispatch goes on to the real route.
+      if (fns.length && !fns[fns.length - 1].__limiter) return true;
+    } else if (layer.handle && layer.handle.stack) {
+      const rest = url.slice(layer.path.length) || '/';
+      if (dispatch(layer.handle.stack, method, rest.startsWith('/') ? rest : `/${rest}`, out)) return true;
+    } else if (layer.handle) {
+      out.push(step(layer.handle));
+    }
+  }
+  return false;
 }
 
 const { container } = bootstrap();
 const app = createApp(container);
 const found = [];
 walk(app._router.stack, '', [], found);
+// The app's own layers (createApp: helmet ... audit) are the servlet filters; the chain starts at the API router.
+const apiLayer = app._router.stack.find((l) => l.handle && l.handle.stack && l.match('/api/x') && l.path === '/api');
+for (const r of found) {
+  if (!r.path.startsWith('/api/') || r.path.startsWith('/api/v1/') || !apiLayer) continue;
+  const url = r.path.replace(/:[A-Za-z0-9_]+/g, 'p1').replace(/^\/api/, '') || '/';
+  const chain = [];
+  dispatch(apiLayer.handle.stack, r.method, url, chain);
+  r.chain = chain;
+}
 const seen = new Set();
 global.sandboxEmit(found.filter((r) => {
   const key = `${r.method} ${r.path}`;

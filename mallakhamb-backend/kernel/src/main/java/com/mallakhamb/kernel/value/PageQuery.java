@@ -11,6 +11,9 @@ public record PageQuery(long page, int limit) {
     public static final int DEFAULT_LIMIT = 20;
     public static final int MAX_LIMIT = 100;
 
+    /** Keeps a huge parsed value inside {@code long} range before the cast (the caps then apply). */
+    private static final double CLAMP = 0x1p62; // the double (Long.MAX_VALUE / 2) rounds to
+
     public PageQuery {
         if (page < 1 || limit < 1 || limit > MAX_LIMIT) {
             throw new IllegalArgumentException("page " + page + ", limit " + limit);
@@ -30,7 +33,7 @@ public record PageQuery(long page, int limit) {
         if (Double.isNaN(parsed) || parsed == 0) {
             return fallback;
         }
-        return (long) Math.max(Math.min(parsed, Long.MAX_VALUE / 2), Long.MIN_VALUE / 2);
+        return (long) Math.max(Math.min(parsed, CLAMP), -CLAMP);
     }
 
     /** How many documents to skip. */

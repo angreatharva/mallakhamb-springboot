@@ -9,15 +9,15 @@
 /**
  * Role guards. `roles`: admitted when req.userType OR req.user.role is one of them (requireRole). `orSeats`:
  * also admitted when the user is a judge holding one of these seats. `code`/`message`: what a refusal sends
- * (status from ErrorCode). requireRole's refusal also sends error.requiredRoles (on error itself, not in
+ * (status from ErrorCode). `sendsRequiredRoles`: requireRole's refusal also sends error.requiredRoles, in `roles` order (on error itself, not in
  * details). Unauthenticated: AUTH_REQUIRED, 'Authentication required'.
  */
 const ROLE_GUARDS = {
-  requirePlayer: { roles: ['player'], code: 'INSUFFICIENT_PERMISSIONS', message: 'Access denied. Insufficient permissions.' },
-  requireCoach: { roles: ['coach'], code: 'INSUFFICIENT_PERMISSIONS', message: 'Access denied. Insufficient permissions.' },
-  requireJudge: { roles: ['judge'], code: 'INSUFFICIENT_PERMISSIONS', message: 'Access denied. Insufficient permissions.' },
-  requireAdmin: { roles: ['admin', 'superadmin'], code: 'INSUFFICIENT_PERMISSIONS', message: 'Access denied. Insufficient permissions.' },
-  'requireRole(judge,admin,superadmin)': { roles: ['judge', 'admin', 'superadmin'], code: 'INSUFFICIENT_PERMISSIONS', message: 'Access denied. Insufficient permissions.' },
+  requirePlayer: { roles: ['player'], sendsRequiredRoles: true, code: 'INSUFFICIENT_PERMISSIONS', message: 'Access denied. Insufficient permissions.' },
+  requireCoach: { roles: ['coach'], sendsRequiredRoles: true, code: 'INSUFFICIENT_PERMISSIONS', message: 'Access denied. Insufficient permissions.' },
+  requireJudge: { roles: ['judge'], sendsRequiredRoles: true, code: 'INSUFFICIENT_PERMISSIONS', message: 'Access denied. Insufficient permissions.' },
+  requireAdmin: { roles: ['admin', 'superadmin'], sendsRequiredRoles: true, code: 'INSUFFICIENT_PERMISSIONS', message: 'Access denied. Insufficient permissions.' },
+  'requireRole(judge,admin,superadmin)': { roles: ['judge', 'admin', 'superadmin'], sendsRequiredRoles: true, code: 'INSUFFICIENT_PERMISSIONS', message: 'Access denied. Insufficient permissions.' },
   requireSuperAdmin: { roles: ['superadmin'], code: 'SUPER_ADMIN_REQUIRED', message: 'Access denied. Super Admin privileges required.' },
   requireAdminOrScorer: { roles: ['admin', 'superadmin'], orSeats: ['Scorer'], code: 'INSUFFICIENT_PERMISSIONS', message: 'Access denied. Requires Admin or Scorer permissions.' },
   requireSequenceManager: { roles: ['admin', 'superadmin'], orSeats: ['Senior Judge', 'Scorer'], code: 'INSUFFICIENT_PERMISSIONS', message: 'Access denied. Only the Senior Judge or Scorer can set the running order.' },

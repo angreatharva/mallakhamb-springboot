@@ -37,6 +37,11 @@ const CLASSES = [
 ];
 const TOKEN = new RegExp(CLASSES.map((c) => `(${c.re})`).join('|'), 'g');
 const TIME_CLAIMS = new Set(['iat', 'exp', 'nbf', 'auth_time']);
+/**
+ * Content-Type is compared with the whitespace around its `;` ignored: Tomcat writes `application/json;charset=utf-8`
+ * where Express writes `application/json; charset=utf-8` (MIGRATION-STATUS drift, K52), the same media type.
+ */
+const mediaType = (v) => v.replace(/[ \t]*;[ \t]*/g, ';');
 /** Headers whose value is a time (seconds left in a rate-limit window): any number on both sides. */
 const TIME_HEADERS = new Set(['ratelimit-reset', 'x-ratelimit-reset']);
 
@@ -280,6 +285,13 @@ class Comparer {
   }
 
   headers(where, a, b) {
+    // Content-Type is compared by value, not by place: Tomcat writes it after every header the application set,
+    // Express where res.send set it (MIGRATION-STATUS drift, K53).
+    const isType = ([k]) => k.toLowerCase() === 'content-type';
+    const typeOf = (h) => h.filter(isType).map(([, v]) => mediaType(v));
+    if (typeOf(a).join('\n') !== typeOf(b).join('\n')) this.diff(`${where}.Content-Type`, typeOf(a), typeOf(b), 'content-type differs');
+    a = a.filter((h) => !isType(h));
+    b = b.filter((h) => !isType(h));
     const names = (h) => h.map(([k]) => k.toLowerCase());
     if (names(a).join() !== names(b).join()) return this.diff(where, names(a), names(b), 'header names or order differ');
     a.forEach(([k, v], i) => {

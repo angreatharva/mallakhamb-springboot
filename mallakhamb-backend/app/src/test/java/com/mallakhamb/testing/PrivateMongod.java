@@ -1,0 +1,100 @@
+package com.mallakhamb.testing;
+
+import java.io.IOException;
+import java.net.InetAddress;
+import java.net.Socket;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Comparator;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * A throwaway mongod for one test class: 127.0.0.1 on a port of its own (never 27017), data in a temp directory,
+ * killed and removed when the JVM exits. Tests only ever use twin_test_* databases on it.
+ */
+public final class PrivateMongod {
+
+    private final int port;
+
+    private PrivateMongod(int port) {
+        this.port = port;
+    }
+
+    /** The mongod binary, or null (the test is then skipped). */
+    public static @Nullable Path binary() {
+        return Stream.of(
+                        System.getenv("TWINRUN_MONGOD"),
+                        "C:\\Program Files\\MongoDB\\Server\\8.2\\bin\\mongod.exe",
+                        "/usr/bin/mongod",
+                        "/usr/local/bin/mongod")
+                .filter(p -> p != null && Files.isRegularFile(Path.of(p)))
+                .map(Path::of)
+                .findFirst()
+                .orElse(null);
+    }
+
+    public static boolean open(int port) {
+        try (Socket s = new Socket(InetAddress.getLoopbackAddress(), port)) {
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    /** Starts mongod on {@code port}; fails if the port is taken or there is no binary. */
+    public static PrivateMongod start(int port) throws IOException, InterruptedException {
+        if (port == 27017) {
+            throw new IllegalArgumentException("27017 is the owner's MongoDB");
+        }
+        Path binary = binary();
+        if (binary == null) {
+            throw new IllegalStateException("no mongod binary (set TWINRUN_MONGOD)");
+        }
+        if (open(port)) {
+            throw new IllegalStateException("something already listens on " + port);
+        }
+        Path dbPath = Files.createTempDirectory("twin-test-mongod-");
+        Process mongod = new ProcessBuilder(
+                        binary.toString(),
+                        "--port",
+                        String.valueOf(port),
+                        "--bind_ip",
+                        "127.0.0.1",
+                        "--dbpath",
+                        dbPath.toString(),
+                        "--setParameter",
+                        "ttlMonitorEnabled=false",
+                        "--quiet")
+                .redirectErrorStream(true)
+                .redirectOutput(dbPath.resolve("mongod.log").toFile())
+                .start();
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            mongod.destroy();
+            try {
+                mongod.waitFor();
+                try (Stream<Path> files = Files.walk(dbPath)) {
+                    files.sorted(Comparator.reverseOrder())
+                            .forEach(p -> p.toFile().delete());
+                }
+            } catch (InterruptedException | IOException e) {
+                // best effort: a temp directory left behind
+            }
+        }));
+        long deadline = System.currentTimeMillis() + 30_000;
+        while (!open(port)) {
+            if (!mongod.isAlive() || System.currentTimeMillis() > deadline) {
+                throw new IllegalStateException("mongod did not start; see " + dbPath.resolve("mongod.log"));
+            }
+            Thread.sleep(200);
+        }
+        return new PrivateMongod(port);
+    }
+
+    public String uri(String database) {
+        if (!database.startsWith("twin_test_")) {
+            throw new IllegalArgumentException("tests use twin_test_* databases only");
+        }
+        return "mongodb://127.0.0.1:" + port + "/" + database + "?directConnection=true";
+    }
+}

@@ -1,0 +1,27 @@
+{
+  "about": "Differences a replay reports but does not fail on. Each is tied to a finding or decision; `side` limits one to the Java replay, `seqs` to the season exchanges it covers.",
+  "allowed": [
+    {
+      "side": "java",
+      "seqs": [
+        702
+      ],
+      "method": "POST",
+      "route": "^/api/coaches/login$",
+      "where": "^body\\.data\\.user\\.team$",
+      "finding": "K79: the coach's team comes from POST /api/coaches/team, not ported (team module)"
+    },
+    {
+      "side": "java",
+      "seqs": [
+        707,
+        708,
+        729,
+        730
+      ],
+      "route": "^/api/players/(login|profile)$",
+      "where": "^(status|headers|body|db)$",
+      "finding": "K79: these players were registered by their coach (POST /api/coaches/players, not ported: team module), so Java has no such account"
+    }
+  ]
+}
