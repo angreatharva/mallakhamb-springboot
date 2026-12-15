@@ -1,0 +1,1000 @@
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"Under12","competitionType":"Competition I"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Female","ageGroup":"Under12","competitionType":"competition_1"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"AllAges","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"CustomOpen","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","ageGroup":"AllAges","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Male","ageGroup":"Under12"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Male","ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"Under12","competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"AllAges","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"CustomOpen","competitionType":"Competition I"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Female","ageGroup":"CustomOpen","competitionType":"competition_1"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","ageGroup":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"","ageGroup":"CustomOpen","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"AllAges","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"gender":"Female","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Male"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"Male"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","ageGroup":"AllAges","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"gender":"Male","ageGroup":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"AllAges","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"","ageGroup":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"Under12"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"Female","ageGroup":"AllAges","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"Under12","competitionType":"Competition I"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Male","ageGroup":"Under12","competitionType":"competition_1"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"Under12"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"Under12","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"","ageGroup":"","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"AllAges","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"","competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","ageGroup":"CustomOpen","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Male","ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"Male","ageGroup":"CustomOpen","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"competition_2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"Under12","competitionType":"Competition IV"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Female","ageGroup":"Under12","competitionType":"competition_1"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"Under12","competitionType":"Competition III"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Male","ageGroup":"Under12","competitionType":"competition_3"}}
+{"op":"buildIdentity","args":["",{"competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","ageGroup":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"AllAges","competitionType":"Competition III"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Female","ageGroup":"AllAges","competitionType":"competition_3"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"AllAges","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"Under12","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Male"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"Under12"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","ageGroup":"","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","competitionType":"competition_2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"gender":"","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Male","ageGroup":"","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"","competitionType":"competition_2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"AllAges","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"","competitionType":"competition_2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"AllAges","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","ageGroup":"Under12"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"Under12","competitionType":"Competition I"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Male","ageGroup":"Under12","competitionType":"competition_1"}}
+{"op":"buildIdentity","args":["",{"gender":"Male","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"AllAges","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"Under12","competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"Under12","competitionType":"Competition IV"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Female","ageGroup":"Under12","competitionType":"competition_1"}}
+{"op":"buildIdentity","args":["",{"gender":"","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Male","ageGroup":"Under12","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"Male","ageGroup":"","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"CustomOpen","competitionType":"Competition III"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Male","ageGroup":"CustomOpen","competitionType":"competition_3"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"CustomOpen","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"Under12"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"CustomOpen","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","ageGroup":"CustomOpen","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","ageGroup":"CustomOpen","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"Male","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"Under12"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Male","ageGroup":"CustomOpen","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"Under12","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"Under12","competitionType":"competition_3"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Male","ageGroup":"Under12","competitionType":"competition_3"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","ageGroup":"Under12","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"CustomOpen","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"CustomOpen","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"CustomOpen","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"gender":"Male","ageGroup":"","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"competitionType":"competition_2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"AllAges","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"CustomOpen","competitionType":"Competition IV"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Male","ageGroup":"CustomOpen","competitionType":"competition_1"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"","ageGroup":"CustomOpen","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"Under12","competitionType":"Competition IV"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Male","ageGroup":"Under12","competitionType":"competition_1"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","ageGroup":"","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"Under12"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"Under12","competitionType":"Competition III"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Male","ageGroup":"Under12","competitionType":"competition_3"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Male","ageGroup":"Under12","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"AllAges","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"AllAges","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"Under12","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"AllAges","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"","competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"Under12","competitionType":"competition_3"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Male","ageGroup":"Under12","competitionType":"competition_3"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"AllAges","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"AllAges","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"","competitionType":"competition_2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"CustomOpen","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"AllAges","competitionType":"competition_3"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Female","ageGroup":"AllAges","competitionType":"competition_3"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"AllAges","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","competitionType":"competition_2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"Under12","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"AllAges","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"Under12","competitionType":"competition_2"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Male","ageGroup":"Under12","competitionType":"competition_2"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Male","ageGroup":"","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"AllAges","competitionType":"competition_3"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Female","ageGroup":"AllAges","competitionType":"competition_3"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","ageGroup":"Under12","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Male","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"AllAges","competitionType":"competition 2"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Male","ageGroup":"AllAges","competitionType":"competition_1"}}
+{"op":"buildIdentity","args":[null,{"gender":"","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"","ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"Under12","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"Female","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"gender":"Male","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"Under12","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"Under12"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Male","ageGroup":"Under12","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"Female","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"AllAges","competitionType":"Competition I"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Female","ageGroup":"AllAges","competitionType":"competition_1"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"Under12"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"","competitionType":"competition_2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"Under12"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"Under12","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"Under12","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"AllAges","competitionType":"competition 2"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Male","ageGroup":"AllAges","competitionType":"competition_1"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"AllAges","competitionType":"competition_2"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Female","ageGroup":"AllAges","competitionType":"competition_2"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"AllAges","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"AllAges","competitionType":"competition_2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"gender":"Male","ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"Under12","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Male"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"CustomOpen","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"AllAges","competitionType":"competition_2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","ageGroup":"CustomOpen","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"Under12","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"AllAges","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"Under12","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"Under12","competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"","competitionType":"competition_2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"Under12","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"Under12"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"AllAges","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Male","ageGroup":"AllAges","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"AllAges","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"Under12","competitionType":"competition_2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"gender":"Female","ageGroup":"CustomOpen","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"CustomOpen","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"Under12","competitionType":"Competition IV"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Female","ageGroup":"Under12","competitionType":"competition_1"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"CustomOpen","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"","ageGroup":"","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"Male","ageGroup":"","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"AllAges","competitionType":"Competition IV"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Female","ageGroup":"AllAges","competitionType":"competition_1"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"CustomOpen","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"Female","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"CustomOpen","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"CustomOpen","competitionType":"competition_2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","competitionType":"competition_2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"Under12","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"Under12"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"CustomOpen","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"Under12","competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"gender":"Female","ageGroup":"","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"Female","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"gender":"Female","ageGroup":"CustomOpen","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"CustomOpen","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"CustomOpen","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"AllAges","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"","ageGroup":"AllAges","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"Under12"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","ageGroup":"CustomOpen","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Male"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"CustomOpen","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Male","ageGroup":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"Female","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"Under12","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","ageGroup":"Under12","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"AllAges","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"CustomOpen","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"AllAges","competitionType":"competition_1"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Male","ageGroup":"AllAges","competitionType":"competition_1"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"CustomOpen","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Male","ageGroup":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"Male","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Male","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"AllAges","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"CustomOpen","competitionType":"competition_2"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Female","ageGroup":"CustomOpen","competitionType":"competition_2"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","ageGroup":"","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"AllAges","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","ageGroup":"AllAges","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Male","ageGroup":"Under12","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"AllAges","competitionType":"Competition II"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Male","ageGroup":"AllAges","competitionType":"competition_2"}}
+{"op":"buildIdentity","args":[null,{"gender":"","ageGroup":"AllAges","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"competitionType":"competition_2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"AllAges","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"CustomOpen","competitionType":"competition_1"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Female","ageGroup":"CustomOpen","competitionType":"competition_1"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","ageGroup":"AllAges","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"AllAges","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"AllAges","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"AllAges","competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Male"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"CustomOpen","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"","competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","ageGroup":"AllAges","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Male","ageGroup":"AllAges","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"","competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"Under12","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"CustomOpen","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Male","ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"Under12","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"","ageGroup":"CustomOpen","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"Under12","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"Under12"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"CustomOpen","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Male"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Male","ageGroup":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"CustomOpen","competitionType":"competition_2"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Female","ageGroup":"CustomOpen","competitionType":"competition_2"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"Under12","competitionType":"Competition III"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Female","ageGroup":"Under12","competitionType":"competition_3"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"CustomOpen","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"Under12","competitionType":"competition_3"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Male","ageGroup":"Under12","competitionType":"competition_3"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Male","ageGroup":"AllAges","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","ageGroup":"Under12"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"AllAges","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"CustomOpen","competitionType":"Competition I"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Male","ageGroup":"CustomOpen","competitionType":"competition_1"}}
+{"op":"buildIdentity","args":[null,{"competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"","ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"Male"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Female","ageGroup":"","competitionType":"competition_2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Male"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Male"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Male","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"AllAges","competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male","ageGroup":"CustomOpen","competitionType":"competition_1"}],"out":{"competition":"665f1c2e9b1e8a0012345678","gender":"Male","ageGroup":"CustomOpen","competitionType":"competition_1"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Male","ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"CustomOpen"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"Female","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":"Under12","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Male","competitionType":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","ageGroup":"","competitionType":""}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Male","ageGroup":"","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Male"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"Female","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Female","ageGroup":"","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"ageGroup":"Under12","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"CustomOpen","competitionType":"Competition IV"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"AllAges"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"AllAges","competitionType":"competition_2"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"ageGroup":"AllAges","competitionType":"competition_1"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"ageGroup":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","ageGroup":"Under12"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"ageGroup":"Under12","competitionType":"Competition II"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[null,{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":""}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"competitionType":"competition 2"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"gender":"Male"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["",{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"gender":"","competitionType":"Competition III"}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"gender":"Male","competitionType":"Competition I"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[{"$u":1},{"$u":1}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":["665f1c2e9b1e8a0012345678",{"$u":1}],"throws":{"type":"ValidationError","message":"gender, ageGroup and competitionType are all required"}}
+{"op":"buildIdentity","args":["",{"gender":"","ageGroup":"CustomOpen","competitionType":"competition_3"}],"throws":{"type":"ValidationError","message":"Competition is required"}}
+{"op":"buildIdentity","args":[null,{"gender":"Male"}],"throws":{"type":"ValidationError","message":"Competition is required"}}

@@ -1,0 +1,100 @@
+{"op":"evaluatorSeats","args":[3],"out":["Judge 1","Judge 2"]}
+{"op":"evaluatorSeats","args":[{"$u":1}],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[4],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[{"$u":1}],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":["4"],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[4],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[3],"out":["Judge 1","Judge 2"]}
+{"op":"evaluatorSeats","args":["4"],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[3],"out":["Judge 1","Judge 2"]}
+{"op":"evaluatorSeats","args":["4"],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[4],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[3],"out":["Judge 1","Judge 2"]}
+{"op":"evaluatorSeats","args":[{"$u":1}],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[0],"out":[]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":["4"],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[0],"out":[]}
+{"op":"evaluatorSeats","args":[0],"out":[]}
+{"op":"evaluatorSeats","args":[4],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[0],"out":[]}
+{"op":"evaluatorSeats","args":[4],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[6],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":["4"],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[0],"out":[]}
+{"op":"evaluatorSeats","args":[3],"out":["Judge 1","Judge 2"]}
+{"op":"evaluatorSeats","args":[0],"out":[]}
+{"op":"evaluatorSeats","args":[3],"out":["Judge 1","Judge 2"]}
+{"op":"evaluatorSeats","args":["4"],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[3],"out":["Judge 1","Judge 2"]}
+{"op":"evaluatorSeats","args":[0],"out":[]}
+{"op":"evaluatorSeats","args":["4"],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[6],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[{"$u":1}],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[3],"out":["Judge 1","Judge 2"]}
+{"op":"evaluatorSeats","args":[0],"out":[]}
+{"op":"evaluatorSeats","args":[0],"out":[]}
+{"op":"evaluatorSeats","args":["4"],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[3],"out":["Judge 1","Judge 2"]}
+{"op":"evaluatorSeats","args":[6],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":["4"],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[3],"out":["Judge 1","Judge 2"]}
+{"op":"evaluatorSeats","args":[{"$u":1}],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[6],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[{"$u":1}],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[3],"out":["Judge 1","Judge 2"]}
+{"op":"evaluatorSeats","args":[{"$u":1}],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":["4"],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[4],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":["4"],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[{"$u":1}],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[4],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[4],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":["4"],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[0],"out":[]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[4],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[4],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[6],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[0],"out":[]}
+{"op":"evaluatorSeats","args":[6],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[0],"out":[]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[{"$u":1}],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[{"$u":1}],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":["4"],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":["4"],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[6],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[3],"out":["Judge 1","Judge 2"]}
+{"op":"evaluatorSeats","args":[4],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[3],"out":["Judge 1","Judge 2"]}
+{"op":"evaluatorSeats","args":[0],"out":[]}
+{"op":"evaluatorSeats","args":[0],"out":[]}
+{"op":"evaluatorSeats","args":["4"],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[4],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":["4"],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[{"$u":1}],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[{"$u":1}],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[4],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[6],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[4],"out":["Judge 1","Judge 2","Judge 3"]}
+{"op":"evaluatorSeats","args":[5],"out":["Judge 1","Judge 2","Judge 3","Judge 4"]}
+{"op":"evaluatorSeats","args":[3],"out":["Judge 1","Judge 2"]}
+{"op":"evaluatorSeats","args":[0],"out":[]}

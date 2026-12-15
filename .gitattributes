@@ -3,3 +3,9 @@
 deploy/server/** text eol=lf
 deploy/oci/scripts/** text eol=lf
 *.sh text eol=lf
+
+# Golden vectors are compared byte for byte: always LF.
+mallakhamb-backend/golden/** text eol=lf
+
+# Golden vectors and generated reports are compared and diffed: always LF.
+mallakhamb-backend/generated/** text eol=lf

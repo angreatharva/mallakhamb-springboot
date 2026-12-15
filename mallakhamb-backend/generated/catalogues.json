@@ -1,0 +1,307 @@
+{
+  "errorCodes": {
+    "defined": [
+      "ACCESS_DENIED",
+      "ACCOUNT_LOCKED",
+      "AUTHENTICATION_ERROR",
+      "AUTHORIZATION_ERROR",
+      "BUSINESS_RULE_VIOLATION",
+      "CONFLICT",
+      "DATABASE_ERROR",
+      "DUPLICATE_ENTRY",
+      "EXTERNAL_SERVICE_ERROR",
+      "INSUFFICIENT_PERMISSIONS",
+      "INTERNAL_SERVER_ERROR",
+      "INVALID_CREDENTIALS",
+      "INVALID_FORMAT",
+      "INVALID_INPUT",
+      "INVALID_STATE",
+      "MISSING_REQUIRED_FIELD",
+      "NOT_FOUND",
+      "OPERATION_NOT_ALLOWED",
+      "RESOURCE_ALREADY_EXISTS",
+      "RESOURCE_NOT_FOUND",
+      "ROUTE_NOT_FOUND",
+      "TOKEN_EXPIRED",
+      "TOKEN_INVALID",
+      "VALIDATION_ERROR"
+    ],
+    "literalNotDefined": [
+      {
+        "code": "ACCOUNT_INACTIVE",
+        "where": [
+          "src/middleware/auth.middleware.js:240"
+        ]
+      },
+      {
+        "code": "AUTH_ERROR",
+        "where": [
+          "src/middleware/auth.middleware.js:329"
+        ]
+      },
+      {
+        "code": "AUTH_RATE_LIMIT_EXCEEDED",
+        "where": [
+          "src/middleware/security.middleware.js:410",
+          "src/middleware/security.middleware.js:426",
+          "src/middleware/security.middleware.js:488",
+          "src/middleware/security.middleware.js:505",
+          "src/middleware/security.middleware.js:566"
+        ]
+      },
+      {
+        "code": "AUTH_REQUIRED",
+        "where": [
+          "src/middleware/auth.middleware.js:353"
+        ]
+      },
+      {
+        "code": "BAD_HOST",
+        "where": [
+          "src/infrastructure/createApp.js:50"
+        ]
+      },
+      {
+        "code": "COMPETITION_ACCESS_DENIED",
+        "where": [
+          "src/middleware/competition-context.middleware.js:79",
+          "src/middleware/competition-context.middleware.js:117"
+        ]
+      },
+      {
+        "code": "COMPETITION_CONTEXT_REQUIRED",
+        "where": [
+          "src/middleware/competition-context.middleware.js:62"
+        ]
+      },
+      {
+        "code": "EDIT_LIMIT_REACHED",
+        "where": [
+          "src/services/scoring/scoring.service.js:1824"
+        ]
+      },
+      {
+        "code": "FORBIDDEN",
+        "where": [
+          "src/controllers/admin.controller.js:492",
+          "src/controllers/admin.controller.js:513",
+          "src/controllers/admin.controller.js:546",
+          "src/controllers/admin.controller.js:602"
+        ]
+      },
+      {
+        "code": "GUARDIAN_CONSENT",
+        "where": [
+          "src/services/walk-in/walk-in.service.js:1108"
+        ]
+      },
+      {
+        "code": "IDENTITY_MISMATCH",
+        "where": [
+          "src/middleware/auth.middleware.js:178"
+        ]
+      },
+      {
+        "code": "NO_REFRESH_TOKEN",
+        "where": [
+          "src/controllers/auth.controller.js:219",
+          "src/controllers/auth.controller.js:240"
+        ]
+      },
+      {
+        "code": "NO_TOKEN",
+        "where": [
+          "src/middleware/auth.middleware.js:83"
+        ]
+      },
+      {
+        "code": "NOT_ON_TEAM",
+        "where": [
+          "src/services/team/player-team.service.js:125"
+        ]
+      },
+      {
+        "code": "NOT_SUBMITTED",
+        "where": [
+          "src/services/registration/team-reopen.service.js:53",
+          "src/services/walk-in/walk-in.service.js:365"
+        ]
+      },
+      {
+        "code": "OCR_BUSY",
+        "where": [
+          "src/services/walk-in/ocr.client.js:77",
+          "src/services/walk-in/ocr.client.js:114"
+        ]
+      },
+      {
+        "code": "OCR_UNREADABLE",
+        "where": [
+          "src/services/walk-in/ocr.client.js:121"
+        ]
+      },
+      {
+        "code": "RATE_LIMIT_EXCEEDED",
+        "where": [
+          "src/middleware/security.middleware.js:226",
+          "src/middleware/security.middleware.js:242",
+          "src/middleware/security.middleware.js:382"
+        ]
+      },
+      {
+        "code": "ROWS_INVALID",
+        "where": [
+          "src/services/walk-in/walk-in.service.js:1111"
+        ]
+      },
+      {
+        "code": "SUPER_ADMIN_REQUIRED",
+        "where": [
+          "src/middleware/auth.middleware.js:490"
+        ]
+      },
+      {
+        "code": "TEAM_NOT_FOUND",
+        "where": [
+          "src/controllers/team.controller.js:31",
+          "src/controllers/team.controller.js:108"
+        ]
+      },
+      {
+        "code": "TOKEN_INVALIDATED_LOGOUT",
+        "where": [
+          "src/middleware/auth.middleware.js:203"
+        ]
+      },
+      {
+        "code": "USER_NOT_FOUND",
+        "where": [
+          "src/middleware/auth.middleware.js:224"
+        ]
+      },
+      {
+        "code": "USER_RATE_LIMIT_EXCEEDED",
+        "where": [
+          "src/middleware/security.middleware.js:331",
+          "src/middleware/security.middleware.js:353"
+        ]
+      }
+    ],
+    "literalAlsoDefined": [
+      {
+        "code": "VALIDATION_ERROR",
+        "uses": 9
+      },
+      {
+        "code": "INSUFFICIENT_PERMISSIONS",
+        "uses": 1
+      }
+    ],
+    "definedNeverReferenced": [
+      "ACCESS_DENIED",
+      "ACCOUNT_LOCKED",
+      "DATABASE_ERROR",
+      "DUPLICATE_ENTRY",
+      "EXTERNAL_SERVICE_ERROR",
+      "INTERNAL_SERVER_ERROR",
+      "INVALID_CREDENTIALS",
+      "INVALID_FORMAT",
+      "INVALID_INPUT",
+      "INVALID_STATE",
+      "MISSING_REQUIRED_FIELD",
+      "OPERATION_NOT_ALLOWED",
+      "RESOURCE_ALREADY_EXISTS",
+      "RESOURCE_NOT_FOUND",
+      "ROUTE_NOT_FOUND",
+      "TOKEN_EXPIRED",
+      "TOKEN_INVALID"
+    ]
+  },
+  "socketEvents": {
+    "defined": [
+      "age_group_ended",
+      "age_group_started",
+      "competition_created",
+      "competition_status_updated",
+      "competition_update",
+      "competition_updated",
+      "connection",
+      "disconnect",
+      "error",
+      "join_competition_room",
+      "join_scoring_room",
+      "leave_competition_room",
+      "leave_scoring_room",
+      "notification",
+      "performance_order_updated",
+      "player_status_updated",
+      "player_update",
+      "room_joined",
+      "room_left",
+      "score_deleted",
+      "score_saved",
+      "score_submitted",
+      "score_update",
+      "score_updated",
+      "scores_locked",
+      "scores_saved",
+      "scores_saved_notification",
+      "scores_unlocked",
+      "team_approved",
+      "team_created",
+      "team_player_added",
+      "team_player_removed",
+      "team_rejected",
+      "team_update",
+      "team_updated",
+      "time_record",
+      "time_recorded"
+    ],
+    "serverLiteralNotInRegistry": [
+      {
+        "event": "edits_restored",
+        "where": [
+          "src/services/scoring/scoring.service.js:1265"
+        ]
+      }
+    ],
+    "webEventsNotInRegistry": [
+      {
+        "event": "scores_saved_error",
+        "where": [
+          "src/pages/admin/AdminScoring.jsx:189",
+          "src/pages/admin/AdminScoring.jsx:194",
+          "src/pages/judge/useJudgePanelData.js:634"
+        ]
+      },
+      {
+        "event": "edits_restored",
+        "where": [
+          "src/pages/judge/useJudgePanelData.js:628"
+        ]
+      }
+    ],
+    "webEvents": [
+      "edits_restored",
+      "join_scoring_room",
+      "performance_order_updated",
+      "score_update",
+      "score_updated",
+      "scores_saved",
+      "scores_saved_error",
+      "scores_saved_notification",
+      "time_record",
+      "time_recorded"
+    ],
+    "registryNeverReferenced": [],
+    "aliases": [
+      {
+        "event": "score_saved",
+        "constants": [
+          "SCORE_SAVED",
+          "SCORE_SAVED_REST"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,418 @@
+{
+  "edition": "cop-2022-11",
+  "seed": 20261124,
+  "committed": {
+    "scoring/calculateIndividualScore": {
+      "cases": 2013,
+      "sha256": "efd567258f90d93e09136530b12ad3e33894808961574d8eec0fe9487246ce34"
+    },
+    "scoring/calculateFinalScore": {
+      "cases": 2007,
+      "sha256": "d552e852f5d833e7ceb0ec88b2126678218f197e014f42a19bd7164001448367"
+    },
+    "scoring/calculateTimeDeduction": {
+      "cases": 2031,
+      "sha256": "5688d8e66fb98894094c9ee34c5aabd335613859170df0c8f37ef18e091bfa33"
+    },
+    "scoring/calculateCompletePlayerScore": {
+      "cases": 2005,
+      "sha256": "df86406448cef41b66cffcd05294f2583bf677dc8e764ae6541bc6964d4dfd64"
+    },
+    "scoring/getTolerance": {
+      "cases": 2029,
+      "sha256": "f68ea32d2b961ad6e1a8e127a2f0f5c555173a6d433d8f753d40ae4e69eda5f1"
+    },
+    "scoring/getTimeDeduction": {
+      "cases": 2014,
+      "sha256": "e2abff217f0c59ecf0e1a0a02737e3a7c4d3a34ac199136c90f7aa24bd5da38d"
+    },
+    "ranking/applyTieBreaker": {
+      "cases": 407,
+      "sha256": "623893b6b505e8bdeb39d6e49a1c754fbe41211b7042e437cdce8c0d40ba332b"
+    },
+    "ranking/calculateIndividualRankings": {
+      "cases": 400,
+      "sha256": "a0c30e8abefa295040ec289e63e16c07b3331dc857fea5ceaeb15714c11c281a"
+    },
+    "ranking/calculateIndividualRankingsByApparatus": {
+      "cases": 400,
+      "sha256": "b612459bc08cd25e7d4552ef2ba9da1dce8861f18efcf7add3a6ec21b6362981"
+    },
+    "ranking/determineTieBreakerWinner": {
+      "cases": 2007,
+      "sha256": "aaf7a120cd9f1b6ade946e969e550660fa6647623a1eae3a0c177c90c657565f"
+    },
+    "ranking/areTied": {
+      "cases": 2007,
+      "sha256": "581a1e8545e7e7a1397afd4c164aeda36fd879896555862f823f92f8bb12e692"
+    },
+    "ranking/calculateTeamRankings": {
+      "cases": 2000,
+      "sha256": "de4984ed95781f2c72c600fd00fa4cdcd11f5305e880e67aec50b9d772e44aa0"
+    },
+    "ranking/timeInSeconds": {
+      "cases": 2000,
+      "sha256": "7dda87c5cbfcec18b4eba12021bb754fbb552ac0aee58105b8317a9b6eebbca7"
+    },
+    "ranking/panelSizeOf": {
+      "cases": 2000,
+      "sha256": "a43e3fc8ca7f0a59bdb2a2658e8d53fe76b59e959cf473d86f327b9bf22f7329"
+    },
+    "team/scoreTeam": {
+      "cases": 1004,
+      "sha256": "80ff8f3445dfdcb47d99c14311c4eb636daf2030ce346ea07f07b1ad16adcabc"
+    },
+    "team/rankTeamChampionship": {
+      "cases": 402,
+      "sha256": "86db0838c32bd340e5a8b498270318f82dac0470d92a50dc07cc00634639fe86"
+    },
+    "team/countedScoresFor": {
+      "cases": 2000,
+      "sha256": "5b7c0e2b9cd850d483eb2740d7e1a3cefc0edd4d8767f4cbbca3d6ce0954424d"
+    },
+    "team/hasRoomInSquad": {
+      "cases": 2000,
+      "sha256": "9b03267b3168e2a02d839820ef2ebd51830cee40a2d9861c28b54407c2128da7"
+    },
+    "qualification/apparatusFinal": {
+      "cases": 1005,
+      "sha256": "a8717fa5efcafcf9acf3ab888745d0da562f33a5b51a82d84a898ed998e4fd43"
+    },
+    "qualification/allRoundAgeGroup": {
+      "cases": 402,
+      "sha256": "81256fcfce5355ca99dbc797036a19ffd1b7028b78b9484041d6a5b720c6b951"
+    },
+    "fees/resolveFeeWindow": {
+      "cases": 2008,
+      "sha256": "27922ab452f2fdab5b851774ea80c448922feb996c45d24cc53b5faaba29b493"
+    },
+    "fees/calculatePlayerFee": {
+      "cases": 2000,
+      "sha256": "6a9fd0f92c53242ecd5e9c396b4d9c9f8eb27c8b439685e9938ffcbb7b391db6"
+    },
+    "fees/calculateTeamPaymentAmount": {
+      "cases": 1003,
+      "sha256": "b78fb87cbb9f476a1d72dd1bc2d8bd6d2fc304d6db1db1528f81bc0ff51a37e8"
+    },
+    "fees/paidEntriesAfterPayment": {
+      "cases": 1000,
+      "sha256": "cf29ce3d8b7475476d5e9af3f7ba5158556302b39b918cafca5afba8047a41ca"
+    },
+    "fees/calculatePlayerAdditionAmount": {
+      "cases": 1000,
+      "sha256": "187d3dd95cc479717dbfed6eba11e736b45f0b6a11fadaefb411f0a39332e628"
+    },
+    "fees/applyDiscountCode": {
+      "cases": 2000,
+      "sha256": "72eddfe165b4956904519c55a2fe7cf7b655ddc87fa2b565dfa0d235dc393514"
+    },
+    "fees/assertPaymentWindowOpen": {
+      "cases": 2000,
+      "sha256": "8b51048903e447a79fa28c787e7b5af499d8e1d49535e350bf3a85b61203352b"
+    },
+    "eligibility/checkAgeGroup": {
+      "cases": 2006,
+      "sha256": "b44ce545c94a7110c04af2a9ae440fb975242ec4dbb9e9055a6f1ec09c993ce2"
+    },
+    "eligibility/eligibleAgeGroups": {
+      "cases": 2000,
+      "sha256": "523cc7517516b326da2ee0ca4a5f34a465ddc2f3323868d320c45207326312de"
+    },
+    "eligibility/normalizeCustomAgeGroups": {
+      "cases": 2005,
+      "sha256": "4261c5e2c2c4dae844dfc30a2be24529bee8c7c492f12a54fd9dea9ed98b28d4"
+    },
+    "eligibility/ageGroupRange": {
+      "cases": 2000,
+      "sha256": "b53659bcc6fa532067b0baa5070388d65860326eee818fa0e2551dbc217be155"
+    },
+    "eligibility/ageGroupLabel": {
+      "cases": 2000,
+      "sha256": "10fb0a7184f8023b7bf285914f8d60ccaac40724f1d5ccd8cd6bb05fb20b36ee"
+    },
+    "eligibility/sortAgeGroups": {
+      "cases": 2000,
+      "sha256": "547e026bd1901c5f2d7eec0c20af9e00fb1bf544804e2b4db13442ad716b9c93"
+    },
+    "eligibility/customAgeGroupKey": {
+      "cases": 2000,
+      "sha256": "633aa020f0757d17e9967d14c6406e756d12b347bec288f96fa7eba176e29b31"
+    },
+    "eligibility/ageOnCutoff": {
+      "cases": 2000,
+      "sha256": "598b7aa23d7fcebcc7d63cfa4728244b3759756bfaf9f42c675324f77c808c17"
+    },
+    "eligibility/lowestAgeGroup": {
+      "cases": 2000,
+      "sha256": "6f9b867725913fe3af05efa648219b905bc418fae88401e18267c434d1406ef7"
+    },
+    "eligibility/ageCutoffYear": {
+      "cases": 2000,
+      "sha256": "282034ade95f7ce9e1b3963ef4f6c06573031a4c08be8074d24068f6afb09898"
+    },
+    "eligibility/categoryAgeGroups": {
+      "cases": 1000,
+      "sha256": "8138f34667904e09b021f2cc3f3437f155c3e13d5a61b8cadd2b4c314c65cd5b"
+    },
+    "eligibility/entryInCompetition": {
+      "cases": 2000,
+      "sha256": "6ebdcf1b2b5058dcb4b94748a523d5101046aeca87a62bce944fbd2b286f9c2d"
+    },
+    "panel/seatedPanelSize": {
+      "cases": 2000,
+      "sha256": "1c84d3c0584114a1ae047fc7c0101c897133ab07bdc917fbd3c90a58b3239c71"
+    },
+    "panel/sizeFor": {
+      "cases": 1000,
+      "sha256": "ef4317c63b98385ca315b7a1d543725b853cb56dd40cb2e2e0c66776b236202a"
+    },
+    "panel/seatsFor": {
+      "cases": 100,
+      "sha256": "e9fc708f214a39155a7abbd4f0d622de46bedc84894cc9c67f3fc63f794f3162"
+    },
+    "panel/evaluatorSeats": {
+      "cases": 100,
+      "sha256": "2c01ea4e48ba29443221e8b5f994b13cf4748acfdab522b23270b853f93e0042"
+    },
+    "panel/withTimeKeeper": {
+      "cases": 2000,
+      "sha256": "894b1954f630959d038824955b4b1220722e7967f4021f5e1dbaaff2ae02d605"
+    },
+    "panel/panelsForType": {
+      "cases": 220,
+      "sha256": "35e6d8eea1a059eee4e6991cd0a2565698c0f2c5fa163268f503d1369f4c5b19"
+    },
+    "panel/finalsPanelSeats": {
+      "cases": 80,
+      "sha256": "e4b57a21984e3dbd89d9e6b581ead2cca32973e2678433c9550815a46b87ea97"
+    },
+    "panel/planForPlace": {
+      "cases": 40,
+      "sha256": "f5932d9002071edd0a2f1738c4e20a1990ade2f12c36fbcf19c9a3a09698af76"
+    },
+    "runningOrder/sortByStoredPosition": {
+      "cases": 2005,
+      "sha256": "eda5d0d45db0933894d39238eb2ceb192675636e49cefbc5d32abf07b2165ded"
+    },
+    "runningOrder/buildIdentity": {
+      "cases": 1000,
+      "sha256": "6ab8fdbf04847b0a4b75e42cdbb44ab02b985951c0ef107f599e1c621de5b87b"
+    },
+    "runningOrder/toCompetitionTypeSlug": {
+      "cases": 200,
+      "sha256": "83c55b991126fafaa7ab6b0547e5a522e23bfde94bd6ee36086e40bd3b2f7f3c"
+    },
+    "runningOrder/toCompetitionTypeDisplay": {
+      "cases": 200,
+      "sha256": "6fd76cc768215c94a6941f6fc8522ce52e1801fd5dd6ab2cdc88f36521c02062"
+    }
+  },
+  "full": {
+    "scoring/calculateIndividualScore": {
+      "cases": 200013,
+      "sha256": "949fc771dfae0c39c80ee36c085727a69019a4105765109780db856b514e42c3"
+    },
+    "scoring/calculateFinalScore": {
+      "cases": 200007,
+      "sha256": "0d2ad4a96f4d3528c6591888446685f2828a262d962f4b86c7bc4450a56406e1"
+    },
+    "scoring/calculateTimeDeduction": {
+      "cases": 200031,
+      "sha256": "8f53a5b37b30466959184865d42e887b9419b2e57c6671e8df1af0830692746c"
+    },
+    "scoring/calculateCompletePlayerScore": {
+      "cases": 200005,
+      "sha256": "13a84ee572f20ea35093bdd02f5a266ce550b816eba89a7f1b12b9f54768ea4f"
+    },
+    "scoring/getTolerance": {
+      "cases": 200029,
+      "sha256": "e4b9f7a0e57db8ff6c783d2d4aba45f1cfdec8575a360b59650640986f4d910e"
+    },
+    "scoring/getTimeDeduction": {
+      "cases": 200014,
+      "sha256": "1bd62b366fcd784df3ae2cc4981c5cc0f270a71c7958165f7ca13ad76bf1a628"
+    },
+    "ranking/applyTieBreaker": {
+      "cases": 50007,
+      "sha256": "7157660c1dac0c1a4c532c0f9d297d9906bcd57e4160b39937e987542c93eec6"
+    },
+    "ranking/calculateIndividualRankings": {
+      "cases": 50000,
+      "sha256": "09db3cd09e287865a3de4e6159a93ab7e09382273873f034e8b1c574c03ad020"
+    },
+    "ranking/calculateIndividualRankingsByApparatus": {
+      "cases": 50000,
+      "sha256": "344dec9f911828083eac63394c78bb23ee70afee783a2d597982d7ebc86401e0"
+    },
+    "ranking/determineTieBreakerWinner": {
+      "cases": 200007,
+      "sha256": "c351a6c2e510050551269258894d84eed41b12c1bfcc58a813cb3191cd145201"
+    },
+    "ranking/areTied": {
+      "cases": 200007,
+      "sha256": "1438efa38d1e4df3d61122a70391a2656a80f55ad340ec13d0008f7c571862de"
+    },
+    "ranking/calculateTeamRankings": {
+      "cases": 200000,
+      "sha256": "3625b701663c756a24f2fa3d49913f231c0cbad2dce42a342861d01462cf367f"
+    },
+    "ranking/timeInSeconds": {
+      "cases": 200000,
+      "sha256": "06f762b911d09439eaa6def42dbd5b56ebdc23d84658924d208070f86984260b"
+    },
+    "ranking/panelSizeOf": {
+      "cases": 200000,
+      "sha256": "c4bad42d045d6aba7e9c6a04343211fda13d4e800d40f36d033b95ae5b73bd68"
+    },
+    "team/scoreTeam": {
+      "cases": 200004,
+      "sha256": "0e36057f50f535519a70595872a39fd5b0c2c8416bb49b1a8740a319655aa8c9"
+    },
+    "team/rankTeamChampionship": {
+      "cases": 50002,
+      "sha256": "9d94139e3f8d25e3b8c616cf83fe8dd1039d83ef933524b486200457b96fbafb"
+    },
+    "team/countedScoresFor": {
+      "cases": 200000,
+      "sha256": "1e175faf5dbf5d75aa3ad5e7fd64d5a4713ab28eb4453bbae79dc75a8adc97ef"
+    },
+    "team/hasRoomInSquad": {
+      "cases": 200000,
+      "sha256": "0f515b036123ad0885f0d66399b901c701d846028d5e61e56d55c83fa4e82ecc"
+    },
+    "qualification/apparatusFinal": {
+      "cases": 50005,
+      "sha256": "ffd6d50d8739bee785fc89d35ccffa9b4f122abb374f53f878abcf9e23b869aa"
+    },
+    "qualification/allRoundAgeGroup": {
+      "cases": 20002,
+      "sha256": "f2693bb479bdb6df0740f816dbda41008b182423b27d23ffc28218f400848ddc"
+    },
+    "fees/resolveFeeWindow": {
+      "cases": 200008,
+      "sha256": "a61afd245d2e7cd53903346fbe5d52b299615a95670e1fad376bd759965946b5"
+    },
+    "fees/calculatePlayerFee": {
+      "cases": 200000,
+      "sha256": "be49ba7a4a48fa8937122f599b2f69210388481c914a658fb654470a0986217b"
+    },
+    "fees/calculateTeamPaymentAmount": {
+      "cases": 200003,
+      "sha256": "d7f7f18f633d1bb0225969798be66090f7ba34ff8f42fed2862589f64682d071"
+    },
+    "fees/paidEntriesAfterPayment": {
+      "cases": 200000,
+      "sha256": "0cfe54c33fdbcb0caeaa629764a56bc78e93e47e64e26a71280b20f2297c0c8b"
+    },
+    "fees/calculatePlayerAdditionAmount": {
+      "cases": 200000,
+      "sha256": "b9c69a45aa6d71fd943b9037c072e0e25f20964f6dbb50f7e3b7d050573e77cc"
+    },
+    "fees/applyDiscountCode": {
+      "cases": 200000,
+      "sha256": "f17ff8d0d2163be8ff54d1d8c4f9320f99227e1d4e363b2db9d1a0c1e23f2724"
+    },
+    "fees/assertPaymentWindowOpen": {
+      "cases": 200000,
+      "sha256": "56a49c97ee53fb42d6d43e8c497d922d65d772253e2b96893d72e469f6a31633"
+    },
+    "eligibility/checkAgeGroup": {
+      "cases": 200006,
+      "sha256": "ffc8101d6284a62f49703783105174cc548b97a14f5f9822542f0bcd57fe648c"
+    },
+    "eligibility/eligibleAgeGroups": {
+      "cases": 200000,
+      "sha256": "9ab46d7ac6c89f5efc08c3e97ff2fa6328be5dc452da5f5f02395183bb40700c"
+    },
+    "eligibility/normalizeCustomAgeGroups": {
+      "cases": 200005,
+      "sha256": "580c3d0aace4279b09f39a3ce271223f65d3214e45c617b07d8aa932186cb2af"
+    },
+    "eligibility/ageGroupRange": {
+      "cases": 200000,
+      "sha256": "2d6efc31082b36665cba0c4b8327dad0c90ee2ca7b1d49d7969a942b17c168cc"
+    },
+    "eligibility/ageGroupLabel": {
+      "cases": 200000,
+      "sha256": "ce522fc52607f52452976b023a5fc7575c7134c9f6915ed49ce12c2935a7dd15"
+    },
+    "eligibility/sortAgeGroups": {
+      "cases": 200000,
+      "sha256": "1c6ed08dc04a03e03d62d30ffaa6bf28d95a326cecba2a547fee45abc31db558"
+    },
+    "eligibility/customAgeGroupKey": {
+      "cases": 200000,
+      "sha256": "b0c9d2d1da07039adb6cc69cd5331eb6e64224c54afa5e27e0bd8204beb7c835"
+    },
+    "eligibility/ageOnCutoff": {
+      "cases": 200000,
+      "sha256": "812d6df9e2b9504ad09592ff537a6de52e4ccc625e00c917ef33fba6c0d6f544"
+    },
+    "eligibility/lowestAgeGroup": {
+      "cases": 200000,
+      "sha256": "e7f69b22f40790787231e1c4c5a22ff403f741803105251f74fc929c92e9d43d"
+    },
+    "eligibility/ageCutoffYear": {
+      "cases": 200000,
+      "sha256": "a539aba0cf41dff8a9295076c1b36d6865f137d930d53a3cf2941172b0d32b7c"
+    },
+    "eligibility/categoryAgeGroups": {
+      "cases": 200000,
+      "sha256": "1d760bc2f0c0f8a68ca02da9094ae8dce07bdeb60ac1c2225d635de745fcbc4c"
+    },
+    "eligibility/entryInCompetition": {
+      "cases": 200000,
+      "sha256": "ada0a0e35cfbef18cefbfe7de19a6c2e0642b9d0c80d3e14a0337d1f09a41e35"
+    },
+    "panel/seatedPanelSize": {
+      "cases": 200000,
+      "sha256": "1ef57f85328609cededbe6248f7cbd87422e8ce3a2f8e813e8dcc67bbdae8c9b"
+    },
+    "panel/sizeFor": {
+      "cases": 200000,
+      "sha256": "d1fb720eca3f4ac1a35bcb91a4724001c9ee858b30f2b559490bf154e0c440be"
+    },
+    "panel/seatsFor": {
+      "cases": 1000,
+      "sha256": "af30e4de986694ecd4bd4b1e1b9940929e4ba1602b421cb1f9cdc0ff02245d12"
+    },
+    "panel/evaluatorSeats": {
+      "cases": 1000,
+      "sha256": "f6e4fd72629aa81375ff7030c868919979e9363c9508423bb3b2a34ace6b249e"
+    },
+    "panel/withTimeKeeper": {
+      "cases": 200000,
+      "sha256": "f949062861fa64eb1f5474e86ae9e1e05afc998394485502b0058615e1500f48"
+    },
+    "panel/panelsForType": {
+      "cases": 5020,
+      "sha256": "55af53e1022d31efbaa277b9e672e7be15284c1439fa085df16934d46e68c025"
+    },
+    "panel/finalsPanelSeats": {
+      "cases": 5020,
+      "sha256": "275a110ee48725b1782cfc90aff534c5620e0a8d8e4d6c9e91dc1de7e34f347a"
+    },
+    "panel/planForPlace": {
+      "cases": 1000,
+      "sha256": "de39eb2672a03a12e901eda2110e047233a4da8871ec6d6ff695cf1044845d62"
+    },
+    "runningOrder/sortByStoredPosition": {
+      "cases": 200005,
+      "sha256": "dae583d75d86efad611db4d8a9faedd419091a33538b40c621c26d4183f907bb"
+    },
+    "runningOrder/buildIdentity": {
+      "cases": 200000,
+      "sha256": "92ebe3bb4b376a280d3c8ac09e7c7824a61a20a4655391306b1e42a6d5e39710"
+    },
+    "runningOrder/toCompetitionTypeSlug": {
+      "cases": 5000,
+      "sha256": "cbe2425184346bb3d7ba9e599196c06247649ddfe6cd9e09a9b93c5effbd4e10"
+    },
+    "runningOrder/toCompetitionTypeDisplay": {
+      "cases": 5000,
+      "sha256": "9398f705383a78ab5de49cbd4e79b2a09eca861f3b9a00fd6c30cec4bf4ed9f6"
+    }
+  },
+  "clock": "2026-11-24T06:30:00.000Z",
+  "tz": "UTC"
+}

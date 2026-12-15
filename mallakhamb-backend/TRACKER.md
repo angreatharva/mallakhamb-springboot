@@ -17,7 +17,7 @@ checkout would fight over branches and the build directory.
 | ✅ M2 | **Audit refresh** (S0.4–S0.6): regenerate API-MATRIX from `Server/docs/openapi.json`; diff `e364596..1ccade8` per area; update 01 §3–§6, 09 §1; list every behaviour change | `master` (docs only) | A "Changes since e364596" section in 01 and a regenerated matrix; new findings in MIGRATION-STATUS | Nothing (local files only). **Can run before M0** |
 | ✅ M3 | **Gradle foundation**: move the skeleton into `:app`; `settings.gradle` with `:app`, `:kernel`, `:engines` (empty); `gradle/libs.versions.toml`; war named `mallakhamb-backend.war`, `bootJar`/`war` disabled; Spotless (one formatter); ArchUnit smoke rule; dependency locking | `stage/2-foundation` | `./gradlew clean :app:check :app:bootWar` green; `app/build/libs/mallakhamb-backend.war` runs with `java -jar` | M1 |
 | ✅ M4 | **Socket.IO spike** (03 §3, S0–S14): a throwaway Boot 4.2.0 app + socketio4j netty-socketio + the real `socket.io-client` from `Web/` | `spike/socketio` (not merged) | Pass/fail written for every S-row in 03 §3; any hard fail goes to the owner | M1. Highest technical risk, so it comes early |
-| M5 | **Port kit start** (`tools/node`): `package.json`, `golden` for the scoring engine first (vectors from `Server/src`), then `gen-enums` + `gen-catalogues` in report mode → `VOCABULARY-DRIFT.md` | `stage/1-kit` | `npm test` green; scoring vectors committed; drift report written | M0 (npm), M2 (so it reads the refreshed audit) |
+| ✅ M5 | **Port kit start** (`tools/node`): `package.json`, `golden` for the scoring engine first (vectors from `Server/src`), then `gen-enums` + `gen-catalogues` in report mode → `VOCABULARY-DRIFT.md` | `stage/1-kit` | `npm test` green; scoring vectors committed; drift report written | M0 (npm), M2 (so it reads the refreshed audit) |
 | M6 | **Standards + skills skeleton**: `mallakhamb-backend/engineering/standards/` (split from `agent-kit/CONVENTIONS.md`, each rule in one file), `AGENTS.md` pointer, `port-unit` / `cop-update` / `port-reviewer` installed in the repo-root `.claude/` | `stage/2-foundation` | Files in place; no rule appears in two files | M3 |
 
 **Tomorrow's realistic target:** M0 → M1 → M2 → M3. M4 is a two-day task and
@@ -36,12 +36,12 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 
 ## Stage 1 — discovery and recordings (local parts only, per D12)
 
-- [ ] `tools/node/golden`: vectors for all six engines (scoring first, M5)
+- [x] `tools/node/golden`: vectors for every engine: scoring, ranking + tie-break, team, qualification, fees, eligibility, panel, running order (51 operations; 73,100 committed, 7.9M full, reproducible). Lot draw: random by design, no vectors
 - [ ] `tools/node/twinrun`: record the HTTP corpus from Node against `twin_test_*` only
 - [ ] Socket frame recorder for every event in 03 §5
 - [ ] Contract capture: Helmet headers, cookie attributes, CSRF format, error codes → `contract/`
 - [ ] Call tracer (Node loaded with `-r`; `Server/` unchanged)
-- [ ] `gen-enums`, `gen-catalogues` report mode → `VOCABULARY-DRIFT.md`, every row decided
+- [~] `gen-enums`, `gen-catalogues` report mode → `generated/VOCABULARY-DRIFT.md` (M5: written; 5 enum rows, 24 error codes, 4 event rows). Every row still needs a decision
 - [!] Node performance baseline on the OCI VM shape: shared infrastructure, **after 21 Dec**
 
 ## Stage 2 — foundation (outline; details in 06)
@@ -66,3 +66,5 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 | 2026-11-24 | M2 | API 220 → 298 ops (+78, none removed). Age group became an open value (F7). Judge unique indexes gained `competitionTypes`. 01 §13 written; counts updated across the docs. |
 | 2026-11-24 | M3 | `stage/2-foundation`: `:kernel`, `:engines`, `:app` + `build-logic` convention plugin, version catalog, palantir via Spotless 8.12.0, ArchUnit 1.5.1 (2 rules), lockfiles, sha256 verification metadata (263 components), wrapper sha pinned, Mockito agent attached. `clean check :app:bootWar` green; the single `mallakhamb-backend.war` starts in 1.8 s. Next: M4 (Socket.IO spike). |
 | 2026-11-24 | M4 | Spike on `spike/socketio` (`0187a6e`): socketio4j core 4.0.1 + our own lifecycle bean (the starter targets Boot 4.0) against socket.io-client 4.8.1: **14/14 pass**. Four findings fixed in the spike and carried into the design (F9–F12). Next: M5 (port kit: golden vectors). |
+| 2026-11-24 | M5 | `stage/1-kit` (stacked on `stage/2-foundation`): `tools/node` with a guard that refuses `config-manager`/dotenv (and mongoose unless asked) before they load; scoring golden vectors (six operations; 12,099 committed, 1.2M full set reproducible, hashes in MANIFEST); `npm run gen` writes enums/catalogues JSON + VOCABULARY-DRIFT.md. `npm test` 7/7, `golden:verify` 0 mismatches. Next: M6 (standards + skills), or the remaining engines' vectors. |
+| 2026-11-24 | golden (rest) | Seven more engines (ranking/tie-break, team, qualification, fees, eligibility, panel, running order) on `stage/1-kit`. Frozen clock + TZ=UTC; codec carries Date/Set/typed throws; the generator refuses an operation whose every case throws. Each branch was checked for coverage and widened where thin (tie-break step 3, ties at the finals cut). Scoring vectors unchanged byte for byte. `npm test` 11/11, `golden:verify` 73,100/0. Findings F16–F19, question O4. |

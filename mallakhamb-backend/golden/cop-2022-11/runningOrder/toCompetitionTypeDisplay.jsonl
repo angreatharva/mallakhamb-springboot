@@ -1,0 +1,200 @@
+{"op":"toCompetitionTypeDisplay","args":["Competition II"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["Competition II"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["competition II"],"out":"competition II"}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":[""],"out":""}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":[null],"out":null}
+{"op":"toCompetitionTypeDisplay","args":["competition_2"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":[null],"out":null}
+{"op":"toCompetitionTypeDisplay","args":["Competition II"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["competition_1"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["competition_2"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["Competition II"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":[null],"out":null}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["competition_2"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":[" Competition I"],"out":" Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":[2],"out":2}
+{"op":"toCompetitionTypeDisplay","args":["competition_1"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["Competition III"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["COMPETITION_1"],"out":"COMPETITION_1"}
+{"op":"toCompetitionTypeDisplay","args":["Competition III"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":[null],"out":null}
+{"op":"toCompetitionTypeDisplay","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"toCompetitionTypeDisplay","args":["COMPETITION_1"],"out":"COMPETITION_1"}
+{"op":"toCompetitionTypeDisplay","args":["COMPETITION_1"],"out":"COMPETITION_1"}
+{"op":"toCompetitionTypeDisplay","args":["competition II"],"out":"competition II"}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["Competition IV"],"out":"Competition IV"}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":[null],"out":null}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["Competition IV"],"out":"Competition IV"}
+{"op":"toCompetitionTypeDisplay","args":[" Competition I"],"out":" Competition I"}
+{"op":"toCompetitionTypeDisplay","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"toCompetitionTypeDisplay","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"toCompetitionTypeDisplay","args":["competition_1"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["Competition III"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["competition_1"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["Competition II"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["Competition II"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":[""],"out":""}
+{"op":"toCompetitionTypeDisplay","args":["Competition III"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["competition II"],"out":"competition II"}
+{"op":"toCompetitionTypeDisplay","args":["Competition III"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":[" Competition I"],"out":" Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["Competition II"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["Competition III"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["competition_1"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["competition_2"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["Competition III"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["competition_2"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":[null],"out":null}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["Competition II"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"toCompetitionTypeDisplay","args":[null],"out":null}
+{"op":"toCompetitionTypeDisplay","args":[" Competition I"],"out":" Competition I"}
+{"op":"toCompetitionTypeDisplay","args":[""],"out":""}
+{"op":"toCompetitionTypeDisplay","args":[null],"out":null}
+{"op":"toCompetitionTypeDisplay","args":["competition II"],"out":"competition II"}
+{"op":"toCompetitionTypeDisplay","args":["COMPETITION_1"],"out":"COMPETITION_1"}
+{"op":"toCompetitionTypeDisplay","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"toCompetitionTypeDisplay","args":["competition_1"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":[""],"out":""}
+{"op":"toCompetitionTypeDisplay","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["competition II"],"out":"competition II"}
+{"op":"toCompetitionTypeDisplay","args":[2],"out":2}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":[2],"out":2}
+{"op":"toCompetitionTypeDisplay","args":[""],"out":""}
+{"op":"toCompetitionTypeDisplay","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"toCompetitionTypeDisplay","args":["COMPETITION_1"],"out":"COMPETITION_1"}
+{"op":"toCompetitionTypeDisplay","args":[" Competition I"],"out":" Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["competition_2"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["competition_1"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"toCompetitionTypeDisplay","args":["COMPETITION_1"],"out":"COMPETITION_1"}
+{"op":"toCompetitionTypeDisplay","args":["Competition II"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["Competition IV"],"out":"Competition IV"}
+{"op":"toCompetitionTypeDisplay","args":["competition II"],"out":"competition II"}
+{"op":"toCompetitionTypeDisplay","args":[2],"out":2}
+{"op":"toCompetitionTypeDisplay","args":[2],"out":2}
+{"op":"toCompetitionTypeDisplay","args":[" Competition I"],"out":" Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["competition_1"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":[null],"out":null}
+{"op":"toCompetitionTypeDisplay","args":["competition_1"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":[""],"out":""}
+{"op":"toCompetitionTypeDisplay","args":["COMPETITION_1"],"out":"COMPETITION_1"}
+{"op":"toCompetitionTypeDisplay","args":[2],"out":2}
+{"op":"toCompetitionTypeDisplay","args":[""],"out":""}
+{"op":"toCompetitionTypeDisplay","args":["Competition IV"],"out":"Competition IV"}
+{"op":"toCompetitionTypeDisplay","args":["Competition II"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":[" Competition I"],"out":" Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["competition II"],"out":"competition II"}
+{"op":"toCompetitionTypeDisplay","args":[2],"out":2}
+{"op":"toCompetitionTypeDisplay","args":["competition_1"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["Competition III"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["competition_2"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":[null],"out":null}
+{"op":"toCompetitionTypeDisplay","args":["Competition II"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["Competition II"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":[""],"out":""}
+{"op":"toCompetitionTypeDisplay","args":["Competition IV"],"out":"Competition IV"}
+{"op":"toCompetitionTypeDisplay","args":[" Competition I"],"out":" Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["Competition IV"],"out":"Competition IV"}
+{"op":"toCompetitionTypeDisplay","args":["Competition IV"],"out":"Competition IV"}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["COMPETITION_1"],"out":"COMPETITION_1"}
+{"op":"toCompetitionTypeDisplay","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"toCompetitionTypeDisplay","args":[2],"out":2}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["competition_1"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["Competition III"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["COMPETITION_1"],"out":"COMPETITION_1"}
+{"op":"toCompetitionTypeDisplay","args":[""],"out":""}
+{"op":"toCompetitionTypeDisplay","args":["competition_2"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["competition_2"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["competition_2"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"toCompetitionTypeDisplay","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"toCompetitionTypeDisplay","args":["competition_1"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["competition_2"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["Competition II"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["competition_1"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["COMPETITION_1"],"out":"COMPETITION_1"}
+{"op":"toCompetitionTypeDisplay","args":["competition_1"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":[" Competition I"],"out":" Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["COMPETITION_1"],"out":"COMPETITION_1"}
+{"op":"toCompetitionTypeDisplay","args":["Competition II"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["competition_2"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["competition_1"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["Competition III"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["Competition III"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"toCompetitionTypeDisplay","args":[2],"out":2}
+{"op":"toCompetitionTypeDisplay","args":["Competition III"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":[null],"out":null}
+{"op":"toCompetitionTypeDisplay","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"toCompetitionTypeDisplay","args":[2],"out":2}
+{"op":"toCompetitionTypeDisplay","args":[2],"out":2}
+{"op":"toCompetitionTypeDisplay","args":["Competition II"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":[""],"out":""}
+{"op":"toCompetitionTypeDisplay","args":["Competition III"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["Competition III"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"toCompetitionTypeDisplay","args":["COMPETITION_1"],"out":"COMPETITION_1"}
+{"op":"toCompetitionTypeDisplay","args":["competition_1"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["competition_2"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["Competition III"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["competition_2"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":[{"$u":1}],"out":{"$u":1}}
+{"op":"toCompetitionTypeDisplay","args":["competition II"],"out":"competition II"}
+{"op":"toCompetitionTypeDisplay","args":[null],"out":null}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":[""],"out":""}
+{"op":"toCompetitionTypeDisplay","args":[null],"out":null}
+{"op":"toCompetitionTypeDisplay","args":["competition II"],"out":"competition II"}
+{"op":"toCompetitionTypeDisplay","args":["Competition II"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["COMPETITION_1"],"out":"COMPETITION_1"}
+{"op":"toCompetitionTypeDisplay","args":["competition_1"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["COMPETITION_1"],"out":"COMPETITION_1"}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["COMPETITION_1"],"out":"COMPETITION_1"}
+{"op":"toCompetitionTypeDisplay","args":[""],"out":""}
+{"op":"toCompetitionTypeDisplay","args":[2],"out":2}
+{"op":"toCompetitionTypeDisplay","args":["Competition IV"],"out":"Competition IV"}
+{"op":"toCompetitionTypeDisplay","args":[""],"out":""}
+{"op":"toCompetitionTypeDisplay","args":[" Competition I"],"out":" Competition I"}
+{"op":"toCompetitionTypeDisplay","args":[2],"out":2}
+{"op":"toCompetitionTypeDisplay","args":["competition_2"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":["Competition II"],"out":"Competition II"}
+{"op":"toCompetitionTypeDisplay","args":[2],"out":2}
+{"op":"toCompetitionTypeDisplay","args":["Competition I"],"out":"Competition I"}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["competition_3"],"out":"Competition III"}
+{"op":"toCompetitionTypeDisplay","args":["Competition III"],"out":"Competition III"}
