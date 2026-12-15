@@ -892,6 +892,31 @@ public class WalkInView {
         return out;
     }
 
+    // ---- the coach's paper form
+
+    /**
+     * {@code coachPaperForm(actor, competitionId)}: the coach's unfinished form at the meet (the newest draft or
+     * submitted one, as its view), and whether their squad is already submitted (then the page offers no scanning).
+     */
+    public Map<String, Object> coachPaperForm(Principal actor, Object competitionId) {
+        Document competition = forms.meetFor(actor, competitionId, false);
+        Map<String, Object> filter = new LinkedHashMap<>();
+        filter.put("competition", competitionId);
+        filter.put("coach", actor.id());
+        filter.put("status", Map.of("$in", List.of("draft", "submitted")));
+        List<Document> open =
+                compat.find(mongo.getDb(), WalkInForms.MODEL, filter, null, new Document("updatedAt", -1), 0, 1);
+        Map<?, ?> registration = WalkInForms.registrationOf(competition, actor.id());
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put(
+                "draft",
+                open.isEmpty()
+                        ? null
+                        : view(actor, Objects.requireNonNull(open.get(0).get("_id"))));
+        out.put("squadSubmitted", registration != null && JsValues.truthy(registration.get("isSubmitted")));
+        return out;
+    }
+
     // ---- payment (the coach's own checkout, taken by the admin)
 
     private record Payable(String coachId, String competitionId) {}

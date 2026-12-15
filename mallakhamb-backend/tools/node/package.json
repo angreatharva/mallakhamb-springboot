@@ -128,6 +128,8 @@
     "contract:walkinpay:check": "node contract/walkinpay.js --check",
     "contract:walkinrzp": "node contract/walkinrzp.js",
     "contract:walkinrzp:check": "node contract/walkinrzp.js --check",
+    "contract:walkinpaper": "node contract/walkinpaper.js",
+    "contract:walkinpaper:check": "node contract/walkinpaper.js --check",
     "contract:email-templates": "node contract/email-templates.js",
     "contract:email-templates:check": "node contract/email-templates.js --check",
     "gen:models": "node gen/models.js",

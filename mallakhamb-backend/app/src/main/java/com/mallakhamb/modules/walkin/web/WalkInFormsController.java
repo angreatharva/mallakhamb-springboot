@@ -210,6 +210,11 @@ class WalkInFormsController {
     @PutMapping(ApiRoutes.DESK_SAVE_ROWS)
     @Requires(Capability.ADMIN)
     ApiEnvelope<?> saveRows(HttpServletRequest request, @PathVariable String draftId) {
+        return saveRows(view, actor(request), request, draftId);
+    }
+
+    /** walk-in.validator.js {@code saveRows()}, then {@code saveRows}: the desk's route and the coach's paper form. */
+    static ApiEnvelope<?> saveRows(WalkInView view, Principal actor, HttpServletRequest request, String draftId) {
         Map<String, Object> b = BodyParserFilter.bodyOf(request);
         Map<String, Object> params = new LinkedHashMap<>(b);
         params.put("draftId", draftId);
@@ -237,10 +242,7 @@ class WalkInFormsController {
                         .customSanitizer(WalkInFormsController::toBoolean));
         return ApiEnvelope.ok(
                 view.saveRows(
-                        actor(request),
-                        draftId,
-                        Objects.requireNonNull(params.get("rows")),
-                        params.get("guardianConsent")),
+                        actor, draftId, Objects.requireNonNull(params.get("rows")), params.get("guardianConsent")),
                 null);
     }
 

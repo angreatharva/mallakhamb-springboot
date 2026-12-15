@@ -89,11 +89,11 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | identity | GET | `/api/coaches/co-coaches` | coachListCoCoaches | The team’s main coach and co-coaches | bearerAuth, cookieAuth | CoachTeamController.listCoCoaches | None | Diff-green | contract:coachteam (K76) |
 | identity | POST | `/api/coaches/co-coaches/{coachId}/remove` | coachRemoveCoCoach | Remove a co-coach from the team | bearerAuth, cookieAuth | CoachTeamController.removeCoCoach | None | Diff-green | contract:coachteam (K76) |
 | identity | POST | `/api/coaches/login` | loginCoach | Coach login | none | LoginController.loginCoach | None | Diff-green | contract:login (K64) |
-| identity | GET | `/api/coaches/paper-form/draft` | paperFormCurrent | The coach’s unfinished form at this meet, and whether the squad is submitted | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/coaches/paper-form/draft` | paperFormOpen | Open (or resume) the coach’s form | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | DELETE | `/api/coaches/paper-form/draft/{draftId}` | paperFormCancel | Discard the form | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | GET | `/api/coaches/paper-form/draft/{draftId}` | paperFormGet | The form with each row’s checks | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | PUT | `/api/coaches/paper-form/draft/{draftId}/rows` | paperFormSaveRows | Save the review grid | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | GET | `/api/coaches/paper-form/draft` | paperFormCurrent | The coach’s unfinished form at this meet, and whether the squad is submitted | bearerAuth, cookieAuth | PaperFormController.current | None | Diff-green | contract:walkinpaper (K119) |
+| identity | POST | `/api/coaches/paper-form/draft` | paperFormOpen | Open (or resume) the coach’s form | bearerAuth, cookieAuth | PaperFormController.open | None | Diff-green | contract:walkinpaper (K119) |
+| identity | DELETE | `/api/coaches/paper-form/draft/{draftId}` | paperFormCancel | Discard the form | bearerAuth, cookieAuth | PaperFormController.cancel | None | Diff-green | contract:walkinpaper (K119) |
+| identity | GET | `/api/coaches/paper-form/draft/{draftId}` | paperFormGet | The form with each row’s checks | bearerAuth, cookieAuth | PaperFormController.get | None | Diff-green | contract:walkinpaper (K119) |
+| identity | PUT | `/api/coaches/paper-form/draft/{draftId}/rows` | paperFormSaveRows | Save the review grid | bearerAuth, cookieAuth | PaperFormController.saveRows | None | Diff-green | contract:walkinpaper (K119) |
 | identity | POST | `/api/coaches/paper-form/draft/{draftId}/scan` | paperFormScan | Read one photographed page | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | GET | `/api/coaches/paper-form/form` | paperFormPdf | The printable form (A4 PDF) | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | GET | `/api/coaches/paper-form/ocr/status` | paperFormOcrStatus | Is the form reader answering? | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -200,7 +200,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | registration | GET | `/api/admin/teams/submitted` | adminSubmittedTeams | Submitted teams with per-athlete scoring state | bearerAuth, cookieAuth | SubmittedTeamsController.admin | None | Diff-green | contract:submitted (K104) |
 | registration | POST | `/api/coaches/add-player` | coachAddPlayer | Add an athlete to a squad place | bearerAuth, cookieAuth | SquadController.addPlayer | None | Diff-green | contract:squad (K101) |
 | registration | GET | `/api/coaches/dashboard` | coachDashboard | Squad dashboard | bearerAuth, cookieAuth | SquadController.dashboard | None | Diff-green | contract:coachboard (K102) |
-| walkin | POST | `/api/coaches/paper-form/draft/{draftId}/submit` | paperFormSubmit | Register and enter every player | bearerAuth, cookieAuth |  | None | Not started | moved to walkin (K107) |
+| walkin | POST | `/api/coaches/paper-form/draft/{draftId}/submit` | paperFormSubmit | Register and enter every player | bearerAuth, cookieAuth | PaperFormController.submit | None | Diff-green | contract:walkinpaper (K119) |
 | registration | POST | `/api/coaches/players` | coachRegisterPlayer | Register a player with no email onto this coach’s team | bearerAuth, cookieAuth | SquadController.registerPlayer | None | Diff-green | contract:coachboard (K102) |
 | registration | DELETE | `/api/coaches/remove-player/{playerId}` | coachRemovePlayer | Remove an athlete from the squad | bearerAuth, cookieAuth | SquadController.removePlayer | None | Diff-green | contract:squad (K101) |
 | registration | GET | `/api/coaches/search-players` | coachSearchPlayers | Find registered athletes to add to a squad | bearerAuth, cookieAuth | SquadController.search | None | Diff-green | contract:squad (K101) |
@@ -258,7 +258,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | scoring | POST | `/api/admin/scores/recalculate` | adminRecalculateScores | Recompute every score in an age group | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | POST | `/api/admin/scores/save` | adminSaveScores | Write a judge slip or a whole score sheet | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | GET | `/api/admin/scores/team` | adminTeamScores | Team-by-team scores for a category | bearerAuth, cookieAuth |  | None | Not started |  |
-| scoring | GET | `/api/coaches/paper-form/draft/{draftId}/slip` | paperFormSlip | Player IDs for the registered players | bearerAuth, cookieAuth |  | None | Not started |  |
+| scoring | GET | `/api/coaches/paper-form/draft/{draftId}/slip` | paperFormSlip | Player IDs for the registered players | bearerAuth, cookieAuth | PaperFormController.slip | None | Diff-green | contract:walkinpaper (K119) |
 | scoring | PUT | `/api/judge/scores/{scoreId}/players/{playerId}/restore-edits` | judgeRestoreSlipEdits | Senior Judge gives one seat (their own included) its Edit My Score allowance (3) back on one athlete, once used up. | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | POST | `/api/judge/scores/save` | judgeSaveScores | Write a slip or a score sheet (shared handler) | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | GET | `/api/judge/scores/team` | judgeTeamScores | Team scores (Scorer interface) | bearerAuth, cookieAuth |  | None | Not started |  |
