@@ -4,7 +4,7 @@
  * Walk-in desk, taking payment without the gateway (Stage 4, walkin W5b): Node's real server in production
  * (contract/login.js's settings; the twin's discount code TWINRUNFREE is on) answering an Admin or Super Admin at
  * /api/desk/drafts/:draftId/payment/{resubmit,discount/quote,discount}: a reopened team locked again at no charge, and
- * the discount code quoted and redeemed: contract/walkinpay.json.
+ * the discount code quoted and redeemed; and the order and verify refused without Razorpay keys: contract/walkinpay.json.
  *
  *   node contract/walkinpay.js [--check]
  */
@@ -153,6 +153,9 @@ const STEPS = [
   ad('redeem: right code, submitted', 'POST', pay(2, 'discount'), { discountCode: CODE }),
   ad('redeem: again, the form is paid', 'POST', pay(2, 'discount'), { discountCode: CODE }),
   su('redeem: already submitted', 'POST', pay(3, 'discount'), { discountCode: 'ANYTHING' }),
+  // ---- no Razorpay keys in this run: the gateway refuses before any call
+  ad('order: no Razorpay keys', 'POST', pay(5, 'order'), {}),
+  ad('verify: no Razorpay keys', 'POST', pay(5, 'verify'), { razorpay_order_id: 'order_x', razorpay_payment_id: 'pay_x', razorpay_signature: 'sig' }),
 ];
 
 recordSteps({

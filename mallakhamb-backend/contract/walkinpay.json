@@ -2919,6 +2919,36 @@
      "{\"_id\":{\"$oid\":\"<oid#6>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a2\"},\"adminType\":\"superadmin\",\"action\":\"WALK_IN_PAID\",\"resource\":\"competition\",\"resourceId\":\"64c000000000000000000009\",\"details\":{\"draft\":\"64b100000000000000000003\",\"method\":\"discount\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
     ]
    }
+  },
+  {
+   "name": "order: no Razorpay keys",
+   "actor": "ada",
+   "method": "POST",
+   "path": "/api/desk/drafts/64b100000000000000000005/payment/order",
+   "userType": "admin",
+   "body": "{\"success\":false,\"error\":{\"message\":\"Razorpay credentials are not configured\",\"code\":\"VALIDATION_ERROR\",\"correlationId\":\"<correlation>\"}}",
+   "request": "{}",
+   "status": 400,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8"
+   },
+   "db": {}
+  },
+  {
+   "name": "verify: no Razorpay keys",
+   "actor": "ada",
+   "method": "POST",
+   "path": "/api/desk/drafts/64b100000000000000000005/payment/verify",
+   "userType": "admin",
+   "body": "{\"success\":false,\"error\":{\"message\":\"Payment verification failed: Configuration error\",\"code\":\"VALIDATION_ERROR\",\"correlationId\":\"<correlation>\"}}",
+   "request": "{\"razorpay_order_id\":\"order_x\",\"razorpay_payment_id\":\"pay_x\",\"razorpay_signature\":\"sig\"}",
+   "status": 400,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8"
+   },
+   "db": {}
   }
  ]
 }

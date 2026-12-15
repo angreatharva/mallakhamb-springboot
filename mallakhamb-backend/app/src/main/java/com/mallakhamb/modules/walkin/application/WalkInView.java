@@ -911,6 +911,19 @@ public class WalkInView {
                 Objects.requireNonNull(WalkInForms.idOf(draft.get("competition"))));
     }
 
+    /** {@code createPaymentOrder(actor, draftId)}: the coach's Razorpay order, noting the Admin who takes it. */
+    public Map<String, Object> createPaymentOrder(Principal actor, Object draftId) {
+        Payable p = payable(actor, draftId);
+        return payments.createOrder(p.coachId(), p.competitionId(), JsValues.string(actor.id()));
+    }
+
+    /** {@code verifyPayment(actor, draftId, payload)}: the checkout's answer verified, the team submitted. */
+    public Map<String, Object> verifyPayment(Principal actor, Object draftId, Map<String, Object> payload) {
+        Payable p = payable(actor, draftId);
+        Map<String, Object> out = payments.verify(p.coachId(), p.competitionId(), payload, JsValues.string(actor.id()));
+        return paid(actor, draftId, "razorpay", out);
+    }
+
     /** {@code resubmitPaid(actor, draftId)}: a reopened team with nobody new to pay for, locked again at no charge. */
     public Map<String, Object> resubmitPaid(Principal actor, Object draftId) {
         Payable p = payable(actor, draftId);

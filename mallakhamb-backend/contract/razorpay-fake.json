@@ -1,0 +1,129 @@
+{
+  "refuseTeamName": "Owls",
+  "refusal": {
+    "error": {
+      "code": "BAD_REQUEST_ERROR",
+      "description": "Order amount less than minimum amount allowed"
+    }
+  },
+  "payments": {
+    "pay_ok": {
+      "id": "pay_ok",
+      "entity": "payment",
+      "amount": 72500,
+      "currency": "INR",
+      "status": "captured",
+      "order_id": "order_ok",
+      "method": "upi",
+      "created_at": 1798446600
+    },
+    "pay_failed": {
+      "id": "pay_failed",
+      "entity": "payment",
+      "amount": 72500,
+      "currency": "INR",
+      "status": "failed",
+      "order_id": "order_ok",
+      "method": "upi",
+      "created_at": 1798446600,
+      "error_code": "BAD_REQUEST_ERROR",
+      "error_description": "Payment was declined by the bank"
+    },
+    "pay_mismatch": {
+      "id": "pay_mismatch",
+      "entity": "payment",
+      "amount": 72500,
+      "currency": "INR",
+      "status": "captured",
+      "order_id": "order_other",
+      "method": "upi",
+      "created_at": 1798446600
+    },
+    "pay_other": {
+      "id": "pay_other",
+      "entity": "payment",
+      "amount": 72500,
+      "currency": "INR",
+      "status": "captured",
+      "order_id": "order_for_other",
+      "method": "upi",
+      "created_at": 1798446600
+    },
+    "pay_used": {
+      "id": "pay_used",
+      "entity": "payment",
+      "amount": 72500,
+      "currency": "INR",
+      "status": "captured",
+      "order_id": "order_used",
+      "method": "upi",
+      "created_at": 1798446600
+    },
+    "pay_short": {
+      "id": "pay_short",
+      "entity": "payment",
+      "amount": 100,
+      "currency": "INR",
+      "status": "captured",
+      "order_id": "order_short",
+      "method": "upi",
+      "created_at": 1798446600
+    },
+    "pay_lost": {
+      "id": "pay_lost",
+      "entity": "payment",
+      "amount": 72500,
+      "currency": "INR",
+      "status": "captured",
+      "order_id": "order_lost",
+      "method": "upi",
+      "created_at": 1798446600
+    }
+  },
+  "orders": {
+    "order_ok": {
+      "id": "order_ok",
+      "entity": "order",
+      "amount": 72500,
+      "currency": "INR",
+      "status": "paid",
+      "notes": {
+        "coachId": "64a0000000000000000000c2",
+        "competitionId": "64c000000000000000000009"
+      }
+    },
+    "order_for_other": {
+      "id": "order_for_other",
+      "entity": "order",
+      "amount": 72500,
+      "currency": "INR",
+      "status": "paid",
+      "notes": {
+        "coachId": "64a0000000000000000000c9",
+        "competitionId": "64c000000000000000000009"
+      }
+    },
+    "order_used": {
+      "id": "order_used",
+      "entity": "order",
+      "amount": 72500,
+      "currency": "INR",
+      "status": "paid",
+      "notes": {
+        "coachId": "64a0000000000000000000c2",
+        "competitionId": "64c000000000000000000009"
+      }
+    },
+    "order_short": {
+      "id": "order_short",
+      "entity": "order",
+      "amount": 72500,
+      "currency": "INR",
+      "status": "paid",
+      "notes": {
+        "coachId": "64a0000000000000000000c2",
+        "competitionId": "64c000000000000000000009"
+      }
+    }
+  }
+}

@@ -119,6 +119,34 @@ class WalkInFormsController {
         return ApiEnvelope.ok(view.view(actor(request), draftId), null);
     }
 
+    @PostMapping(ApiRoutes.DESK_PAYMENT_ORDER)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> createPaymentOrder(HttpServletRequest request, @PathVariable String draftId) {
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("draftId", draftId);
+        BodyChain.validate(params, CommonRules.objectId("draftId"));
+        return ApiEnvelope.ok(view.createPaymentOrder(actor(request), draftId), null);
+    }
+
+    @PostMapping(ApiRoutes.DESK_PAYMENT_VERIFY)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> verifyPayment(HttpServletRequest request, @PathVariable String draftId) {
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
+        Map<String, Object> params = new LinkedHashMap<>(body);
+        params.put("draftId", draftId);
+        String missing = "Missing required payment details";
+        BodyChain.validate(
+                params,
+                CommonRules.objectId("draftId"),
+                body("razorpay_order_id").trim().notEmpty().withMessage(missing),
+                body("razorpay_payment_id").trim().notEmpty().withMessage(missing),
+                body("razorpay_signature").trim().notEmpty().withMessage(missing));
+        if (!body.containsKey("draftId")) {
+            params.remove("draftId"); // the payload is req.body, sanitized
+        }
+        return ApiEnvelope.ok(view.verifyPayment(actor(request), draftId, params), "Payment received");
+    }
+
     @PostMapping(ApiRoutes.DESK_RESUBMIT_PAID)
     @Requires(Capability.ADMIN)
     ApiEnvelope<?> resubmitPaid(HttpServletRequest request, @PathVariable String draftId) {

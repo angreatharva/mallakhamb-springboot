@@ -23,8 +23,8 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 
 /**
- * coach.service.js's team payment (Pay Fees): a reopened team submitted again at no charge, and the discount code
- * quoted and redeemed. The walk-in desk calls these for the coach it serves, passing itself as {@code recordedBy}.
+ * coach.service.js's team payment (Pay Fees): the Razorpay order and its verification, a reopened team submitted
+ * again at no charge, and the discount code quoted and redeemed. The walk-in desk calls these for the coach it serves, passing itself as {@code recordedBy}.
  */
 @Service
 public class TeamPayments {
@@ -32,12 +32,19 @@ public class TeamPayments {
     private final MongoTemplate mongo;
     private final MongooseCompat compat;
     private final AppProperties properties;
+    private final RazorpayGateway gateway;
     private final Clock clock;
 
-    TeamPayments(MongoTemplate mongo, MongooseCompat compat, AppProperties properties, Clock clock) {
+    TeamPayments(
+            MongoTemplate mongo,
+            MongooseCompat compat,
+            AppProperties properties,
+            RazorpayGateway gateway,
+            Clock clock) {
         this.mongo = mongo;
         this.compat = compat;
         this.properties = properties;
+        this.gateway = gateway;
         this.clock = clock;
     }
 
@@ -190,6 +197,243 @@ public class TeamPayments {
         out.put("originalAmount", discount.get("originalAmount"));
         out.put("amountPaid", discount.get("payableAmount"));
         return out;
+    }
+
+    /** {@code createTeamPaymentOrder(coachId, competitionId, { recordedBy })}: the Razorpay order for what is owed. */
+    public Map<String, Object> createOrder(String coachId, String competitionId, @Nullable String recordedBy) {
+        if (compat.findOne(mongo.getDb(), "Coach", compat.notDeleted("Coach", Map.of("_id", coachId)), null) == null) {
+            throw notFound("Coach not found");
+        }
+        Loaded l = load(coachId, competitionId);
+        Document team = team(l.registration().get("team"));
+        if (team == null) {
+            throw notFound("Team not found");
+        }
+        Js.JsDateValue at = new Js.JsDateValue(clock.millis());
+        Map<String, Object> window = js(() -> Fees.assertPaymentWindowOpen(l.competition(), at, clock.millis()));
+        int playerCount = owing(l);
+        double amount = amount(l, at);
+        if (amount == 0) {
+            throw invalid(NOTHING_TO_PAY);
+        }
+        double lateFeeTotal = Js.num(window.get("lateFeePerPlayer")) * playerCount;
+        String teamId = JsValues.string(team.get("_id"));
+        Map<String, Object> notes = new LinkedHashMap<>();
+        notes.put("coachId", coachId);
+        notes.put("competitionId", competitionId);
+        notes.put("teamId", teamId);
+        notes.put("teamName", team.get("name"));
+        notes.put("playerCount", playerCount);
+        notes.put("feePhase", window.get("phase"));
+        notes.put("lateFeePerPlayer", bson(window.get("lateFeePerPlayer")));
+        if (recordedBy != null) {
+            notes.put("recordedBy", recordedBy);
+            notes.put("channel", "walk-in-desk");
+        }
+        Map<String, Object> data = new LinkedHashMap<>();
+        data.put("currency", "INR");
+        data.put("amount", bson(amount * 100));
+        data.put("receipt", receipt(teamId));
+        data.put("notes", notes);
+        Map<String, Object> order;
+        try {
+            order = gateway.createOrder(data);
+        } catch (RazorpayGateway.Refused e) {
+            if (JsValues.truthy(e.description())) {
+                throw invalid(JsValues.string(e.description()));
+            }
+            throw e;
+        }
+        Map<String, Object> out = new LinkedHashMap<>();
+        Map<String, Object> o = new LinkedHashMap<>();
+        o.put("id", order.get("id"));
+        o.put("amount", amount);
+        o.put("currency", "INR");
+        out.put("order", o);
+        out.put("razorpayKeyId", properties.razorpay().keyId());
+        Map<String, Object> t = new LinkedHashMap<>();
+        t.put("_id", team.get("_id"));
+        t.put("name", team.get("name"));
+        t.put("playerCount", playerCount);
+        out.put("team", t);
+        Map<String, Object> fee = new LinkedHashMap<>();
+        fee.put("phase", window.get("phase"));
+        fee.put("isLate", window.get("isLate"));
+        fee.put("lateFeePerPlayer", window.get("lateFeePerPlayer"));
+        fee.put("lateFeeTotal", lateFeeTotal);
+        fee.put("dueBy", date(window.get("dueBy")));
+        fee.put("closesAt", date(window.get("closesAt")));
+        out.put("fee", fee);
+        return out;
+    }
+
+    /** razorpay.gateway.js {@code buildReceipt(teamId)}: the team id's last 8 and the clock's last 8 digits. */
+    private String receipt(String teamId) {
+        String now = Long.toString(clock.millis());
+        return "rcpt_" + teamId.substring(Math.max(0, teamId.length() - 8)) + "_"
+                + now.substring(Math.max(0, now.length() - 8));
+    }
+
+    /**
+     * {@code verifyTeamPaymentAndSubmit(coachId, competitionId, payload, { recordedBy })}: the checkout's answer checked
+     * with Razorpay (signature, status, order, the order's owner, not used before, the amount at the moment paid), then
+     * the team submitted and the payment recorded.
+     */
+    public Map<String, Object> verify(
+            String coachId, String competitionId, Map<String, Object> payload, @Nullable String recordedBy) {
+        Object orderId = payload.get("razorpay_order_id");
+        Object paymentId = payload.get("razorpay_payment_id");
+        Object signature = payload.get("razorpay_signature");
+        if (!JsValues.truthy(orderId) || !JsValues.truthy(paymentId) || !JsValues.truthy(signature)) {
+            throw invalid("Missing required payment details");
+        }
+        Loaded l = load(coachId, competitionId);
+        Map<?, ?> reg = l.registration();
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("coachId", coachId);
+        out.put("competitionId", competitionId);
+        out.put("verified", true);
+        out.put("submitted", true);
+        if (JsValues.truthy(reg.get("isSubmitted"))) {
+            out.put("alreadySubmitted", true);
+            out.put("payment", payload);
+            return out;
+        }
+        String order = JsValues.string(orderId);
+        String payment = JsValues.string(paymentId);
+        if (!gateway.signatureValid(order, payment, JsValues.string(signature))) {
+            throw invalid("Payment verification failed: Invalid signature");
+        }
+        Map<String, Object> details = gateway.fetchPayment(payment);
+        if (!List.of("captured", "authorized").contains(details.get("status"))) {
+            Map<String, Object> metadata = new LinkedHashMap<>();
+            metadata.put("razorpay_order_id", orderId);
+            metadata.put("razorpay_payment_id", paymentId);
+            metadata.put("razorpay_status", details.get("status"));
+            putDefined(metadata, details, "error_code");
+            putDefined(metadata, details, "error_description");
+            metadata.put("failedAt", new Date(clock.millis()));
+            Map<String, Object> tx = new LinkedHashMap<>();
+            tx.put("source", "coach");
+            tx.put("type", "team_submission");
+            tx.put("amount", Js.num(details.get("amount")) / 100);
+            tx.put("competition", l.competition().get("_id"));
+            tx.put("team", reg.get("team"));
+            tx.put("coach", new ObjectId(coachId));
+            tx.put("paymentStatus", "failed");
+            tx.put("description", "Payment failed for team submission");
+            tx.put("metadata", metadata);
+            compat.insertOne(mongo.getDb(), "Transaction", tx);
+            throw invalid("Payment " + Js.string(details.get("status")) + ". Please try again or contact support.");
+        }
+        if (!order.equals(details.get("order_id"))) {
+            throw invalid("Payment verification failed: Order mismatch");
+        }
+        Object notes = gateway.fetchOrder(order).get("notes");
+        for (Map.Entry<String, String> e :
+                Map.of("competitionId", competitionId, "coachId", coachId).entrySet()) {
+            Object noted = notes instanceof Map<?, ?> m ? m.get(e.getKey()) : null;
+            if (!(noted == null ? "" : JsValues.string(noted)).equals(e.getValue())) {
+                throw invalid("Payment verification failed: this payment was made for a different registration");
+            }
+        }
+        if (compat.findOne(
+                                mongo.getDb(),
+                                "Competition",
+                                compat.notDeleted("Competition", Map.of("registeredTeams.paymentId", payment)),
+                                null)
+                        != null
+                || compat.findOne(
+                                mongo.getDb(),
+                                "Transaction",
+                                compat.notDeleted("Transaction", Map.of("metadata.razorpay_payment_id", payment)),
+                                null)
+                        != null) {
+            throw invalid("Payment verification failed: this payment has already been used");
+        }
+        Document team = team(reg.get("team"));
+        if (team == null) {
+            throw notFound("Team not found");
+        }
+        double createdAt = Js.num(details.get("created_at"));
+        Js.JsDateValue paidAt = new Js.JsDateValue(Double.isFinite(createdAt) ? createdAt * 1000 : clock.millis());
+        int playerCount = owing(l);
+        Map<String, Object> window = Fees.resolveFeeWindow(l.competition(), paidAt, clock.millis());
+        double expected = amount(l, paidAt) * 100;
+        Object paidAmount = details.get("amount");
+        if (!(paidAmount instanceof Number n) || n.doubleValue() != expected) {
+            throw invalid("Payment verification failed: Amount mismatch");
+        }
+        Date now = new Date(clock.millis());
+        Map<String, Object> fields = new LinkedHashMap<>();
+        fields.put("isSubmitted", true);
+        fields.put("submittedAt", now);
+        fields.put("paymentStatus", "completed");
+        fields.put("paymentId", paymentId);
+        fields.put("paymentOrderId", orderId);
+        fields.put("paymentSignature", signature);
+        fields.put("paymentVerifiedAt", now);
+        fields.put("paymentAmount", bson(paidAmount));
+        // Node also sets paymentMethod, but the registration schema has no such path, so Mongoose drops it
+        fields.put("paidEntries", paidEntries(l, paidAt));
+        updateRegistration(l, fields);
+        Map<String, Object> metadata = new LinkedHashMap<>();
+        metadata.put("razorpay_order_id", orderId);
+        metadata.put("razorpay_payment_id", paymentId);
+        metadata.put("razorpay_signature", signature);
+        metadata.put("razorpay_status", details.get("status"));
+        metadata.put("payment_method", details.get("method"));
+        metadata.put("playerCount", playerCount);
+        metadata.put("feePhase", window.get("phase"));
+        metadata.put("lateFeePerPlayer", bson(window.get("lateFeePerPlayer")));
+        metadata.put("lateFeeTotal", bson(Js.num(window.get("lateFeePerPlayer")) * playerCount));
+        metadata.put("submittedAt", now);
+        metadata.put("verified", true);
+        Map<String, Object> tx = new LinkedHashMap<>();
+        tx.put("source", "coach");
+        tx.put("type", "team_submission");
+        tx.put("amount", n.doubleValue() / 100);
+        tx.put("competition", l.competition().get("_id"));
+        tx.put("team", reg.get("team"));
+        tx.put("coach", new ObjectId(coachId));
+        if (recordedBy != null) {
+            tx.put("recordedBy", new ObjectId(recordedBy));
+        }
+        tx.put("paymentStatus", "completed");
+        tx.put(
+                "description",
+                "Team " + JsValues.string(team.get("name"))
+                        + (recordedBy != null
+                                ? " submitted at the walk-in desk"
+                                : " submitted by coach for competition"));
+        tx.put("metadata", metadata);
+        try {
+            compat.insertOne(mongo.getDb(), "Transaction", tx);
+        } catch (com.mongodb.MongoWriteException e) {
+            // the webhook recorded this payment first (the unique index): keep its row, only add who took it
+            if (e.getError().getCode() != 11000) {
+                throw e;
+            }
+            if (recordedBy != null) {
+                compat.updateMany(
+                        mongo.getDb(),
+                        "Transaction",
+                        Map.of("metadata.razorpay_payment_id", payment),
+                        Map.of("$set", Map.of("recordedBy", recordedBy)));
+            }
+        }
+        out.put("payment", payload);
+        return out;
+    }
+
+    private static void putDefined(Map<String, Object> to, Map<String, Object> from, String key) {
+        if (from.containsKey(key)) {
+            to.put(key, from.get(key));
+        }
+    }
+
+    private static @Nullable Object date(@Nullable Object v) {
+        return v instanceof Js.JsDateValue d ? new Date((long) d.time()) : v;
     }
 
     // ---- shared ----------------------------------------------------------------------------------------------------
