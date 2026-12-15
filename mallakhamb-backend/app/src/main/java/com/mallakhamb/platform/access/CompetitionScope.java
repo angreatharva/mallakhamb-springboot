@@ -22,6 +22,11 @@ public final class CompetitionScope {
 
     private CompetitionScope() {}
 
+    /** {@code req.competitionId}, as {@code validateCompetitionContext} (or the scope step) set it. */
+    public static @Nullable Object competitionId(jakarta.servlet.http.HttpServletRequest request) {
+        return request.getAttribute(ServletRouteContext.COMPETITION_ID);
+    }
+
     /** {@code validateCompetitionContext}: sets {@code req.competitionId}, or refuses. */
     public static AccessMatrix.@Nullable Refusal validateContext(RouteContext ctx) {
         Object competitionId = JsValues.or(
@@ -106,7 +111,7 @@ public final class CompetitionScope {
     }
 
     /** {@code competitionsFor(assignments)}: each assignment's competition, once, in order. */
-    static Set<String> competitionsFor(List<Map<String, Object>> assignments) {
+    public static Set<String> competitionsFor(List<Map<String, Object>> assignments) {
         Set<String> out = new LinkedHashSet<>();
         for (Map<String, Object> a : assignments) {
             String id = idStr(a.get("competition"));

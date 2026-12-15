@@ -34,7 +34,9 @@ public class GlobalExceptionHandler {
         } else {
             log.atWarn().addKeyValue("code", e.code().wire()).log(e.getMessage());
         }
-        return body(e.code(), e.status(), e.getMessage(), e.details(), request);
+        return ResponseEntity.status(e.status())
+                .body(ErrorBody.of(
+                        e.code().wire(), e.status(), e.getMessage(), e.wireDetails(), CorrelationIdFilter.of(request)));
     }
 
     /**
@@ -118,7 +120,12 @@ public class GlobalExceptionHandler {
             return body(ErrorCode.DUPLICATE_ENTRY, 409, duplicate.get(), Map.of(), request);
         }
         log.atError().setCause(e).log("unexpected error");
-        return body(ErrorCode.INTERNAL_SERVER_ERROR, 500, ErrorBody.INTERNAL_MESSAGE, Map.of(), request);
+        // err.code || 'INTERNAL_SERVER_ERROR': a MongoDB server error carries its number
+        Object code = e instanceof MongoServerException m && m.getCode() > 0
+                ? m.getCode()
+                : ErrorCode.INTERNAL_SERVER_ERROR.wire();
+        return ResponseEntity.status(500)
+                .body(ErrorBody.of(code, 500, ErrorBody.INTERNAL_MESSAGE, Map.of(), CorrelationIdFilter.of(request)));
     }
 
     static ResponseEntity<ErrorBody> routeNotFound(HttpServletRequest request) {

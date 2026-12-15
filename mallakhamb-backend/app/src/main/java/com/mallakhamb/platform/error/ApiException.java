@@ -50,6 +50,34 @@ public class ApiException extends RuntimeException {
         return code.status();
     }
 
+    /**
+     * An error whose {@code details} is a string, as Node sends it ({@code new ValidationError(message, 'field')}: a
+     * non-empty string has keys, so Node writes {@code "details": "field"}).
+     */
+    public static ApiException withDetailText(ErrorCode code, String message, String detail) {
+        return new DetailText(code, message, detail);
+    }
+
+    /** What Node writes as {@code error.details}: the map, or the string {@link #withDetailText} gave. */
+    public Object wireDetails() {
+        return details;
+    }
+
+    private static final class DetailText extends ApiException {
+        private static final long serialVersionUID = 1L;
+        private final String detail;
+
+        DetailText(ErrorCode code, String message, String detail) {
+            super(code, message, Map.of());
+            this.detail = detail;
+        }
+
+        @Override
+        public Object wireDetails() {
+            return detail;
+        }
+    }
+
     /** Node's {@code err.details}; empty when it has none (Node then sends no {@code details}). */
     public Map<String, Object> details() {
         return details;

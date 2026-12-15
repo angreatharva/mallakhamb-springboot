@@ -14,6 +14,23 @@ public final class CommonRules {
 
     private CommonRules() {}
 
+    /** Mongoose {@code ObjectId.isValid} on a request string, as Node answers it: 24 hexadecimal characters. */
+    private static final Pattern OBJECT_ID = Pattern.compile("[0-9a-fA-F]{24}");
+
+    public static boolean isObjectId(@org.jspecify.annotations.Nullable Object value) {
+        return value instanceof String s && OBJECT_ID.matcher(s).matches();
+    }
+
+    /** {@code objectId(field, 'param')}: trimmed, required, an ObjectId ("Invalid <field> format"). */
+    public static BodyChain objectId(String field) {
+        return body(field).trim().notEmpty().withMessage(field + " is required").custom(v -> {
+            if (!isObjectId(v)) {
+                throw new BodyChain.JsError("Invalid " + field + " format");
+            }
+            return true;
+        });
+    }
+
     /** validator.js {@code isMongoId}: 24 characters and {@code isHexadecimal}. */
     public static boolean isMongoId(String s) {
         return s.length() == 24 && HEX.matcher(s).matches();

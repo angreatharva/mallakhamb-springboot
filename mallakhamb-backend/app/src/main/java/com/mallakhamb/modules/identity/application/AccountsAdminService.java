@@ -109,6 +109,14 @@ public class AccountsAdminService {
         this.mongo = mongo;
         this.compat = compat;
         this.corrections = corrections;
+        // bootstrap.js: a player's, coach's or judge's edit undone from History through update (undoFields)
+        for (String type : List.of("player", "coach", "judge")) {
+            corrections.registerUndo(type, (actor, id, values, reason) -> {
+                Map<String, Object> payload = new LinkedHashMap<>(values);
+                payload.put("reason", reason);
+                return update(new Actor(JsValues.string(actor.id()), actor.name()), type, id, payload);
+            });
+        }
         this.superAdmin = superAdmin;
         this.registrations = registrations;
         this.refreshTokens = refreshTokens;

@@ -42,25 +42,13 @@ class EdgeContractHttpTest {
 
     /**
      * Routes at the paths of Node's recorded auth cases, guarded as Node guards them (route-security.json); the coach
-     * profile is the real one now (I6b), its only case here refused before the controller.
+     * profile (I6b) and the two dashboards (K95) are the real ones now, their cases here refused before the controller.
      */
     @com.mallakhamb.platform.web.ApiController
     static class Probes {
         @org.springframework.web.bind.annotation.GetMapping("/coaches/paper-form/form")
         @com.mallakhamb.platform.access.Requires(com.mallakhamb.platform.access.Capability.COACH)
         java.util.Map<String, Object> paperForm() {
-            return java.util.Map.of("success", true);
-        }
-
-        @org.springframework.web.bind.annotation.GetMapping("/admin/dashboard")
-        @com.mallakhamb.platform.access.Requires(com.mallakhamb.platform.access.Capability.ADMIN)
-        java.util.Map<String, Object> adminDashboard() {
-            return java.util.Map.of("success", true);
-        }
-
-        @org.springframework.web.bind.annotation.GetMapping("/superadmin/dashboard")
-        @com.mallakhamb.platform.access.Requires(com.mallakhamb.platform.access.Capability.SUPERADMIN)
-        java.util.Map<String, Object> superadminDashboard() {
             return java.util.Map.of("success", true);
         }
     }

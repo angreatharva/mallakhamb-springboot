@@ -61,7 +61,12 @@ class Jar {
 }
 
 /** Runs the steps and writes (or --check's) `out`; `label` names the file in messages. */
-async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName, collections, seed, seeded = {}, steps, settle = () => 0 }) {
+/** `"key":<number>` as `"key":"<n>"` for each key named (the replay does the same). */
+function maskNumbers(text, keys) {
+  return keys.reduce((t, k) => t.replace(new RegExp(`"${k}":-?[0-9.e+]+`, 'g'), `"${k}":"<n>"`), text);
+}
+
+async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName, collections, seed, seeded = {}, steps, settle = () => 0, recordIndexes = false }) {
   const check = process.argv.includes('--check');
   const mongo = await startMongo({ port: mongoPort, name: label });
   let json;
@@ -93,6 +98,14 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         for (const c of collections) o[c] = (await db.collection(c).find({}).sort({ _id: 1 }).toArray()).map((d) => BSON.EJSON.stringify(d, { relaxed: false }));
         return o;
       };
+      // a replay that reads without a sort gets Node's order only on Node's indexes, the migrations' included
+      // (startup.js --migrate builds them; Java runs no migration, ADR-008)
+      const indexes = {};
+      if (recordIndexes) {
+        for (const c of collections) {
+          indexes[c] = (await db.collection(c).indexes()).filter((i) => i.name !== '_id_').map(({ v, ns, ...i }) => i);
+        }
+      }
       let before = await dump();
       const codes = { otp: new Map(), code: new Map() }; // label -> (hash -> code), in the order found
       const learnCodes = (snapshot) => {
@@ -131,7 +144,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         if (step.bearer) headers.Authorization = `Bearer ${tokens.get(step.bearer)}`;
         if (step.method !== 'GET') headers['Content-Type'] = 'application/json';
         const res = await fetch(`${node.url}${step.path}`, { method: step.method, headers, body: step.method === 'GET' ? undefined : withCodes(JSON.stringify(step.body || {})) });
-        const body = await res.text();
+        let body = await res.text();
         const setCookie = res.headers.getSetCookie();
         jar.take(setCookie);
         try {
@@ -147,6 +160,8 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         const changed = {};
         for (const c of collections) if (JSON.stringify(after[c]) !== JSON.stringify(before[c])) changed[c] = after[c];
         before = after;
+        // a value that is the process's own (uptime, heap) is compared by its place only
+        if (step.maskNumbers) body = maskNumbers(body, step.maskNumbers);
         recorded.push(masker.exchange({ ...step, request: step.method === 'GET' ? null : JSON.stringify(step.body || {}), status: res.status, setCookie, headers: kept, body, db: changed }));
       }
       json = `${JSON.stringify({
@@ -156,6 +171,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         host: L.HOST,
         seed,
         seededTokens: seeded,
+        ...(recordIndexes ? { indexes } : {}),
         steps: recorded,
       }, null, 1)}\n`;
     } finally {

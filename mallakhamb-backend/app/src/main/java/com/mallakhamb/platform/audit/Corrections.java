@@ -80,6 +80,24 @@ public class Corrections {
     public record Actor(
             Object id, @Nullable String name, @Nullable String type) {}
 
+    /** An owner's undo: the old values put back through its own edit, as a new correction ({@code registerUndo}). */
+    @FunctionalInterface
+    public interface Undoer {
+        @Nullable Object undo(Actor actor, String id, Map<String, Object> values, String reason);
+    }
+
+    private final Map<String, Undoer> undoers = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** {@code registerUndo(entity, fn)}: the owning service, at its construction. */
+    public void registerUndo(String entity, Undoer fn) {
+        undoers.put(entity, fn);
+    }
+
+    /** The undo registered for an entity, or null. */
+    @Nullable Undoer undoerFor(@Nullable Object entity) {
+        return entity instanceof String s ? undoers.get(s) : null;
+    }
+
     /** correction.service.js SECRET_FIELDS: reported as changed, never with values. */
     static final java.util.Set<String> SECRET_FIELDS = java.util.Set.of(
             "password", "defaultPassword", "resetPasswordToken", "resetPasswordExpires", "otp", "otpExpires");
