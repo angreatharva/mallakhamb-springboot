@@ -182,6 +182,12 @@ public class PlayerTeams {
      * claimed; otherwise the level is set for this team.
      */
     public Result ensureForEntry(Object playerId, Object teamId, @Nullable Object level, Actor actor, String via) {
+        return ensureForEntry(playerId, teamId, level, actor, via, false);
+    }
+
+    /** {@link #ensureForEntry(Object, Object, Object, Actor, String)} with {@code claim}: a stranger is taken on. */
+    public Result ensureForEntry(
+            Object playerId, Object teamId, @Nullable Object level, Actor actor, String via, boolean claim) {
         Document doc = findById("Player", playerId);
         if (doc == null) {
             throw ApiException.of(ErrorCode.NOT_FOUND, "Player not found", Map.of());
@@ -196,7 +202,7 @@ public class PlayerTeams {
         if (standing.equals("other")) {
             throw heldElsewhere(doc, java.util.Objects.requireNonNull(level), teamAtLevel(doc, level));
         }
-        if (standing.equals("stranger")) {
+        if (standing.equals("stranger") && !claim) {
             Map<String, Object> details = new LinkedHashMap<>();
             details.put("reason", "NOT_ON_TEAM");
             details.put("player", idOf(doc));

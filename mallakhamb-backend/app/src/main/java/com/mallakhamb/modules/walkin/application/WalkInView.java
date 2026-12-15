@@ -8,9 +8,11 @@ import com.mallakhamb.engines.rulebook.RulebookRegistry;
 import com.mallakhamb.engines.team.TeamChampionship;
 import com.mallakhamb.kernel.vocabulary.AgeGroup;
 import com.mallakhamb.kernel.vocabulary.Gender;
+import com.mallakhamb.modules.registration.application.CoachSignUp;
 import com.mallakhamb.modules.registration.application.EntryService;
 import com.mallakhamb.modules.registration.application.PlayerTeams;
 import com.mallakhamb.modules.registration.application.SquadApparatus;
+import com.mallakhamb.platform.access.CompetitionScope;
 import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
 import com.mallakhamb.platform.json.JsStrings;
@@ -50,6 +52,7 @@ public class WalkInView {
     private static final Pattern TITLE = Pattern.compile("(^|[ '-])([a-z])");
     private static final int CONSENT_AGE = 18;
     private static final int MAX_ROWS = 120;
+    private static final long SUBMIT_LOCK_MS = 2 * 60 * 1000;
     private static final int SECTIONS_PER_PAGE = 3;
     private static final String MATCH_FIELDS = "firstName lastName dateOfBirth loginId gender team levelTeams";
 
@@ -58,6 +61,8 @@ public class WalkInView {
     private final WalkInForms forms;
     private final WalkInDesk desk;
     private final EntryService entries;
+    private final CoachSignUp signUp;
+    private final PlayerTeams playerTeams;
     private final RulebookRegistry rulebooks;
     private final Clock clock;
 
@@ -67,6 +72,8 @@ public class WalkInView {
             WalkInForms forms,
             WalkInDesk desk,
             EntryService entries,
+            CoachSignUp signUp,
+            PlayerTeams playerTeams,
             RulebookRegistry rulebooks,
             Clock clock) {
         this.mongo = mongo;
@@ -74,6 +81,8 @@ public class WalkInView {
         this.forms = forms;
         this.desk = desk;
         this.entries = entries;
+        this.signUp = signUp;
+        this.playerTeams = playerTeams;
         this.rulebooks = rulebooks;
         this.clock = clock;
     }
@@ -993,6 +1002,200 @@ public class WalkInView {
             set.put("guardianConsent", b);
         }
         compat.findOneAndUpdate(mongo.getDb(), WalkInForms.MODEL, Map.of("_id", draft.get("_id")), Map.of("$set", set));
+        return view(actor, draftId);
+    }
+
+    /** {@code _teamActor(actor)}: the desk's actor as the player-team rule records it. */
+    private static PlayerTeams.Actor teamActor(Principal actor) {
+        if (WalkInForms.isCoach(actor)) {
+            return new PlayerTeams.Actor(actor.id(), "coach");
+        }
+        return new PlayerTeams.Actor(
+                actor.id(), CompetitionScope.isSuperAdmin(actor.user(), actor.userType()) ? "superadmin" : "admin");
+    }
+
+    /** The repository's {@code updateRow(id, rowId, fields)}: one row's progress, the others untouched. */
+    private void updateRow(Object draftId, Object rowId, Map<String, Object> fields) {
+        Map<String, Object> set = new LinkedHashMap<>();
+        fields.forEach((k, v) -> set.put("rows.$." + k, v));
+        Map<String, Object> q = new LinkedHashMap<>();
+        q.put("_id", draftId);
+        q.put("rows._id", rowId);
+        compat.updateOne(mongo.getDb(), WalkInForms.MODEL, q, Map.of("$set", set), false);
+    }
+
+    /**
+     * {@code submit(actor, draftId)}: every row registered (or linked to the child's existing Player ID) and entered,
+     * one at a time with its progress written, under the form's submit lock. Safe to call again after a failure.
+     */
+    public Map<String, Object> submit(Principal actor, Object draftId) {
+        Document draft = forms.draftFor(actor, draftId, true);
+        Document competition = forms.meetFor(actor, Objects.requireNonNull(draft.get("competition")), false);
+        if ("submitted".equals(draft.get("status"))) {
+            return view(actor, draftId);
+        }
+        if (WalkInForms.list(draft.get("rows")).isEmpty()) {
+            throw ApiException.of(ErrorCode.VALIDATION_ERROR, "There are no players on this form", Map.of());
+        }
+        Checked checked = check(draft, competition, WalkInForms.isCoach(actor));
+        if (checked.needsConsent() && !JsValues.truthy(draft.get("guardianConsent"))) {
+            throw ApiException.of(
+                    ErrorCode.BUSINESS_RULE_VIOLATION,
+                    "Confirm that a parent or guardian agreed for every player under 18",
+                    Map.of("reason", "GUARDIAN_CONSENT"));
+        }
+        if (checked.blocking() > 0) {
+            List<String> bad = new ArrayList<>();
+            for (Map<String, Object> row : checked.rows()) {
+                if (WalkInForms.list(row.get("issues")).stream()
+                        .anyMatch(i -> "error".equals(JsValues.get(i, "level")))) {
+                    bad.add(JsValues.string(row.get("_id")));
+                }
+            }
+            Map<String, Object> details = new LinkedHashMap<>();
+            details.put("reason", "ROWS_INVALID");
+            details.put("rows", bad);
+            throw ApiException.of(ErrorCode.BUSINESS_RULE_VIOLATION, "Fix the rows marked in red first", details);
+        }
+        Map<?, ?> registration = WalkInForms.registrationOf(competition, draft.get("coach"));
+        if (registration != null && JsValues.truthy(registration.get("isSubmitted"))) {
+            throw ApiException.of(
+                    ErrorCode.CONFLICT, "This coach's team is already submitted for this competition.", Map.of());
+        }
+        Object id = Objects.requireNonNull(draft.get("_id"));
+        Date now = new Date(clock.millis());
+        Map<String, Object> free = new LinkedHashMap<>();
+        free.put("_id", id);
+        free.put(
+                "$or",
+                List.of(
+                        new Document("submitLockedAt", null),
+                        new Document("submitLockedAt", new Document("$lt", new Date(now.getTime() - SUBMIT_LOCK_MS)))));
+        Document locked = compat.findOneAndUpdate(
+                mongo.getDb(), WalkInForms.MODEL, free, Map.of("$set", new Document("submitLockedAt", now)));
+        if (locked == null) {
+            throw ApiException.of(
+                    ErrorCode.CONFLICT,
+                    "This form is being submitted from another screen. Wait a moment and refresh.",
+                    Map.of());
+        }
+        String coachId = Objects.requireNonNull(WalkInForms.idOf(draft.get("coach")));
+        Object teamId = Objects.requireNonNull(draft.get("team"));
+        Object level = competition.get("level");
+        PlayerTeams.Actor who = teamActor(actor);
+        Map<String, Map<String, Object>> checkedRow = new HashMap<>();
+        for (Map<String, Object> row : checked.rows()) {
+            checkedRow.put(JsValues.string(row.get("_id")), row);
+        }
+        try {
+            List<?> rows = WalkInForms.list(locked.get("rows"));
+            for (Object item : rows) {
+                Map<?, ?> row = (Map<?, ?>) item;
+                Object rowId = Objects.requireNonNull(row.get("_id"));
+                Object playerId = row.get("player");
+                Object loginId = row.get("loginId");
+                if (!JsValues.truthy(playerId)) {
+                    Map<String, Object> mine = checkedRow.get(JsValues.string(rowId));
+                    Object reuse = mine == null ? null : mine.get("linkedPlayer");
+                    if (reuse != null) {
+                        Document existing = compat.findById(
+                                mongo.getDb(), "Player", Objects.requireNonNull(JsValues.get(reuse, "_id")), null);
+                        if (existing == null) {
+                            throw ApiException.of(ErrorCode.NOT_FOUND, "Player not found", Map.of());
+                        }
+                        Object existingId = Objects.requireNonNull(existing.get("_id"));
+                        playerTeams.ensureForEntry(existingId, teamId, level, who, "walk-in-desk", true);
+                        playerId = existingId;
+                        loginId = existing.get("loginId");
+                        Map<String, Object> names = new LinkedHashMap<>();
+                        names.put(
+                                "firstName",
+                                tidyName(JsValues.string(existing.get("firstName"))
+                                        .replaceAll("(?i)&#x27;", "'")));
+                        names.put(
+                                "lastName",
+                                tidyName(JsValues.string(existing.get("lastName"))
+                                        .replaceAll("(?i)&#x27;", "'")));
+                        updateRow(id, rowId, names);
+                        Map<String, Object> details = new LinkedHashMap<>();
+                        details.put("loginId", loginId);
+                        details.put("draft", JsValues.string(draftId));
+                        details.put("level", level);
+                        details.put("team", JsValues.string(WalkInForms.idOf(teamId)));
+                        desk.audit(actor, "WALK_IN_PLAYER_LINKED", "player", existingId, details);
+                    } else {
+                        Map<String, Object> input = new LinkedHashMap<>();
+                        input.put("firstName", escapeName(titleCase(row.get("firstName"))));
+                        input.put("lastName", escapeName(titleCase(row.get("lastName"))));
+                        input.put("dateOfBirth", parseDate(row.get("dateOfBirth")));
+                        input.put("gender", row.get("gender"));
+                        input.put("guardianConsent", draft.get("guardianConsent"));
+                        input.put("confirmDuplicate", true);
+                        Map<String, Object> made = signUp.register(coachId, input, null, level, who, "walk-in-desk");
+                        Map<?, ?> player = (Map<?, ?>) Objects.requireNonNull(made.get("player"));
+                        playerId = player.get("_id");
+                        loginId = player.get("loginId");
+                        Map<String, Object> namesake = null;
+                        for (Object m : WalkInForms.list(mine == null ? null : mine.get("matches"))) {
+                            if ("exact".equals(JsValues.get(m, "kind"))) {
+                                @SuppressWarnings("unchecked")
+                                Map<String, Object> found = (Map<String, Object>) m;
+                                namesake = found;
+                                break;
+                            }
+                        }
+                        if (namesake != null) {
+                            Object heldAt = JsValues.get(namesake.get("heldAt"), "name");
+                            Map<String, Object> details = new LinkedHashMap<>();
+                            details.put("loginId", loginId);
+                            details.put("draft", JsValues.string(draftId));
+                            details.put("namesake", namesake.get("loginId"));
+                            details.put(
+                                    "namesakeTeam",
+                                    JsValues.truthy(heldAt)
+                                            ? heldAt
+                                            : JsValues.truthy(namesake.get("team")) ? namesake.get("team") : null);
+                            desk.audit(
+                                    actor,
+                                    "WALK_IN_DIFFERENT_CHILD",
+                                    "player",
+                                    Objects.requireNonNull(playerId),
+                                    details);
+                        }
+                    }
+                    Map<String, Object> progress = new LinkedHashMap<>();
+                    progress.put("player", playerId);
+                    progress.put("loginId", loginId);
+                    updateRow(id, rowId, progress);
+                }
+                if (!JsValues.truthy(row.get("entered"))) {
+                    Map<String, Object> payload = new LinkedHashMap<>();
+                    payload.put("playerId", JsValues.string(playerId));
+                    payload.put("ageGroup", row.get("ageGroup"));
+                    payload.put("gender", row.get("gender"));
+                    payload.put("apparatus", row.get("apparatus"));
+                    entries.coachAddPlayer(
+                            coachId, Objects.requireNonNull(draft.get("competition")), payload, who, "walk-in-desk");
+                    updateRow(id, rowId, Map.of("entered", true));
+                }
+            }
+            Map<String, Object> done = new LinkedHashMap<>();
+            done.put("status", "submitted");
+            done.put("submittedAt", new Date(clock.millis()));
+            compat.findOneAndUpdate(mongo.getDb(), WalkInForms.MODEL, Map.of("_id", id), Map.of("$set", done));
+            Map<String, Object> details = new LinkedHashMap<>();
+            details.put("draft", JsValues.string(draftId));
+            details.put("coach", coachId);
+            details.put("players", rows.size());
+            desk.audit(actor, "WALK_IN_SUBMITTED", "competition", draft.get("competition"), details);
+        } finally {
+            compat.updateOne(
+                    mongo.getDb(),
+                    WalkInForms.MODEL,
+                    Map.of("_id", id),
+                    Map.of("$set", new Document("submitLockedAt", null)),
+                    false);
+        }
         return view(actor, draftId);
     }
 

@@ -316,7 +316,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | walkin | PUT | `/api/desk/drafts/{draftId}/rows` | deskSaveRows | Save the review grid | bearerAuth, cookieAuth | WalkInFormsController.saveRows | None | Diff-green | contract:walkinsave (K114) |
 | walkin | POST | `/api/desk/drafts/{draftId}/scan` | deskScanPage | Read one photographed page into the form | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | GET | `/api/desk/drafts/{draftId}/slip` | deskSlip | The slip to hand the coach: Player IDs and payment | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/drafts/{draftId}/submit` | deskSubmit | Create and enter every player (resumable) | bearerAuth, cookieAuth |  | None | Not started |  |
+| walkin | POST | `/api/desk/drafts/{draftId}/submit` | deskSubmit | Create and enter every player (resumable) | bearerAuth, cookieAuth | WalkInFormsController.submit | None | Diff-green | contract:walkinsubmit (K115) |
 | walkin | GET | `/api/desk/excel-template` | deskExcelTemplate | The walk-in Excel template (.xlsx): Coach, Players and Read me sheets | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/excel/parse` | deskParseExcel | Read a filled template without saving anything | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | GET | `/api/desk/form` | deskFormPdf | The printable walk-in form (A4 PDF) — one form for every competition | bearerAuth, cookieAuth |  | None | Not started |  |

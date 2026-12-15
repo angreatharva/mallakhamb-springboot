@@ -165,4 +165,13 @@ class WalkInFormsController {
                         params.get("guardianConsent")),
                 null);
     }
+
+    @PostMapping(ApiRoutes.DESK_SUBMIT)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> submit(HttpServletRequest request, @PathVariable String draftId) {
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("draftId", draftId);
+        BodyChain.validate(params, CommonRules.objectId("draftId"));
+        return ApiEnvelope.ok(view.submit(actor(request), draftId), "Players registered and entered");
+    }
 }
