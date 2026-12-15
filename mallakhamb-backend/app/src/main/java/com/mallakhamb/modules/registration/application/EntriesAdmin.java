@@ -657,6 +657,69 @@ public class EntriesAdmin {
         return entry(Objects.requireNonNull(meet.get("_id")), teamId);
     }
 
+    /**
+     * team-reopen.service.js {@code reopenTeam(actor, { meet, coachId, reason, via })}: the coach's submitted entry
+     * reopened ({@code reopenFields}: a paid squad stamped into {@code paidEntries}), on record as ENTRY_REOPENED.
+     * {@code { paidPlayers, paidAmount }}.
+     */
+    public Map<String, Object> reopenTeam(
+            Corrections.Actor actor, Document meet, Object coachId, String reason, String via) {
+        Map<?, ?> reg = null;
+        if (meet.get("registeredTeams") instanceof List<?> regs) {
+            for (Object r : regs) {
+                if (r instanceof Map<?, ?> m
+                        && JsValues.truthy(m.get("coach"))
+                        && JsValues.string(m.get("coach")).equals(JsValues.string(coachId))) {
+                    reg = m;
+                    break;
+                }
+            }
+        }
+        if (reg == null) {
+            throw ApiException.of(
+                    ErrorCode.NOT_FOUND, "This team has no entry in this competition not found", Map.of());
+        }
+        if (!JsValues.truthy(reg.get("isSubmitted"))) {
+            throw ApiException.of(
+                    ErrorCode.CONFLICT,
+                    "This team is not submitted — it is already open.",
+                    Map.of("reason", "NOT_SUBMITTED"));
+        }
+        Object teamId = Objects.requireNonNull(reg.get("team"));
+        Document set = new Document("registeredTeams.$[registration].isSubmitted", false);
+        List<Document> paid = null;
+        if ("completed".equals(reg.get("paymentStatus"))) {
+            paid = paidEntries(reg, meet);
+            set.put("registeredTeams.$[registration].paidEntries", paid);
+        }
+        update(squadFilter(meet.get("_id"), teamId), new Document("$set", set), byTeam(teamId));
+        Document team = teamName(teamId);
+        Object before = reg.get("paidEntries");
+        int paidPlayers =
+                paid != null ? paid.size() : JsValues.truthy(before) && before instanceof List<?> l ? l.size() : 0;
+        Map<String, Object> extra = new LinkedHashMap<>();
+        extra.put("via", via);
+        extra.put("paidPlayers", paidPlayers);
+        extra.put("paymentStatus", or(reg.get("paymentStatus"), null));
+        corrections.record(
+                actor,
+                "entry",
+                teamId,
+                "ENTRY_REOPENED",
+                nameOf(team),
+                reason,
+                Map.of("isSubmitted", true),
+                Map.of("isSubmitted", false),
+                null,
+                false,
+                meet.get("_id"),
+                extra);
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("paidPlayers", paidPlayers);
+        out.put("paidAmount", reg.get("paymentAmount"));
+        return out;
+    }
+
     /** {@code paidEntriesAfterPayment(reg.players, reg.paidEntries, meet, reg.submittedAt || new Date())}, as stored. */
     private List<Document> paidEntries(Map<?, ?> reg, Document meet) {
         double now = clock.millis();

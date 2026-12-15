@@ -214,7 +214,7 @@ public final class Fees {
         return Js.isNullish(id) ? null : Js.string(id);
     }
 
-    static Set<String> paidPlayerIds(@Nullable Object paidEntries) {
+    public static Set<String> paidPlayerIds(@Nullable Object paidEntries) {
         Set<String> out = new LinkedHashSet<>();
         for (Object e : Js.truthy(paidEntries) && paidEntries instanceof List<?> l ? l : List.of()) {
             String id = entryPlayerId(e);
@@ -225,7 +225,7 @@ public final class Fees {
         return out;
     }
 
-    static List<Object> unpaidPlayers(@Nullable Object players, @Nullable Object paidEntries) {
+    public static List<Object> unpaidPlayers(@Nullable Object players, @Nullable Object paidEntries) {
         Set<String> paid = paidPlayerIds(paidEntries);
         List<Object> out = new ArrayList<>();
         for (Object entry : Js.truthy(players) && players instanceof List<?> l ? l : List.of()) {
