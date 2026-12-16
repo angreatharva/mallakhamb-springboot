@@ -253,15 +253,15 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | scoring | PUT | `/api/admin/scores/{scoreId}/players/{playerId}/restore-edits` | apiadminRestoreSlipEdits | Give the judges their Edit My Score allowance (3) back on one athlete. No mark changes. | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | PUT | `/api/admin/scores/{scoreId}/players/{playerId}/unlock` | adminUnlockPlayerForJudges | Reopen one athlete for the judges | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | PUT | `/api/admin/scores/{scoreId}/unlock` | adminUnlockScore | Unlock one score sheet for correction | bearerAuth, cookieAuth |  | None | Not started |  |
-| scoring | GET | `/api/admin/scores/individual` | adminIndividualScores | Athlete-by-athlete scores for a category | bearerAuth, cookieAuth |  | None | Not started |  |
+| scoring | GET | `/api/admin/scores/individual` | adminIndividualScores | Athlete-by-athlete scores for a category | bearerAuth, cookieAuth | ScoreReadsController.adminIndividual | None | Diff-green | contract:scorereads (K130) |
 | scoring | PUT | `/api/admin/scores/lock` | adminLockScores | Lock every score sheet in an age group | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | POST | `/api/admin/scores/recalculate` | adminRecalculateScores | Recompute every score in an age group | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | POST | `/api/admin/scores/save` | adminSaveScores | Write a judge slip or a whole score sheet | bearerAuth, cookieAuth |  | None | Not started |  |
-| scoring | GET | `/api/admin/scores/team` | adminTeamScores | Team-by-team scores for a category | bearerAuth, cookieAuth |  | None | Not started |  |
+| scoring | GET | `/api/admin/scores/team` | adminTeamScores | Team-by-team scores for a category | bearerAuth, cookieAuth | ScoreReadsController.adminTeam | None | Diff-green | contract:scorereads (K130) |
 | scoring | GET | `/api/coaches/paper-form/draft/{draftId}/slip` | paperFormSlip | Player IDs for the registered players | bearerAuth, cookieAuth | PaperFormController.slip | None | Diff-green | contract:walkinpaper (K119) |
 | scoring | PUT | `/api/judge/scores/{scoreId}/players/{playerId}/restore-edits` | judgeRestoreSlipEdits | Senior Judge gives one seat (their own included) its Edit My Score allowance (3) back on one athlete, once used up. | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | POST | `/api/judge/scores/save` | judgeSaveScores | Write a slip or a score sheet (shared handler) | bearerAuth, cookieAuth |  | None | Not started |  |
-| scoring | GET | `/api/judge/scores/team` | judgeTeamScores | Team scores (Scorer interface) | bearerAuth, cookieAuth |  | None | Not started |  |
+| scoring | GET | `/api/judge/scores/team` | judgeTeamScores | Team scores (Scorer interface) | bearerAuth, cookieAuth | ScoreReadsController.judgeTeam | None | Diff-green | contract:scorereads (K130) |
 | scoring | POST | `/api/public/save-score` | publicSaveScore | Write a judge slip | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | GET | `/api/public/scores` | publicScores | Published results | none |  | None | Not started |  |
 | scoring | GET | `/api/superadmin/fix/scores` | saListScores | Score sheets to correct | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -271,10 +271,10 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | scoring | PUT | `/api/superadmin/scores/{scoreId}/players/{playerId}/restore-edits` | apisuperadminRestoreSlipEdits | Give the judges their Edit My Score allowance (3) back on one athlete. No mark changes. | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | PUT | `/api/superadmin/scores/{scoreId}/players/{playerId}/unlock` | superAdminUnlockPlayerForJudges | Reopen one athlete for the judges | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | PUT | `/api/superadmin/scores/{scoreId}/unlock` | superAdminUnlockScore | Unlock a score sheet | bearerAuth, cookieAuth |  | None | Not started |  |
-| scoring | GET | `/api/superadmin/scores/individual` | superAdminIndividualScores | Individual scores | bearerAuth, cookieAuth |  | None | Not started |  |
+| scoring | GET | `/api/superadmin/scores/individual` | superAdminIndividualScores | Individual scores | bearerAuth, cookieAuth | ScoreReadsController.superAdminIndividual | None | Diff-green | contract:scorereads (K130) |
 | scoring | POST | `/api/superadmin/scores/recalculate` | superAdminRecalculateScores | Recompute an age group | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | POST | `/api/superadmin/scores/save` | superAdminSaveScores | Write a slip or a score sheet | bearerAuth, cookieAuth |  | None | Not started |  |
-| scoring | GET | `/api/superadmin/scores/team` | superAdminTeamScores | Team scores | bearerAuth, cookieAuth |  | None | Not started |  |
+| scoring | GET | `/api/superadmin/scores/team` | superAdminTeamScores | Team scores | bearerAuth, cookieAuth | ScoreReadsController.superAdminTeam | None | Diff-green | contract:scorereads (K130) |
 | stats | GET | `/api/stats/coach` | statsCoach | Published performances of every athlete on the coach's teams | bearerAuth, cookieAuth |  | None | Not started |  |
 | stats | GET | `/api/stats/judge` | statsJudge | The signed-in judge's marking pattern | bearerAuth, cookieAuth |  | None | Not started |  |
 | stats | GET | `/api/stats/judge-fairness` | statsJudgeFairness | Judge × team leans for a meet | bearerAuth, cookieAuth |  | None | Not started |  |
