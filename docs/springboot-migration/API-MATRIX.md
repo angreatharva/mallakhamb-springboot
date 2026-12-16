@@ -255,7 +255,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | scoring | PUT | `/api/admin/scores/{scoreId}/unlock` | adminUnlockScore | Unlock one score sheet for correction | bearerAuth, cookieAuth | ScoreLocksController.adminUnlock | None | Diff-green | contract:scorelocks (K131) |
 | scoring | GET | `/api/admin/scores/individual` | adminIndividualScores | Athlete-by-athlete scores for a category | bearerAuth, cookieAuth | ScoreReadsController.adminIndividual | None | Diff-green | contract:scorereads (K130) |
 | scoring | PUT | `/api/admin/scores/lock` | adminLockScores | Lock every score sheet in an age group | bearerAuth, cookieAuth | ScoreLocksController.adminLock | None | Diff-green | contract:scorelocks (K131) |
-| scoring | POST | `/api/admin/scores/recalculate` | adminRecalculateScores | Recompute every score in an age group | bearerAuth, cookieAuth |  | None | Not started |  |
+| scoring | POST | `/api/admin/scores/recalculate` | adminRecalculateScores | Recompute every score in an age group | bearerAuth, cookieAuth | ScoreLocksController.adminRecalculate | None | Diff-green | contract:scorerecalc (K132) |
 | scoring | POST | `/api/admin/scores/save` | adminSaveScores | Write a judge slip or a whole score sheet | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | GET | `/api/admin/scores/team` | adminTeamScores | Team-by-team scores for a category | bearerAuth, cookieAuth | ScoreReadsController.adminTeam | None | Diff-green | contract:scorereads (K130) |
 | scoring | GET | `/api/coaches/paper-form/draft/{draftId}/slip` | paperFormSlip | Player IDs for the registered players | bearerAuth, cookieAuth | PaperFormController.slip | None | Diff-green | contract:walkinpaper (K119) |
@@ -272,7 +272,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | scoring | PUT | `/api/superadmin/scores/{scoreId}/players/{playerId}/unlock` | superAdminUnlockPlayerForJudges | Reopen one athlete for the judges | bearerAuth, cookieAuth | ScoreLocksController.superUnlockAthlete | None | Diff-green | contract:scorelocks (K131) |
 | scoring | PUT | `/api/superadmin/scores/{scoreId}/unlock` | superAdminUnlockScore | Unlock a score sheet | bearerAuth, cookieAuth | ScoreLocksController.superUnlock | None | Diff-green | contract:scorelocks (K131) |
 | scoring | GET | `/api/superadmin/scores/individual` | superAdminIndividualScores | Individual scores | bearerAuth, cookieAuth | ScoreReadsController.superAdminIndividual | None | Diff-green | contract:scorereads (K130) |
-| scoring | POST | `/api/superadmin/scores/recalculate` | superAdminRecalculateScores | Recompute an age group | bearerAuth, cookieAuth |  | None | Not started |  |
+| scoring | POST | `/api/superadmin/scores/recalculate` | superAdminRecalculateScores | Recompute an age group | bearerAuth, cookieAuth | ScoreLocksController.superRecalculate | None | Diff-green | contract:scorerecalc (K132) |
 | scoring | POST | `/api/superadmin/scores/save` | superAdminSaveScores | Write a slip or a score sheet | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | GET | `/api/superadmin/scores/team` | superAdminTeamScores | Team scores | bearerAuth, cookieAuth | ScoreReadsController.superAdminTeam | None | Diff-green | contract:scorereads (K130) |
 | stats | GET | `/api/stats/coach` | statsCoach | Published performances of every athlete on the coach's teams | bearerAuth, cookieAuth |  | None | Not started |  |

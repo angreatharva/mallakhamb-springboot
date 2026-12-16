@@ -26,6 +26,7 @@ import java.util.Objects;
 import org.jspecify.annotations.Nullable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 
 /**
@@ -209,19 +210,37 @@ class ScoreLocksController {
         }
     }
 
+    /** admin.validator.js's age-group rule on the body (lockScores, recalculateScores). */
+    private static BodyChain ageGroupRule() {
+        return body("ageGroup")
+                .trim()
+                .notEmpty()
+                .withMessage("Age group is required")
+                .matches(ScoreLocksController::categoryAgeGroup)
+                .withMessage("Invalid age group");
+    }
+
     @PutMapping(ApiRoutes.ADMIN_LOCK_SCORES)
     @Requires(Capability.ADMIN)
     ApiEnvelope<?> adminLock(HttpServletRequest request) {
         Map<String, Object> body = BodyParserFilter.bodyOf(request);
-        BodyChain.validate(
-                body,
-                body("ageGroup") // admin.validator.js lockScores()
-                        .trim()
-                        .notEmpty()
-                        .withMessage("Age group is required")
-                        .matches(ScoreLocksController::categoryAgeGroup)
-                        .withMessage("Invalid age group"));
+        BodyChain.validate(body, ageGroupRule()); // admin.validator.js lockScores()
         return ApiEnvelope.ok(locks.lockAgeGroup(meet(request), body.get("ageGroup"), actor(request)));
+    }
+
+    @PostMapping(ApiRoutes.ADMIN_RECALCULATE_SCORES)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> adminRecalculate(HttpServletRequest request) {
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
+        BodyChain.validate(body, ageGroupRule()); // admin.validator.js recalculateScores()
+        return ApiEnvelope.ok(locks.recalculate(meet(request), body.get("ageGroup"), actor(request)));
+    }
+
+    @PostMapping(ApiRoutes.SUPER_ADMIN_RECALCULATE_SCORES)
+    @Requires(Capability.SUPERADMIN)
+    ApiEnvelope<?> superRecalculate(HttpServletRequest request) {
+        return ApiEnvelope.ok(locks.recalculate(
+                meet(request), BodyParserFilter.bodyOf(request).get("ageGroup"), actor(request)));
     }
 
     @PutMapping(ApiRoutes.SUPER_ADMIN_LOCK_SCORE)

@@ -2,7 +2,10 @@ package com.mallakhamb.modules.scoring.application;
 
 import com.mallakhamb.engines.js.Js;
 import com.mallakhamb.engines.ranking.Ranking;
+import com.mallakhamb.engines.rulebook.Rulebook;
+import com.mallakhamb.engines.rulebook.RulebookRegistry;
 import com.mallakhamb.engines.runningorder.RunningOrder;
+import com.mallakhamb.engines.scoring.Scoring;
 import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
 import com.mallakhamb.platform.json.JsValues;
@@ -45,12 +48,15 @@ public class ScoreLocks {
     private final MongoTemplate mongo;
     private final MongooseCompat compat;
     private final ScoreChanges changes;
+    private final RulebookRegistry rulebooks;
     private final Clock clock;
 
-    public ScoreLocks(MongoTemplate mongo, MongooseCompat compat, ScoreChanges changes, Clock clock) {
+    public ScoreLocks(
+            MongoTemplate mongo, MongooseCompat compat, ScoreChanges changes, RulebookRegistry rulebooks, Clock clock) {
         this.mongo = mongo;
         this.compat = compat;
         this.changes = changes;
+        this.rulebooks = rulebooks;
         this.clock = clock;
     }
 
@@ -315,6 +321,42 @@ public class ScoreLocks {
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("success", true);
         out.put("message", "Scores locked successfully");
+        return out;
+    }
+
+    /**
+     * {@code recalculateScores(competitionId, ageGroup, adminId)}: every sheet of the meet's age group with rows,
+     * each row recomputed ({@code calculateCompletePlayerScore}) and the rows written back whole, cast by the schema.
+     *
+     * <p>shortcut: Node's update runs the schema's validators ({@code runValidators}), not ported; the engine only
+     * writes marks within range, so only a row stored invalid by hand would differ (Node answers 400, after writing the
+     * sheets before it). Revisit if such data turns up.
+     */
+    public Map<String, Object> recalculate(@Nullable String competitionId, @Nullable Object ageGroup, Object adminId) {
+        Map<String, Object> filter = new LinkedHashMap<>();
+        filter.put("competition", competitionId);
+        filter.put("ageGroup", ageGroup);
+        Rulebook r = rulebooks.current();
+        int recalculated = 0;
+        for (Document doc : compat.find(mongo.getDb(), MODEL, compat.notDeleted(MODEL, filter), null)) {
+            if (!(doc.get("playerScores") instanceof List<?> rows) || rows.isEmpty()) {
+                continue;
+            }
+            List<Object> updated = new ArrayList<>();
+            for (Object row : rows) {
+                updated.add(Scoring.calculateCompletePlayerScore(r, row, Js.UNDEFINED));
+            }
+            Map<String, Object> set = new LinkedHashMap<>();
+            set.put("playerScores", updated);
+            set.put("recalculatedBy", adminId);
+            set.put("recalculatedAt", Date.from(clock.instant()));
+            compat.updateOne(mongo.getDb(), MODEL, Map.of("_id", doc.get("_id")), Map.of("$set", set), false);
+            recalculated++;
+        }
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("success", true);
+        out.put("recalculated", recalculated);
+        out.put("message", recalculated + " score documents recalculated");
         return out;
     }
 
