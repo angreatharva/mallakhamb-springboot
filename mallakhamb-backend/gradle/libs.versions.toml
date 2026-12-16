@@ -13,6 +13,9 @@ jspecify = "1.0.1"
 tomcat = "11.0.29"
 # ICU collation for JS localeCompare (F17): the same ICU version as the Node that wrote the golden vectors (77.1)
 icu4j = "77.1"
+# the walk-in paper form (01-AUDIT: PDFBox 3 + ZXing; layout parity with pdfkit/qrcode, not bytes)
+pdfbox = "3.0.8"
+zxing = "3.5.4"
 
 [libraries]
 spring-boot-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "springBoot" }
@@ -28,6 +31,8 @@ archunit-junit5 = { module = "com.tngtech.archunit:archunit-junit5", version.ref
 mockito-core = { module = "org.mockito:mockito-core" }
 jackson-databind = { module = "tools.jackson.core:jackson-databind" }
 icu4j = { module = "com.ibm.icu:icu4j", version.ref = "icu4j" }
+pdfbox = { module = "org.apache.pdfbox:pdfbox", version.ref = "pdfbox" }
+zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 spotless-gradle-plugin = { module = "com.diffplug.spotless:spotless-plugin-gradle", version.ref = "spotless" }
 errorprone-gradle-plugin = { module = "net.ltgt.gradle:gradle-errorprone-plugin", version.ref = "errorpronePlugin" }
 errorprone-core = { module = "com.google.errorprone:error_prone_core", version.ref = "errorprone" }

@@ -95,7 +95,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | identity | GET | `/api/coaches/paper-form/draft/{draftId}` | paperFormGet | The form with each row’s checks | bearerAuth, cookieAuth | PaperFormController.get | None | Diff-green | contract:walkinpaper (K119) |
 | identity | PUT | `/api/coaches/paper-form/draft/{draftId}/rows` | paperFormSaveRows | Save the review grid | bearerAuth, cookieAuth | PaperFormController.saveRows | None | Diff-green | contract:walkinpaper (K119) |
 | identity | POST | `/api/coaches/paper-form/draft/{draftId}/scan` | paperFormScan | Read one photographed page | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | GET | `/api/coaches/paper-form/form` | paperFormPdf | The printable form (A4 PDF) | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | GET | `/api/coaches/paper-form/form` | paperFormPdf | The printable form (A4 PDF) | bearerAuth, cookieAuth | PaperFormController.formPdf | None | Diff-green | contract:walkinpdf (K121) |
 | identity | GET | `/api/coaches/paper-form/ocr/status` | paperFormOcrStatus | Is the form reader answering? | bearerAuth, cookieAuth | PaperFormController.ocrStatus | None | Diff-green | contract:walkinocr (K120) |
 | identity | GET | `/api/coaches/player-default-password` | coachGetPlayerDefaultPassword | The default password for players this coach registers | bearerAuth, cookieAuth | CoachTeamController.getDefaultPassword | None | Diff-green | contract:coachteam (K76) |
 | identity | PUT | `/api/coaches/player-default-password` | coachSetPlayerDefaultPassword | Set or change the default player password | bearerAuth, cookieAuth | CoachTeamController.setDefaultPassword | None | Diff-green | contract:coachteam (K76) |
@@ -319,7 +319,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | walkin | POST | `/api/desk/drafts/{draftId}/submit` | deskSubmit | Create and enter every player (resumable) | bearerAuth, cookieAuth | WalkInFormsController.submit | None | Diff-green | contract:walkinsubmit (K115) |
 | walkin | GET | `/api/desk/excel-template` | deskExcelTemplate | The walk-in Excel template (.xlsx): Coach, Players and Read me sheets | bearerAuth, cookieAuth |  | None | Not started |  |
 | walkin | POST | `/api/desk/excel/parse` | deskParseExcel | Read a filled template without saving anything | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | GET | `/api/desk/form` | deskFormPdf | The printable walk-in form (A4 PDF) — one form for every competition | bearerAuth, cookieAuth |  | None | Not started |  |
+| walkin | GET | `/api/desk/form` | deskFormPdf | The printable walk-in form (A4 PDF) — one form for every competition | bearerAuth, cookieAuth | WalkInFormsController.formPdf | None | Diff-green | contract:walkinpdf (K121) |
 | walkin | GET | `/api/desk/meets` | deskOpenMeets | Meets whose fee window is open now | bearerAuth, cookieAuth | WalkInCoachController.meets | None | Diff-green | contract:walkincoach (K111) |
 | walkin | GET | `/api/desk/ocr/status` | deskOcrStatus | Is the form reader configured and answering? | bearerAuth, cookieAuth | WalkInCoachController.ocrStatus | None | Diff-green | contract:walkinocr (K120) |
 | walkin | GET | `/api/desk/teams/status` | deskTeamStatus | Is the coach’s team entered / submitted / paid at this meet? | bearerAuth, cookieAuth | WalkInFormsController.teamStatus | None | Diff-green | contract:walkinteams (K112) |

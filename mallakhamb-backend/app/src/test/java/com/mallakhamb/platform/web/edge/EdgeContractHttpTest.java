@@ -37,21 +37,8 @@ import tools.jackson.databind.json.JsonMapper;
             "MONGODB_URI=mongodb://127.0.0.1:27120/twin_test_edge_e2e",
             "RATE_LIMIT_ENABLED=false" // as contract/capture.js ran Node
         })
-@org.springframework.context.annotation.Import({EdgeContractHttpTest.Probes.class, EdgeContractHttpTest.Accounts.class})
+@org.springframework.context.annotation.Import(EdgeContractHttpTest.Accounts.class)
 class EdgeContractHttpTest {
-
-    /**
-     * Routes at the paths of Node's recorded auth cases, guarded as Node guards them (route-security.json); the coach
-     * profile (I6b) and the two dashboards (K95) are the real ones now, their cases here refused before the controller.
-     */
-    @com.mallakhamb.platform.web.ApiController
-    static class Probes {
-        @org.springframework.web.bind.annotation.GetMapping("/coaches/paper-form/form")
-        @com.mallakhamb.platform.access.Requires(com.mallakhamb.platform.access.Capability.COACH)
-        java.util.Map<String, Object> paperForm() {
-            return java.util.Map.of("success", true);
-        }
-    }
 
     static final String COACH_ID = "64b0000000000000000000cc";
     static final String ADMIN_ID = "64b0000000000000000000ad";

@@ -2,6 +2,7 @@ package com.mallakhamb.modules.walkin.web;
 
 import static com.mallakhamb.platform.web.validation.BodyChain.body;
 
+import com.mallakhamb.modules.walkin.application.FormPdf;
 import com.mallakhamb.modules.walkin.application.WalkInForms;
 import com.mallakhamb.modules.walkin.application.WalkInView;
 import com.mallakhamb.platform.access.Capability;
@@ -22,6 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import org.jspecify.annotations.Nullable;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -38,10 +40,26 @@ class WalkInFormsController {
 
     private final WalkInForms forms;
     private final WalkInView view;
+    private final FormPdf pdf;
 
-    WalkInFormsController(WalkInForms forms, WalkInView view) {
+    WalkInFormsController(WalkInForms forms, WalkInView view, FormPdf pdf) {
         this.forms = forms;
         this.view = view;
+        this.pdf = pdf;
+    }
+
+    /** {@code formPdf}: the printable form, as a download. */
+    static ResponseEntity<byte[]> pdf(FormPdf pdf) {
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header("Content-Disposition", "attachment; filename=\"mallakhamb-walk-in-form.pdf\"")
+                .body(pdf.render());
+    }
+
+    @GetMapping(ApiRoutes.DESK_FORM_PDF)
+    @Requires(Capability.ADMIN)
+    ResponseEntity<byte[]> formPdf() {
+        return pdf(pdf);
     }
 
     private static Principal actor(HttpServletRequest request) {

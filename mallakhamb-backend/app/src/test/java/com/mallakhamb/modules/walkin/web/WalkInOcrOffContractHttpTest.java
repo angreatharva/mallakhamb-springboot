@@ -29,7 +29,7 @@ import org.springframework.test.context.DynamicPropertySource;
 @Import(LoginContractTestBase.FrozenClock.class)
 class WalkInOcrOffContractHttpTest extends StepsContractTestBase {
 
-    private static final int PORT = 27188;
+    private static final int PORT = 27190;
     private static PrivateMongod mongod;
 
     @DynamicPropertySource

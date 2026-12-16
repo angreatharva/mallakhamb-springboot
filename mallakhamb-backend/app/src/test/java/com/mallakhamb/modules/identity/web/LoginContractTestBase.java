@@ -75,7 +75,7 @@ public abstract class LoginContractTestBase {
 
     protected abstract String mongoUri();
 
-    record Reply(int status, List<String[]> headers, String body) {
+    record Reply(int status, List<String[]> headers, String body, byte[] bytes) {
         List<String> all(String name) {
             List<String> out = new ArrayList<>();
             for (String[] h : headers) {
@@ -115,10 +115,9 @@ public abstract class LoginContractTestBase {
             byte[] rest = java.util.Arrays.copyOfRange(all, end + 4, all.length);
             boolean chunked =
                     hs.stream().anyMatch(h -> h[0].equalsIgnoreCase("Transfer-Encoding") && h[1].contains("chunked"));
+            byte[] bytes = chunked ? dechunk(rest) : rest;
             return new Reply(
-                    Integer.parseInt(lines[0].split(" ", -1)[1]),
-                    hs,
-                    new String(chunked ? dechunk(rest) : rest, StandardCharsets.UTF_8));
+                    Integer.parseInt(lines[0].split(" ", -1)[1]), hs, new String(bytes, StandardCharsets.UTF_8), bytes);
         }
     }
 

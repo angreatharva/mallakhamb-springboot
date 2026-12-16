@@ -1,6 +1,7 @@
 package com.mallakhamb.modules.walkin.web;
 
 import com.mallakhamb.modules.identity.api.TeamCoach;
+import com.mallakhamb.modules.walkin.application.FormPdf;
 import com.mallakhamb.modules.walkin.application.OcrClient;
 import com.mallakhamb.modules.walkin.application.WalkInForms;
 import com.mallakhamb.modules.walkin.application.WalkInView;
@@ -36,11 +37,19 @@ class PaperFormController {
     private final WalkInForms forms;
     private final WalkInView view;
     private final OcrClient ocr;
+    private final FormPdf pdf;
 
-    PaperFormController(WalkInForms forms, WalkInView view, OcrClient ocr) {
+    PaperFormController(WalkInForms forms, WalkInView view, OcrClient ocr, FormPdf pdf) {
         this.forms = forms;
         this.view = view;
         this.ocr = ocr;
+        this.pdf = pdf;
+    }
+
+    @GetMapping(ApiRoutes.PAPER_FORM_PDF)
+    @Requires(Capability.COACH)
+    ResponseEntity<byte[]> formPdf() {
+        return WalkInFormsController.pdf(pdf);
     }
 
     /** {@code actorOf(req)} for a coach: {@code id} is {@code teamCoachOf(req)}, so a co-coach acts as the team's coach. */

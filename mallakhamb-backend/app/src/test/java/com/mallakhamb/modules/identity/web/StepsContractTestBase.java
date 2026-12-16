@@ -250,11 +250,26 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                                     : h.getValue().asString());
                 }
                 assertThat(javaHeaders).as(name + " headers").isEqualTo(nodeHeaders);
-                assertThat(text).as(name + " body").isEqualTo(step.get("body").asString());
+                if (step.path("binary").asBoolean(false)) {
+                    compareBinary(
+                            name,
+                            java.util.Base64.getDecoder()
+                                    .decode(step.get("body").asString()),
+                            reply.bytes());
+                } else {
+                    assertThat(text)
+                            .as(name + " body")
+                            .isEqualTo(step.get("body").asString());
+                }
                 compared++;
             }
             assertThat(compared).isEqualTo(root.get("steps").size());
         }
+    }
+
+    /** A {@code binary} step's body (base64 in the recording): byte for byte unless a test knows better. */
+    protected void compareBinary(String name, byte[] node, byte[] java) throws Exception {
+        assertThat(java).as(name + " body").isEqualTo(node);
     }
 
     private static final java.util.regex.Pattern OTP_HASH =
