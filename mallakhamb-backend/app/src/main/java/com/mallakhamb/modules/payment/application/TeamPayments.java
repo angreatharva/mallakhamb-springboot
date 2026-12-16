@@ -268,7 +268,7 @@ public class TeamPayments {
     }
 
     /** razorpay.gateway.js {@code buildReceipt(teamId)}: the team id's last 8 and the clock's last 8 digits. */
-    private String receipt(String teamId) {
+    String receipt(String teamId) {
         String now = Long.toString(clock.millis());
         return "rcpt_" + teamId.substring(Math.max(0, teamId.length() - 8)) + "_"
                 + now.substring(Math.max(0, now.length() - 8));
@@ -432,7 +432,7 @@ public class TeamPayments {
         }
     }
 
-    private static @Nullable Object date(@Nullable Object v) {
+    static @Nullable Object date(@Nullable Object v) {
         return v instanceof Js.JsDateValue d ? new Date((long) d.time()) : v;
     }
 

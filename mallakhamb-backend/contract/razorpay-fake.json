@@ -78,6 +78,26 @@
       "order_id": "order_lost",
       "method": "upi",
       "created_at": 1798446600
+    },
+    "pay_sa": {
+      "id": "pay_sa",
+      "entity": "payment",
+      "amount": 37500,
+      "currency": "INR",
+      "status": "captured",
+      "order_id": "order_sa",
+      "method": "upi",
+      "created_at": 1798446600
+    },
+    "pay_sa_elsewhere": {
+      "id": "pay_sa_elsewhere",
+      "entity": "payment",
+      "amount": 37500,
+      "currency": "INR",
+      "status": "captured",
+      "order_id": "order_sa_elsewhere",
+      "method": "upi",
+      "created_at": 1798446600
     }
   },
   "orders": {
@@ -123,6 +143,26 @@
       "notes": {
         "coachId": "64a0000000000000000000c2",
         "competitionId": "64c000000000000000000009"
+      }
+    },
+    "order_sa": {
+      "id": "order_sa",
+      "entity": "order",
+      "amount": 37500,
+      "currency": "INR",
+      "status": "paid",
+      "notes": {
+        "competitionId": "64c000000000000000000009"
+      }
+    },
+    "order_sa_elsewhere": {
+      "id": "order_sa_elsewhere",
+      "entity": "order",
+      "amount": 37500,
+      "currency": "INR",
+      "status": "paid",
+      "notes": {
+        "competitionId": "64c0000000000000000000cb"
       }
     }
   }

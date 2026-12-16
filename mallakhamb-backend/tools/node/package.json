@@ -144,6 +144,8 @@
     "contract:webhook:check": "node contract/webhook.js --check",
     "contract:txreads": "node contract/txreads.js",
     "contract:txreads:check": "node contract/txreads.js --check",
+    "contract:saplayerpay": "node contract/saplayerpay.js",
+    "contract:saplayerpay:check": "node contract/saplayerpay.js --check",
     "contract:email-templates": "node contract/email-templates.js",
     "contract:email-templates:check": "node contract/email-templates.js --check",
     "gen:models": "node gen/models.js",

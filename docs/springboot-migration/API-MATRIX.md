@@ -129,7 +129,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | identity | GET | `/api/superadmin/player-teams/players` | saPlayerTeamsSearch | Find players and their team at each level | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | GET | `/api/superadmin/player-teams/players/{playerId}` | saPlayerTeamsDetail | A player’s team per level and their entries | bearerAuth, cookieAuth | PlayerTeamsAdminController.detail | None | Diff-green | contract:playerteamsadmin (K107) |
 | identity | POST | `/api/superadmin/player-teams/players/{playerId}/correct` | saPlayerTeamsCorrect | Correct a player’s team at a level | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/superadmin/players/add` | superAdminAddPlayer | Add an athlete to an entry directly | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | POST | `/api/superadmin/players/add` | superAdminAddPlayer | Add an athlete to an entry directly | bearerAuth, cookieAuth | SuperAdminPlayersController.add | None | Diff-green | contract:saplayerpay (K128) |
 | panel | GET | `/api/admin/judge-accounts` | adminSearchJudgeAccounts | Search registered judges to seat | bearerAuth, cookieAuth | PanelReadsController.adminAccounts | None | Diff-green | contract:panelreads (K108) |
 | panel | GET | `/api/admin/judges` | adminGetJudges | The panel seated for a category and apparatus | bearerAuth, cookieAuth | PanelReadsController.adminJudges | None | Diff-green | contract:panelreads (K108) |
 | panel | POST | `/api/admin/judges` | adminCreateJudge | Seat one judge | bearerAuth, cookieAuth | PanelWritesController.adminCreate | None | Diff-green | contract:panelwrites (K109) |
@@ -161,8 +161,8 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | payment | POST | `/api/coaches/payments/resubmit` | coachResubmitPaidTeam | Submit a reopened team again when every player is already paid for | bearerAuth, cookieAuth | CoachPaymentController.resubmit | None | Diff-green | contract:coachpay (K125) |
 | payment | POST | `/api/coaches/payments/verify-and-submit` | coachVerifyAndSubmit | Verify payment and final-submit the squad | bearerAuth, cookieAuth | CoachPaymentController.verify | None | Diff-green | contract:coachpay (K125) |
 | payment | POST | `/api/public/payments/razorpay/webhook` | razorpayWebhookPublic | Razorpay webhook | none | RazorpayWebhookController.reconcile | None | Diff-green | contract:webhook (K126) |
-| payment | POST | `/api/superadmin/players/payment/create` | superAdminCreatePlayerPayment | Create a per-athlete payment order | bearerAuth, cookieAuth |  | None | Not started |  |
-| payment | POST | `/api/superadmin/players/payment/verify` | superAdminVerifyPlayerPayment | Verify a per-athlete payment and add the athlete | bearerAuth, cookieAuth |  | None | Not started |  |
+| payment | POST | `/api/superadmin/players/payment/create` | superAdminCreatePlayerPayment | Create a per-athlete payment order | bearerAuth, cookieAuth | SuperAdminPlayersController.createOrder | None | Diff-green | contract:saplayerpay (K128) |
+| payment | POST | `/api/superadmin/players/payment/verify` | superAdminVerifyPlayerPayment | Verify a per-athlete payment and add the athlete | bearerAuth, cookieAuth | SuperAdminPlayersController.verify | None | Diff-green | contract:saplayerpay (K128) |
 | payment | GET | `/api/superadmin/transactions` | superAdminTransactions | All payments | bearerAuth, cookieAuth | TransactionsController.all | None | Diff-green | contract:txreads (K127) |
 | payment | POST | `/api/webhooks/razorpay` | razorpayWebhook | Razorpay webhook (preferred path) | none | RazorpayWebhookController.reconcile | None | Diff-green | contract:webhook (K126) |
 | platform | GET | `/api/csrf-token` | csrfToken | Issue a CSRF token | none |  | None | Not started |  |
