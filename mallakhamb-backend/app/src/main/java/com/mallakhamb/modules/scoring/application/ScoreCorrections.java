@@ -352,7 +352,7 @@ public class ScoreCorrections {
         Map<String, Object> computed = Scoring.calculateCompletePlayerScore(rulebooks.current(), input, options);
         for (String key :
                 List.of("executionAverage", "baseScore", "baseScoreApplied", "toleranceUsed", "averageMarks")) {
-            if (computed.containsKey(key) && computed.get(key) != Js.UNDEFINED) {
+            if (computed.containsKey(key) && !Js.isUndefined(computed.get(key))) {
                 row.put(key, computed.get(key));
             }
         }

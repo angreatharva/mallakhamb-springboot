@@ -75,6 +75,29 @@ class ScoreReadsController {
                 q.get("apparatus")));
     }
 
+    /** public.validator.js {@code getPublicScores()}: the meet required, the team optional, both ids. */
+    @GetMapping(ApiRoutes.PUBLIC_SCORES)
+    @Requires(Capability.PUBLIC)
+    ApiEnvelope<?> publicScores(HttpServletRequest request) {
+        Map<String, Object> q = QueryRules.validated(
+                NodeQuery.of(request),
+                List.of(
+                        CommonRules.objectId("competitionId"),
+                        body("teamId").optional(BodyChain.Optional.FALSY).trim().custom(v -> {
+                            if (!CommonRules.isObjectId(v)) {
+                                throw new BodyChain.JsError("Invalid teamId format");
+                            }
+                            return true;
+                        })));
+        return ApiEnvelope.ok(reads.publicScores(
+                java.util.Objects.requireNonNull(q.get("competitionId")),
+                q.get("teamId"),
+                q.get("gender"),
+                q.get("ageGroup"),
+                q.get("competitionType"),
+                q.get("apparatus")));
+    }
+
     @GetMapping(ApiRoutes.ADMIN_TEAM_SCORES)
     @Requires(Capability.ADMIN)
     ApiEnvelope<?> adminTeam(HttpServletRequest request) {

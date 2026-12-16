@@ -263,7 +263,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | scoring | POST | `/api/judge/scores/save` | judgeSaveScores | Write a slip or a score sheet (shared handler) | bearerAuth, cookieAuth | ScoreSavesController.judgeSave | None | Diff-green | contract:scoresave (K133) |
 | scoring | GET | `/api/judge/scores/team` | judgeTeamScores | Team scores (Scorer interface) | bearerAuth, cookieAuth | ScoreReadsController.judgeTeam | None | Diff-green | contract:scorereads (K130) |
 | scoring | POST | `/api/public/save-score` | publicSaveScore | Write a judge slip | bearerAuth, cookieAuth | ScoreSavesController.publicSave | None | Diff-green | contract:scoresave (K133) |
-| scoring | GET | `/api/public/scores` | publicScores | Published results | none |  | None | Not started |  |
+| scoring | GET | `/api/public/scores` | publicScores | Published results | none | ScoreReadsController.publicScores | None | Diff-green | contract:scorepublic (K135) |
 | scoring | GET | `/api/superadmin/fix/scores` | saListScores | Score sheets to correct | bearerAuth, cookieAuth | ScoreCorrectionsController.list | None | Diff-green | contract:scorefix (K134) |
 | scoring | POST | `/api/superadmin/fix/scores/{scoreId}/players/{playerId}/unlock` | saUnlockForJudges | Unlock one athlete for the judges (clears Final Submit) | bearerAuth, cookieAuth | ScoreCorrectionsController.unlock | None | Diff-green | contract:scorefix (K134) |
 | scoring | POST | `/api/superadmin/fix/scores/{scoreId}/rows/{rowId}` | saCorrectScore | Correct one athlete’s marks, time or deductions (totals recomputed) | bearerAuth, cookieAuth | ScoreCorrectionsController.correct | None | Diff-green | contract:scorefix (K134) |

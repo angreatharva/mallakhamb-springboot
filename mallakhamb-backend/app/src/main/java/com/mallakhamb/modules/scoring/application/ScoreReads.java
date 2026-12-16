@@ -193,6 +193,147 @@ public class ScoreReads {
         return new ArrayList<>(byPlayer.values());
     }
 
+    /**
+     * public.service.js {@code getPublicScores(competitionId, filters)}: the meet's published sheets (the admin's
+     * whole-sheet lock, or an apparatus the Scorer locked), newest first, each as the allow-listed public shape with
+     * its Final-Submitted rows of a locked apparatus only; then every row ranked.
+     */
+    public List<Map<String, Object>> publicScores(
+            Object competitionId,
+            @Nullable Object teamId,
+            @Nullable Object gender,
+            @Nullable Object ageGroup,
+            @Nullable Object competitionType,
+            @Nullable Object apparatus) {
+        Rulebook r = rulebooks.current();
+        Map<String, Object> q = new LinkedHashMap<>();
+        q.put("competition", competitionId);
+        q.put(
+                "$or",
+                List.of(
+                        new Document("isLocked", true),
+                        new Document("lockedApparatus.0", new Document("$exists", true))));
+        if (JsValues.truthy(teamId)) {
+            q.put("teamId", teamId);
+        }
+        if (JsValues.truthy(gender)) {
+            q.put("gender", gender);
+        }
+        if (JsValues.truthy(ageGroup)) {
+            q.put("ageGroup", ageGroup);
+        }
+        if (JsValues.truthy(competitionType)) {
+            q.put("competitionType", RunningOrder.toCompetitionTypeDisplay(competitionType));
+        }
+        List<Document> scores = compat.find(
+                mongo.getDb(), "Score", compat.notDeleted("Score", q), null, new Document("createdAt", -1), 0, 0);
+        compat.populate(mongo.getDb(), "Score", scores, "teamId");
+        List<Map<String, Object>> out = new ArrayList<>();
+        List<Map<String, Object>> allRows = new ArrayList<>();
+        for (Document doc : scores) {
+            Object team = doc.get("teamId");
+            Object teamName = JsValues.truthy(JsValues.get(team, "name")) ? JsValues.get(team, "name") : "Unknown Team";
+            List<Map<String, Object>> rows = new ArrayList<>();
+            for (Object o : published(doc)) {
+                Map<String, Object> row = stripSlipBreakdowns(PlayerRows.enrich(r, (Map<?, ?>) o));
+                if (apparatus != null && !apparatus.equals(row.get("apparatus"))) {
+                    continue;
+                }
+                row.put("teamName", teamName);
+                rows.add(row);
+            }
+            if (rows.isEmpty()) {
+                continue;
+            }
+            Object teamOut = team;
+            if (team instanceof Map<?, ?> t) {
+                Map<String, Object> card = new LinkedHashMap<>();
+                copy(t, "_id", card);
+                copy(t, "name", card);
+                teamOut = card;
+            }
+            Map<String, Object> sheet = new LinkedHashMap<>();
+            for (String k : List.of(
+                    "_id", "competition", "gender", "ageGroup", "competitionType", "isLocked", "lockedApparatus")) {
+                copy(doc, k, sheet);
+            }
+            List<Object> panel = new ArrayList<>();
+            if (doc.get("judgeDetails") instanceof List<?> judges) {
+                for (Object j : judges) {
+                    Map<String, Object> seat = new LinkedHashMap<>();
+                    if (j instanceof Map<?, ?> jm) {
+                        copy(jm, "judgeName", seat);
+                        copy(jm, "judgeType", seat);
+                    }
+                    panel.add(seat);
+                }
+            }
+            sheet.put("judgeDetails", panel);
+            sheet.put("playerScores", rows);
+            sheet.put("teamName", teamName);
+            sheet.put("teamId", teamOut);
+            sheet.put("team", teamOut);
+            copy(doc, "createdAt", sheet);
+            copy(doc, "updatedAt", sheet);
+            out.add(sheet);
+            allRows.addAll(rows);
+        }
+        PlayerRows.rank(
+                r,
+                allRows,
+                RunningOrder.toCompetitionTypeDisplay(competitionType),
+                draws(competitionId, gender, ageGroup, competitionType));
+        return out;
+    }
+
+    /** published-score.util.js {@code publishedPlayerScores(doc)}: Final-Submitted rows of a published apparatus. */
+    private static List<Object> published(Document doc) {
+        List<Object> rows = new ArrayList<>();
+        java.util.Set<String> locked = new java.util.HashSet<>();
+        if (doc.get("lockedApparatus") instanceof List<?> l) {
+            l.forEach(a -> locked.add(com.mallakhamb.engines.ranking.Ranking.apparatusKey(a)));
+        }
+        boolean wholeSheet = JsValues.truthy(doc.get("isLocked"));
+        for (Object ps : list(doc.get("playerScores"))) {
+            if (ps instanceof Map<?, ?> m
+                    && Boolean.TRUE.equals(m.get("isFinalized"))
+                    && (wholeSheet
+                            || locked.contains(
+                                    com.mallakhamb.engines.ranking.Ranking.apparatusKey(m.get("apparatus"))))) {
+                rows.add(ps);
+            }
+        }
+        return rows;
+    }
+
+    /** user-projection.util.js {@code stripSlipBreakdowns(row)}: each slip without its breakdown or its author. */
+    private static Map<String, Object> stripSlipBreakdowns(Map<String, Object> row) {
+        if (row.get("judgeSlips") instanceof List<?> slips && !slips.isEmpty()) {
+            List<Object> kept = new ArrayList<>();
+            for (Object s : slips) {
+                if (s instanceof Map<?, ?> m) {
+                    Map<String, Object> slip = new LinkedHashMap<>();
+                    m.forEach((k, v) -> slip.put(String.valueOf(k), v));
+                    slip.remove("breakdown");
+                    slip.remove("judgeAccountId");
+                    slip.remove("attribution");
+                    kept.add(slip);
+                } else {
+                    kept.add(s);
+                }
+            }
+            row.put("judgeSlips", kept);
+        }
+        return row;
+    }
+
+    /** {@code to[key] = from[key]}, an undefined value left out. */
+    private static void copy(Map<?, ?> from, String key, Map<String, Object> to) {
+        if (from.containsKey(key)) {
+            to.put(key, from.get(key));
+        }
+    }
+
     /** tie-break-draw.repository.js {@code findForStanding}: none unless the whole category is named. */
     private List<Document> draws(
             @Nullable Object competitionId,
