@@ -537,7 +537,7 @@ public class TeamPayments {
     }
 
     /** {@code metadata} is Mixed, so Mongoose leaves its numbers alone and js-bson writes an integral one as int32. */
-    private static Object bson(@Nullable Object n) {
+    static Object bson(@Nullable Object n) {
         double d = Js.num(n);
         boolean int32 = d == Math.rint(d) && Math.abs(d) <= Integer.MAX_VALUE && !(d == 0 && 1 / d < 0);
         return int32 ? (Object) (int) d : d;

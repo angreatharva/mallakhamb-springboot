@@ -160,11 +160,11 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | payment | POST | `/api/coaches/payments/discount/validate` | coachValidateDiscount | Price the entry with a discount code, without submitting | bearerAuth, cookieAuth | CoachPaymentController.validateDiscount | None | Diff-green | contract:coachpay (K125) |
 | payment | POST | `/api/coaches/payments/resubmit` | coachResubmitPaidTeam | Submit a reopened team again when every player is already paid for | bearerAuth, cookieAuth | CoachPaymentController.resubmit | None | Diff-green | contract:coachpay (K125) |
 | payment | POST | `/api/coaches/payments/verify-and-submit` | coachVerifyAndSubmit | Verify payment and final-submit the squad | bearerAuth, cookieAuth | CoachPaymentController.verify | None | Diff-green | contract:coachpay (K125) |
-| payment | POST | `/api/public/payments/razorpay/webhook` | razorpayWebhookPublic | Razorpay webhook | none |  | None | Not started |  |
+| payment | POST | `/api/public/payments/razorpay/webhook` | razorpayWebhookPublic | Razorpay webhook | none | RazorpayWebhookController.reconcile | None | Diff-green | contract:webhook (K126) |
 | payment | POST | `/api/superadmin/players/payment/create` | superAdminCreatePlayerPayment | Create a per-athlete payment order | bearerAuth, cookieAuth |  | None | Not started |  |
 | payment | POST | `/api/superadmin/players/payment/verify` | superAdminVerifyPlayerPayment | Verify a per-athlete payment and add the athlete | bearerAuth, cookieAuth |  | None | Not started |  |
 | payment | GET | `/api/superadmin/transactions` | superAdminTransactions | All payments | bearerAuth, cookieAuth |  | None | Not started |  |
-| payment | POST | `/api/webhooks/razorpay` | razorpayWebhook | Razorpay webhook (preferred path) | none |  | None | Not started |  |
+| payment | POST | `/api/webhooks/razorpay` | razorpayWebhook | Razorpay webhook (preferred path) | none | RazorpayWebhookController.reconcile | None | Diff-green | contract:webhook (K126) |
 | platform | GET | `/api/csrf-token` | csrfToken | Issue a CSRF token | none |  | None | Not started |  |
 | platform | GET | `/api/health` | health | Detailed health check | none |  | None | Not started |  |
 | platform | GET | `/api/health-legacy` | healthLegacy | Legacy liveness string | none |  | None | Not started |  |
