@@ -27,7 +27,6 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.IntFunction;
 import org.jspecify.annotations.Nullable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -110,34 +109,6 @@ class PanelWritesController {
                 .withMessage("Invalid judge account ID");
     }
 
-    /**
-     * express-validator's {@code field.*}: the chain on each element of an array, named {@code field[i]}.
-     * shortcut: arrays only (Node also walks an object's keys), enough for the admin screens' bodies.
-     */
-    private static void each(
-            Map<String, Object> body,
-            String field,
-            @Nullable String leaf,
-            IntFunction<BodyChain> chain,
-            List<BodyChain.FieldError> errors) {
-        if (!(body.get(field) instanceof List<?> list)) {
-            return;
-        }
-        for (int i = 0; i < list.size(); i++) {
-            Map<String, Object> view = new LinkedHashMap<>();
-            Object element = list.get(i);
-            if (leaf == null) {
-                view.put(field + "[" + i + "]", element);
-            } else {
-                @SuppressWarnings("unchecked")
-                Map<String, Object> m =
-                        element instanceof Map<?, ?> e ? (Map<String, Object>) e : new LinkedHashMap<>();
-                view.put(field + "[" + i + "]", m);
-            }
-            chain.apply(i).run(view, errors);
-        }
-    }
-
     private static void validateBulk(Map<String, Object> body) {
         List<BodyChain.FieldError> errors = new ArrayList<>();
         gender().run(body, errors);
@@ -146,12 +117,10 @@ class PanelWritesController {
                 .isArray(1, null)
                 .withMessage("At least one competition type is required")
                 .run(body, errors);
-        each(
-                body,
-                "competitionTypes",
-                null,
-                i -> body("competitionTypes[" + i + "]").isIn(TYPES).withMessage("Invalid competition type"),
-                errors);
+        body("competitionTypes.*")
+                .isIn(TYPES)
+                .withMessage("Invalid competition type")
+                .run(body, errors);
         competition().run(body, errors);
         apparatus().run(body, errors);
         int max = SEATS.size();
@@ -161,19 +130,12 @@ class PanelWritesController {
                 .isArray(1, max)
                 .withMessage("judges must be an array with 1 to " + max + " items")
                 .run(body, errors);
-        each(
-                body,
-                "judges",
-                "judgeNo",
-                i -> body("judges[" + i + "].judgeNo").isInt(1, MAX_SEAT_NO).withMessage(SEAT_NO_MESSAGE),
-                errors);
-        each(
-                body,
-                "judges",
-                "judgeType",
-                i -> body("judges[" + i + "].judgeType").isIn(SEATS).withMessage("Invalid judge type"),
-                errors);
-        each(body, "judges", "judgeAccount", i -> judgeAccountOptional("judges[" + i + "].judgeAccount"), errors);
+        body("judges.*.judgeNo")
+                .isInt(1, MAX_SEAT_NO)
+                .withMessage(SEAT_NO_MESSAGE)
+                .run(body, errors);
+        body("judges.*.judgeType").isIn(SEATS).withMessage("Invalid judge type").run(body, errors);
+        judgeAccountOptional("judges.*.judgeAccount").run(body, errors);
         BodyChain.handleValidationErrors(errors);
     }
 

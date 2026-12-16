@@ -16,6 +16,8 @@ const CLOCK = path.join(__dirname, 'clock-preload.js');
 const RANDOM = path.join(__dirname, 'random-preload.js');
 // The call tracer (trace/trace-preload.js): does nothing unless TWINRUN_TRACE names an output file.
 const TRACE = path.join(__dirname, '..', 'trace', 'trace-preload.js');
+// Points the Razorpay SDK at a local fake (razorpay-host-preload.js): does nothing unless TWINRUN_RAZORPAY_HOST is set.
+const RAZORPAY = path.join(__dirname, 'razorpay-host-preload.js');
 const BACKEND = path.resolve(__dirname, '..', '..', '..');
 /** The seed of the twin-run's random draws (random-preload.js); a corpus records the one it used. */
 const DEFAULT_SEED = 20261219;
@@ -68,7 +70,7 @@ async function startNodeServer({ port, mongoUri, mongoPort, clockStart, seed = D
   fs.mkdirSync(path.dirname(logFile), { recursive: true });
   const log = fs.openSync(logFile, 'w');
   const env = twinEnv({ PORT: String(port), MONGODB_URI: mongoUri, BACKUP_URI: mongoUri, TWINRUN_CLOCK_START: clockStart, TWINRUN_SEED: String(seed), MIGRATE_ON_START: 'true', ...profile });
-  const proc = spawn(process.execPath, ['--require', GUARD, '--require', CLOCK, '--require', RANDOM, '--require', TRACE, 'scripts/startup.js', '--migrate'], { cwd: SERVER, env, stdio: ['ignore', log, log], windowsHide: true });
+  const proc = spawn(process.execPath, ['--require', GUARD, '--require', CLOCK, '--require', RANDOM, '--require', TRACE, '--require', RAZORPAY, 'scripts/startup.js', '--migrate'], { cwd: SERVER, env, stdio: ['ignore', log, log], windowsHide: true });
   let exited = null;
   proc.once('exit', (code) => { exited = code; });
   const end = Date.now() + 90000;

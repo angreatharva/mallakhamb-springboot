@@ -104,7 +104,7 @@ public final class Fees {
         out.put("lateFeePerPlayer", lateFee);
     }
 
-    static double lateFeePerPlayer(@Nullable Object competition, @Nullable Object at, double nowMillis) {
+    public static double lateFeePerPlayer(@Nullable Object competition, @Nullable Object at, double nowMillis) {
         return Js.num(resolveFeeWindow(competition, at, nowMillis).get("lateFeePerPlayer"));
     }
 
@@ -214,7 +214,7 @@ public final class Fees {
         return Js.isNullish(id) ? null : Js.string(id);
     }
 
-    static Set<String> paidPlayerIds(@Nullable Object paidEntries) {
+    public static Set<String> paidPlayerIds(@Nullable Object paidEntries) {
         Set<String> out = new LinkedHashSet<>();
         for (Object e : Js.truthy(paidEntries) && paidEntries instanceof List<?> l ? l : List.of()) {
             String id = entryPlayerId(e);
@@ -225,7 +225,7 @@ public final class Fees {
         return out;
     }
 
-    static List<Object> unpaidPlayers(@Nullable Object players, @Nullable Object paidEntries) {
+    public static List<Object> unpaidPlayers(@Nullable Object players, @Nullable Object paidEntries) {
         Set<String> paid = paidPlayerIds(paidEntries);
         List<Object> out = new ArrayList<>();
         for (Object entry : Js.truthy(players) && players instanceof List<?> l ? l : List.of()) {
@@ -306,7 +306,7 @@ public final class Fees {
     // ---- the discount code ---------------------------------------------------------------------------------------
 
     /** {@code isDiscountCodeValid(submitted, config)}: enabled exactly, both non-empty, equal by SHA-256 digest. */
-    static boolean isDiscountCodeValid(@Nullable Object submitted, @Nullable Object config) {
+    public static boolean isDiscountCodeValid(@Nullable Object submitted, @Nullable Object config) {
         if (!Js.truthy(config) || !Boolean.TRUE.equals(Js.get(config, "enabled"))) {
             return false;
         }

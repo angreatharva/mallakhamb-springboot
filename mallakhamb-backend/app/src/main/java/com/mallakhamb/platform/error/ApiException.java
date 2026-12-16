@@ -58,6 +58,14 @@ public class ApiException extends RuntimeException {
         return new DetailText(code, message, detail);
     }
 
+    /**
+     * An error whose {@code details} has keys but writes as {@code {}}: Node's {@code { reason: undefined }}, which
+     * passes the handler's keys check and JSON.stringify then drops.
+     */
+    public static ApiException withUndefinedDetails(ErrorCode code, String message) {
+        return new DetailText(code, message, tools.jackson.databind.node.JsonNodeFactory.instance.objectNode());
+    }
+
     /** What Node writes as {@code error.details}: the map, or the string {@link #withDetailText} gave. */
     public Object wireDetails() {
         return details;
@@ -65,9 +73,9 @@ public class ApiException extends RuntimeException {
 
     private static final class DetailText extends ApiException {
         private static final long serialVersionUID = 1L;
-        private final String detail;
+        private final transient Object detail;
 
-        DetailText(ErrorCode code, String message, String detail) {
+        DetailText(ErrorCode code, String message, Object detail) {
             super(code, message, Map.of());
             this.detail = detail;
         }

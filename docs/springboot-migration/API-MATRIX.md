@@ -67,65 +67,65 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | competition | POST | `/api/superadmin/player-teams/conflicts/{conflictId}/resolve` | saPlayerTeamsResolve | Resolve a conflict by choosing the team | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | GET | `/api/superadmin/player-teams/history` | saPlayerTeamsHistory | Changes to players’ teams per level | bearerAuth, cookieAuth |  | None | Not started |  |
 | competition | GET | `/api/superadmin/stats` | superAdminStats | Platform-wide counts | bearerAuth, cookieAuth | AgeGroupController.stats | None | Diff-green | contract:agegroups (K95) |
-| identity | POST | `/api/admin/login` | loginAdmin | Admin login | none |  | None | Not started |  |
-| identity | POST | `/api/admin/register` | registerAdmin | Create an admin | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/auth/forgot-password` | forgotPassword | Send a password-reset OTP | none |  | None | Not started |  |
-| identity | POST | `/api/auth/logout` | authLogout | Log out | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | GET | `/api/auth/me` | authMe | The authenticated principal | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | PUT | `/api/auth/me` | updateOwnAccount | Edit own profile | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | GET | `/api/auth/me/account` | getOwnAccount | Own account, for the profile page | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | DELETE | `/api/auth/me/email` | cancelOwnEmailChange | Cancel an email change in progress | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/auth/me/email` | requestOwnEmailChange | Start an email change | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/auth/me/email/confirm` | confirmOwnEmailChange | Finish an email change with the mailed code | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | PUT | `/api/auth/me/password` | changeOwnPassword | Change own password | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/auth/refresh` | authRefresh | Exchange the refresh cookie for a new access token | none |  | None | Not started |  |
-| identity | POST | `/api/auth/reset-password-coach` | resetPasswordCoach | Reset a password with the code from your coach | none |  | None | Not started |  |
-| identity | POST | `/api/auth/reset-password-otp` | resetPasswordOtp | Reset a password with an OTP | none |  | None | Not started |  |
-| identity | POST | `/api/auth/set-competition` | setCompetition | Bind the session to a competition | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/auth/verify-otp` | verifyOtp | Verify a reset OTP | none |  | None | Not started |  |
-| identity | GET | `/api/coaches/account-requests` | coachAccountRequests | Resets and email additions waiting for approval | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/coaches/account-requests/{requestId}/approve` | coachApproveAccountRequest | Approve a request | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/coaches/account-requests/{requestId}/reject` | coachRejectAccountRequest | Turn a request down | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | GET | `/api/coaches/co-coaches` | coachListCoCoaches | The team’s main coach and co-coaches | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/coaches/co-coaches/{coachId}/remove` | coachRemoveCoCoach | Remove a co-coach from the team | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/coaches/login` | loginCoach | Coach login | none |  | None | Not started |  |
-| identity | GET | `/api/coaches/paper-form/draft` | paperFormCurrent | The coach’s unfinished form at this meet, and whether the squad is submitted | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/coaches/paper-form/draft` | paperFormOpen | Open (or resume) the coach’s form | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | DELETE | `/api/coaches/paper-form/draft/{draftId}` | paperFormCancel | Discard the form | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | GET | `/api/coaches/paper-form/draft/{draftId}` | paperFormGet | The form with each row’s checks | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | PUT | `/api/coaches/paper-form/draft/{draftId}/rows` | paperFormSaveRows | Save the review grid | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/coaches/paper-form/draft/{draftId}/scan` | paperFormScan | Read one photographed page | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | GET | `/api/coaches/paper-form/form` | paperFormPdf | The printable form (A4 PDF) | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | GET | `/api/coaches/paper-form/ocr/status` | paperFormOcrStatus | Is the form reader answering? | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | GET | `/api/coaches/player-default-password` | coachGetPlayerDefaultPassword | The default password for players this coach registers | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | PUT | `/api/coaches/player-default-password` | coachSetPlayerDefaultPassword | Set or change the default player password | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | GET | `/api/coaches/profile` | coachProfile | Own profile | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/coaches/register` | registerCoach | Register a coach | none |  | None | Not started |  |
-| identity | GET | `/api/coaches/status` | coachStatus | Onboarding status | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/judge/login` | loginJudge | Judge login | none |  | None | Not started |  |
-| identity | GET | `/api/judge/profile` | judgeProfile | Own profile | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | PUT | `/api/judge/profile` | judgeUpdateProfile | Update own profile | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | PUT | `/api/judge/profile/password` | judgeChangePassword | Change own password | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/judge/register` | registerJudge | Judge self-registration | none |  | None | Not started |  |
-| identity | POST | `/api/players/login` | loginPlayer | Athlete login | none |  | None | Not started |  |
-| identity | GET | `/api/players/profile` | playerProfile | Own profile | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/players/register` | registerPlayer | Register an athlete | none |  | None | Not started |  |
-| identity | GET | `/api/superadmin/account-requests` | superAdminAccountRequests | Resets and email additions waiting for approval | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/superadmin/account-requests/{requestId}/approve` | superAdminApproveAccountRequest | Approve a request | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/superadmin/account-requests/{requestId}/reject` | superAdminRejectAccountRequest | Turn a request down | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | GET | `/api/superadmin/accounts` | saSearchAccounts | Find accounts of any role | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | GET | `/api/superadmin/accounts/{type}/{accountId}` | saGetAccount | One account in full | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | PUT | `/api/superadmin/accounts/{type}/{accountId}` | saUpdateAccount | Correct an account’s fields (name, email, phone, DOB, gender…) | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/superadmin/accounts/{type}/{accountId}/active` | saSetActive | Activate or deactivate an account (coaches cannot be deactivated) | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/superadmin/accounts/{type}/{accountId}/reset-password` | saResetPassword | Set a temporary password (returned once) | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/superadmin/accounts/{type}/{accountId}/sign-out` | saSignOutEverywhere | End every session of the account | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | GET | `/api/superadmin/admins` | superAdminListAdmins | All admins | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/superadmin/admins` | superAdminCreateAdmin | Create an admin | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | DELETE | `/api/superadmin/admins/{adminId}` | superAdminDeleteAdmin | Delete an admin | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | PUT | `/api/superadmin/admins/{adminId}` | superAdminUpdateAdmin | Update an admin | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | GET | `/api/superadmin/coaches` | superAdminListCoaches | All coaches | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | PUT | `/api/superadmin/coaches/{coachId}/status` | superAdminCoachStatus | Activate a coach | bearerAuth, cookieAuth |  | None | Not started |  |
-| identity | POST | `/api/superadmin/login` | loginSuperAdmin | Super admin login | none |  | None | Not started |  |
+| identity | POST | `/api/admin/login` | loginAdmin | Admin login | none | LoginController.loginAdmin | None | Diff-green | contract:login (K64) |
+| identity | POST | `/api/admin/register` | registerAdmin | Create an admin | bearerAuth, cookieAuth | RegistrationController.registerAdmin | None | Diff-green | contract:register (K69) |
+| identity | POST | `/api/auth/forgot-password` | forgotPassword | Send a password-reset OTP | none | PasswordResetController.forgotPassword | None | Diff-green | contract:reset (K73) |
+| identity | POST | `/api/auth/logout` | authLogout | Log out | bearerAuth, cookieAuth | SessionController.logout | None | Diff-green | contract:session (K66) |
+| identity | GET | `/api/auth/me` | authMe | The authenticated principal | bearerAuth, cookieAuth | SessionController.me | None | Diff-green | contract:session (K66) |
+| identity | PUT | `/api/auth/me` | updateOwnAccount | Edit own profile | bearerAuth, cookieAuth | AccountController.updateOwnAccount | None | Diff-green | contract:account (K72) |
+| identity | GET | `/api/auth/me/account` | getOwnAccount | Own account, for the profile page | bearerAuth, cookieAuth | AccountController.getOwnAccount | None | Diff-green | contract:account (K72) |
+| identity | DELETE | `/api/auth/me/email` | cancelOwnEmailChange | Cancel an email change in progress | bearerAuth, cookieAuth | AccountController.cancelOwnEmailChange | None | Diff-green | contract:email (K74) |
+| identity | POST | `/api/auth/me/email` | requestOwnEmailChange | Start an email change | bearerAuth, cookieAuth | AccountController.requestOwnEmailChange | None | Diff-green | contract:email (K74) |
+| identity | POST | `/api/auth/me/email/confirm` | confirmOwnEmailChange | Finish an email change with the mailed code | bearerAuth, cookieAuth | AccountController.confirmOwnEmailChange | None | Diff-green | contract:email (K74) |
+| identity | PUT | `/api/auth/me/password` | changeOwnPassword | Change own password | bearerAuth, cookieAuth | AccountController.changeOwnPassword | None | Diff-green | contract:account (K72) |
+| identity | POST | `/api/auth/refresh` | authRefresh | Exchange the refresh cookie for a new access token | none | SessionController.refresh | None | Diff-green | contract:session (K66) |
+| identity | POST | `/api/auth/reset-password-coach` | resetPasswordCoach | Reset a password with the code from your coach | none | PasswordResetController.resetPasswordCoach | None | Diff-green | contract:reset (K73) |
+| identity | POST | `/api/auth/reset-password-otp` | resetPasswordOtp | Reset a password with an OTP | none | PasswordResetController.resetPasswordOtp | None | Diff-green | contract:reset (K73) |
+| identity | POST | `/api/auth/set-competition` | setCompetition | Bind the session to a competition | bearerAuth, cookieAuth | SessionController.setCompetition | None | Diff-green | contract:session (K66) |
+| identity | POST | `/api/auth/verify-otp` | verifyOtp | Verify a reset OTP | none | PasswordResetController.verifyOtp | None | Diff-green | contract:reset (K73) |
+| identity | GET | `/api/coaches/account-requests` | coachAccountRequests | Resets and email additions waiting for approval | bearerAuth, cookieAuth | AccountRequestController.coachList | None | Diff-green | contract:requests (K75) |
+| identity | POST | `/api/coaches/account-requests/{requestId}/approve` | coachApproveAccountRequest | Approve a request | bearerAuth, cookieAuth | AccountRequestController.coachApprove | None | Diff-green | contract:requests (K75) |
+| identity | POST | `/api/coaches/account-requests/{requestId}/reject` | coachRejectAccountRequest | Turn a request down | bearerAuth, cookieAuth | AccountRequestController.coachReject | None | Diff-green | contract:requests (K75) |
+| identity | GET | `/api/coaches/co-coaches` | coachListCoCoaches | The team’s main coach and co-coaches | bearerAuth, cookieAuth | CoachTeamController.listCoCoaches | None | Diff-green | contract:coachteam (K76) |
+| identity | POST | `/api/coaches/co-coaches/{coachId}/remove` | coachRemoveCoCoach | Remove a co-coach from the team | bearerAuth, cookieAuth | CoachTeamController.removeCoCoach | None | Diff-green | contract:coachteam (K76) |
+| identity | POST | `/api/coaches/login` | loginCoach | Coach login | none | LoginController.loginCoach | None | Diff-green | contract:login (K64) |
+| identity | GET | `/api/coaches/paper-form/draft` | paperFormCurrent | The coach’s unfinished form at this meet, and whether the squad is submitted | bearerAuth, cookieAuth | PaperFormController.current | None | Diff-green | contract:walkinpaper (K119) |
+| identity | POST | `/api/coaches/paper-form/draft` | paperFormOpen | Open (or resume) the coach’s form | bearerAuth, cookieAuth | PaperFormController.open | None | Diff-green | contract:walkinpaper (K119) |
+| identity | DELETE | `/api/coaches/paper-form/draft/{draftId}` | paperFormCancel | Discard the form | bearerAuth, cookieAuth | PaperFormController.cancel | None | Diff-green | contract:walkinpaper (K119) |
+| identity | GET | `/api/coaches/paper-form/draft/{draftId}` | paperFormGet | The form with each row’s checks | bearerAuth, cookieAuth | PaperFormController.get | None | Diff-green | contract:walkinpaper (K119) |
+| identity | PUT | `/api/coaches/paper-form/draft/{draftId}/rows` | paperFormSaveRows | Save the review grid | bearerAuth, cookieAuth | PaperFormController.saveRows | None | Diff-green | contract:walkinpaper (K119) |
+| identity | POST | `/api/coaches/paper-form/draft/{draftId}/scan` | paperFormScan | Read one photographed page | bearerAuth, cookieAuth | PaperFormController.scan | None | Diff-green | contract:walkinscan (K123) |
+| identity | GET | `/api/coaches/paper-form/form` | paperFormPdf | The printable form (A4 PDF) | bearerAuth, cookieAuth | PaperFormController.formPdf | None | Diff-green | contract:walkinpdf (K121) |
+| identity | GET | `/api/coaches/paper-form/ocr/status` | paperFormOcrStatus | Is the form reader answering? | bearerAuth, cookieAuth | PaperFormController.ocrStatus | None | Diff-green | contract:walkinocr (K120) |
+| identity | GET | `/api/coaches/player-default-password` | coachGetPlayerDefaultPassword | The default password for players this coach registers | bearerAuth, cookieAuth | CoachTeamController.getDefaultPassword | None | Diff-green | contract:coachteam (K76) |
+| identity | PUT | `/api/coaches/player-default-password` | coachSetPlayerDefaultPassword | Set or change the default player password | bearerAuth, cookieAuth | CoachTeamController.setDefaultPassword | None | Diff-green | contract:coachteam (K76) |
+| identity | GET | `/api/coaches/profile` | coachProfile | Own profile | bearerAuth, cookieAuth | AccountController.coachProfile | None | Diff-green | contract:account (K72) |
+| identity | POST | `/api/coaches/register` | registerCoach | Register a coach | none | RegistrationController.registerCoach | None | Diff-green | contract:register (K69) |
+| identity | GET | `/api/coaches/status` | coachStatus | Onboarding status | bearerAuth, cookieAuth | AccountController.coachStatus | None | Diff-green | contract:account (K72) |
+| identity | POST | `/api/judge/login` | loginJudge | Judge login | none | LoginController.loginJudge | None | Diff-green | contract:login (K65) |
+| identity | GET | `/api/judge/profile` | judgeProfile | Own profile | bearerAuth, cookieAuth | AccountController.judgeProfile | None | Diff-green | contract:account (K72) |
+| identity | PUT | `/api/judge/profile` | judgeUpdateProfile | Update own profile | bearerAuth, cookieAuth | AccountController.judgeUpdateProfile | None | Diff-green | contract:account (K72) |
+| identity | PUT | `/api/judge/profile/password` | judgeChangePassword | Change own password | bearerAuth, cookieAuth | AccountController.judgeChangePassword | None | Diff-green | contract:account (K72) |
+| identity | POST | `/api/judge/register` | registerJudge | Judge self-registration | none | RegistrationController.registerJudge | None | Diff-green | contract:register (K69) |
+| identity | POST | `/api/players/login` | loginPlayer | Athlete login | none | LoginController.loginPlayer | None | Diff-green | contract:login (K64) |
+| identity | GET | `/api/players/profile` | playerProfile | Own profile | bearerAuth, cookieAuth | AccountController.playerProfile | None | Diff-green | contract:account (K72) |
+| identity | POST | `/api/players/register` | registerPlayer | Register an athlete | none | RegistrationController.registerPlayer | None | Diff-green | contract:register (K70) |
+| identity | GET | `/api/superadmin/account-requests` | superAdminAccountRequests | Resets and email additions waiting for approval | bearerAuth, cookieAuth | AccountRequestController.superAdminList | None | Diff-green | contract:requests (K75) |
+| identity | POST | `/api/superadmin/account-requests/{requestId}/approve` | superAdminApproveAccountRequest | Approve a request | bearerAuth, cookieAuth | AccountRequestController.superAdminApprove | None | Diff-green | contract:requests (K75) |
+| identity | POST | `/api/superadmin/account-requests/{requestId}/reject` | superAdminRejectAccountRequest | Turn a request down | bearerAuth, cookieAuth | AccountRequestController.superAdminReject | None | Diff-green | contract:requests (K75) |
+| identity | GET | `/api/superadmin/accounts` | saSearchAccounts | Find accounts of any role | bearerAuth, cookieAuth | AccountsAdminController.search | None | Diff-green | contract:accounts (K78) |
+| identity | GET | `/api/superadmin/accounts/{type}/{accountId}` | saGetAccount | One account in full | bearerAuth, cookieAuth | AccountsAdminController.get | None | Diff-green | contract:accounts (K78) |
+| identity | PUT | `/api/superadmin/accounts/{type}/{accountId}` | saUpdateAccount | Correct an account’s fields (name, email, phone, DOB, gender…) | bearerAuth, cookieAuth | AccountsAdminController.update | None | Diff-green | contract:accounts (K78) |
+| identity | POST | `/api/superadmin/accounts/{type}/{accountId}/active` | saSetActive | Activate or deactivate an account (coaches cannot be deactivated) | bearerAuth, cookieAuth | AccountsAdminController.setActive | None | Diff-green | contract:accounts (K78) |
+| identity | POST | `/api/superadmin/accounts/{type}/{accountId}/reset-password` | saResetPassword | Set a temporary password (returned once) | bearerAuth, cookieAuth | AccountsAdminController.resetPassword | None | Diff-green | contract:accounts (K78) |
+| identity | POST | `/api/superadmin/accounts/{type}/{accountId}/sign-out` | saSignOutEverywhere | End every session of the account | bearerAuth, cookieAuth | AccountsAdminController.signOut | None | Diff-green | contract:accounts (K78) |
+| identity | GET | `/api/superadmin/admins` | superAdminListAdmins | All admins | bearerAuth, cookieAuth | SuperAdminController.listAdmins | None | Diff-green | contract:superadmins (K77) |
+| identity | POST | `/api/superadmin/admins` | superAdminCreateAdmin | Create an admin | bearerAuth, cookieAuth | SuperAdminController.createAdmin | None | Diff-green | contract:superadmins (K77) |
+| identity | DELETE | `/api/superadmin/admins/{adminId}` | superAdminDeleteAdmin | Delete an admin | bearerAuth, cookieAuth | SuperAdminController.deleteAdmin | None | Diff-green | contract:superadmins (K77) |
+| identity | PUT | `/api/superadmin/admins/{adminId}` | superAdminUpdateAdmin | Update an admin | bearerAuth, cookieAuth | SuperAdminController.updateAdmin | None | Diff-green | contract:superadmins (K77) |
+| identity | GET | `/api/superadmin/coaches` | superAdminListCoaches | All coaches | bearerAuth, cookieAuth | SuperAdminController.listCoaches | None | Diff-green | contract:superadmins (K77) |
+| identity | PUT | `/api/superadmin/coaches/{coachId}/status` | superAdminCoachStatus | Activate a coach | bearerAuth, cookieAuth | SuperAdminController.coachStatus | None | Diff-green | contract:superadmins (K77) |
+| identity | POST | `/api/superadmin/login` | loginSuperAdmin | Super admin login | none | LoginController.loginSuperAdmin | None | Diff-green | contract:login (K64) |
 | identity | GET | `/api/superadmin/player-teams/players` | saPlayerTeamsSearch | Find players and their team at each level | bearerAuth, cookieAuth |  | None | Not started |  |
 | identity | GET | `/api/superadmin/player-teams/players/{playerId}` | saPlayerTeamsDetail | A player’s team per level and their entries | bearerAuth, cookieAuth | PlayerTeamsAdminController.detail | None | Diff-green | contract:playerteamsadmin (K107) |
 | identity | POST | `/api/superadmin/player-teams/players/{playerId}/correct` | saPlayerTeamsCorrect | Correct a player’s team at a level | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -200,7 +200,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | registration | GET | `/api/admin/teams/submitted` | adminSubmittedTeams | Submitted teams with per-athlete scoring state | bearerAuth, cookieAuth | SubmittedTeamsController.admin | None | Diff-green | contract:submitted (K104) |
 | registration | POST | `/api/coaches/add-player` | coachAddPlayer | Add an athlete to a squad place | bearerAuth, cookieAuth | SquadController.addPlayer | None | Diff-green | contract:squad (K101) |
 | registration | GET | `/api/coaches/dashboard` | coachDashboard | Squad dashboard | bearerAuth, cookieAuth | SquadController.dashboard | None | Diff-green | contract:coachboard (K102) |
-| walkin | POST | `/api/coaches/paper-form/draft/{draftId}/submit` | paperFormSubmit | Register and enter every player | bearerAuth, cookieAuth |  | None | Not started | moved to walkin (K107) |
+| walkin | POST | `/api/coaches/paper-form/draft/{draftId}/submit` | paperFormSubmit | Register and enter every player | bearerAuth, cookieAuth | PaperFormController.submit | None | Diff-green | contract:walkinpaper (K119) |
 | registration | POST | `/api/coaches/players` | coachRegisterPlayer | Register a player with no email onto this coach’s team | bearerAuth, cookieAuth | SquadController.registerPlayer | None | Diff-green | contract:coachboard (K102) |
 | registration | DELETE | `/api/coaches/remove-player/{playerId}` | coachRemovePlayer | Remove an athlete from the squad | bearerAuth, cookieAuth | SquadController.removePlayer | None | Diff-green | contract:squad (K101) |
 | registration | GET | `/api/coaches/search-players` | coachSearchPlayers | Find registered athletes to add to a squad | bearerAuth, cookieAuth | SquadController.search | None | Diff-green | contract:squad (K101) |
@@ -258,7 +258,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | scoring | POST | `/api/admin/scores/recalculate` | adminRecalculateScores | Recompute every score in an age group | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | POST | `/api/admin/scores/save` | adminSaveScores | Write a judge slip or a whole score sheet | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | GET | `/api/admin/scores/team` | adminTeamScores | Team-by-team scores for a category | bearerAuth, cookieAuth |  | None | Not started |  |
-| scoring | GET | `/api/coaches/paper-form/draft/{draftId}/slip` | paperFormSlip | Player IDs for the registered players | bearerAuth, cookieAuth |  | None | Not started |  |
+| scoring | GET | `/api/coaches/paper-form/draft/{draftId}/slip` | paperFormSlip | Player IDs for the registered players | bearerAuth, cookieAuth | PaperFormController.slip | None | Diff-green | contract:walkinpaper (K119) |
 | scoring | PUT | `/api/judge/scores/{scoreId}/players/{playerId}/restore-edits` | judgeRestoreSlipEdits | Senior Judge gives one seat (their own included) its Edit My Score allowance (3) back on one athlete, once used up. | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | POST | `/api/judge/scores/save` | judgeSaveScores | Write a slip or a score sheet (shared handler) | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | GET | `/api/judge/scores/team` | judgeTeamScores | Team scores (Scorer interface) | bearerAuth, cookieAuth |  | None | Not started |  |
@@ -298,29 +298,29 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | team | GET | `/api/teams/{id}` | getTeam | Team detail with roster | bearerAuth, cookieAuth | TeamController.get | None | Diff-green | contract:teams (K86) |
 | team | PUT | `/api/teams/{id}` | updateTeam | Update a team | bearerAuth, cookieAuth | TeamController.update | None | Diff-green | contract:teams (K86) |
 | team | GET | `/api/teams/{id}/stats` | teamStats | Team statistics | bearerAuth, cookieAuth | TeamController.stats | None | Diff-green | contract:teams (K86) |
-| walkin | GET | `/api/desk/coaches` | deskFindCoach | Find returning coaches by name, email, phone or team name | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/coaches` | deskCreateCoach | Create a coach account at the desk | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | GET | `/api/desk/coaches/{coachId}/player-default-password` | deskGetCoachDefaultPassword | The coach’s default player password, for the coach to read at the desk | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | PUT | `/api/desk/coaches/{coachId}/player-default-password` | deskSetCoachDefaultPassword | Set a returning coach’s default player password | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/coaches/{coachId}/team` | deskEnsureTeam | Create the coach’s team unless they have one | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | GET | `/api/desk/drafts` | deskListDrafts | Unfinished walk-in forms at a meet | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/drafts` | deskOpenDraft | Enter the coach’s team in the meet and open (or resume) a form | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | DELETE | `/api/desk/drafts/{draftId}` | deskCancelDraft | Discard a form nobody was registered from | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | GET | `/api/desk/drafts/{draftId}` | deskGetDraft | A form with each row’s age, eligible groups and issues | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/drafts/{draftId}/excel` | deskImportExcel | Add a filled template’s players to the form for review | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/drafts/{draftId}/payment/discount` | deskDiscountRedeem | Submit the entry with the discount code | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/drafts/{draftId}/payment/discount/quote` | deskDiscountQuote | Price the entry with the discount code | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/drafts/{draftId}/payment/order` | deskPaymentOrder | Razorpay order for the coach’s entry | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/drafts/{draftId}/payment/resubmit` | deskResubmitPaid | Submit a reopened team whose players are all paid for (nothing to charge) | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/drafts/{draftId}/payment/verify` | deskPaymentVerify | Verify the checkout and submit the team | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | PUT | `/api/desk/drafts/{draftId}/rows` | deskSaveRows | Save the review grid | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/drafts/{draftId}/scan` | deskScanPage | Read one photographed page into the form | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | GET | `/api/desk/drafts/{draftId}/slip` | deskSlip | The slip to hand the coach: Player IDs and payment | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/drafts/{draftId}/submit` | deskSubmit | Create and enter every player (resumable) | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | GET | `/api/desk/excel-template` | deskExcelTemplate | The walk-in Excel template (.xlsx): Coach, Players and Read me sheets | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/excel/parse` | deskParseExcel | Read a filled template without saving anything | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | GET | `/api/desk/form` | deskFormPdf | The printable walk-in form (A4 PDF) — one form for every competition | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | GET | `/api/desk/meets` | deskOpenMeets | Meets whose fee window is open now | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | GET | `/api/desk/ocr/status` | deskOcrStatus | Is the form reader configured and answering? | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | GET | `/api/desk/teams/status` | deskTeamStatus | Is the coach’s team entered / submitted / paid at this meet? | bearerAuth, cookieAuth |  | None | Not started |  |
-| walkin | POST | `/api/desk/teams/unlock` | deskUnlockTeam | Unlock a submitted team so players can be added | bearerAuth, cookieAuth |  | None | Not started |  |
+| walkin | GET | `/api/desk/coaches` | deskFindCoach | Find returning coaches by name, email, phone or team name | bearerAuth, cookieAuth | WalkInCoachController.findCoach | None | Diff-green | contract:walkincoach (K111) |
+| walkin | POST | `/api/desk/coaches` | deskCreateCoach | Create a coach account at the desk | bearerAuth, cookieAuth | WalkInCoachController.createCoach | None | Diff-green | contract:walkincoach (K111) |
+| walkin | GET | `/api/desk/coaches/{coachId}/player-default-password` | deskGetCoachDefaultPassword | The coach’s default player password, for the coach to read at the desk | bearerAuth, cookieAuth | WalkInCoachController.getDefaultPassword | None | Diff-green | contract:walkincoach (K111) |
+| walkin | PUT | `/api/desk/coaches/{coachId}/player-default-password` | deskSetCoachDefaultPassword | Set a returning coach’s default player password | bearerAuth, cookieAuth | WalkInCoachController.setDefaultPassword | None | Diff-green | contract:walkincoach (K111) |
+| walkin | POST | `/api/desk/coaches/{coachId}/team` | deskEnsureTeam | Create the coach’s team unless they have one | bearerAuth, cookieAuth | WalkInCoachController.ensureTeam | None | Diff-green | contract:walkincoach (K111) |
+| walkin | GET | `/api/desk/drafts` | deskListDrafts | Unfinished walk-in forms at a meet | bearerAuth, cookieAuth | WalkInFormsController.listDrafts | None | Diff-green | contract:walkinteams (K112) |
+| walkin | POST | `/api/desk/drafts` | deskOpenDraft | Enter the coach’s team in the meet and open (or resume) a form | bearerAuth, cookieAuth | WalkInFormsController.openDraft | None | Diff-green | contract:walkinview (K113) |
+| walkin | DELETE | `/api/desk/drafts/{draftId}` | deskCancelDraft | Discard a form nobody was registered from | bearerAuth, cookieAuth | WalkInFormsController.cancelDraft | None | Diff-green | contract:walkinteams (K112) |
+| walkin | GET | `/api/desk/drafts/{draftId}` | deskGetDraft | A form with each row’s age, eligible groups and issues | bearerAuth, cookieAuth | WalkInFormsController.getDraft | None | Diff-green | contract:walkinview (K113) |
+| walkin | POST | `/api/desk/drafts/{draftId}/excel` | deskImportExcel | Add a filled template’s players to the form for review | bearerAuth, cookieAuth | WalkInFormsController.importExcel | None | Diff-green | contract:walkinexcel (K122) |
+| walkin | POST | `/api/desk/drafts/{draftId}/payment/discount` | deskDiscountRedeem | Submit the entry with the discount code | bearerAuth, cookieAuth | WalkInFormsController.redeemDiscount | None | Diff-green | contract:walkinpay (K117) |
+| walkin | POST | `/api/desk/drafts/{draftId}/payment/discount/quote` | deskDiscountQuote | Price the entry with the discount code | bearerAuth, cookieAuth | WalkInFormsController.quoteDiscount | None | Diff-green | contract:walkinpay (K117) |
+| walkin | POST | `/api/desk/drafts/{draftId}/payment/order` | deskPaymentOrder | Razorpay order for the coach’s entry | bearerAuth, cookieAuth | WalkInFormsController.createPaymentOrder | None | Diff-green | contract:walkinrzp (K118) |
+| walkin | POST | `/api/desk/drafts/{draftId}/payment/resubmit` | deskResubmitPaid | Submit a reopened team whose players are all paid for (nothing to charge) | bearerAuth, cookieAuth | WalkInFormsController.resubmitPaid | None | Diff-green | contract:walkinpay (K117) |
+| walkin | POST | `/api/desk/drafts/{draftId}/payment/verify` | deskPaymentVerify | Verify the checkout and submit the team | bearerAuth, cookieAuth | WalkInFormsController.verifyPayment | None | Diff-green | contract:walkinrzp (K118) |
+| walkin | PUT | `/api/desk/drafts/{draftId}/rows` | deskSaveRows | Save the review grid | bearerAuth, cookieAuth | WalkInFormsController.saveRows | None | Diff-green | contract:walkinsave (K114) |
+| walkin | POST | `/api/desk/drafts/{draftId}/scan` | deskScanPage | Read one photographed page into the form | bearerAuth, cookieAuth | WalkInFormsController.scanPage | None | Diff-green | contract:walkinscan (K123) |
+| walkin | GET | `/api/desk/drafts/{draftId}/slip` | deskSlip | The slip to hand the coach: Player IDs and payment | bearerAuth, cookieAuth | WalkInFormsController.slip | None | Diff-green | contract:walkinslip (K116) |
+| walkin | POST | `/api/desk/drafts/{draftId}/submit` | deskSubmit | Create and enter every player (resumable) | bearerAuth, cookieAuth | WalkInFormsController.submit | None | Diff-green | contract:walkinsubmit (K115) |
+| walkin | GET | `/api/desk/excel-template` | deskExcelTemplate | The walk-in Excel template (.xlsx): Coach, Players and Read me sheets | bearerAuth, cookieAuth | WalkInFormsController.excelTemplate | None | Diff-green | contract:walkinexcel (K122) |
+| walkin | POST | `/api/desk/excel/parse` | deskParseExcel | Read a filled template without saving anything | bearerAuth, cookieAuth | WalkInFormsController.parseExcel | None | Diff-green | contract:walkinexcel (K122) |
+| walkin | GET | `/api/desk/form` | deskFormPdf | The printable walk-in form (A4 PDF) — one form for every competition | bearerAuth, cookieAuth | WalkInFormsController.formPdf | None | Diff-green | contract:walkinpdf (K121) |
+| walkin | GET | `/api/desk/meets` | deskOpenMeets | Meets whose fee window is open now | bearerAuth, cookieAuth | WalkInCoachController.meets | None | Diff-green | contract:walkincoach (K111) |
+| walkin | GET | `/api/desk/ocr/status` | deskOcrStatus | Is the form reader configured and answering? | bearerAuth, cookieAuth | WalkInCoachController.ocrStatus | None | Diff-green | contract:walkinocr (K120) |
+| walkin | GET | `/api/desk/teams/status` | deskTeamStatus | Is the coach’s team entered / submitted / paid at this meet? | bearerAuth, cookieAuth | WalkInFormsController.teamStatus | None | Diff-green | contract:walkinteams (K112) |
+| walkin | POST | `/api/desk/teams/unlock` | deskUnlockTeam | Unlock a submitted team so players can be added | bearerAuth, cookieAuth | WalkInFormsController.unlockTeam | None | Diff-green | contract:walkinteams (K112) |

@@ -448,6 +448,12 @@ public class EntryService {
      * this gender); a re-posted athlete moved in place.
      */
     public void coachAddPlayer(Object coachId, Object competitionId, Map<String, Object> payload) {
+        coachAddPlayer(coachId, competitionId, payload, new PlayerTeams.Actor(coachId, "coach"), "squad-entry");
+    }
+
+    /** {@link #coachAddPlayer(Object, Object, Map)} with {@code { actor, via }}: who enters the player (the desk). */
+    public void coachAddPlayer(
+            Object coachId, Object competitionId, Map<String, Object> payload, PlayerTeams.Actor actor, String via) {
         Object playerId = Objects.requireNonNull(payload.get("playerId"));
         Object ageGroup = Objects.requireNonNull(payload.get("ageGroup"));
         Object gender = Objects.requireNonNull(payload.get("gender"));
@@ -467,8 +473,7 @@ public class EntryService {
         }
         assertAgeGroup(player, gender, ageGroup, competition);
         Object teamId = Objects.requireNonNull(registered.get("team"));
-        playerTeams.ensureForEntry(
-                playerId, teamId, competition.get("level"), new PlayerTeams.Actor(coachId, "coach"), "squad-entry");
+        playerTeams.ensureForEntry(playerId, teamId, competition.get("level"), actor, via);
         String id = JsValues.string(playerId);
         List<?> players = registered.get("players") instanceof List<?> l ? l : List.of();
         Object previous =

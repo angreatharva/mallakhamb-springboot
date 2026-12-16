@@ -24,8 +24,8 @@ class RulebookTest {
 
     /**
      * {@code rulebooks/cop-2022-11.json}'s SHA-256 (line endings as \n). Editions are immutable once published (09
-     * §4): until the Stage 3 gate publishes cop-2022-11, this changes only when gen/rulebook.js adds an engine's
-     * section, and on purpose.
+     * §4). cop-2022-11 was published by the Stage 3 sign-off (O6, 2026-12-16): its hash never changes again, and a
+     * correction is a new edition id.
      */
     static final Map<String, String> PUBLISHED =
             Map.of("cop-2022-11", "a5e576cecb504d329abca75e43050d61e487dfec2957fd18d507ca7be70cc19f");

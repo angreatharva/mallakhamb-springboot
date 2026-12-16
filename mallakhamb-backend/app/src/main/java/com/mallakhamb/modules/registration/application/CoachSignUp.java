@@ -137,8 +137,23 @@ public class CoachSignUp {
 
     /** registerPlayer(coachId, input, { competitionId }): the new player and the team. */
     public Map<String, Object> register(Object coachId, Map<String, Object> input, @Nullable Object competitionId) {
-        Object level = null;
-        if (competitionId != null && JsValues.truthy(competitionId)) {
+        return register(
+                coachId, input, competitionId, null, new PlayerTeams.Actor(coachId, "coach"), "register-player");
+    }
+
+    /**
+     * registerPlayer(coachId, input, { competitionId, level, actor, via }): the desk names the level and itself as the
+     * actor; a confirmed namesake is then not checked again (the desk ran its own check).
+     */
+    public Map<String, Object> register(
+            Object coachId,
+            Map<String, Object> input,
+            @Nullable Object competitionId,
+            @Nullable Object givenLevel,
+            PlayerTeams.Actor actor,
+            String via) {
+        Object level = JsValues.truthy(givenLevel) ? givenLevel : null;
+        if (level == null && competitionId != null && JsValues.truthy(competitionId)) {
             Map<String, Object> q = new LinkedHashMap<>();
             q.put("_id", competitionId);
             Document meet = compat.findOne(mongo.getDb(), "Competition", compat.notDeleted("Competition", q), "level");
@@ -172,7 +187,7 @@ public class CoachSignUp {
         Object dateOfBirth = Objects.requireNonNull(input.get("dateOfBirth"));
         Object confirm = input.get("confirmDuplicate");
         boolean confirmed = Boolean.TRUE.equals(confirm) || "true".equals(confirm);
-        if (!confirmed || JsValues.truthy(level)) {
+        if (!confirmed || ("coach".equals(actor.type()) && JsValues.truthy(level))) {
             List<Match> matches = samePerson(firstName, lastName, dateOfBirth, level);
             String teamId = JsValues.string(team.get("_id"));
             if (confirmed) {
@@ -221,11 +236,7 @@ public class CoachSignUp {
         Document player = accounts.create(data);
         if (JsValues.truthy(level)) {
             playerTeams.setTeamAtLevel(
-                    player,
-                    Objects.requireNonNull(team.get("_id")),
-                    Objects.requireNonNull(level),
-                    new PlayerTeams.Actor(coachId, "coach"),
-                    "register-player");
+                    player, Objects.requireNonNull(team.get("_id")), Objects.requireNonNull(level), actor, via);
         }
         try {
             Map<String, Object> details = new LinkedHashMap<>();

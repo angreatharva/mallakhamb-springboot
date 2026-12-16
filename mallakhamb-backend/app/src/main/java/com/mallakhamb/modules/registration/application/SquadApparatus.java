@@ -15,7 +15,7 @@ import java.util.Set;
 import org.jspecify.annotations.Nullable;
 
 /** apparatus.util.js {@code toCanonicalApparatus} and competition-apparatus.util.js's per-gender offer. */
-final class SquadApparatus {
+public final class SquadApparatus {
 
     private SquadApparatus() {}
 
@@ -104,7 +104,7 @@ final class SquadApparatus {
     }
 
     /** {@code offeredApparatus(competition, type, gender)}: the per-gender list, else the type's list barred names out. */
-    static List<String> offered(Rulebook r, Map<String, ?> competition, String type, String gender) {
+    public static List<String> offered(Rulebook r, Map<String, ?> competition, String type, String gender) {
         Object perType = JsValues.get(competition.get("apparatusByGender"), type);
         Object configured = JsValues.truthy(perType) ? JsValues.get(perType, gender) : null;
         if (configured instanceof List<?>) {

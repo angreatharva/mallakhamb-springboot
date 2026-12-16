@@ -1,0 +1,80 @@
+diff --git a/Server/src/utils/validation/sanitization.util.js b/Server/src/utils/validation/sanitization.util.js
+index f8a81b7..5c15509 100644
+--- a/Server/src/utils/validation/sanitization.util.js
++++ b/Server/src/utils/validation/sanitization.util.js
+@@ -165,13 +165,15 @@ const sanitizeCompetitionData = (data) => {
+  */
+ const sanitizeTeamData = (data) => {
+   if (!data || typeof data !== 'object') return data;
+-  const sanitized = { ...data };
++  // Only the fields a coach may set (F45): anything else in the body, such as
++  // `coCoaches`, would otherwise be saved onto the team.
++  const sanitized = {};
+ 
+-  if (sanitized.name !== undefined) {
+-    sanitized.name = sanitizeName(sanitized.name);
++  if (data.name !== undefined) {
++    sanitized.name = sanitizeName(data.name);
+   }
+-  if (sanitized.description !== undefined) {
+-    sanitized.description = sanitizeText(sanitized.description);
++  if (data.description !== undefined) {
++    sanitized.description = sanitizeText(data.description);
+   }
+ 
+   return sanitized;
+diff --git a/Server/src/services/user/coach.service.js b/Server/src/services/user/coach.service.js
+index 8507df0..a75eb4d 100644
+--- a/Server/src/services/user/coach.service.js
++++ b/Server/src/services/user/coach.service.js
+@@ -157,9 +157,12 @@ class CoachService extends UserService {
+       throw new ValidationError('Team data is required');
+     }
+     
+-    // Create the team
++    // Create the team: name and description only (F45), never other schema paths
++    // such as `coCoaches` that the request body may carry
++    const { name, description } = teamData;
+     const created = await this.teamRepository.create({
+-      ...teamData,
++      name,
++      ...(description !== undefined ? { description } : {}),
+       coach: coachId,
+       isActive: true,
+       createdAt: new Date(),
+diff --git a/Server/tests/unit/team-fields.test.js b/Server/tests/unit/team-fields.test.js
+new file mode 100644
+index 0000000..d5fe8ae
+--- /dev/null
++++ b/Server/tests/unit/team-fields.test.js
+@@ -0,0 +1,30 @@
++/**
++ * F45: a team is created and updated with `name` and `description` only.
++ * Any other field in the body (such as `coCoaches`) used to be saved onto the
++ * team, so a coach could make any other coach a co-coach of their team.
++ */
++const { sanitizeTeamData } = require('../../src/utils/validation/sanitization.util');
++const CoachService = require('../../src/services/user/coach.service');
++
++describe('team fields a coach may set (F45)', () => {
++  it('sanitizeTeamData keeps only name and description', () => {
++    const out = sanitizeTeamData({
++      name: 'Tigers', description: 'Pune club', coCoaches: ['64a000000000000000000001'], sex: 'Male', isActive: false,
++    });
++    expect(out).toEqual({ name: 'Tigers', description: 'Pune club' });
++  });
++
++  it('sanitizeTeamData leaves out a description that was not sent', () => {
++    expect(sanitizeTeamData({ name: 'Tigers' })).toEqual({ name: 'Tigers' });
++  });
++
++  it("the coach's own team is created from name and description only", async () => {
++    const created = [];
++    const service = Object.create(CoachService.prototype);
++    service.teamRepository = { create: async (data) => { created.push(data); return { _id: 't1', ...data }; } };
++    service.repository = { updateById: async () => ({}) };
++    service.logger = { info: () => {}, warn: () => {} };
++    await service.createTeam('c1', { name: 'Tigers', coCoaches: ['c2'], stateUnit: 'x' });
++    expect(Object.keys(created[0]).sort()).toEqual(['coach', 'createdAt', 'isActive', 'name', 'updatedAt']);
++  });
++});

@@ -962,7 +962,8 @@ public final class MongooseCompat {
         String where = model.name() + "." + p.path();
         Object out = switch (String.valueOf(p.instance())) {
             case "ObjectId" -> objectId(value, where, p.path());
-            case "String" -> string(p, value, where);
+            // SchemaString.castForQuery: a RegExp goes to the server as it is
+            case "String" -> value instanceof org.bson.BsonRegularExpression ? value : string(p, value, where);
             case "Date" -> date(value, where);
             case "Boolean" -> bool(value, where);
             case "Number" -> number(value, where);

@@ -99,6 +99,14 @@ public class GlobalExceptionHandler {
     private static final int DUPLICATE_KEY = 11000;
     private static final Pattern DUP_KEY_FIELD = Pattern.compile("dup key: \\{ ([^:\\s]+):");
 
+    /** A route's raw body over its limit: body-parser's 413, which has no code (so {@code INTERNAL_SERVER_ERROR}). */
+    @ExceptionHandler(com.mallakhamb.platform.web.body.RawBody.TooLarge.class)
+    ResponseEntity<ErrorBody> tooLarge(
+            com.mallakhamb.platform.web.body.RawBody.TooLarge e, HttpServletRequest request) {
+        log.atWarn().addKeyValue("status", 413).log("request body refused");
+        return body(ErrorCode.INTERNAL_SERVER_ERROR, 413, String.valueOf(e.getMessage()), Map.of(), request);
+    }
+
     /** error.middleware.js's CastError branch: 400 INVALID_INPUT {@code Invalid <path>: <value>}. */
     @ExceptionHandler(com.mallakhamb.platform.mongo.MongooseCompat.CastFailed.class)
     ResponseEntity<ErrorBody> castFailed(
