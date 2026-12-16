@@ -239,17 +239,17 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | results | GET | `/api/superadmin/scores/team-rankings` | superAdminTeamRankings | Team rankings | bearerAuth, cookieAuth |  | None | Not started |  |
 | results | DELETE | `/api/superadmin/tie-break/draws` | superAdminClearTieBreakDraw | Remove a recorded lucky draw | bearerAuth, cookieAuth |  | None | Not started |  |
 | results | POST | `/api/superadmin/tie-break/draws` | superAdminRecordTieBreakDraw | Record the lucky draw for one tied group | bearerAuth, cookieAuth |  | None | Not started |  |
-| runningorder | GET | `/api/admin/lots` | adminGetLots | The running order for a category | bearerAuth, cookieAuth |  | None | Not started |  |
-| runningorder | POST | `/api/admin/lots/draw` | adminDrawLots | Draw lots | bearerAuth, cookieAuth |  | None | Not started |  |
-| runningorder | PUT | `/api/admin/lots/players` | adminSetPlayerOrder | Set one team's athlete order | bearerAuth, cookieAuth |  | None | Not started |  |
-| runningorder | PUT | `/api/admin/lots/teams` | adminSetTeamOrder | Set the team running order | bearerAuth, cookieAuth |  | None | Not started |  |
-| runningorder | GET | `/api/judge/lots` | judgeGetLots | Read the running order | bearerAuth, cookieAuth |  | None | Not started |  |
-| runningorder | PUT | `/api/judge/lots/players` | judgeSetPlayerOrder | Re-sequence one team's athletes | bearerAuth, cookieAuth |  | None | Not started |  |
-| runningorder | PUT | `/api/judge/lots/teams` | judgeSetTeamOrder | Re-sequence the teams | bearerAuth, cookieAuth |  | None | Not started |  |
-| runningorder | GET | `/api/superadmin/lots` | superAdminGetLots | Running order | bearerAuth, cookieAuth |  | None | Not started |  |
-| runningorder | POST | `/api/superadmin/lots/draw` | superAdminDrawLots | Draw lots | bearerAuth, cookieAuth |  | None | Not started |  |
-| runningorder | PUT | `/api/superadmin/lots/players` | superAdminSetPlayerOrder | Set one team's athlete order | bearerAuth, cookieAuth |  | None | Not started |  |
-| runningorder | PUT | `/api/superadmin/lots/teams` | superAdminSetTeamOrder | Set the team order | bearerAuth, cookieAuth |  | None | Not started |  |
+| runningorder | GET | `/api/admin/lots` | adminGetLots | The running order for a category | bearerAuth, cookieAuth | RunningOrderController.adminGet | None | Diff-green | contract:lots (K129) |
+| runningorder | POST | `/api/admin/lots/draw` | adminDrawLots | Draw lots | bearerAuth, cookieAuth | RunningOrderController.adminDraw | None | Diff-green | contract:lots (K129) |
+| runningorder | PUT | `/api/admin/lots/players` | adminSetPlayerOrder | Set one team's athlete order | bearerAuth, cookieAuth | RunningOrderController.adminPlayers | None | Diff-green | contract:lots (K129) |
+| runningorder | PUT | `/api/admin/lots/teams` | adminSetTeamOrder | Set the team running order | bearerAuth, cookieAuth | RunningOrderController.adminTeams | None | Diff-green | contract:lots (K129) |
+| runningorder | GET | `/api/judge/lots` | judgeGetLots | Read the running order | bearerAuth, cookieAuth | RunningOrderController.judgeGet | None | Diff-green | contract:lots (K129) |
+| runningorder | PUT | `/api/judge/lots/players` | judgeSetPlayerOrder | Re-sequence one team's athletes | bearerAuth, cookieAuth | RunningOrderController.judgePlayers | None | Diff-green | contract:lots (K129) |
+| runningorder | PUT | `/api/judge/lots/teams` | judgeSetTeamOrder | Re-sequence the teams | bearerAuth, cookieAuth | RunningOrderController.judgeTeams | None | Diff-green | contract:lots (K129) |
+| runningorder | GET | `/api/superadmin/lots` | superAdminGetLots | Running order | bearerAuth, cookieAuth | RunningOrderController.superAdminGet | None | Diff-green | contract:lots (K129) |
+| runningorder | POST | `/api/superadmin/lots/draw` | superAdminDrawLots | Draw lots | bearerAuth, cookieAuth | RunningOrderController.superAdminDraw | None | Diff-green | contract:lots (K129) |
+| runningorder | PUT | `/api/superadmin/lots/players` | superAdminSetPlayerOrder | Set one team's athlete order | bearerAuth, cookieAuth | RunningOrderController.superAdminPlayers | None | Diff-green | contract:lots (K129) |
+| runningorder | PUT | `/api/superadmin/lots/teams` | superAdminSetTeamOrder | Set the team order | bearerAuth, cookieAuth | RunningOrderController.superAdminTeams | None | Diff-green | contract:lots (K129) |
 | scoring | PUT | `/api/admin/scores/{scoreId}/players/{playerId}/restore-edits` | apiadminRestoreSlipEdits | Give the judges their Edit My Score allowance (3) back on one athlete. No mark changes. | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | PUT | `/api/admin/scores/{scoreId}/players/{playerId}/unlock` | adminUnlockPlayerForJudges | Reopen one athlete for the judges | bearerAuth, cookieAuth |  | None | Not started |  |
 | scoring | PUT | `/api/admin/scores/{scoreId}/unlock` | adminUnlockScore | Unlock one score sheet for correction | bearerAuth, cookieAuth |  | None | Not started |  |

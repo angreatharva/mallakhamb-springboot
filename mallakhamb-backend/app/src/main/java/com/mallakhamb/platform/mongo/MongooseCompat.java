@@ -1471,6 +1471,57 @@ public final class MongooseCompat {
         return out.isEmpty() ? null : out;
     }
 
+    /**
+     * {@code Model.findOneAndUpdate(filter, update, { new: true, upsert: true, runValidators: true,
+     * setDefaultsOnInsert: true }).lean()} on a timestamped, versioned model of top-level paths: Mongoose adds
+     * {@code __v: 0} and {@code createdAt} (the same instant as {@code updatedAt}) to {@code $setOnInsert}, then the
+     * default of every path neither the filter (by equality) nor the update sets. Validators are not run (the callers
+     * build their values).
+     */
+    public @Nullable Document findOneAndUpsert(
+            MongoDatabase db, String modelName, Map<String, ?> filter, Map<String, ?> update) {
+        Model model = model(modelName);
+        Document cast = castUpdate(model, update, false);
+        Document set = cast.get("$set", Document.class);
+        Document onInsert = cast.get("$setOnInsert", Document.class);
+        if (onInsert == null) {
+            onInsert = new Document();
+            cast.put("$setOnInsert", onInsert);
+        }
+        if (model.versionKey() != null && !onInsert.containsKey(model.versionKey())) {
+            onInsert.put(model.versionKey(), 0);
+        }
+        if (model.createdAt() != null && set != null) {
+            onInsert.put(model.createdAt(), set.get(model.updatedAt()));
+        }
+        for (PathSpec p : model.paths()) {
+            String path = p.path();
+            boolean byFilter = filter.containsKey(path)
+                    && !(filter.get(path) instanceof Map<?, ?> m
+                            && m.keySet().stream()
+                                    .anyMatch(k -> String.valueOf(k).startsWith("$")));
+            if (path.equals("_id")
+                    || byFilter
+                    || (set != null && set.containsKey(path))
+                    || onInsert.containsKey(path)) {
+                continue;
+            }
+            if (p.nested()) {
+                throw new WriteError(model.name() + ": an upsert's defaults under a nested path are not ported yet");
+            }
+            Object d = defaultValue(model, p);
+            if (d != ABSENT) {
+                onInsert.put(path, d);
+            }
+        }
+        com.mongodb.client.model.FindOneAndUpdateOptions options =
+                new com.mongodb.client.model.FindOneAndUpdateOptions()
+                        .upsert(true)
+                        .returnDocument(com.mongodb.client.model.ReturnDocument.AFTER)
+                        .projection(projection(model, null));
+        return db.getCollection(model.collection()).findOneAndUpdate(castFilter(model, filter), cast, options);
+    }
+
     // ---- update -----------------------------------------------------------------------------------------------------
 
     /** {@code Model.updateOne(filter, update, { upsert })}. */
@@ -1598,7 +1649,11 @@ public final class MongooseCompat {
                 }
                 cast.put(
                         k,
-                        p != null && (op.equals("$set") || op.equals("$max") || op.equals("$min"))
+                        p != null
+                                        && (op.equals("$set")
+                                                || op.equals("$setOnInsert")
+                                                || op.equals("$max")
+                                                || op.equals("$min"))
                                 ? cast(model, p, v)
                                 : v);
             });

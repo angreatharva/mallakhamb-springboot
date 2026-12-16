@@ -79,6 +79,40 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
         }
     }
 
+    /**
+     * Per collection, fields an upsert's base document takes in an order mongod does not fix (browser-steps.js
+     * {@code unorderedFields}): put back in this order in the slots they hold; every other key stays exact.
+     */
+    protected Map<String, List<String>> unorderedFields() {
+        return Map.of();
+    }
+
+    private Map<String, List<String>> settle(Map<String, List<String>> dump) {
+        Map<String, List<String>> out = new LinkedHashMap<>(dump);
+        for (Map.Entry<String, List<String>> e : unorderedFields().entrySet()) {
+            List<String> docs = out.get(e.getKey());
+            if (docs == null) {
+                continue;
+            }
+            List<String> settled = new ArrayList<>();
+            for (String d : docs) {
+                tools.jackson.databind.node.ObjectNode doc = (tools.jackson.databind.node.ObjectNode) JSON.readTree(d);
+                List<String> names = new ArrayList<>(doc.propertyNames());
+                List<String> held =
+                        e.getValue().stream().filter(names::contains).toList();
+                tools.jackson.databind.node.ObjectNode re = JSON.createObjectNode();
+                int i = 0;
+                for (String k : names) {
+                    String key = e.getValue().contains(k) ? held.get(i++) : k;
+                    re.set(key, doc.get(key));
+                }
+                settled.add(JSON.writeValueAsString(re));
+            }
+            out.put(e.getKey(), settled);
+        }
+        return out;
+    }
+
     protected void replaySteps(String file, List<String> collections) throws Exception {
         JsonNode root = JSON.readTree(Files.readString(Path.of(System.getProperty("contract.dir"), file)));
         String host = root.get("host").asString();
@@ -128,7 +162,7 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                 j.cookies.put("csrf-token", new String[] {URLEncoder.encode(csrfCookie, StandardCharsets.UTF_8), "/"});
                 return j;
             });
-            Map<String, List<String>> before = dump(db, collections);
+            Map<String, List<String>> before = settle(dump(db, collections));
             Map<String, Map<String, String>> otps = new LinkedHashMap<>();
             learnCodes(before, otps, masker);
             int compared = 0;
@@ -201,7 +235,7 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                         tokens.put(step.get("actor").asString(), t.asString());
                     }
                 }
-                Map<String, List<String>> after = dump(db, collections);
+                Map<String, List<String>> after = settle(dump(db, collections));
                 learnCodes(after, otps, masker);
 
                 masker.learn(setCookie);
