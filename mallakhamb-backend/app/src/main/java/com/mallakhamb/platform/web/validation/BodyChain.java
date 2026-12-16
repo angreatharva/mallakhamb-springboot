@@ -439,6 +439,9 @@ public final class BodyChain {
             if (b > 0) {
                 out.add(part.substring(0, b));
             }
+            if (!part.endsWith("]")) {
+                continue; // an unclosed "x[" (a body key): lodash keeps "x" and drops the stray bracket
+            }
             for (String idx : part.substring(b + 1, part.length() - 1).split("\\]\\[", -1)) {
                 out.add(idx);
             }

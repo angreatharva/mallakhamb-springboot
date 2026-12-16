@@ -62,16 +62,17 @@ public class OcrClient {
             out.put("healthy", false);
             return out;
         }
-        HttpRequest.Builder request =
-                HttpRequest.newBuilder(URI.create(url + "/health")).GET().timeout(HEALTH_TIMEOUT);
-        if (!token.isEmpty()) {
-            request.header("Authorization", "Bearer " + token);
-        }
         // a client per check: the JDK retries a GET once on a reused connection that drops, fetch() does not.
         // fetch() follows redirects.
         try (HttpClient http = HttpClient.newBuilder()
                 .followRedirects(HttpClient.Redirect.ALWAYS)
                 .build()) {
+            // built inside the try: a bad OCR_URL or token is "fetch failed", as in Node, not a 500
+            HttpRequest.Builder request =
+                    HttpRequest.newBuilder(URI.create(url + "/health")).GET().timeout(HEALTH_TIMEOUT);
+            if (!token.isEmpty()) {
+                request.header("Authorization", "Bearer " + token);
+            }
             HttpResponse<String> res = http.send(request.build(), HttpResponse.BodyHandlers.ofString());
             boolean ok = res.statusCode() >= 200 && res.statusCode() < 300;
             Object detail = parse(res.body());

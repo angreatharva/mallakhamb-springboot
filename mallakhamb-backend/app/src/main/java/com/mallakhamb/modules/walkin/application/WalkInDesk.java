@@ -40,8 +40,7 @@ public class WalkInDesk {
     private static final Logger log = LoggerFactory.getLogger(WalkInDesk.class);
 
     /** JS {@code \s}: what {@code q.split(/\s+/)} splits on. */
-    private static final String JS_SPACE =
-            "[\\s\\u00a0\\ufeff\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]+";
+    static final String JS_SPACE = "[\\s\\u00a0\\ufeff\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]+";
 
     private final MongoTemplate mongo;
     private final MongooseCompat compat;
