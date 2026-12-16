@@ -4,6 +4,7 @@ import static com.mallakhamb.platform.web.validation.BodyChain.body;
 
 import com.mallakhamb.modules.walkin.application.FormPdf;
 import com.mallakhamb.modules.walkin.application.WalkInForms;
+import com.mallakhamb.modules.walkin.application.WalkInImports;
 import com.mallakhamb.modules.walkin.application.WalkInView;
 import com.mallakhamb.platform.access.Capability;
 import com.mallakhamb.platform.access.Requires;
@@ -13,11 +14,13 @@ import com.mallakhamb.platform.web.ApiController;
 import com.mallakhamb.platform.web.ApiEnvelope;
 import com.mallakhamb.platform.web.ApiRoutes;
 import com.mallakhamb.platform.web.body.BodyParserFilter;
+import com.mallakhamb.platform.web.body.RawBody;
 import com.mallakhamb.platform.web.query.NodeQuery;
 import com.mallakhamb.platform.web.validation.BodyChain;
 import com.mallakhamb.platform.web.validation.CommonRules;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -41,11 +44,52 @@ class WalkInFormsController {
     private final WalkInForms forms;
     private final WalkInView view;
     private final FormPdf pdf;
+    private final WalkInImports imports;
 
-    WalkInFormsController(WalkInForms forms, WalkInView view, FormPdf pdf) {
+    WalkInFormsController(WalkInForms forms, WalkInView view, FormPdf pdf, WalkInImports imports) {
         this.forms = forms;
         this.view = view;
         this.pdf = pdf;
+        this.imports = imports;
+    }
+
+    private static final String XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    /** walk-in.routes.js's {@code excelBody}: the filled template, 2 MB (the service refuses over 1 MB itself). */
+    private static final int EXCEL_LIMIT = 2 * 1024 * 1024;
+
+    private static byte @Nullable [] excelBody(HttpServletRequest request) throws IOException {
+        return RawBody.read(request, EXCEL_LIMIT, XLSX, "application/octet-stream");
+    }
+
+    @GetMapping(ApiRoutes.DESK_EXCEL_TEMPLATE)
+    @Requires(Capability.ADMIN)
+    ResponseEntity<byte[]> excelTemplate() {
+        return ResponseEntity.ok()
+                .header("Content-Type", XLSX)
+                .header("Content-Disposition", "attachment; filename=\"mallakhamb-walk-in-template.xlsx\"")
+                .body(imports.excelTemplate());
+    }
+
+    @PostMapping(ApiRoutes.DESK_PARSE_EXCEL)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> parseExcel(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        byte[] body = excelBody(request);
+        response.setHeader("Cache-Control", "no-store");
+        return ApiEnvelope.ok(imports.parseExcel(body), null);
+    }
+
+    @PostMapping(ApiRoutes.DESK_IMPORT_EXCEL)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> importExcel(HttpServletRequest request, HttpServletResponse response, @PathVariable String draftId)
+            throws IOException {
+        byte[] body = excelBody(request);
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("draftId", draftId);
+        BodyChain.validate(params, CommonRules.objectId("draftId"));
+        response.setHeader("Cache-Control", "no-store");
+        Object fileName = NodeQuery.of(request).get("fileName");
+        return ApiEnvelope.ok(
+                imports.importExcel(actor(request), draftId, body, fileName instanceof String f ? f : null), null);
     }
 
     /** {@code formPdf}: the printable form, as a download. */

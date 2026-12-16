@@ -134,6 +134,8 @@
     "contract:walkinocr:check": "node contract/walkinocr.js --check",
     "contract:walkinpdf": "node contract/walkinpdf.js",
     "contract:walkinpdf:check": "node contract/walkinpdf.js --check",
+    "contract:walkinexcel": "node contract/walkinexcel.js",
+    "contract:walkinexcel:check": "node contract/walkinexcel.js --check",
     "contract:email-templates": "node contract/email-templates.js",
     "contract:email-templates:check": "node contract/email-templates.js --check",
     "gen:models": "node gen/models.js",

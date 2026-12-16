@@ -167,7 +167,10 @@ const STEPS = [
   ad('save: nothing but the registered rows', 'PUT', draft(1), { rows: [] }),
 ];
 
-recordSteps({
+// walkinexcel.js imports into this seed's drafts
+module.exports = { seed };
+
+if (require.main === module) recordSteps({
   label: 'walkinsave',
   script: 'walkinsave.js',
   out: OUT,
