@@ -156,6 +156,8 @@
     "contract:scorerecalc:check": "node contract/scorerecalc.js --check",
     "contract:scoresave": "node contract/scoresave.js",
     "contract:scoresave:check": "node contract/scoresave.js --check",
+    "contract:scorefix": "node contract/scorefix.js",
+    "contract:scorefix:check": "node contract/scorefix.js --check",
     "contract:email-templates": "node contract/email-templates.js",
     "contract:email-templates:check": "node contract/email-templates.js --check",
     "gen:models": "node gen/models.js",

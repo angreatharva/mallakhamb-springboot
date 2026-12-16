@@ -148,8 +148,10 @@ public class ScoreLocks {
             }
         }
         Date now = Date.from(clock.instant());
-        set.append("lockedApparatus", locked)
-                .append("isLocked", false)
+        if (!locked.equals(hydrated.get("lockedApparatus"))) {
+            set.append("lockedApparatus", locked); // an array set to what it holds is not a change (nor versioned)
+        }
+        set.append("isLocked", false)
                 .append("unlockedBy", actorId)
                 .append("unlockedAt", now)
                 .append("updatedAt", now); // the schema's pre-save hook

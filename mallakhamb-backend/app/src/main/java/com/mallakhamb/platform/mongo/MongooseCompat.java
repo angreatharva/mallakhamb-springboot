@@ -570,9 +570,10 @@ public final class MongooseCompat {
     private Map<String, Object> hydrated(Model model, List<PathSpec> paths, Map<String, Object> doc) {
         Map<String, Object> out = new LinkedHashMap<>();
         List<PathSpec> deferred = new ArrayList<>();
+        // $__buildDoc's skeleton: every nested object first, stored or not
         for (PathSpec p : paths) {
-            if (p.nested() && !doc.containsKey(p.path())) {
-                out.put(p.path(), hydratedNested(model, p, null));
+            if (p.nested()) {
+                out.put(p.path(), hydratedNested(model, p, doc.get(p.path())));
             }
         }
         for (PathSpec p : paths) {
@@ -598,7 +599,7 @@ public final class MongooseCompat {
                     .orElse(null);
             Object v = e.getValue();
             if (p != null && p.nested()) {
-                v = hydratedNested(model, p, v);
+                continue; // placed with the skeleton
             } else if (p != null
                     && "Array".equals(p.instance())
                     && p.items() != null
@@ -642,14 +643,12 @@ public final class MongooseCompat {
         return (Map<String, Object>) m;
     }
 
-    /** A nested object as init leaves it: the stored keys in stored order, then each missing child's default. */
+    /** A nested object as init leaves it: each missing child's default (schema order), then the stored keys. */
     private Document hydratedNested(Model model, PathSpec p, @Nullable Object stored) {
         Document sub = new Document();
-        if (stored instanceof Map<?, ?> m) {
-            m.forEach((k, v) -> sub.put(String.valueOf(k), v));
-        }
+        Map<?, ?> given = stored instanceof Map<?, ?> m ? m : Map.of();
         for (PathSpec c : p.children()) {
-            if (sub.containsKey(c.path())) {
+            if (given.containsKey(c.path())) {
                 continue;
             }
             if (c.nested()) {
@@ -661,6 +660,7 @@ public final class MongooseCompat {
                 }
             }
         }
+        given.forEach((k, v) -> sub.put(String.valueOf(k), v));
         return sub;
     }
 
@@ -813,17 +813,18 @@ public final class MongooseCompat {
     /**
      * {@code doc.save()} of a hydrated document whose changes the caller names by path, Mongoose's delta: {@code set}
      * (dotted paths into a document array allowed) and {@code unset}, plus every top-level default the stored document
-     * lacks that is not null (an empty object minimized), and the version key incremented, as Mongoose does when a
-     * save sets an array. Timestamps and hooks are the caller's (put them in {@code set}).
+     * lacks that is not null (an empty object minimized), and the version key incremented when a value set is an
+     * array, as Mongoose does. Timestamps and hooks are the caller's (put them in {@code set}).
      *
-     * <p>shortcut: the document is not validated and stored values are not re-cast (init's cast); fine while the
-     * callers write only booleans, dates, ids and counts onto documents Mongoose wrote, revisit for a caller that
-     * writes user input.
+     * <p>shortcut: the document is not validated and values are not cast by their paths (numbers only take js-bson's
+     * int32 form); fine while callers bound what they write (the score correction does), revisit for a caller that
+     * writes raw user input.
      */
     public void saveTracked(
             MongoDatabase db, String modelName, Document stored, Map<String, ?> set, List<String> unset) {
         Model model = model(modelName);
-        Document sets = new Document(set);
+        Document sets = new Document();
+        set.forEach((k, v) -> sets.put(k, mixed(v))); // js-bson: an integral number is an int32
         for (PathSpec p : model.paths()) {
             String name = p.path();
             if (stored.containsKey(name)
@@ -844,8 +845,8 @@ public final class MongooseCompat {
             unset.forEach(k -> u.put(k, ""));
             update.put("$unset", u);
         }
-        if (model.versionKey() != null) {
-            update.put("$inc", new Document(model.versionKey(), 1));
+        if (model.versionKey() != null && set.values().stream().anyMatch(v -> v instanceof List<?>)) {
+            update.put("$inc", new Document(model.versionKey(), 1)); // only a save that sets an array is versioned
         }
         db.getCollection(model.collection()).updateOne(new Document("_id", stored.get("_id")), update);
     }
