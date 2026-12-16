@@ -114,6 +114,20 @@ public class WalkInForms {
         return null;
     }
 
+    /** {@code _refuseIfSquadSubmitted(actor, draft, competition)}: a submitted squad takes no more walk-ins. */
+    static void refuseIfSquadSubmitted(Principal actor, Map<String, ?> draft, Map<String, ?> competition) {
+        Map<?, ?> registration = registrationOf(competition, draft.get("coach"));
+        if (registration != null && JsValues.truthy(registration.get("isSubmitted"))) {
+            throw ApiException.of(
+                    ErrorCode.CONFLICT,
+                    isCoach(actor)
+                            ? "Your squad for this competition is already submitted. Contact the competition office to"
+                                    + " add players to it."
+                            : "This coach's team is already submitted for this competition.",
+                    Map.of());
+        }
+    }
+
     static List<?> list(@Nullable Object value) {
         return value instanceof List<?> l ? l : List.of();
     }

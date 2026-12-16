@@ -1043,16 +1043,7 @@ public class WalkInView {
             throw ApiException.of(ErrorCode.BUSINESS_RULE_VIOLATION, "This form is already submitted.", Map.of());
         }
         Document competition = forms.meetFor(actor, Objects.requireNonNull(draft.get("competition")), false);
-        Map<?, ?> registration = WalkInForms.registrationOf(competition, draft.get("coach"));
-        if (registration != null && JsValues.truthy(registration.get("isSubmitted"))) {
-            throw ApiException.of(
-                    ErrorCode.CONFLICT,
-                    WalkInForms.isCoach(actor)
-                            ? "Your squad for this competition is already submitted. Contact the competition office to"
-                                    + " add players to it."
-                            : "This coach's team is already submitted for this competition.",
-                    Map.of());
-        }
+        WalkInForms.refuseIfSquadSubmitted(actor, draft, competition);
         if (!(rows instanceof List<?> sent) || sent.size() > MAX_ROWS) {
             throw ApiException.of(ErrorCode.VALIDATION_ERROR, "Send between 0 and " + MAX_ROWS + " rows", Map.of());
         }

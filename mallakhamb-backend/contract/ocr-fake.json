@@ -1,18 +1,567 @@
 {
   "health": [
-    { "status": 200, "body": { "status": "ok", "engine": "fake", "version": "1.0" } },
-    { "status": 503, "body": { "status": "warming" } },
-    { "status": 200, "body": { "status": "degraded" } },
-    { "status": 202, "body": { "status": "ok" } },
-    { "status": 500, "body": { "status": "ok" } },
-    { "status": 503, "body": { "status": "ok" } },
-    { "status": 302, "location": "/health", "body": { "moved": true } },
-    { "status": 200, "body": { "status": "ok", "after": "redirect" } },
-    { "status": 200, "raw": "not json" },
-    { "status": 200, "raw": "null" },
-    { "status": 200, "raw": "{\"status\":\"ok\",\"version\":1.0,\"status\":\"warming\"}" },
-    { "status": 200, "delayMs": 5600, "body": { "status": "ok", "late": true } },
-    { "status": 302, "location": "http://[bad/health", "body": {} }
+    {
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "engine": "fake",
+        "version": "1.0"
+      }
+    },
+    {
+      "status": 503,
+      "body": {
+        "status": "warming"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "status": "degraded"
+      }
+    },
+    {
+      "status": 202,
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "status": 500,
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "status": 503,
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "status": 302,
+      "location": "/health",
+      "body": {
+        "moved": true
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "after": "redirect"
+      }
+    },
+    {
+      "status": 200,
+      "raw": "not json"
+    },
+    {
+      "status": 200,
+      "raw": "null"
+    },
+    {
+      "status": 200,
+      "raw": "{\"status\":\"ok\",\"version\":1.0,\"status\":\"warming\"}"
+    },
+    {
+      "status": 200,
+      "delayMs": 5600,
+      "body": {
+        "status": "ok",
+        "late": true
+      }
+    },
+    {
+      "status": 302,
+      "location": "http://[bad/health",
+      "body": {}
+    }
   ],
-  "reads": []
+  "reads": [
+    {
+      "status": 200,
+      "body": {
+        "page": 1,
+        "pages": 4,
+        "qr": {
+          "text": "MKWI2|1|4"
+        },
+        "seconds": 2.5,
+        "rows": [
+          {
+            "section": "Male:Under10",
+            "rowNo": 1,
+            "empty": false,
+            "fields": {
+              "firstName": {
+                "text": "aarav",
+                "confidence": 0.9123
+              },
+              "lastName": {
+                "text": "sharma",
+                "confidence": 0.88
+              },
+              "dobDay": {
+                "text": "5",
+                "confidence": 0.97
+              },
+              "dobMonth": {
+                "text": "8",
+                "confidence": 0.95
+              },
+              "dobYear": {
+                "text": "2016",
+                "confidence": 0.99
+              }
+            },
+            "ticks": [
+              {
+                "apparatus": "Pole Mallakhamb",
+                "checked": true
+              },
+              {
+                "apparatus": "Rope Mallakhamb",
+                "checked": false
+              },
+              {
+                "apparatus": "Hanging Mallakhamb",
+                "checked": true
+              }
+            ],
+            "crop": "data:image/jpeg;base64,QUFB"
+          },
+          {
+            "section": "Male:Under10",
+            "rowNo": 2,
+            "empty": true,
+            "fields": {
+              "firstName": {
+                "text": "",
+                "confidence": 0.9123
+              },
+              "lastName": {
+                "text": "",
+                "confidence": 0.88
+              },
+              "dobDay": {
+                "text": "",
+                "confidence": 0.97
+              },
+              "dobMonth": {
+                "text": "",
+                "confidence": 0.95
+              },
+              "dobYear": {
+                "text": "",
+                "confidence": 0.9
+              }
+            },
+            "ticks": [
+              {
+                "apparatus": "Pole Mallakhamb",
+                "checked": false
+              }
+            ]
+          },
+          {
+            "section": "Male:Under12",
+            "rowNo": 1,
+            "empty": false,
+            "fields": {
+              "firstName": {
+                "text": " vik  ram ",
+                "confidence": 0.12345
+              },
+              "lastName": {
+                "text": "PATIL",
+                "confidence": 0.88
+              },
+              "dobDay": {
+                "text": "31",
+                "confidence": 0.97
+              },
+              "dobMonth": {
+                "text": "2",
+                "confidence": 0.95
+              },
+              "dobYear": {
+                "text": "2015",
+                "confidence": 0.9
+              }
+            },
+            "ticks": [
+              {
+                "apparatus": "Pole Mallakhamb",
+                "checked": true
+              },
+              {
+                "apparatus": "Rope Mallakhamb",
+                "checked": true
+              }
+            ],
+            "crop": "data:image/jpeg;base64,QkJC"
+          },
+          {
+            "section": "Male:Under14",
+            "rowNo": 1,
+            "empty": false,
+            "fields": {
+              "firstName": {
+                "text": "sai",
+                "confidence": 0.9123
+              },
+              "lastName": {
+                "text": "dev",
+                "confidence": 0.88
+              },
+              "dobDay": {
+                "text": "9",
+                "confidence": 0.97
+              },
+              "dobMonth": {
+                "text": "9",
+                "confidence": 0.95
+              },
+              "dobYear": {
+                "text": "2014",
+                "confidence": 0.9
+              }
+            },
+            "ticks": [
+              {
+                "apparatus": "Pole Mallakhamb",
+                "checked": true
+              }
+            ]
+          },
+          {
+            "section": "Female:Under12",
+            "rowNo": 1,
+            "empty": false,
+            "fields": {
+              "firstName": {
+                "text": "not",
+                "confidence": 0.9123
+              },
+              "lastName": {
+                "text": "onpage",
+                "confidence": 0.88
+              },
+              "dobDay": {
+                "text": "1",
+                "confidence": 0.97
+              },
+              "dobMonth": {
+                "text": "1",
+                "confidence": 0.95
+              },
+              "dobYear": {
+                "text": "2015",
+                "confidence": 0.9
+              }
+            },
+            "ticks": [
+              {
+                "apparatus": "Pole Mallakhamb",
+                "checked": true
+              }
+            ]
+          },
+          {
+            "section": "Male:Under14",
+            "rowNo": 2,
+            "fields": {
+              "firstName": {
+                "text": "om"
+              },
+              "lastName": {
+                "text": "kale"
+              },
+              "dobDay": {
+                "text": "1"
+              },
+              "dobMonth": {
+                "text": "1"
+              }
+            },
+            "ticks": [
+              {
+                "apparatus": "Hanging Mallakhamb",
+                "checked": 1
+              },
+              {
+                "apparatus": "Ladder",
+                "checked": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "page": 1,
+        "qr": {
+          "text": "MKWI2|1|4"
+        },
+        "rows": [
+          {
+            "section": "Male:Under12",
+            "rowNo": 3,
+            "empty": false,
+            "fields": {
+              "firstName": {
+                "text": "jay",
+                "confidence": 0.9123
+              },
+              "lastName": {
+                "text": "rao",
+                "confidence": 0.88
+              },
+              "dobDay": {
+                "text": "02",
+                "confidence": 0.97
+              },
+              "dobMonth": {
+                "text": "03",
+                "confidence": 0.95
+              },
+              "dobYear": {
+                "text": "2015",
+                "confidence": 0.9
+              }
+            },
+            "ticks": [
+              {
+                "apparatus": "Rope Mallakhamb",
+                "checked": true
+              }
+            ],
+            "crop": "data:image/jpeg;base64,Q0ND"
+          }
+        ]
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "qr": {
+          "text": "MKWI2|1|4|x"
+        },
+        "rows": [
+          {
+            "section": "Female:Under10",
+            "rowNo": 1,
+            "empty": false,
+            "fields": {
+              "firstName": {
+                "text": "ria",
+                "confidence": 0.9123
+              },
+              "lastName": {
+                "text": "nair",
+                "confidence": 0.88
+              },
+              "dobDay": {
+                "text": "3",
+                "confidence": 0.97
+              },
+              "dobMonth": {
+                "text": "3",
+                "confidence": 0.95
+              },
+              "dobYear": {
+                "text": "2017",
+                "confidence": 0.9
+              }
+            },
+            "ticks": [
+              {
+                "apparatus": "Pole Mallakhamb",
+                "checked": true
+              },
+              {
+                "apparatus": "Rope Mallakhamb",
+                "checked": true
+              }
+            ]
+          },
+          {
+            "section": "Male:Above18",
+            "rowNo": 6,
+            "empty": false,
+            "fields": {
+              "firstName": {
+                "text": "dev",
+                "confidence": 0.99999
+              },
+              "lastName": {
+                "text": "shah",
+                "confidence": 0.88
+              },
+              "dobDay": {
+                "text": "12",
+                "confidence": 0.97
+              },
+              "dobMonth": {
+                "text": "12",
+                "confidence": 0.95
+              },
+              "dobYear": {
+                "text": "2000",
+                "confidence": 0.9
+              }
+            },
+            "ticks": [
+              {
+                "apparatus": "Hanging Mallakhamb",
+                "checked": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "rows": [],
+        "qr": {
+          "text": "MKWI2|4|3"
+        }
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "qr": {
+          "text": "MKWI1|2|3"
+        },
+        "page": 2,
+        "rows": []
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "error": "Could not find the four corner squares. Photograph the whole page.",
+        "reason": "markers"
+      }
+    },
+    {
+      "status": 503,
+      "body": {
+        "error": "busy"
+      }
+    },
+    {
+      "status": 500,
+      "body": {
+        "error": "model crashed"
+      }
+    },
+    {
+      "status": 500,
+      "raw": "oops"
+    },
+    {
+      "status": 200,
+      "body": {
+        "page": "x",
+        "qr": {
+          "text": "MKWI2|3|4"
+        },
+        "seconds": "slow",
+        "rows": [
+          {
+            "section": "Female:Under14",
+            "rowNo": 2,
+            "empty": false,
+            "fields": {
+              "firstName": {
+                "text": "tara",
+                "confidence": 0.9123
+              },
+              "lastName": {
+                "text": "joshi",
+                "confidence": 0.88
+              },
+              "dobDay": {
+                "text": "7",
+                "confidence": 0.97
+              },
+              "dobMonth": {
+                "text": "6",
+                "confidence": 0.95
+              },
+              "dobYear": {
+                "text": "2014",
+                "confidence": 0.9
+              }
+            },
+            "ticks": [
+              {
+                "apparatus": "Rope Mallakhamb",
+                "checked": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "page": 4,
+        "qr": {
+          "text": "MKWI2|3|4"
+        },
+        "seconds": 1,
+        "rows": [
+          {
+            "section": "Female:Above16",
+            "rowNo": 1,
+            "empty": false,
+            "fields": {
+              "firstName": {
+                "text": "meera",
+                "confidence": 0.9123
+              },
+              "lastName": {
+                "text": "joshi",
+                "confidence": 0.88
+              },
+              "dobDay": {
+                "text": "7",
+                "confidence": 0.97
+              },
+              "dobMonth": {
+                "text": "7",
+                "confidence": 0.95
+              },
+              "dobYear": {
+                "text": "2005",
+                "confidence": 0.9
+              }
+            },
+            "ticks": [
+              {
+                "apparatus": "Pole Mallakhamb",
+                "checked": true
+              }
+            ],
+            "crop": "data:image/jpeg;base64,RERE"
+          }
+        ]
+      }
+    },
+    {
+      "status": 422,
+      "body": {
+        "error": "Blurred."
+      }
+    }
+  ]
 }

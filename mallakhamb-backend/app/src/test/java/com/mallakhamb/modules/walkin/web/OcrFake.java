@@ -16,7 +16,7 @@ import org.bson.Document;
 /**
  * tools/node/contract/ocr-fake.js in Java, on the same contract/ocr-fake.json: {@code GET /health} answers its
  * {@code health} in turn, {@code POST /v1/read} its {@code reads} (cycling). Each request is written to {@code e2e_ocr}
- * as {@code { method, path, auth, body }}, the image replaced by its length. An answer may also carry {@code location},
+ * as {@code { method, path, auth, body }}, the image replaced by its length and the layout by the sha256 of its text. An answer may also carry {@code location},
  * {@code raw} or {@code delayMs}.
  */
 final class OcrFake implements AutoCloseable {
@@ -35,7 +35,16 @@ final class OcrFake implements AutoCloseable {
             String raw = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
             Document body = raw.isEmpty() ? null : Document.parse(raw);
             if (body != null && body.get("image") instanceof String image) {
-                body.put("image", image.length());
+                // the layout is sent whole with every photo: kept as the sha256 of the exact text the server sent
+                String pages = raw.substring(raw.indexOf("\"pages\":") + 8, raw.lastIndexOf(",\"pageHint\":"));
+                Document logged = new Document("image", image.length());
+                body.forEach((k, v) -> {
+                    if (!k.equals("image") && !k.equals("pages")) {
+                        logged.put(k, v);
+                    }
+                });
+                logged.put("pagesSha", sha256(pages));
+                body = logged;
             }
             String method = exchange.getRequestMethod();
             String path = exchange.getRequestURI().getRawPath();
@@ -76,6 +85,16 @@ final class OcrFake implements AutoCloseable {
         });
         server.setExecutor(Executors.newVirtualThreadPerTaskExecutor()); // the slow answer must not hold up the next
         server.start();
+    }
+
+    private static String sha256(String text) {
+        try {
+            return java.util.HexFormat.of()
+                    .formatHex(java.security.MessageDigest.getInstance("SHA-256")
+                            .digest(text.getBytes(StandardCharsets.UTF_8)));
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     @Override

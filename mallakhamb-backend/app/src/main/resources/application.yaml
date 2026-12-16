@@ -24,3 +24,6 @@ server:
     # Tomcat's own 400 (K58).
     relaxed-query-chars: '[,],|,{,},^,\,`,",<,>'
     relaxed-path-chars: '[,],|,{,},^,\,`,",<,>'
+    # A body over a route's limit is answered 413 and the rest drained, as body-parser does; Tomcat's default (2 MB)
+    # resets the connection instead, so an 8 MB+ photo got a network error, not the 413 (K123).
+    max-swallow-size: -1

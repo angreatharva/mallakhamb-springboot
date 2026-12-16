@@ -5,6 +5,7 @@ import static com.mallakhamb.platform.web.validation.BodyChain.body;
 import com.mallakhamb.modules.walkin.application.FormPdf;
 import com.mallakhamb.modules.walkin.application.WalkInForms;
 import com.mallakhamb.modules.walkin.application.WalkInImports;
+import com.mallakhamb.modules.walkin.application.WalkInScans;
 import com.mallakhamb.modules.walkin.application.WalkInView;
 import com.mallakhamb.platform.access.Capability;
 import com.mallakhamb.platform.access.Requires;
@@ -46,11 +47,54 @@ class WalkInFormsController {
     private final FormPdf pdf;
     private final WalkInImports imports;
 
-    WalkInFormsController(WalkInForms forms, WalkInView view, FormPdf pdf, WalkInImports imports) {
+    private final WalkInScans scans;
+
+    WalkInFormsController(WalkInForms forms, WalkInView view, FormPdf pdf, WalkInImports imports, WalkInScans scans) {
         this.forms = forms;
         this.view = view;
         this.pdf = pdf;
         this.imports = imports;
+        this.scans = scans;
+    }
+
+    /** walk-in.routes.js's {@code IMAGE_LIMIT}: one page photo, 8 MB. */
+    private static final int IMAGE_LIMIT = 8 * 1024 * 1024;
+
+    /**
+     * {@code scan}: express.raw's photo (read before the checks, as the route does), walk-in.validator.js
+     * {@code scan()}, then the page read. Crops are photos of a child's handwriting: never cached anywhere.
+     */
+    static ApiEnvelope<?> scan(
+            WalkInScans scans,
+            Principal actor,
+            HttpServletRequest request,
+            HttpServletResponse response,
+            String draftId)
+            throws IOException {
+        byte[] image = RawBody.read(request, IMAGE_LIMIT, "image/jpeg", "image/png", "image/webp");
+        Map<String, Object> params = new LinkedHashMap<>();
+        params.put("draftId", draftId);
+        Object page = NodeQuery.of(request).get("page");
+        if (page != null) {
+            params.put("page", page);
+        }
+        BodyChain.validate(
+                params,
+                CommonRules.objectId("draftId"),
+                body("page")
+                        .optional()
+                        .isInt(1, 50)
+                        .withMessage("page must be a page number")
+                        .toInt());
+        response.setHeader("Cache-Control", "no-store");
+        return ApiEnvelope.ok(scans.scanPage(actor, draftId, image, params.get("page")), null);
+    }
+
+    @PostMapping(ApiRoutes.DESK_SCAN_PAGE)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> scanPage(HttpServletRequest request, HttpServletResponse response, @PathVariable String draftId)
+            throws IOException {
+        return scan(scans, actor(request), request, response, draftId);
     }
 
     private static final String XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";

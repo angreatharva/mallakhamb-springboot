@@ -4,6 +4,7 @@ import com.mallakhamb.modules.identity.api.TeamCoach;
 import com.mallakhamb.modules.walkin.application.FormPdf;
 import com.mallakhamb.modules.walkin.application.OcrClient;
 import com.mallakhamb.modules.walkin.application.WalkInForms;
+import com.mallakhamb.modules.walkin.application.WalkInScans;
 import com.mallakhamb.modules.walkin.application.WalkInView;
 import com.mallakhamb.platform.access.Capability;
 import com.mallakhamb.platform.access.CompetitionScope;
@@ -16,6 +17,7 @@ import com.mallakhamb.platform.web.validation.BodyChain;
 import com.mallakhamb.platform.web.validation.CommonRules;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -38,12 +40,14 @@ class PaperFormController {
     private final WalkInView view;
     private final OcrClient ocr;
     private final FormPdf pdf;
+    private final WalkInScans scans;
 
-    PaperFormController(WalkInForms forms, WalkInView view, OcrClient ocr, FormPdf pdf) {
+    PaperFormController(WalkInForms forms, WalkInView view, OcrClient ocr, FormPdf pdf, WalkInScans scans) {
         this.forms = forms;
         this.view = view;
         this.ocr = ocr;
         this.pdf = pdf;
+        this.scans = scans;
     }
 
     @GetMapping(ApiRoutes.PAPER_FORM_PDF)
@@ -103,6 +107,13 @@ class PaperFormController {
     ApiEnvelope<?> cancel(HttpServletRequest request, @PathVariable String draftId) {
         draftId(draftId);
         return ApiEnvelope.ok(forms.cancelDraft(coach(request), draftId), "Form discarded");
+    }
+
+    @PostMapping(ApiRoutes.PAPER_FORM_SCAN)
+    @Requires(Capability.COACH)
+    ApiEnvelope<?> scan(HttpServletRequest request, HttpServletResponse response, @PathVariable String draftId)
+            throws IOException {
+        return WalkInFormsController.scan(scans, coach(request), request, response, draftId);
     }
 
     @PutMapping(ApiRoutes.PAPER_FORM_SAVE_ROWS)
