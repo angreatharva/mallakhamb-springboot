@@ -2,6 +2,7 @@ package com.mallakhamb.modules.walkin.web;
 
 import static com.mallakhamb.platform.web.validation.BodyChain.body;
 
+import com.mallakhamb.modules.walkin.application.OcrClient;
 import com.mallakhamb.modules.walkin.application.WalkInDesk;
 import com.mallakhamb.platform.access.Capability;
 import com.mallakhamb.platform.access.Requires;
@@ -35,9 +36,11 @@ import org.springframework.web.bind.annotation.PutMapping;
 class WalkInCoachController {
 
     private final WalkInDesk desk;
+    private final OcrClient ocr;
 
-    WalkInCoachController(WalkInDesk desk) {
+    WalkInCoachController(WalkInDesk desk, OcrClient ocr) {
         this.desk = desk;
+        this.ocr = ocr;
     }
 
     private static Principal actor(HttpServletRequest request) {
@@ -60,6 +63,12 @@ class WalkInCoachController {
     @Requires(Capability.ADMIN)
     ApiEnvelope<?> meets(HttpServletRequest request) {
         return ApiEnvelope.ok(desk.listOpenMeets(actor(request)), null);
+    }
+
+    @GetMapping(ApiRoutes.DESK_OCR_STATUS)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> ocrStatus() {
+        return ApiEnvelope.ok(ocr.health(), null);
     }
 
     @GetMapping(ApiRoutes.DESK_FIND_COACH)

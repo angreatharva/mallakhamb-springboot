@@ -1,6 +1,7 @@
 package com.mallakhamb.modules.walkin.web;
 
 import com.mallakhamb.modules.identity.api.TeamCoach;
+import com.mallakhamb.modules.walkin.application.OcrClient;
 import com.mallakhamb.modules.walkin.application.WalkInForms;
 import com.mallakhamb.modules.walkin.application.WalkInView;
 import com.mallakhamb.platform.access.Capability;
@@ -34,10 +35,12 @@ class PaperFormController {
 
     private final WalkInForms forms;
     private final WalkInView view;
+    private final OcrClient ocr;
 
-    PaperFormController(WalkInForms forms, WalkInView view) {
+    PaperFormController(WalkInForms forms, WalkInView view, OcrClient ocr) {
         this.forms = forms;
         this.view = view;
+        this.ocr = ocr;
     }
 
     /** {@code actorOf(req)} for a coach: {@code id} is {@code teamCoachOf(req)}, so a co-coach acts as the team's coach. */
@@ -56,6 +59,12 @@ class PaperFormController {
         Map<String, Object> params = new LinkedHashMap<>();
         params.put("draftId", draftId);
         BodyChain.validate(params, CommonRules.objectId("draftId"));
+    }
+
+    @GetMapping(ApiRoutes.PAPER_FORM_OCR_STATUS)
+    @Requires(Capability.COACH)
+    ApiEnvelope<?> ocrStatus() {
+        return ApiEnvelope.ok(ocr.health(), null);
     }
 
     @GetMapping(ApiRoutes.PAPER_FORM_CURRENT)

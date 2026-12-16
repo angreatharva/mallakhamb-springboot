@@ -1,0 +1,18 @@
+{
+  "health": [
+    { "status": 200, "body": { "status": "ok", "engine": "fake", "version": "1.0" } },
+    { "status": 503, "body": { "status": "warming" } },
+    { "status": 200, "body": { "status": "degraded" } },
+    { "status": 202, "body": { "status": "ok" } },
+    { "status": 500, "body": { "status": "ok" } },
+    { "status": 503, "body": { "status": "ok" } },
+    { "status": 302, "location": "/health", "body": { "moved": true } },
+    { "status": 200, "body": { "status": "ok", "after": "redirect" } },
+    { "status": 200, "raw": "not json" },
+    { "status": 200, "raw": "null" },
+    { "status": 200, "raw": "{\"status\":\"ok\",\"version\":1.0,\"status\":\"warming\"}" },
+    { "status": 200, "delayMs": 5600, "body": { "status": "ok", "late": true } },
+    { "status": 302, "location": "http://[bad/health", "body": {} }
+  ],
+  "reads": []
+}
