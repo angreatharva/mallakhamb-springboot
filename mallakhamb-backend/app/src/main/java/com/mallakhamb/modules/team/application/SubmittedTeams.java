@@ -74,6 +74,19 @@ public class SubmittedTeams {
      * narrowed to the category, then teams, players and coaches read in three {@code $in} queries and stitched in.
      */
     private List<Document> registrations(@Nullable Object competitionId, Filters f) {
+        return registrations(competitionId, f, null);
+    }
+
+    /** {@code findSubmittedRegistrations(competitionId, { gender, ageGroup, teamId })}, as scoring reads it. */
+    public List<Document> registrations(
+            @Nullable Object competitionId,
+            @Nullable Object gender,
+            @Nullable Object ageGroup,
+            @Nullable Object teamId) {
+        return registrations(competitionId, new Filters(gender, ageGroup, null, null), teamId);
+    }
+
+    private List<Document> registrations(@Nullable Object competitionId, Filters f, @Nullable Object teamId) {
         List<Document> pipeline = new ArrayList<>();
         pipeline.add(new Document(
                 "$match", new Document("_id", oid(competitionId)).append("isDeleted", new Document("$ne", true))));
@@ -81,6 +94,9 @@ public class SubmittedTeams {
         pipeline.add(new Document("$replaceRoot", new Document("newRoot", "$registeredTeams")));
         pipeline.add(new Document(
                 "$match", new Document("isSubmitted", true).append("isActive", new Document("$ne", false))));
+        if (JsValues.truthy(teamId)) {
+            pipeline.add(new Document("$match", new Document("team", oid(teamId))));
+        }
         boolean byAge = JsValues.truthy(f.ageGroup()) && !allAges(f.ageGroup());
         if (JsValues.truthy(f.gender()) || byAge) {
             List<Document> and = new ArrayList<>();
