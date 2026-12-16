@@ -155,11 +155,11 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | payment | GET | `/api/admin/transactions` | adminTransactions | Payments, filtered and paginated | bearerAuth, cookieAuth |  | None | Not started |  |
 | payment | GET | `/api/admin/transactions/{transactionId}` | adminTransactionDetails | One payment | bearerAuth, cookieAuth |  | None | Not started |  |
 | payment | GET | `/api/admin/transactions/summary` | adminPaymentSummary | Payment totals for a competition | bearerAuth, cookieAuth |  | None | Not started |  |
-| payment | POST | `/api/coaches/payments/create-order` | coachCreateOrder | Create the Razorpay order for a squad entry | bearerAuth, cookieAuth |  | None | Not started |  |
-| payment | POST | `/api/coaches/payments/discount/redeem` | coachRedeemDiscount | Redeem a 100%-off discount code and final-submit the squad | bearerAuth, cookieAuth |  | None | Not started |  |
-| payment | POST | `/api/coaches/payments/discount/validate` | coachValidateDiscount | Price the entry with a discount code, without submitting | bearerAuth, cookieAuth |  | None | Not started |  |
-| payment | POST | `/api/coaches/payments/resubmit` | coachResubmitPaidTeam | Submit a reopened team again when every player is already paid for | bearerAuth, cookieAuth |  | None | Not started |  |
-| payment | POST | `/api/coaches/payments/verify-and-submit` | coachVerifyAndSubmit | Verify payment and final-submit the squad | bearerAuth, cookieAuth |  | None | Not started |  |
+| payment | POST | `/api/coaches/payments/create-order` | coachCreateOrder | Create the Razorpay order for a squad entry | bearerAuth, cookieAuth | CoachPaymentController.createOrder | None | Diff-green | contract:coachpay (K125) |
+| payment | POST | `/api/coaches/payments/discount/redeem` | coachRedeemDiscount | Redeem a 100%-off discount code and final-submit the squad | bearerAuth, cookieAuth | CoachPaymentController.redeemDiscount | None | Diff-green | contract:coachpay (K125) |
+| payment | POST | `/api/coaches/payments/discount/validate` | coachValidateDiscount | Price the entry with a discount code, without submitting | bearerAuth, cookieAuth | CoachPaymentController.validateDiscount | None | Diff-green | contract:coachpay (K125) |
+| payment | POST | `/api/coaches/payments/resubmit` | coachResubmitPaidTeam | Submit a reopened team again when every player is already paid for | bearerAuth, cookieAuth | CoachPaymentController.resubmit | None | Diff-green | contract:coachpay (K125) |
+| payment | POST | `/api/coaches/payments/verify-and-submit` | coachVerifyAndSubmit | Verify payment and final-submit the squad | bearerAuth, cookieAuth | CoachPaymentController.verify | None | Diff-green | contract:coachpay (K125) |
 | payment | POST | `/api/public/payments/razorpay/webhook` | razorpayWebhookPublic | Razorpay webhook | none |  | None | Not started |  |
 | payment | POST | `/api/superadmin/players/payment/create` | superAdminCreatePlayerPayment | Create a per-athlete payment order | bearerAuth, cookieAuth |  | None | Not started |  |
 | payment | POST | `/api/superadmin/players/payment/verify` | superAdminVerifyPlayerPayment | Verify a per-athlete payment and add the athlete | bearerAuth, cookieAuth |  | None | Not started |  |

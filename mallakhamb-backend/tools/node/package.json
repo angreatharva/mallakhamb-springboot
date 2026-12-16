@@ -138,6 +138,8 @@
     "contract:walkinexcel:check": "node contract/walkinexcel.js --check",
     "contract:walkinscan": "node contract/walkinscan.js",
     "contract:walkinscan:check": "node contract/walkinscan.js --check",
+    "contract:coachpay": "node contract/coachpay.js",
+    "contract:coachpay:check": "node contract/coachpay.js --check",
     "contract:email-templates": "node contract/email-templates.js",
     "contract:email-templates:check": "node contract/email-templates.js --check",
     "gen:models": "node gen/models.js",

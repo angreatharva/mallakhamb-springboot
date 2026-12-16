@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 import com.mallakhamb.modules.identity.web.LoginContractTestBase;
 import com.mallakhamb.modules.identity.web.StepsContractTestBase;
 import com.mallakhamb.testing.PrivateMongod;
+import com.mallakhamb.testing.RazorpayFake;
 import java.util.List;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;

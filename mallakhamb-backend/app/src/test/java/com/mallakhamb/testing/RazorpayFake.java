@@ -1,4 +1,4 @@
-package com.mallakhamb.modules.walkin.web;
+package com.mallakhamb.testing;
 
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
@@ -17,13 +17,13 @@ import org.bson.Document;
  * {@code refuseTeamName}), payments and orders fetched, and each request written to {@code e2e_razorpay} as
  * {@code { method, path, keyId, body }}, so the replay compares what both servers sent.
  */
-final class RazorpayFake implements AutoCloseable {
+public final class RazorpayFake implements AutoCloseable {
 
     private final HttpServer server;
     private final MongoClient client;
     private int orders;
 
-    RazorpayFake(int port, String mongoUri, String db) throws IOException {
+    public RazorpayFake(int port, String mongoUri, String db) throws IOException {
         Document canned =
                 Document.parse(Files.readString(Path.of(System.getProperty("contract.dir"), "razorpay-fake.json")));
         client = MongoClients.create(mongoUri);
