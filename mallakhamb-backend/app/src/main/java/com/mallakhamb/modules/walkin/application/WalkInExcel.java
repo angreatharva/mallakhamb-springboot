@@ -309,14 +309,14 @@ public class WalkInExcel {
 
     /** {@code ageGroupFromLabel(text)}: "Under 12" / "under12" → 'Under12'; '' → null; else {@link #NOT_A_GROUP}. */
     static @Nullable String ageGroupFromLabel(Rulebook r, @Nullable Object text) {
-        String t = str(text).replaceAll("\\s+", "").toLowerCase(Locale.ROOT);
+        String t = str(text).replaceAll(WalkInDesk.JS_SPACE, "").toLowerCase(Locale.ROOT);
         if (t.isEmpty()) {
             return null;
         }
         for (String g : ageGroupChoices(r)) {
             if (g.toLowerCase(Locale.ROOT).equals(t)
                     || Eligibility.ageGroupLabel(g, null)
-                            .replaceAll("\\s+", "")
+                            .replaceAll(WalkInDesk.JS_SPACE, "")
                             .toLowerCase(Locale.ROOT)
                             .equals(t)) {
                 return g;

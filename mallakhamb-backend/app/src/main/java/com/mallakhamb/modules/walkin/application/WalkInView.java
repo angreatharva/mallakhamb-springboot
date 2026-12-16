@@ -96,7 +96,7 @@ public class WalkInView {
     /** {@code tidyName(value)}: upper case, single spaces, trimmed. */
     static String tidyName(@Nullable Object value) {
         String s = JsValues.truthy(value) ? JsValues.string(value) : "";
-        return JsStrings.trim(s.toUpperCase(java.util.Locale.ROOT).replaceAll("\\s+", " "));
+        return JsStrings.trim(s.toUpperCase(java.util.Locale.ROOT).replaceAll(WalkInDesk.JS_SPACE, " "));
     }
 
     /** {@code titleCase(value)}: "D'SOUZA" is "D'Souza". */
@@ -119,7 +119,8 @@ public class WalkInView {
     /** {@code parseDate(value)}: "YYYY-MM-DD" as UTC midnight, or null when not a real calendar day. */
     static @Nullable Date parseDate(@Nullable Object value) {
         Matcher m = DATE_PATTERN.matcher(JsValues.truthy(value) ? JsValues.string(value) : "");
-        if (!m.matches()) {
+        // Date.UTC reads a year below 100 as 19xx, so Node's round trip fails
+        if (!m.matches() || Integer.parseInt(m.group(1)) < 100) {
             return null;
         }
         try {
