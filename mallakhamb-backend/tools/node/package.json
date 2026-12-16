@@ -150,6 +150,8 @@
     "contract:lots:check": "node contract/lots.js --check",
     "contract:scorereads": "node contract/scorereads.js",
     "contract:scorereads:check": "node contract/scorereads.js --check",
+    "contract:scorelocks": "node contract/scorelocks.js",
+    "contract:scorelocks:check": "node contract/scorelocks.js --check",
     "contract:email-templates": "node contract/email-templates.js",
     "contract:email-templates:check": "node contract/email-templates.js --check",
     "gen:models": "node gen/models.js",

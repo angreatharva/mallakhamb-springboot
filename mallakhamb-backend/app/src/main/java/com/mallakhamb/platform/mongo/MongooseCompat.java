@@ -562,21 +562,25 @@ public final class MongooseCompat {
     }
 
     /**
-     * Init's order: the defaults of the paths the stored document lacks first (schema order, a document array's
-     * default left for later), then the stored keys as stored, then those document-array defaults; a nested object
-     * and each subdocument the same way. A Map path is a JS Map in {@code toObject()}, which JSON writes as {}.
+     * Init's order: the nested objects the stored document lacks first ({@code $__buildDoc}'s skeleton), then the
+     * defaults of the other paths it lacks (schema order, a document array's default left for later), then the stored
+     * keys as stored, then those document-array defaults; a nested object and each subdocument the same way. A Map
+     * path is a JS Map in {@code toObject()}, which JSON writes as {}.
      */
     private Map<String, Object> hydrated(Model model, List<PathSpec> paths, Map<String, Object> doc) {
         Map<String, Object> out = new LinkedHashMap<>();
         List<PathSpec> deferred = new ArrayList<>();
         for (PathSpec p : paths) {
+            if (p.nested() && !doc.containsKey(p.path())) {
+                out.put(p.path(), hydratedNested(model, p, null));
+            }
+        }
+        for (PathSpec p : paths) {
             String name = p.path();
-            if (doc.containsKey(name) || name.equals("_id")) {
+            if (doc.containsKey(name) || name.equals("_id") || p.nested()) {
                 continue;
             }
-            if (p.nested()) {
-                out.put(name, hydratedNested(model, p, null));
-            } else if (documentArrayDefault(p)) {
+            if (documentArrayDefault(p)) {
                 deferred.add(p);
             } else {
                 Object d = defaultValue(model, p);
@@ -804,6 +808,46 @@ public final class MongooseCompat {
             db.getCollection(model.collection()).updateOne(new Document("_id", stored.get("_id")), update);
         }
         return doc;
+    }
+
+    /**
+     * {@code doc.save()} of a hydrated document whose changes the caller names by path, Mongoose's delta: {@code set}
+     * (dotted paths into a document array allowed) and {@code unset}, plus every top-level default the stored document
+     * lacks that is not null (an empty object minimized), and the version key incremented, as Mongoose does when a
+     * save sets an array. Timestamps and hooks are the caller's (put them in {@code set}).
+     *
+     * <p>shortcut: the document is not validated and stored values are not re-cast (init's cast); fine while the
+     * callers write only booleans, dates, ids and counts onto documents Mongoose wrote, revisit for a caller that
+     * writes user input.
+     */
+    public void saveTracked(
+            MongoDatabase db, String modelName, Document stored, Map<String, ?> set, List<String> unset) {
+        Model model = model(modelName);
+        Document sets = new Document(set);
+        for (PathSpec p : model.paths()) {
+            String name = p.path();
+            if (stored.containsKey(name)
+                    || sets.containsKey(name)
+                    || name.equals("_id")
+                    || name.equals(model.versionKey())
+                    || p.nested()) {
+                continue;
+            }
+            Object d = defaultValue(model, p);
+            if (d != ABSENT && d != null && !(model.minimize() && emptyObjectDefault(model, p))) {
+                sets.put(name, d);
+            }
+        }
+        Document update = new Document("$set", sets);
+        if (!unset.isEmpty()) {
+            Document u = new Document();
+            unset.forEach(k -> u.put(k, ""));
+            update.put("$unset", u);
+        }
+        if (model.versionKey() != null) {
+            update.put("$inc", new Document(model.versionKey(), 1));
+        }
+        db.getCollection(model.collection()).updateOne(new Document("_id", stored.get("_id")), update);
     }
 
     /** {@code Model.create(input)} into the model's collection; returns the document saved. */
