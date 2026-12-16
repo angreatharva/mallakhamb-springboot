@@ -30,6 +30,11 @@ public class PlayerAccounts {
         return registrations.createPlayer(data);
     }
 
+    /** {@code playerRepository.isEmailTaken(email)}: the address is some player's own. */
+    public boolean isEmailTaken(String email) {
+        return registrations.playerEmailTaken(email);
+    }
+
     /** {@code stripSensitiveFields(player)}: a copy without the credential, counter and reset fields. */
     public static Map<String, Object> stripSensitiveFields(Map<String, Object> player) {
         return LoginService.stripSensitiveFields(player);

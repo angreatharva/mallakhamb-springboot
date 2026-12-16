@@ -171,7 +171,18 @@ public class RegistrationService {
 
     /** The hook's {@code baseLoginId} and {@code nextFreeLoginId} against the Player IDs already stored. */
     @Nullable String nextLoginId(Map<String, Object> data) {
-        if (!(data.get("dateOfBirth") instanceof java.util.Date born)) {
+        Object dob = data.get("dateOfBirth");
+        if (dob instanceof String s) {
+            // the hook runs on the cast document: a date string is already a Date there
+            double t;
+            try {
+                t = com.mallakhamb.kernel.time.JsDate.parse(s, java.time.ZoneId.systemDefault());
+            } catch (RuntimeException e) {
+                t = Double.NaN;
+            }
+            dob = Double.isNaN(t) ? null : new java.util.Date((long) t);
+        }
+        if (!(dob instanceof java.util.Date born)) {
             return null;
         }
         String first = data.get("firstName") instanceof String f ? JsStrings.trim(f) : "";
@@ -227,6 +238,11 @@ public class RegistrationService {
             log.error("Email taken check error (userType={}): {}", userType, ex.getMessage());
             return false;
         }
+    }
+
+    /** player.repository.js {@code isEmailTaken(email)}: another player's own address (a guardian's may be shared). */
+    public boolean playerEmailTaken(String email) {
+        return isTaken("Player", email);
     }
 
     /** {@code repository.isEmailTaken(email)}: {@code Model.exists({ email: email.toLowerCase() })}. */

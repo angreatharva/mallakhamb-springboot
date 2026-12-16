@@ -1035,11 +1035,17 @@ public final class MongooseCompat {
             return Date.from(Instant.ofEpochMilli((long) n.doubleValue()));
         }
         if (value instanceof String s) {
+            // SchemaDate casts with new Date(s): a date alone is UTC midnight (K28: V8's legacy formats are refused)
+            double t;
             try {
-                return Date.from(Instant.parse(s));
-            } catch (java.time.format.DateTimeParseException e) {
+                t = com.mallakhamb.kernel.time.JsDate.parse(s, java.time.ZoneId.systemDefault());
+            } catch (RuntimeException e) {
+                t = Double.NaN;
+            }
+            if (Double.isNaN(t)) {
                 throw new WriteError("Cast to date failed for value \"" + s + "\" at path \"" + where + "\"");
             }
+            return new Date((long) t);
         }
         throw new WriteError("Cast to date failed at path \"" + where + "\"");
     }

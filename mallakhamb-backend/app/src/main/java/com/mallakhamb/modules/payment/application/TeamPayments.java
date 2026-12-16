@@ -268,7 +268,7 @@ public class TeamPayments {
     }
 
     /** razorpay.gateway.js {@code buildReceipt(teamId)}: the team id's last 8 and the clock's last 8 digits. */
-    private String receipt(String teamId) {
+    String receipt(String teamId) {
         String now = Long.toString(clock.millis());
         return "rcpt_" + teamId.substring(Math.max(0, teamId.length() - 8)) + "_"
                 + now.substring(Math.max(0, now.length() - 8));
@@ -432,7 +432,7 @@ public class TeamPayments {
         }
     }
 
-    private static @Nullable Object date(@Nullable Object v) {
+    static @Nullable Object date(@Nullable Object v) {
         return v instanceof Js.JsDateValue d ? new Date((long) d.time()) : v;
     }
 
@@ -537,7 +537,7 @@ public class TeamPayments {
     }
 
     /** {@code metadata} is Mixed, so Mongoose leaves its numbers alone and js-bson writes an integral one as int32. */
-    private static Object bson(@Nullable Object n) {
+    static Object bson(@Nullable Object n) {
         double d = Js.num(n);
         boolean int32 = d == Math.rint(d) && Math.abs(d) <= Integer.MAX_VALUE && !(d == 0 && 1 / d < 0);
         return int32 ? (Object) (int) d : d;

@@ -213,7 +213,8 @@ public class EntryService {
     }
 
     /** age-eligibility.util.js assertAgeGroup: the COP rule (their own age group or a higher one), with a hint. */
-    private void assertAgeGroup(Map<String, ?> player, Object gender, Object ageGroup, Map<String, ?> competition) {
+    public void assertAgeGroup(
+            Map<String, ?> player, @Nullable Object gender, @Nullable Object ageGroup, Map<String, ?> competition) {
         Map<String, Object> args = new LinkedHashMap<>();
         args.put("dateOfBirth", player.get("dateOfBirth"));
         args.put("gender", gender);
