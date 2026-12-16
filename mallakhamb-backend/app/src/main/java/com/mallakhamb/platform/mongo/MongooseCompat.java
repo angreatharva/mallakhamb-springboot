@@ -863,8 +863,16 @@ public final class MongooseCompat {
         if (p.nested()) {
             Document sub = new Document();
             Map<String, ?> subInput = given instanceof Map<?, ?> m ? asStringMap(m) : Map.of();
+            // Mongoose sets the given keys, then defaults the rest: each group in the schema's order
             for (PathSpec c : p.children()) {
-                put(model, sub, c, subInput);
+                if (subInput.containsKey(c.path())) {
+                    put(model, sub, c, subInput);
+                }
+            }
+            for (PathSpec c : p.children()) {
+                if (!sub.containsKey(c.path())) {
+                    put(model, sub, c, subInput);
+                }
             }
             if (!sub.isEmpty() || !model.minimize()) {
                 doc.put(name, sub);
@@ -1014,9 +1022,34 @@ public final class MongooseCompat {
             case "Array" -> array(model, p, value);
             case "Embedded" -> embedded(model, p, value);
             case "Map" -> map(model, p, value);
-            default -> value; // Mixed
+            default -> mixed(value); // Mixed
         };
         return out;
+    }
+
+    /** A Mixed value as js-bson serializes it: every integral JS number in it (Java's Double) as int32. */
+    private static @Nullable Object mixed(@Nullable Object value) {
+        if (value instanceof Double d) {
+            return jsBsonNumber(d);
+        }
+        if (value instanceof Map<?, ?> m) {
+            Document out = new Document();
+            m.forEach((k, v) -> out.put(String.valueOf(k), mixed(v)));
+            return out;
+        }
+        if (value instanceof List<?> l) {
+            List<Object> out = new ArrayList<>(l.size());
+            l.forEach(v -> out.add(mixed(v)));
+            return out;
+        }
+        return value;
+    }
+
+    private static Object jsBsonNumber(double d) {
+        if (d == Math.rint(d) && d >= Integer.MIN_VALUE && d <= Integer.MAX_VALUE && !(d == 0 && 1 / d < 0)) {
+            return (int) d;
+        }
+        return d;
     }
 
     /** A Map path: each value cast by the Map's {@code of} schema, the keys kept in order. */
@@ -1119,10 +1152,7 @@ public final class MongooseCompat {
         if (Double.isNaN(d)) {
             throw new WriteError("Cast to Number failed at path \"" + where + "\"");
         }
-        if (d == Math.rint(d) && d >= Integer.MIN_VALUE && d <= Integer.MAX_VALUE && !(d == 0 && 1 / d < 0)) {
-            return (int) d;
-        }
-        return d;
+        return jsBsonNumber(d);
     }
 
     private List<Object> array(Model model, PathSpec p, Object value) {

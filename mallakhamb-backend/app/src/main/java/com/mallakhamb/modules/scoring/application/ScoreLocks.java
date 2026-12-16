@@ -4,7 +4,6 @@ import com.mallakhamb.engines.js.Js;
 import com.mallakhamb.engines.ranking.Ranking;
 import com.mallakhamb.engines.rulebook.Rulebook;
 import com.mallakhamb.engines.rulebook.RulebookRegistry;
-import com.mallakhamb.engines.runningorder.RunningOrder;
 import com.mallakhamb.engines.scoring.Scoring;
 import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
@@ -222,7 +221,13 @@ public class ScoreLocks {
         Document doc = sheet(scoreId, null);
         int i = rowIndex(doc, playerId, apparatus);
         Map<String, Object> row = hydratedRow(compat.hydrated(MODEL, doc), i);
-        Map<String, Object> seat = resolveAssignment(assignments, doc, row.get("apparatus"));
+        Map<String, Object> seat = PanelSeats.resolve(
+                assignments,
+                doc.get("competition"),
+                doc.get("gender"),
+                doc.get("ageGroup"),
+                doc.get("competitionType"),
+                row.get("apparatus"));
         if (seat == null || !"Senior Judge".equals(seat.get("judgeType"))) {
             throw ApiException.of(
                     ErrorCode.AUTHORIZATION_ERROR,
@@ -254,42 +259,6 @@ public class ScoreLocks {
                 JsValues.string(row.get("apparatus")),
                 judgeType,
                 JsValues.string(doc.get("competition")));
-    }
-
-    /**
-     * judge-assignment.util.js {@code resolveAssignment(assignments, { competition, gender, ageGroup, competitionType,
-     * apparatus })}: the seats covering the sheet's category and the row's apparatus, the apparatus-scoped one first,
-     * then the lowest judgeNo.
-     */
-    private static @Nullable Map<String, Object> resolveAssignment(
-            List<Map<String, Object>> assignments, Document doc, @Nullable Object apparatus) {
-        String wantedType = RunningOrder.toCompetitionTypeSlug(doc.get("competitionType"));
-        List<Map<String, Object>> matches = new ArrayList<>();
-        for (Map<String, Object> a : assignments) {
-            if (!JsValues.string(a.get("competition")).equals(JsValues.string(doc.get("competition")))
-                    || (JsValues.truthy(doc.get("gender")) && !Objects.equals(a.get("gender"), doc.get("gender")))
-                    || (JsValues.truthy(doc.get("ageGroup"))
-                            && !Objects.equals(a.get("ageGroup"), doc.get("ageGroup")))) {
-                continue;
-            }
-            List<?> types = a.get("competitionTypes") instanceof List<?> l ? l : List.of();
-            if (!types.isEmpty()
-                    && types.stream().map(RunningOrder::toCompetitionTypeSlug).noneMatch(wantedType::equals)) {
-                continue;
-            }
-            if (JsValues.truthy(apparatus)
-                    && JsValues.truthy(a.get("apparatus"))
-                    && !Objects.equals(a.get("apparatus"), apparatus)) {
-                continue;
-            }
-            matches.add(a);
-        }
-        return matches.stream()
-                .min(java.util.Comparator.comparingInt(
-                                (Map<String, Object> x) -> JsValues.truthy(x.get("apparatus")) ? 0 : 1)
-                        .thenComparingDouble(
-                                x -> JsValues.truthy(x.get("judgeNo")) ? Js.toNumber(x.get("judgeNo")) : 99))
-                .orElse(null);
     }
 
     /** {@code lockScoresForAgeGroup(competitionId, ageGroup, adminId)}. */
