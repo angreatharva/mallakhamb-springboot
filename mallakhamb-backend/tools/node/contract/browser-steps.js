@@ -77,7 +77,24 @@ function maskNumbers(text, keys) {
   return keys.reduce((t, k) => t.replace(new RegExp(`"${k}":-?[0-9.e+]+`, 'g'), `"${k}":"<n>"`), text);
 }
 
-async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName, collections, seed, seeded = {}, steps, settle = () => 0, recordIndexes = false, nodeEnv = {} }) {
+/**
+ * The fields of `keys` that a document has, put back in `keys`' order in the slots they hold: an upsert's base document
+ * takes its filter's equality fields in an order mongod does not fix (it differs run to run), the rest stays exact.
+ */
+function settleFields(doc, keys) {
+  if (!keys) return doc;
+  const names = Object.keys(doc);
+  const held = keys.filter((k) => names.includes(k));
+  let i = 0;
+  const out = {};
+  for (const k of names) {
+    const key = keys.includes(k) ? held[i++] : k;
+    out[key] = doc[key];
+  }
+  return out;
+}
+
+async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName, collections, seed, seeded = {}, steps, settle = () => 0, recordIndexes = false, nodeEnv = {}, unorderedFields = {} }) {
   const check = process.argv.includes('--check');
   const mongo = await startMongo({ port: mongoPort, name: label });
   let json;
@@ -106,7 +123,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
       };
       const dump = async () => {
         const o = {};
-        for (const c of collections) o[c] = (await db.collection(c).find({}).sort({ _id: 1 }).toArray()).map((d) => BSON.EJSON.stringify(d, { relaxed: false }));
+        for (const c of collections) o[c] = (await db.collection(c).find({}).sort({ _id: 1 }).toArray()).map((d) => BSON.EJSON.stringify(settleFields(d, unorderedFields[c]), { relaxed: false }));
         return o;
       };
       // a replay that reads without a sort gets Node's order only on Node's indexes, the migrations' included
