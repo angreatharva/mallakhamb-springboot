@@ -152,9 +152,9 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | panel | PUT | `/api/superadmin/judges/{judgeId}` | superAdminUpdateJudge | Change who sits in a seat | bearerAuth, cookieAuth | PanelWritesController.superUpdate | None | Diff-green | contract:panelwrites (K109) |
 | panel | POST | `/api/superadmin/judges/bulk` | superAdminSaveJudgesBulk | Seat a whole panel | bearerAuth, cookieAuth | PanelWritesController.superBulk | None | Diff-green | contract:panelwrites (K109) |
 | panel | GET | `/api/superadmin/judges/summary` | superAdminJudgesSummary | Panel coverage | bearerAuth, cookieAuth | PanelReadsController.superSummary | None | Diff-green | contract:panelreads (K108) |
-| payment | GET | `/api/admin/transactions` | adminTransactions | Payments, filtered and paginated | bearerAuth, cookieAuth |  | None | Not started |  |
-| payment | GET | `/api/admin/transactions/{transactionId}` | adminTransactionDetails | One payment | bearerAuth, cookieAuth |  | None | Not started |  |
-| payment | GET | `/api/admin/transactions/summary` | adminPaymentSummary | Payment totals for a competition | bearerAuth, cookieAuth |  | None | Not started |  |
+| payment | GET | `/api/admin/transactions` | adminTransactions | Payments, filtered and paginated | bearerAuth, cookieAuth | TransactionsController.list | None | Diff-green | contract:txreads (K127) |
+| payment | GET | `/api/admin/transactions/{transactionId}` | adminTransactionDetails | One payment | bearerAuth, cookieAuth | TransactionsController.details | None | Diff-green | contract:txreads (K127) |
+| payment | GET | `/api/admin/transactions/summary` | adminPaymentSummary | Payment totals for a competition | bearerAuth, cookieAuth | TransactionsController.summary | None | Diff-green | contract:txreads (K127) |
 | payment | POST | `/api/coaches/payments/create-order` | coachCreateOrder | Create the Razorpay order for a squad entry | bearerAuth, cookieAuth | CoachPaymentController.createOrder | None | Diff-green | contract:coachpay (K125) |
 | payment | POST | `/api/coaches/payments/discount/redeem` | coachRedeemDiscount | Redeem a 100%-off discount code and final-submit the squad | bearerAuth, cookieAuth | CoachPaymentController.redeemDiscount | None | Diff-green | contract:coachpay (K125) |
 | payment | POST | `/api/coaches/payments/discount/validate` | coachValidateDiscount | Price the entry with a discount code, without submitting | bearerAuth, cookieAuth | CoachPaymentController.validateDiscount | None | Diff-green | contract:coachpay (K125) |
@@ -163,7 +163,7 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | payment | POST | `/api/public/payments/razorpay/webhook` | razorpayWebhookPublic | Razorpay webhook | none | RazorpayWebhookController.reconcile | None | Diff-green | contract:webhook (K126) |
 | payment | POST | `/api/superadmin/players/payment/create` | superAdminCreatePlayerPayment | Create a per-athlete payment order | bearerAuth, cookieAuth |  | None | Not started |  |
 | payment | POST | `/api/superadmin/players/payment/verify` | superAdminVerifyPlayerPayment | Verify a per-athlete payment and add the athlete | bearerAuth, cookieAuth |  | None | Not started |  |
-| payment | GET | `/api/superadmin/transactions` | superAdminTransactions | All payments | bearerAuth, cookieAuth |  | None | Not started |  |
+| payment | GET | `/api/superadmin/transactions` | superAdminTransactions | All payments | bearerAuth, cookieAuth | TransactionsController.all | None | Diff-green | contract:txreads (K127) |
 | payment | POST | `/api/webhooks/razorpay` | razorpayWebhook | Razorpay webhook (preferred path) | none | RazorpayWebhookController.reconcile | None | Diff-green | contract:webhook (K126) |
 | platform | GET | `/api/csrf-token` | csrfToken | Issue a CSRF token | none |  | None | Not started |  |
 | platform | GET | `/api/health` | health | Detailed health check | none |  | None | Not started |  |
