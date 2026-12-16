@@ -13,6 +13,7 @@ dependencies {
     implementation libs.icu4j // JS localeCompare as ICU collation (F17, K84)
     implementation libs.pdfbox // the walk-in paper form PDF (W7b)
     implementation libs.zxing.core // its QR codes
+    implementation libs.poi.ooxml // the walk-in Excel template and reader (W7c)
     providedRuntime libs.spring.boot.starter.tomcat.runtime
 
     testImplementation libs.spring.boot.starter.test

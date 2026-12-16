@@ -12,6 +12,8 @@ mallakhamb-backend/generated/** text eol=lf
 
 # Oracles and generated sources are checked byte for byte (npm run contract:*:check, gen:all:check): always LF.
 mallakhamb-backend/contract/** text eol=lf
+# ...except the workbooks the Excel oracle uploads, which are zips
+mallakhamb-backend/contract/excel/** binary
 mallakhamb-backend/app/src/generated/** text eol=lf
 mallakhamb-backend/app/src/main/resources/mongo/** text eol=lf
 mallakhamb-backend/kernel/src/generated/** text eol=lf
