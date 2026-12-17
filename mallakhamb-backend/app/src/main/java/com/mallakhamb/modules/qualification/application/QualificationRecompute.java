@@ -672,7 +672,7 @@ public class QualificationRecompute {
     }
 
     /** {@code _syncEntries(competitionId, gender)}: each entry's Competition II / III apparatus from the finalized finals. */
-    private void syncEntries(@Nullable Object competitionId, @Nullable Object gender) {
+    void syncEntries(@Nullable Object competitionId, @Nullable Object gender) {
         Document competition = Objects.requireNonNull(competition(competitionId));
         List<Document> docs = new ArrayList<>();
         for (Document d : compat.find(

@@ -1,6 +1,7 @@
 package com.mallakhamb.modules.qualification.web;
 
 import com.mallakhamb.modules.identity.api.TeamCoach;
+import com.mallakhamb.modules.qualification.application.QualificationFinalize;
 import com.mallakhamb.modules.qualification.application.QualificationReads;
 import com.mallakhamb.modules.qualification.application.QualificationRecompute;
 import com.mallakhamb.platform.access.Capability;
@@ -16,24 +17,29 @@ import com.mallakhamb.platform.web.query.NodeQuery;
 import com.mallakhamb.platform.web.validation.BodyChain;
 import com.mallakhamb.platform.web.validation.CommonRules;
 import jakarta.servlet.http.HttpServletRequest;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import org.jspecify.annotations.Nullable;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
-/** qualification.controller.js: {@code list} and {@code recompute} (admin and Super Admin), {@code forCoach}, {@code forPlayer}, {@code forPublic}. */
+/** qualification.controller.js: {@code list}, {@code recompute}, {@code finalize} and {@code finalizeAll} (admin and Super Admin), {@code forCoach}, {@code forPlayer}, {@code forPublic}. */
 @ApiController
 class QualificationReadsController {
 
     private final QualificationReads reads;
     private final QualificationRecompute recompute;
+    private final QualificationFinalize finalize;
 
-    QualificationReadsController(QualificationReads reads, QualificationRecompute recompute) {
+    QualificationReadsController(
+            QualificationReads reads, QualificationRecompute recompute, QualificationFinalize finalize) {
         this.reads = reads;
         this.recompute = recompute;
+        this.finalize = finalize;
     }
 
     private static Principal principal(HttpServletRequest request) {
@@ -57,11 +63,21 @@ class QualificationReadsController {
      * still wins over a good body one).
      */
     static Object superAdminMeet(HttpServletRequest request) {
+        return superAdminMeet(request, null);
+    }
+
+    /** {@code meetRule, param('finalId').isMongoId(), handleValidationErrors, meetOf}: one error list for both. */
+    static Object superAdminMeet(HttpServletRequest request, @Nullable String finalId) {
         Object query = NodeQuery.of(request).get("competitionId");
         Object body = BodyParserFilter.bodyOf(request).get("competitionId");
+        List<BodyChain.FieldError> errors = new ArrayList<>();
         if (!mongoId(query) && !mongoId(body)) {
-            BodyChain.handleValidationErrors(List.of(new BodyChain.FieldError("_error", "competitionId is required")));
+            errors.add(new BodyChain.FieldError("_error", "competitionId is required"));
         }
+        if (finalId != null && !CommonRules.isMongoId(finalId)) {
+            errors.add(new BodyChain.FieldError("finalId", "Invalid value"));
+        }
+        BodyChain.handleValidationErrors(errors);
         return Objects.requireNonNull(JsValues.truthy(query) ? query : body);
     }
 
@@ -92,6 +108,49 @@ class QualificationReadsController {
     /** qualification.controller.js {@code recompute}. */
     private ApiEnvelope<?> recomputed(Object competitionId) {
         return ApiEnvelope.ok(finals(recompute.recomputeAll(competitionId)), "Finals recomputed");
+    }
+
+    @PostMapping(ApiRoutes.APIADMIN_FINALIZE_FINAL)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> adminFinalize(HttpServletRequest request, @PathVariable String finalId) {
+        if (!CommonRules.isMongoId(finalId)) {
+            BodyChain.handleValidationErrors(List.of(new BodyChain.FieldError("finalId", "Invalid final")));
+        }
+        return finalized(request, finalId, Objects.requireNonNull(CompetitionScope.fromRequest(request)));
+    }
+
+    @PostMapping(ApiRoutes.APISUPERADMIN_FINALIZE_FINAL)
+    @Requires(Capability.SUPERADMIN)
+    ApiEnvelope<?> superAdminFinalize(HttpServletRequest request, @PathVariable String finalId) {
+        return finalized(request, finalId, superAdminMeet(request, finalId));
+    }
+
+    /** qualification.controller.js {@code finalize}. */
+    private ApiEnvelope<?> finalized(HttpServletRequest request, String finalId, Object competitionId) {
+        return ApiEnvelope.ok(
+                finalize.finalize(principal(request).id(), finalId, competitionId),
+                "Final finalized: finalists entered");
+    }
+
+    @PostMapping(ApiRoutes.APIADMIN_FINALIZE_ALL_FINALS)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> adminFinalizeAll(HttpServletRequest request) {
+        return finalizedAll(request, Objects.requireNonNull(CompetitionScope.fromRequest(request)));
+    }
+
+    @PostMapping(ApiRoutes.APISUPERADMIN_FINALIZE_ALL_FINALS)
+    @Requires(Capability.SUPERADMIN)
+    ApiEnvelope<?> superAdminFinalizeAll(HttpServletRequest request) {
+        return finalizedAll(request, superAdminMeet(request));
+    }
+
+    /** qualification.controller.js {@code finalizeAll}: "2 final(s) finalized, 1 not ready". */
+    private ApiEnvelope<?> finalizedAll(HttpServletRequest request, Object competitionId) {
+        Map<String, Object> result = finalize.finalizeAll(principal(request).id(), competitionId);
+        int done = ((List<?>) Objects.requireNonNull(result.get("finalized"))).size();
+        int waiting = ((List<?>) Objects.requireNonNull(result.get("notReady"))).size();
+        return ApiEnvelope.ok(
+                result, done + " final(s) finalized" + (waiting > 0 ? ", " + waiting + " not ready" : ""));
     }
 
     @GetMapping(ApiRoutes.COACH_FINALS)
