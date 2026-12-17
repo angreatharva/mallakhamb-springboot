@@ -160,6 +160,8 @@
     "contract:scorefix:check": "node contract/scorefix.js --check",
     "contract:scorepublic": "node contract/scorepublic.js",
     "contract:scorepublic:check": "node contract/scorepublic.js --check",
+    "contract:finalsreads": "node contract/finalsreads.js",
+    "contract:finalsreads:check": "node contract/finalsreads.js --check",
     "contract:email-templates": "node contract/email-templates.js",
     "contract:email-templates:check": "node contract/email-templates.js --check",
     "gen:models": "node gen/models.js",

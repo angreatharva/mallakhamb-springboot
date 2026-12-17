@@ -171,17 +171,17 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | platform | GET | `/api/health/live` | healthLive | Liveness probe | none |  | None | Not started |  |
 | platform | GET | `/api/health/ping` | healthPing | Uptime ping | none |  | None | Not started |  |
 | platform | GET | `/api/health/ready` | healthReady | Readiness probe | none |  | None | Not started |  |
-| qualification | GET | `/api/admin/finals` | apiadminListFinals | Every final with its qualifiers and state | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | GET | `/api/admin/finals` | apiadminListFinals | Every final with its qualifiers and state | bearerAuth, cookieAuth | QualificationReadsController.adminList | None | Diff-green | contract:finalsreads (K136) |
 | qualification | POST | `/api/admin/finals/{finalId}/draw` | apiadminDrawFinal | Record the physical lucky draw that breaks a tie at the cut-off | bearerAuth, cookieAuth |  | None | Not started |  |
 | qualification | POST | `/api/admin/finals/{finalId}/finalize` | apiadminFinalizeFinal | Finalize one final | bearerAuth, cookieAuth |  | None | Not started |  |
 | qualification | POST | `/api/admin/finals/{finalId}/reinstate` | apiadminReinstateFinalist | Reinstate a withdrawn qualifier | bearerAuth, cookieAuth |  | None | Not started |  |
 | qualification | POST | `/api/admin/finals/{finalId}/withdraw` | apiadminWithdrawFinalist | Withdraw a qualifier (the next one moves up) | bearerAuth, cookieAuth |  | None | Not started |  |
 | qualification | POST | `/api/admin/finals/finalize-all` | apiadminFinalizeAllFinals | Finalize every final that is ready: enter the qualifiers | bearerAuth, cookieAuth |  | None | Not started |  |
 | qualification | POST | `/api/admin/finals/recompute` | apiadminRecomputeFinals | Recompute qualifiers from published Competition I scores (unfinalized finals only) | bearerAuth, cookieAuth |  | None | Not started |  |
-| qualification | GET | `/api/coaches/finals` | coachFinals | The coach’s players who qualified for Competition II / III | bearerAuth, cookieAuth |  | None | Not started |  |
-| qualification | GET | `/api/players/finals` | playerFinals | The player’s own qualification for Competition II / III | bearerAuth, cookieAuth |  | None | Not started |  |
-| qualification | GET | `/api/public/finals` | publicFinals | Who qualified for each Competition II / III final | none |  | None | Not started |  |
-| qualification | GET | `/api/superadmin/finals` | apisuperadminListFinals | Every final with its qualifiers and state | bearerAuth, cookieAuth |  | None | Not started |  |
+| qualification | GET | `/api/coaches/finals` | coachFinals | The coach’s players who qualified for Competition II / III | bearerAuth, cookieAuth | QualificationReadsController.coach | None | Diff-green | contract:finalsreads (K136) |
+| qualification | GET | `/api/players/finals` | playerFinals | The player’s own qualification for Competition II / III | bearerAuth, cookieAuth | QualificationReadsController.player | None | Diff-green | contract:finalsreads (K136) |
+| qualification | GET | `/api/public/finals` | publicFinals | Who qualified for each Competition II / III final | none | QualificationReadsController.publicFinals | None | Diff-green | contract:finalsreads (K136) |
+| qualification | GET | `/api/superadmin/finals` | apisuperadminListFinals | Every final with its qualifiers and state | bearerAuth, cookieAuth | QualificationReadsController.superAdminList | None | Diff-green | contract:finalsreads (K136) |
 | qualification | POST | `/api/superadmin/finals/{finalId}/draw` | apisuperadminDrawFinal | Record the physical lucky draw that breaks a tie at the cut-off | bearerAuth, cookieAuth |  | None | Not started |  |
 | qualification | POST | `/api/superadmin/finals/{finalId}/finalize` | apisuperadminFinalizeFinal | Finalize one final | bearerAuth, cookieAuth |  | None | Not started |  |
 | qualification | POST | `/api/superadmin/finals/{finalId}/reinstate` | apisuperadminReinstateFinalist | Reinstate a withdrawn qualifier | bearerAuth, cookieAuth |  | None | Not started |  |
