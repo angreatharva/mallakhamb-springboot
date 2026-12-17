@@ -465,7 +465,7 @@ public final class Eligibility {
     // ---- categories ------------------------------------------------------------------------------------------------
 
     /** {@code runsAllAges(competition)}: Competition II as one All ages final per gender. */
-    static boolean runsAllAges(@Nullable Object competition) {
+    public static boolean runsAllAges(@Nullable Object competition) {
         Object types = Js.get(competition, "competitionTypes");
         List<?> list = Js.truthy(types) && types instanceof List<?> l ? l : List.of();
         return Js.includes(list, "competition_2")

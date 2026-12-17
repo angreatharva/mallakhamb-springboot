@@ -2,6 +2,7 @@ package com.mallakhamb.modules.scoring.application;
 
 import com.mallakhamb.engines.ranking.Ranking;
 import com.mallakhamb.engines.runningorder.RunningOrder;
+import com.mallakhamb.modules.qualification.application.QualificationRecompute;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.mongo.MongooseCompat;
 import java.time.Clock;
@@ -31,11 +32,13 @@ public class ScoreChanges {
     private final MongoTemplate mongo;
     private final MongooseCompat compat;
     private final Clock clock;
+    private final QualificationRecompute qualification;
 
-    public ScoreChanges(MongoTemplate mongo, MongooseCompat compat, Clock clock) {
+    public ScoreChanges(MongoTemplate mongo, MongooseCompat compat, Clock clock, QualificationRecompute qualification) {
         this.mongo = mongo;
         this.compat = compat;
         this.clock = clock;
+        this.qualification = qualification;
     }
 
     /** {@code _afterScoreChange(doc)}, {@code doc} hydrated (a row's apparatus defaulted). */
@@ -43,9 +46,12 @@ public class ScoreChanges {
         try {
             String type = RunningOrder.toCompetitionTypeSlug(doc.get("competitionType"));
             Object competition = doc.get("competition");
+            Object id = JsValues.get(competition, "_id");
+            if (JsValues.truthy(id)) {
+                competition = id; // doc.competition?._id || doc.competition
+            }
             if ("competition_1".equals(type)) {
-                // shortcut: the finals recompute (onCompetitionOneChange) comes with qualification in wave 4d (K130);
-                // until then a meet that runs automatic finals is not recomputed after a score change made here.
+                qualification.onCompetitionOneChange(competition, doc.get("gender"), doc.get("ageGroup"));
                 return;
             }
             Set<String> apparatus = new LinkedHashSet<>();

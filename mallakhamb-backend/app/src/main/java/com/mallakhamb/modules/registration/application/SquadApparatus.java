@@ -56,7 +56,7 @@ public final class SquadApparatus {
     }
 
     /** {@code toCanonicalApparatus(value, competitionTypes)}: one map of competition type to names. */
-    static Map<String, List<String>> canonical(@Nullable Object value, @Nullable Object competitionTypes) {
+    public static Map<String, List<String>> canonical(@Nullable Object value, @Nullable Object competitionTypes) {
         Map<String, List<String>> out = new LinkedHashMap<>();
         if (value instanceof Map<?, ?> m) {
             for (Map.Entry<?, ?> e : m.entrySet()) {
