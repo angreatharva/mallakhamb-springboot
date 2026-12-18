@@ -53,15 +53,18 @@ public final class QueryRules {
                 .trim()
                 .notEmpty()
                 .withMessage("Age group is required")
-                .matches(s -> {
-                    try {
-                        AgeGroup.category(s);
-                        return true;
-                    } catch (UnknownWireValueException e) {
-                        return false;
-                    }
-                })
+                .matches(QueryRules::isCategoryAgeGroup)
                 .withMessage("Invalid age group");
+    }
+
+    /** {@code CATEGORY_AGE_GROUP_PATTERN}: a bracket, a custom group or All ages. */
+    public static boolean isCategoryAgeGroup(String s) {
+        try {
+            AgeGroup.category(s);
+            return true;
+        } catch (UnknownWireValueException e) {
+            return false;
+        }
     }
 
     /** {@code query('gender').optional().trim().isIn(GENDERS).withMessage('Gender must be Male or Female')}. */

@@ -275,6 +275,27 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                         text = text.replaceAll("\"" + key + "\":-?[0-9.e+]+", "\"" + k.asString() + "\":\"<n>\"");
                     }
                 }
+                if (step.has("settleData")) {
+                    // browser-steps.js settleData: an upsert's identity fields in the oracle's order, in the slots they
+                    // hold
+                    tools.jackson.databind.node.ObjectNode parsed =
+                            (tools.jackson.databind.node.ObjectNode) JSON.readTree(text);
+                    if (parsed.get("data") instanceof tools.jackson.databind.node.ObjectNode data) {
+                        List<String> keys = new ArrayList<>();
+                        step.get("settleData").forEach(k -> keys.add(k.asString()));
+                        List<String> names = new ArrayList<>(data.propertyNames());
+                        List<String> held =
+                                keys.stream().filter(names::contains).toList();
+                        tools.jackson.databind.node.ObjectNode re = JSON.createObjectNode();
+                        int i = 0;
+                        for (String k : names) {
+                            String key = keys.contains(k) ? held.get(i++) : k;
+                            re.set(key, data.get(key));
+                        }
+                        parsed.set("data", re);
+                    }
+                    text = JSON.writeValueAsString(parsed);
+                }
 
                 Map<String, List<String>> nodeDb = new LinkedHashMap<>();
                 for (Map.Entry<String, JsonNode> e : step.get("db").properties()) {

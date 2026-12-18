@@ -1623,6 +1623,14 @@ public final class MongooseCompat {
                 .updateMany(castFilter(model, filter), castUpdate(model, update, false));
     }
 
+    /** {@code Model.deleteOne(filter)}: how many went (0 or 1). */
+    public long deleteOne(MongoDatabase db, String modelName, Map<String, ?> filter) {
+        Model model = model(modelName);
+        return db.getCollection(model.collection())
+                .deleteOne(castFilter(model, filter))
+                .getDeletedCount();
+    }
+
     /** Mongoose casts a filter's top-level equality values by the schema (operators other than equality stay as given). */
     Document castFilter(Model model, Map<String, ?> filter) {
         Document out = new Document();
