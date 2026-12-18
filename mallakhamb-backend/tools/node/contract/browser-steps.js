@@ -4,7 +4,8 @@
  * production with a frozen clock (contract/login.js's settings), seeded collections, then steps by actors with their
  * own cookie jars (cookie paths honoured, cleared cookies dropped). A step is { name, actor, method, path, userType
  * (X-User-Type), sendHeaders (more request headers), body, bearer (the actor's last login token as Authorization), keepHeaders (more reply headers to
- * record, lower-case), prep }; prep copies another actor's jar
+ * record, lower-case), settleData (fields of the reply's `data` an upsert orders as mongod pleases: put in this order, as
+ * settleFields does for a dump), prep }; prep copies another actor's jar
  * ({ copy }) or puts a cookie in ({ cookie: [name, value] }, value '<seed:NAME>' for a seeded refresh token or
  * '<cookie:ACTOR:NAME>' for another jar's cookie). Recorded per step: status, Set-Cookie, the rate-limit headers,
  * Content-Type, body and the collections that changed, masked as contract/login.js masks.
@@ -206,6 +207,11 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         before = after;
         // a value that is the process's own (uptime, heap) is compared by its place only
         if (step.maskNumbers) body = maskNumbers(body, step.maskNumbers);
+        if (step.settleData) {
+          const parsed = JSON.parse(body);
+          if (parsed.data && typeof parsed.data === 'object') parsed.data = settleFields(parsed.data, step.settleData);
+          body = JSON.stringify(parsed);
+        }
         recorded.push(masker.exchange({ ...step, request: step.method === 'GET' ? null : step.raw ? null : JSON.stringify(step.body || {}), status: res.status, setCookie, headers: kept, body, db: changed }));
       }
       json = `${JSON.stringify({
