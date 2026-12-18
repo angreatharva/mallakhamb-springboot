@@ -209,6 +209,40 @@ public class Notifications {
                         message));
     }
 
+    /**
+     * notifyCoachOfQualifiers({ coachId, competitionName, finalLabel, teamName, players }): the caller has looked the
+     * coach up; nothing without players or a coach address. One email per final per coach.
+     */
+    public void coachQualifiers(
+            Map<String, ?> coach,
+            String competitionName,
+            String finalLabel,
+            String teamName,
+            List<? extends Map<String, ?>> players) {
+        if (players.isEmpty() || !JsValues.truthy(coach.get("email"))) {
+            return;
+        }
+        List<String> message = new ArrayList<>();
+        message.add(competitionName + ": these " + teamName + " players qualified for " + finalLabel + ":");
+        message.add("");
+        for (Map<String, ?> p : players) {
+            Object name = p.get("name");
+            message.add("- "
+                    + JsValues.string(JsValues.truthy(name) ? name : "").replaceAll("(?i)&#x27;", "'")
+                    + (JsValues.truthy(p.get("replacement")) ? " (replacing a withdrawn qualifier)" : ""));
+        }
+        message.add("");
+        message.add("They are entered automatically. See the Finals list on your dashboard for the running order once"
+                + " the lots are drawn.");
+        email.inBackground(
+                "Final qualifiers",
+                JsValues.string(coach.get("email")),
+                EmailTemplates.notification(
+                        JsValues.truthy(coach.get("firstName")) ? coach.get("firstName") : "Coach",
+                        "Qualified: " + finalLabel,
+                        String.join("\n", message)));
+    }
+
     /** The provider's own check, for system health. */
     public String status() {
         return email.status();

@@ -357,6 +357,12 @@ public final class MongooseCompat {
         return d != null && d.has("fn") && d.get("fn").asString().startsWith("function() { let arr = fn.call(this);");
     }
 
+    /** {@code default: Date.now}: a function default, which Mongoose applies after the given values are set. */
+    private static boolean dateNowDefault(PathSpec p) {
+        JsonNode d = p.defaultSpec();
+        return d != null && d.has("fn") && d.get("fn").asString().equals("Date.now");
+    }
+
     // ---- validation -------------------------------------------------------------------------------------------------
 
     /**
@@ -1172,7 +1178,7 @@ public final class MongooseCompat {
 
     /**
      * A subdocument as Mongoose builds it: the sub-schema's order, {@code _id} where the schema has it, a document
-     * array's default after the rest (as {@link #document} defers it). In an update's cast ({@code $push} through
+     * array's default and a {@code Date.now} default after the rest (as {@link #document} defers it). In an update's cast ({@code $push} through
      * {@code updateOne}) an array path that is not given is left out: Mongoose fills a pushed subdocument's plain
      * defaults and its {@code _id}, not its arrays.
      */
@@ -1190,7 +1196,7 @@ public final class MongooseCompat {
                 continue;
             } else if (!input.containsKey(c.path()) && model.minimize() && emptyObjectDefault(model, c)) {
                 continue; // minimize: an empty object (a Mixed default of {}) is not saved
-            } else if (!input.containsKey(c.path()) && documentArrayDefault(c)) {
+            } else if (!input.containsKey(c.path()) && (documentArrayDefault(c) || dateNowDefault(c))) {
                 deferred.add(c);
             } else {
                 put(model, doc, c, input);

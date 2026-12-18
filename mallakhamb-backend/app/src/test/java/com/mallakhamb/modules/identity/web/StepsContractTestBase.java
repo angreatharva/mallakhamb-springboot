@@ -87,8 +87,28 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
         return Map.of();
     }
 
+    /**
+     * Collections whose documents Node inserts in an order it does not fix (browser-steps.js {@code unorderedDocs}):
+     * sorted by their content without the leading {@code _id}.
+     */
+    protected List<String> unorderedDocs() {
+        return List.of();
+    }
+
+    private static final java.util.regex.Pattern LEADING_ID =
+            java.util.regex.Pattern.compile("^\\{\"_id\":\\{\"\\$oid\":\"[0-9a-f]{24}\"\\},");
+
     private Map<String, List<String>> settle(Map<String, List<String>> dump) {
         Map<String, List<String>> out = new LinkedHashMap<>(dump);
+        for (String c : unorderedDocs()) {
+            List<String> docs = out.get(c);
+            if (docs != null) {
+                List<String> sorted = new ArrayList<>(docs);
+                sorted.sort(java.util.Comparator.comparing(
+                        (String d) -> LEADING_ID.matcher(d).replaceFirst("")));
+                out.put(c, sorted);
+            }
+        }
         for (Map.Entry<String, List<String>> e : unorderedFields().entrySet()) {
             List<String> docs = out.get(e.getKey());
             if (docs == null) {
