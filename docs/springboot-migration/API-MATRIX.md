@@ -232,10 +232,10 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | results | GET | `/api/admin/scores/team-rankings` | adminTeamRankingsAlias | Team rankings (alias) | bearerAuth, cookieAuth | RankingsController.adminTeamAlias | None | Diff-green | contract:rankings (K140) |
 | results | DELETE | `/api/admin/tie-break/draws` | adminClearTieBreakDraw | Remove a recorded lucky draw | bearerAuth, cookieAuth | TieBreakDrawsController.adminClear | None | Diff-green | contract:tiebreak (K141) |
 | results | POST | `/api/admin/tie-break/draws` | adminRecordTieBreakDraw | Record the lucky draw for one tied group | bearerAuth, cookieAuth | TieBreakDrawsController.adminRecord | None | Diff-green | contract:tiebreak (K141) |
-| results | GET | `/api/public/competitions` | publicCompetitions | Competitions for the public site | none |  | None | Not started |  |
-| results | GET | `/api/public/cop-rules` | publicCopRules | The COP scoring constants | none |  | None | Not started |  |
-| results | GET | `/api/public/team-championship` | publicTeamChampionship | Team Championship standing for one category | none |  | None | Not started |  |
-| results | GET | `/api/public/teams` | publicTeams | Submitted teams for the public score filters | none |  | None | Not started |  |
+| results | GET | `/api/public/competitions` | publicCompetitions | Competitions for the public site | none | PublicBoardController.competitions | None | Diff-green | contract:publicboard (K142) |
+| results | GET | `/api/public/cop-rules` | publicCopRules | The COP scoring constants | none | PublicBoardController.copRules | None | Diff-green | contract:publicboard (K142) |
+| results | GET | `/api/public/team-championship` | publicTeamChampionship | Team Championship standing for one category | none | PublicBoardController.teamChampionship | None | Diff-green | contract:publicboard (K142) |
+| results | GET | `/api/public/teams` | publicTeams | Submitted teams for the public score filters | none | PublicBoardController.teams | None | Diff-green | contract:publicboard (K142) |
 | results | GET | `/api/superadmin/scores/team-rankings` | superAdminTeamRankings | Team rankings | bearerAuth, cookieAuth | RankingsController.superAdminTeam | None | Diff-green | contract:rankings (K140) |
 | results | DELETE | `/api/superadmin/tie-break/draws` | superAdminClearTieBreakDraw | Remove a recorded lucky draw | bearerAuth, cookieAuth | TieBreakDrawsController.superAdminClear | None | Diff-green | contract:tiebreak (K141) |
 | results | POST | `/api/superadmin/tie-break/draws` | superAdminRecordTieBreakDraw | Record the lucky draw for one tied group | bearerAuth, cookieAuth | TieBreakDrawsController.superAdminRecord | None | Diff-green | contract:tiebreak (K141) |
