@@ -287,7 +287,7 @@ public class ScoreReads {
     }
 
     /** published-score.util.js {@code publishedPlayerScores(doc)}: Final-Submitted rows of a published apparatus. */
-    private static List<Object> published(Document doc) {
+    public static List<Object> published(Document doc) {
         List<Object> rows = new ArrayList<>();
         java.util.Set<String> locked = new java.util.HashSet<>();
         if (doc.get("lockedApparatus") instanceof List<?> l) {
