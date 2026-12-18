@@ -276,8 +276,8 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | scoring | POST | `/api/superadmin/scores/save` | superAdminSaveScores | Write a slip or a score sheet | bearerAuth, cookieAuth | ScoreSavesController.superSave | None | Diff-green | contract:scoresave (K133) |
 | scoring | GET | `/api/superadmin/scores/team` | superAdminTeamScores | Team scores | bearerAuth, cookieAuth | ScoreReadsController.superAdminTeam | None | Diff-green | contract:scorereads (K130) |
 | stats | GET | `/api/stats/coach` | statsCoach | Published performances of every athlete on the coach's teams | bearerAuth, cookieAuth | StatsController.coach | None | Diff-green | contract:statsboard (K143) |
-| stats | GET | `/api/stats/judge` | statsJudge | The signed-in judge's marking pattern | bearerAuth, cookieAuth |  | None | Not started |  |
-| stats | GET | `/api/stats/judge-fairness` | statsJudgeFairness | Judge × team leans for a meet | bearerAuth, cookieAuth |  | None | Not started |  |
+| stats | GET | `/api/stats/judge` | statsJudge | The signed-in judge's marking pattern | bearerAuth, cookieAuth | StatsController.judge | None | Diff-green | contract:judgestats (K144) |
+| stats | GET | `/api/stats/judge-fairness` | statsJudgeFairness | Judge × team leans for a meet | bearerAuth, cookieAuth | StatsController.judgeFairness | None | Diff-green | contract:judgestats (K144) |
 | stats | GET | `/api/stats/player` | statsPlayer | The signed-in player's published performances | bearerAuth, cookieAuth | StatsController.player | None | Diff-green | contract:statsboard (K143) |
 | team | POST | `/api/coaches/team` | coachCreateTeam | Create a team | bearerAuth, cookieAuth | RoleTeamController.create | None | Diff-green | contract:teams (K87) |
 | team | GET | `/api/coaches/teams` | coachTeams | Own teams | bearerAuth, cookieAuth | RoleTeamController.list | None | Diff-green | contract:teams (K87) |
