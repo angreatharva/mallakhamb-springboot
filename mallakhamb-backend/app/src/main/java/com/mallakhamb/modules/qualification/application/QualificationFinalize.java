@@ -18,6 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import org.bson.Document;
+import org.bson.types.ObjectId;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,7 +26,8 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 
 /**
- * qualification.service.js's admin actions: {@code _final}, {@code finalize}, {@code finalizeAll} and
+ * qualification.service.js's admin actions: {@code _final}, {@code finalize}, {@code finalizeAll}, {@code withdraw},
+ * {@code reinstate}, {@code recordAllRoundDraw}, {@code reopen} and
  * {@code _tellCoaches} (with otp.service.js {@code notifyCoachOfQualifiers}'s coach lookup).
  */
 @Service
@@ -148,6 +150,156 @@ public class QualificationFinalize {
         out.put("notReady", notReady);
         out.put("finals", reads.list(competitionId));
         return out;
+    }
+
+    private Document byId(Object id) {
+        return Objects.requireNonNull(findOne(MODEL, id, null));
+    }
+
+    /** {@code qualifications.updateById(id, update)}: a plain object is a {@code $set}; the document after. */
+    private @Nullable Document update(@Nullable Object id, Map<String, ?> update) {
+        return compat.findOneAndUpdate(mongo.getDb(), MODEL, compat.notDeleted(MODEL, Map.of("_id", id)), update);
+    }
+
+    private static Map<String, Object> set(@Nullable Object... kv) {
+        Map<String, Object> m = new LinkedHashMap<>();
+        for (int i = 0; i < kv.length; i += 2) {
+            m.put((String) Objects.requireNonNull(kv[i]), kv[i + 1]);
+        }
+        return Map.of("$set", m);
+    }
+
+    private static ApiException rule(String message) {
+        return ApiException.of(ErrorCode.BUSINESS_RULE_VIOLATION, message, Map.of());
+    }
+
+    private static ApiException invalid(String message) {
+        return ApiException.of(ErrorCode.VALIDATION_ERROR, message, Map.of());
+    }
+
+    /** {@code withdraw(actor, id, { playerId, reason = '', competitionId })}: the next in rank fills the place. */
+    public Document withdraw(
+            @Nullable Object actorId,
+            Object qualificationId,
+            Object playerId,
+            Object reason,
+            @Nullable Object competitionId) {
+        Document doc = fin(qualificationId, competitionId);
+        if (JsValues.truthy(doc.get("frozenAt"))) {
+            throw rule("This final has started; a withdrawal can no longer be replaced.");
+        }
+        if (QualificationReads.listOf(doc, "qualifiers").stream()
+                .noneMatch(q -> QualificationReads.sameId(JsValues.get(q, "player"), playerId))) {
+            throw invalid("That player is not a qualifier of this final");
+        }
+        String why = JsValues.string(reason);
+        Map<String, Object> entry = new LinkedHashMap<>();
+        entry.put("player", playerId);
+        entry.put("by", JsValues.truthy(actorId) ? actorId : null);
+        entry.put("reason", why.length() > 300 ? why.substring(0, 300) : why);
+        update(doc.get("_id"), Map.of("$push", Map.of("withdrawn", entry)));
+        recomputeKeepingFinalized(doc);
+        return byId(Objects.requireNonNull(doc.get("_id")));
+    }
+
+    /**
+     * {@code _recomputeKeepingFinalized(doc)}: a finalized final stays finalized with the next in rank in the freed
+     * place (that coach emailed); a new tie at the cut sends it back to "not finalized".
+     */
+    private void recomputeKeepingFinalized(Document doc) {
+        Object id = Objects.requireNonNull(doc.get("_id"));
+        boolean finalized = JsValues.truthy(doc.get("finalizedAt"));
+        if (finalized) {
+            update(id, set("finalizedAt", null, "staleSince", null, "staleNote", ""));
+        }
+        recompute.onCompetitionOneChange(doc.get("competition"), doc.get("gender"), scope(doc));
+        if (!finalized) {
+            return;
+        }
+        // Node reads fresh.status on a final the recompute may have deleted: a TypeError (500) either way
+        Document fresh = Objects.requireNonNull(findOne(MODEL, id, null));
+        if (!"set".equals(fresh.get("status"))) {
+            return;
+        }
+        Document saved = Objects.requireNonNull(
+                update(id, set("finalizedAt", doc.get("finalizedAt"), "finalizedBy", doc.get("finalizedBy"))));
+        recompute.syncEntries(doc.get("competition"), doc.get("gender"));
+        tellCoaches(saved, doc);
+    }
+
+    /** {@code reinstate(actor, id, { playerId, competitionId })}: undo a withdrawal while the final has not started. */
+    public Document reinstate(Object qualificationId, Object playerId, @Nullable Object competitionId) {
+        Document doc = fin(qualificationId, competitionId);
+        if (JsValues.truthy(doc.get("frozenAt"))) {
+            throw rule("This final has started.");
+        }
+        Object player = playerId instanceof String s && ObjectId.isValid(s) ? new ObjectId(s) : playerId;
+        update(doc.get("_id"), Map.of("$pull", Map.of("withdrawn", Map.of("player", player))));
+        recomputeKeepingFinalized(doc);
+        return byId(Objects.requireNonNull(doc.get("_id")));
+    }
+
+    /** {@code recordAllRoundDraw(actor, id, { ageGroup, order, competitionId })}: Competition II's drawn tie order. */
+    public Document recordAllRoundDraw(
+            @Nullable Object actorId,
+            Object qualificationId,
+            @Nullable Object ageGroup,
+            @Nullable Object order,
+            @Nullable Object competitionId) {
+        Document doc = fin(qualificationId, competitionId);
+        if (JsValues.truthy(doc.get("finalizedAt")) || JsValues.truthy(doc.get("frozenAt"))) {
+            throw rule("This final is already finalized.");
+        }
+        if (!"competition_2".equals(doc.get("competitionType"))) {
+            throw invalid("Competition III ties are drawn on the Competition I standing (Scores tab)");
+        }
+        if (!(order instanceof List<?> drawn) || drawn.size() < 2) {
+            throw invalid("Give the drawn order of the tied players");
+        }
+        Set<@Nullable String> tiedHere = new java.util.HashSet<>();
+        for (Object t : QualificationReads.listOf(doc, "tied")) {
+            if (Objects.equals(JsValues.get(t, "sourceAgeGroup"), ageGroup)) {
+                tiedHere.add(idOf(JsValues.get(t, "player")));
+            }
+        }
+        if (!drawn.stream().allMatch(id -> tiedHere.contains(JsValues.string(id))) || drawn.size() != tiedHere.size()) {
+            throw invalid("The draw must name exactly the tied players");
+        }
+        List<Object> drawOrders = new ArrayList<>();
+        for (Object d : QualificationReads.listOf(doc, "drawOrders")) {
+            if (!Objects.equals(JsValues.get(d, "ageGroup"), ageGroup)) {
+                drawOrders.add(d);
+            }
+        }
+        Map<String, Object> entry = new LinkedHashMap<>();
+        entry.put("ageGroup", ageGroup);
+        entry.put("order", drawn);
+        entry.put("by", JsValues.truthy(actorId) ? actorId : null);
+        entry.put("at", Date.from(clock.instant()));
+        drawOrders.add(entry);
+        update(doc.get("_id"), set("drawOrders", drawOrders));
+        recompute.onCompetitionOneChange(doc.get("competition"), doc.get("gender"), scope(doc));
+        return byId(Objects.requireNonNull(doc.get("_id")));
+    }
+
+    /** {@code reopen(actor, id, { competitionId })}: Super Admin only, before the final's first score. */
+    public Document reopen(Object qualificationId, @Nullable Object competitionId) {
+        Document doc = fin(qualificationId, competitionId);
+        if (!JsValues.truthy(doc.get("finalizedAt"))) {
+            throw rule("This final is not finalized.");
+        }
+        if (JsValues.truthy(doc.get("frozenAt"))
+                || recompute.started(
+                        doc.get("competition"),
+                        String.valueOf(doc.get("competitionType")),
+                        doc.get("gender"),
+                        doc.get("ageGroup"),
+                        doc.get("apparatus"))) {
+            throw rule("This final has started and can no longer be reopened.");
+        }
+        update(doc.get("_id"), set("finalizedAt", null, "finalizedBy", null, "staleSince", null, "staleNote", ""));
+        recompute.onCompetitionOneChange(doc.get("competition"), doc.get("gender"), scope(doc));
+        return byId(Objects.requireNonNull(doc.get("_id")));
     }
 
     private record Coached(String teamName, List<Map<String, Object>> players) {}

@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
-/** qualification.controller.js: {@code list}, {@code recompute}, {@code finalize} and {@code finalizeAll} (admin and Super Admin), {@code forCoach}, {@code forPlayer}, {@code forPublic}. */
+/** qualification.controller.js: {@code list}, {@code recompute}, {@code finalize}, {@code finalizeAll}, {@code withdraw}, {@code reinstate}, {@code draw} (admin and Super Admin), {@code reopen}, {@code forCoach}, {@code forPlayer}, {@code forPublic}. */
 @ApiController
 class QualificationReadsController {
 
@@ -67,15 +67,19 @@ class QualificationReadsController {
     }
 
     /** {@code meetRule, param('finalId').isMongoId(), handleValidationErrors, meetOf}: one error list for both. */
-    static Object superAdminMeet(HttpServletRequest request, @Nullable String finalId) {
+    static Object superAdminMeet(HttpServletRequest request, @Nullable String finalId, BodyChain... bodyRules) {
         Object query = NodeQuery.of(request).get("competitionId");
-        Object body = BodyParserFilter.bodyOf(request).get("competitionId");
+        Map<String, Object> fields = BodyParserFilter.bodyOf(request);
+        Object body = fields.get("competitionId");
         List<BodyChain.FieldError> errors = new ArrayList<>();
         if (!mongoId(query) && !mongoId(body)) {
             errors.add(new BodyChain.FieldError("_error", "competitionId is required"));
         }
         if (finalId != null && !CommonRules.isMongoId(finalId)) {
             errors.add(new BodyChain.FieldError("finalId", "Invalid value"));
+        }
+        for (BodyChain rule : bodyRules) {
+            rule.run(fields, errors);
         }
         BodyChain.handleValidationErrors(errors);
         return Objects.requireNonNull(JsValues.truthy(query) ? query : body);
@@ -151,6 +155,110 @@ class QualificationReadsController {
         int waiting = ((List<?>) Objects.requireNonNull(result.get("notReady"))).size();
         return ApiEnvelope.ok(
                 result, done + " final(s) finalized" + (waiting > 0 ? ", " + waiting + " not ready" : ""));
+    }
+
+    /** admin.routes.js {@code finalIdRule} ("Invalid final") then the route's body rules, one error list. */
+    private static Object adminMeet(HttpServletRequest request, String finalId, BodyChain... bodyRules) {
+        List<BodyChain.FieldError> errors = new ArrayList<>();
+        if (!CommonRules.isMongoId(finalId)) {
+            errors.add(new BodyChain.FieldError("finalId", "Invalid final"));
+        }
+        Map<String, Object> fields = BodyParserFilter.bodyOf(request);
+        for (BodyChain rule : bodyRules) {
+            rule.run(fields, errors);
+        }
+        BodyChain.handleValidationErrors(errors);
+        return Objects.requireNonNull(CompetitionScope.fromRequest(request));
+    }
+
+    private static BodyChain playerIdRule() {
+        return BodyChain.body("playerId").matches(CommonRules::isMongoId);
+    }
+
+    @PostMapping(ApiRoutes.APIADMIN_WITHDRAW_FINALIST)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> adminWithdraw(HttpServletRequest request, @PathVariable String finalId) {
+        Object meet = adminMeet(
+                request,
+                finalId,
+                playerIdRule(),
+                BodyChain.body("reason").optional().isString().isLength(0, 300));
+        return withdrawn(request, finalId, meet);
+    }
+
+    @PostMapping(ApiRoutes.APISUPERADMIN_WITHDRAW_FINALIST)
+    @Requires(Capability.SUPERADMIN)
+    ApiEnvelope<?> superAdminWithdraw(HttpServletRequest request, @PathVariable String finalId) {
+        return withdrawn(request, finalId, superAdminMeet(request, finalId, playerIdRule()));
+    }
+
+    /** qualification.controller.js {@code withdraw}: {@code { ...req.body, competitionId }}, reason defaulting to ''. */
+    private ApiEnvelope<?> withdrawn(HttpServletRequest request, String finalId, Object competitionId) {
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
+        Object reason = body.containsKey("reason") ? body.get("reason") : "";
+        return ApiEnvelope.ok(
+                finalize.withdraw(
+                        principal(request).id(),
+                        finalId,
+                        Objects.requireNonNull(body.get("playerId")),
+                        reason,
+                        competitionId),
+                "Withdrawn: the next in rank fills the place");
+    }
+
+    @PostMapping(ApiRoutes.APIADMIN_REINSTATE_FINALIST)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> adminReinstate(HttpServletRequest request, @PathVariable String finalId) {
+        return reinstated(request, finalId, adminMeet(request, finalId, playerIdRule()));
+    }
+
+    @PostMapping(ApiRoutes.APISUPERADMIN_REINSTATE_FINALIST)
+    @Requires(Capability.SUPERADMIN)
+    ApiEnvelope<?> superAdminReinstate(HttpServletRequest request, @PathVariable String finalId) {
+        return reinstated(request, finalId, superAdminMeet(request, finalId, playerIdRule()));
+    }
+
+    /** qualification.controller.js {@code reinstate}. */
+    private ApiEnvelope<?> reinstated(HttpServletRequest request, String finalId, Object competitionId) {
+        Object playerId =
+                Objects.requireNonNull(BodyParserFilter.bodyOf(request).get("playerId"));
+        return ApiEnvelope.ok(finalize.reinstate(finalId, playerId, competitionId), "Reinstated");
+    }
+
+    @PostMapping(ApiRoutes.APIADMIN_DRAW_FINAL)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> adminDraw(HttpServletRequest request, @PathVariable String finalId) {
+        Object meet = adminMeet(
+                request,
+                finalId,
+                BodyChain.body("ageGroup").isString(),
+                BodyChain.body("order").isArray(2, 20),
+                BodyChain.body("order.*").matches(CommonRules::isMongoId));
+        return drawn(request, finalId, meet);
+    }
+
+    @PostMapping(ApiRoutes.APISUPERADMIN_DRAW_FINAL)
+    @Requires(Capability.SUPERADMIN)
+    ApiEnvelope<?> superAdminDraw(HttpServletRequest request, @PathVariable String finalId) {
+        return drawn(
+                request,
+                finalId,
+                superAdminMeet(request, finalId, BodyChain.body("order").isArray(2, 20)));
+    }
+
+    /** qualification.controller.js {@code draw}. */
+    private ApiEnvelope<?> drawn(HttpServletRequest request, String finalId, Object competitionId) {
+        Map<String, Object> body = BodyParserFilter.bodyOf(request);
+        return ApiEnvelope.ok(
+                finalize.recordAllRoundDraw(
+                        principal(request).id(), finalId, body.get("ageGroup"), body.get("order"), competitionId),
+                "Draw recorded");
+    }
+
+    @PostMapping(ApiRoutes.SUPERADMIN_REOPEN_FINAL)
+    @Requires(Capability.SUPERADMIN)
+    ApiEnvelope<?> superAdminReopen(HttpServletRequest request, @PathVariable String finalId) {
+        return ApiEnvelope.ok(finalize.reopen(finalId, superAdminMeet(request, finalId)), "Final reopened");
     }
 
     @GetMapping(ApiRoutes.COACH_FINALS)

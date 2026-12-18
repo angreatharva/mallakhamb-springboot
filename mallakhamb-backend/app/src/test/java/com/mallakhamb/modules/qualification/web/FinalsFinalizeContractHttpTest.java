@@ -55,6 +55,11 @@ class FinalsFinalizeContractHttpTest extends StepsContractTestBase {
         return Map.of("qualifications", List.of("competition", "competitionType", "gender", "ageGroup", "apparatus"));
     }
 
+    @Override
+    protected List<String> unorderedDocs() {
+        return List.of("e2e_outbox");
+    }
+
     @Test
     void javaFinalizesFinalsAsNode() throws Exception {
         assumeTrue(mongod != null, "no mongod binary (set TWINRUN_MONGOD)");

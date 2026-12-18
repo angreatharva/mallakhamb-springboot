@@ -212,7 +212,7 @@ const STEPS = [
   post('admin: refused on the Super Admin route', 'admin', 'admin', `${S}/finalize-all${inA}`),
 ];
 
-recordSteps({
+if (require.main === module) recordSteps({
   label: 'finalsfinalize',
   script: 'finalsfinalize.js',
   out: OUT,
@@ -222,6 +222,8 @@ recordSteps({
   // an upsert's base document takes the filter's equality fields in an order mongod does not fix
   unorderedFields: { qualifications: ['competition', 'competitionType', 'gender', 'ageGroup', 'apparatus'] },
   collections: ['qualifications', 'competitions', 'e2e_outbox'],
+  // the coaches' emails go out side by side: their order is a race
+  unorderedDocs: ['e2e_outbox'],
   seed: seed(),
   steps: STEPS,
   settle: (s) => (s.method !== 'GET' ? 300 : 0),
@@ -231,3 +233,5 @@ recordSteps({
   console.error(e);
   process.exitCode = 1;
 });
+
+module.exports = { seed, COMP, COMP_P, COMP_L, C1, tid, pid, qid, POLE, ROPE };

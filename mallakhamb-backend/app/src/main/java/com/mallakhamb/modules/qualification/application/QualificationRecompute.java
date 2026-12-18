@@ -283,7 +283,7 @@ public class QualificationRecompute {
     }
 
     /** {@code _started}: has any score been saved in this final? */
-    private boolean started(
+    boolean started(
             @Nullable Object competitionId,
             String competitionType,
             @Nullable Object gender,

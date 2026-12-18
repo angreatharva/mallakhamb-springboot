@@ -81,6 +81,17 @@ function maskNumbers(text, keys) {
  * The fields of `keys` that a document has, put back in `keys`' order in the slots they hold: an upsert's base document
  * takes its filter's equality fields in an order mongod does not fix (it differs run to run), the rest stays exact.
  */
+/**
+ * A collection whose documents are inserted in an order Node does not fix (background emails sent side by side):
+ * sorted by their content without the leading _id, so the dump is the same run to run. StepsContractTestBase sorts the
+ * same way.
+ */
+const LEADING_ID = /^\{"_id":\{"\$oid":"[0-9a-f]{24}"\},/;
+function settleDocs(docs) {
+  const key = (d) => d.replace(LEADING_ID, '');
+  return [...docs].sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
+}
+
 function settleFields(doc, keys) {
   if (!keys) return doc;
   const names = Object.keys(doc);
@@ -94,7 +105,7 @@ function settleFields(doc, keys) {
   return out;
 }
 
-async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName, collections, seed, seeded = {}, steps, settle = () => 0, recordIndexes = false, nodeEnv = {}, unorderedFields = {} }) {
+async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName, collections, seed, seeded = {}, steps, settle = () => 0, recordIndexes = false, nodeEnv = {}, unorderedFields = {}, unorderedDocs = [] }) {
   const check = process.argv.includes('--check');
   const mongo = await startMongo({ port: mongoPort, name: label });
   let json;
@@ -124,6 +135,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
       const dump = async () => {
         const o = {};
         for (const c of collections) o[c] = (await db.collection(c).find({}).sort({ _id: 1 }).toArray()).map((d) => BSON.EJSON.stringify(settleFields(d, unorderedFields[c]), { relaxed: false }));
+        for (const c of unorderedDocs) if (o[c]) o[c] = settleDocs(o[c]);
         return o;
       };
       // a replay that reads without a sort gets Node's order only on Node's indexes, the migrations' included
