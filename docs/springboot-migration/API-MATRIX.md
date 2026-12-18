@@ -227,16 +227,16 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | registration | GET | `/api/superadmin/teams/submitted` | superAdminSubmittedTeams | Submitted teams | bearerAuth, cookieAuth | SubmittedTeamsController.superAdmin | None | Diff-green | contract:submitted (K104) |
 | registration | DELETE | `/api/teams/{id}/players` | teamRemovePlayer | Remove an athlete from a team | bearerAuth, cookieAuth | TeamController.removePlayer | None | Diff-green | contract:playerteams (K105) |
 | registration | POST | `/api/teams/{id}/players` | teamAddPlayer | Add an athlete to a team | bearerAuth, cookieAuth | TeamController.addPlayer | None | Diff-green | contract:playerteams (K105) |
-| results | GET | `/api/admin/rankings/individual` | adminIndividualRankings | Individual rankings | bearerAuth, cookieAuth |  | None | Not started |  |
-| results | GET | `/api/admin/rankings/team` | adminTeamRankings | Team rankings | bearerAuth, cookieAuth |  | None | Not started |  |
-| results | GET | `/api/admin/scores/team-rankings` | adminTeamRankingsAlias | Team rankings (alias) | bearerAuth, cookieAuth |  | None | Not started |  |
+| results | GET | `/api/admin/rankings/individual` | adminIndividualRankings | Individual rankings | bearerAuth, cookieAuth | RankingsController.adminIndividual | None | Diff-green | contract:rankings (K140) |
+| results | GET | `/api/admin/rankings/team` | adminTeamRankings | Team rankings | bearerAuth, cookieAuth | RankingsController.adminTeam | None | Diff-green | contract:rankings (K140) |
+| results | GET | `/api/admin/scores/team-rankings` | adminTeamRankingsAlias | Team rankings (alias) | bearerAuth, cookieAuth | RankingsController.adminTeamAlias | None | Diff-green | contract:rankings (K140) |
 | results | DELETE | `/api/admin/tie-break/draws` | adminClearTieBreakDraw | Remove a recorded lucky draw | bearerAuth, cookieAuth |  | None | Not started |  |
 | results | POST | `/api/admin/tie-break/draws` | adminRecordTieBreakDraw | Record the lucky draw for one tied group | bearerAuth, cookieAuth |  | None | Not started |  |
 | results | GET | `/api/public/competitions` | publicCompetitions | Competitions for the public site | none |  | None | Not started |  |
 | results | GET | `/api/public/cop-rules` | publicCopRules | The COP scoring constants | none |  | None | Not started |  |
 | results | GET | `/api/public/team-championship` | publicTeamChampionship | Team Championship standing for one category | none |  | None | Not started |  |
 | results | GET | `/api/public/teams` | publicTeams | Submitted teams for the public score filters | none |  | None | Not started |  |
-| results | GET | `/api/superadmin/scores/team-rankings` | superAdminTeamRankings | Team rankings | bearerAuth, cookieAuth |  | None | Not started |  |
+| results | GET | `/api/superadmin/scores/team-rankings` | superAdminTeamRankings | Team rankings | bearerAuth, cookieAuth | RankingsController.superAdminTeam | None | Diff-green | contract:rankings (K140) |
 | results | DELETE | `/api/superadmin/tie-break/draws` | superAdminClearTieBreakDraw | Remove a recorded lucky draw | bearerAuth, cookieAuth |  | None | Not started |  |
 | results | POST | `/api/superadmin/tie-break/draws` | superAdminRecordTieBreakDraw | Record the lucky draw for one tied group | bearerAuth, cookieAuth |  | None | Not started |  |
 | runningorder | GET | `/api/admin/lots` | adminGetLots | The running order for a category | bearerAuth, cookieAuth | RunningOrderController.adminGet | None | Diff-green | contract:lots (K129) |

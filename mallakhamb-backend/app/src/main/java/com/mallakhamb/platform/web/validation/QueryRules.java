@@ -44,6 +44,26 @@ public final class QueryRules {
                 .withMessage("Invalid age group");
     }
 
+    /**
+     * admin.validator.js's score and ranking reads: {@code query('ageGroup').trim().notEmpty().withMessage('Age group
+     * is required').matches(CATEGORY_AGE_GROUP_PATTERN).withMessage('Invalid age group')}.
+     */
+    public static BodyChain categoryAgeGroupRequired() {
+        return body("ageGroup")
+                .trim()
+                .notEmpty()
+                .withMessage("Age group is required")
+                .matches(s -> {
+                    try {
+                        AgeGroup.category(s);
+                        return true;
+                    } catch (UnknownWireValueException e) {
+                        return false;
+                    }
+                })
+                .withMessage("Invalid age group");
+    }
+
     /** {@code query('gender').optional().trim().isIn(GENDERS).withMessage('Gender must be Male or Female')}. */
     public static BodyChain gender() {
         return body("gender")

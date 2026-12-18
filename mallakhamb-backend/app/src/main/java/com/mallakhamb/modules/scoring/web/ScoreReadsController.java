@@ -2,8 +2,6 @@ package com.mallakhamb.modules.scoring.web;
 
 import static com.mallakhamb.platform.web.validation.BodyChain.body;
 
-import com.mallakhamb.kernel.vocabulary.AgeGroup;
-import com.mallakhamb.kernel.wire.UnknownWireValueException;
 import com.mallakhamb.modules.scoring.application.ScoreReads;
 import com.mallakhamb.platform.access.Capability;
 import com.mallakhamb.platform.access.CompetitionScope;
@@ -34,24 +32,9 @@ class ScoreReadsController {
         this.reads = reads;
     }
 
-    private static boolean categoryAgeGroup(String s) {
-        try {
-            AgeGroup.category(s);
-            return true;
-        } catch (UnknownWireValueException e) {
-            return false;
-        }
-    }
-
     /** admin.validator.js {@code getTeamScores()} / {@code getIndividualScores()}. */
     private static Map<String, Object> ageGroupChecked(HttpServletRequest request) {
-        BodyChain rule = body("ageGroup")
-                .trim()
-                .notEmpty()
-                .withMessage("Age group is required")
-                .matches(ScoreReadsController::categoryAgeGroup)
-                .withMessage("Invalid age group");
-        return QueryRules.validated(NodeQuery.of(request), List.of(rule));
+        return QueryRules.validated(NodeQuery.of(request), List.of(QueryRules.categoryAgeGroupRequired()));
     }
 
     private ApiEnvelope<?> team(HttpServletRequest request, Map<String, Object> q) {
