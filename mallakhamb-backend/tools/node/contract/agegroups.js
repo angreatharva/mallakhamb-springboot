@@ -13,7 +13,7 @@
  */
 const path = require('node:path');
 const L = require('./login');
-const { recordSteps } = require('./browser-steps');
+const { recordSteps, watcher } = require('./browser-steps');
 
 const OUT = path.join(__dirname, '..', '..', '..', 'contract', 'agegroups.json');
 const mid = (n) => `64e0000000000000000000e${n}`;
@@ -75,6 +75,8 @@ const STEPS = [
   { name: 'super admin: signs in', actor: 'super', method: 'POST', path: L.P.superadmin, body: { email: 'super@x.test', password: 'Super-Pass-1' } },
   { name: 'admin: signs in', actor: 'admin', method: 'POST', path: L.P.admin, body: { email: 'admin@x.test', password: 'Admin-Pass-1' } },
   { name: 'coach: signs in', actor: 'coach', method: 'POST', path: L.P.coach, body: { email: 'coach@x.test', password: 'Coach-Pass-1' } },
+  // a super admin's socket that watches the competition rooms (Stage 5)
+  ...watcher('super', 'watch', [], [1, 2, 3, 4, 5].map(mid)),
   // ---- admin dashboard
   ad('dashboard', 'GET', `${A}/dashboard?${q(1)}`),
   ad('dashboard: stats', 'GET', `${A}/dashboard/stats?${q(1)}`),

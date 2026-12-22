@@ -46,11 +46,32 @@ public class TeamService {
     private final NodeCache cache;
     private final Clock clock;
 
-    public TeamService(MongoTemplate mongo, MongooseCompat compat, NodeCache cache, Clock clock) {
+    private final com.mallakhamb.realtime.api.RealtimePublisher publisher;
+
+    public TeamService(
+            MongoTemplate mongo,
+            MongooseCompat compat,
+            NodeCache cache,
+            Clock clock,
+            com.mallakhamb.realtime.api.RealtimePublisher publisher) {
         this.mongo = mongo;
         this.compat = compat;
         this.cache = cache;
         this.clock = clock;
+        this.publisher = publisher;
+    }
+
+    /**
+     * {@code socketManager.emitToUser(coachId, event, { ..., timestamp: new Date() })}. Node keys its user map by the
+     * token's string id, so a coach id that is an ObjectId (the creating coach's {@code req.user._id}) finds no one and
+     * nothing is sent; a string (teamCoachOf's) reaches every tab of that coach.
+     */
+    public void notifyCoach(@Nullable Object coachId, String event, Map<String, Object> payload) {
+        if (coachId instanceof String id) {
+            Map<String, Object> p = new LinkedHashMap<>(payload);
+            p.put("timestamp", new java.util.Date(clock.millis()));
+            publisher.toUser(id, event, p);
+        }
     }
 
     /**
@@ -198,6 +219,11 @@ public class TeamService {
         Document team = compat.insertOne(mongo.getDb(), "Team", input);
         cache.deletePattern("teams:coach:" + JsValues.string(coachId) + ":*");
         cache.deletePattern("teams:*");
+        Map<String, Object> created = new LinkedHashMap<>();
+        created.put("teamId", team.get("_id"));
+        created.put("name", team.get("name"));
+        created.put("coachId", coachId);
+        notifyCoach(coachId, "team_created", created);
         return compat.toObject("Team", team);
     }
 
@@ -232,6 +258,10 @@ public class TeamService {
         cache.delete("team:" + teamId);
         cache.deletePattern("teams:coach:" + JsValues.string(coachId) + ":*");
         cache.deletePattern("teams:*");
+        Map<String, Object> notice = new LinkedHashMap<>();
+        notice.put("teamId", teamId);
+        notice.put("updates", allowed);
+        notifyCoach(coachId, "team_updated", notice);
         return updated;
     }
 

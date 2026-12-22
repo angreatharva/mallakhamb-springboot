@@ -1355,7 +1355,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "ben: signs in",
@@ -1372,7 +1373,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "cal: signs in",
@@ -1389,7 +1391,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "dan: signs in",
@@ -1406,7 +1409,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "coach: signs in",
@@ -1423,6 +1427,21 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
+   "db": {},
+   "frames": {}
+  },
+  {
+   "name": "coach: a socket",
+   "socket": "connect",
+   "as": "coach",
+   "actor": "coach",
+   "auth": {
+    "token": "<token>"
+   },
+   "result": {
+    "connected": true
+   },
+   "frames": {},
    "db": {}
   },
   {
@@ -1438,7 +1457,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":[{\"_id\":\"64f0000000000000000000f5\",\"name\":\"Eagles\",\"coach\":{\"_id\":\"64a0000000000000000000c2\",\"firstName\":\"Dee\",\"lastName\":\"\",\"email\":\"dee@x.io\",\"isActive\":true,\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0},\"coCoaches\":[],\"isActive\":true,\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0},{\"_id\":\"64f0000000000000000000f3\",\"name\":\"Lions\",\"coach\":{\"_id\":\"64a0000000000000000000c2\",\"firstName\":\"Dee\",\"lastName\":\"\",\"email\":\"dee@x.io\",\"isActive\":true,\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0},\"coCoaches\":[],\"isActive\":true,\"createdAt\":\"2026-12-25T09:30:00.000Z\",\"updatedAt\":\"2026-12-25T09:30:00.000Z\",\"__v\":0},{\"_id\":\"64f0000000000000000000f2\",\"name\":\"Hawks\",\"coach\":{\"_id\":\"64a0000000000000000000c1\",\"firstName\":\"Cy\",\"lastName\":\"Coach\",\"email\":\"coach@x.test\",\"phone\":\"9000000001\",\"isActive\":true,\"playerDefaultPasswordSetAt\":\"2026-12-28T09:13:20.000Z\",\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0},\"coCoaches\":[],\"isActive\":true,\"createdAt\":\"2026-12-24T09:30:00.000Z\",\"updatedAt\":\"2026-12-24T09:30:00.000Z\",\"__v\":0},{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\",\"coach\":{\"_id\":\"64a0000000000000000000c1\",\"firstName\":\"Cy\",\"lastName\":\"Coach\",\"email\":\"coach@x.test\",\"phone\":\"9000000001\",\"isActive\":true,\"playerDefaultPasswordSetAt\":\"2026-12-28T09:13:20.000Z\",\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0},\"coCoaches\":[],\"isActive\":true,\"createdAt\":\"2026-12-23T09:30:00.000Z\",\"updatedAt\":\"2026-12-23T09:30:00.000Z\",\"__v\":0,\"description\":\"Pune club\"}]}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "teams: entered at district (active entries, meets not deleted)",
@@ -1453,7 +1473,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":[{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\",\"coach\":{\"_id\":\"64a0000000000000000000c1\",\"firstName\":\"Cy\",\"lastName\":\"Coach\",\"email\":\"coach@x.test\",\"phone\":\"9000000001\",\"isActive\":true,\"playerDefaultPasswordSetAt\":\"2026-12-28T09:13:20.000Z\",\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0},\"coCoaches\":[],\"isActive\":true,\"createdAt\":\"2026-12-23T09:30:00.000Z\",\"updatedAt\":\"2026-12-23T09:30:00.000Z\",\"__v\":0,\"description\":\"Pune club\"}]}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "teams: entered at state",
@@ -1468,7 +1489,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":[{\"_id\":\"64f0000000000000000000f2\",\"name\":\"Hawks\",\"coach\":{\"_id\":\"64a0000000000000000000c1\",\"firstName\":\"Cy\",\"lastName\":\"Coach\",\"email\":\"coach@x.test\",\"phone\":\"9000000001\",\"isActive\":true,\"playerDefaultPasswordSetAt\":\"2026-12-28T09:13:20.000Z\",\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0},\"coCoaches\":[],\"isActive\":true,\"createdAt\":\"2026-12-24T09:30:00.000Z\",\"updatedAt\":\"2026-12-24T09:30:00.000Z\",\"__v\":0},{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\",\"coach\":{\"_id\":\"64a0000000000000000000c1\",\"firstName\":\"Cy\",\"lastName\":\"Coach\",\"email\":\"coach@x.test\",\"phone\":\"9000000001\",\"isActive\":true,\"playerDefaultPasswordSetAt\":\"2026-12-28T09:13:20.000Z\",\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0},\"coCoaches\":[],\"isActive\":true,\"createdAt\":\"2026-12-23T09:30:00.000Z\",\"updatedAt\":\"2026-12-23T09:30:00.000Z\",\"__v\":0,\"description\":\"Pune club\"}]}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "teams: a level with none",
@@ -1483,7 +1505,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":[]}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "teams: a repeated level is no level",
@@ -1498,7 +1521,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":[{\"_id\":\"64f0000000000000000000f5\",\"name\":\"Eagles\",\"coach\":{\"_id\":\"64a0000000000000000000c2\",\"firstName\":\"Dee\",\"lastName\":\"\",\"email\":\"dee@x.io\",\"isActive\":true,\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0},\"coCoaches\":[],\"isActive\":true,\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0},{\"_id\":\"64f0000000000000000000f3\",\"name\":\"Lions\",\"coach\":{\"_id\":\"64a0000000000000000000c2\",\"firstName\":\"Dee\",\"lastName\":\"\",\"email\":\"dee@x.io\",\"isActive\":true,\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0},\"coCoaches\":[],\"isActive\":true,\"createdAt\":\"2026-12-25T09:30:00.000Z\",\"updatedAt\":\"2026-12-25T09:30:00.000Z\",\"__v\":0},{\"_id\":\"64f0000000000000000000f2\",\"name\":\"Hawks\",\"coach\":{\"_id\":\"64a0000000000000000000c1\",\"firstName\":\"Cy\",\"lastName\":\"Coach\",\"email\":\"coach@x.test\",\"phone\":\"9000000001\",\"isActive\":true,\"playerDefaultPasswordSetAt\":\"2026-12-28T09:13:20.000Z\",\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0},\"coCoaches\":[],\"isActive\":true,\"createdAt\":\"2026-12-24T09:30:00.000Z\",\"updatedAt\":\"2026-12-24T09:30:00.000Z\",\"__v\":0},{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\",\"coach\":{\"_id\":\"64a0000000000000000000c1\",\"firstName\":\"Cy\",\"lastName\":\"Coach\",\"email\":\"coach@x.test\",\"phone\":\"9000000001\",\"isActive\":true,\"playerDefaultPasswordSetAt\":\"2026-12-28T09:13:20.000Z\",\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0},\"coCoaches\":[],\"isActive\":true,\"createdAt\":\"2026-12-23T09:30:00.000Z\",\"updatedAt\":\"2026-12-23T09:30:00.000Z\",\"__v\":0,\"description\":\"Pune club\"}]}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "team: no meet",
@@ -1513,7 +1537,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Competition context is required. Please set a competition first.\",\"code\":\"COMPETITION_CONTEXT_REQUIRED\"}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "team: none yet",
@@ -1531,7 +1556,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"competitionId\":\"64e0000000000000000000e1\",\"team\":null}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "team: held at the meet's level by another team",
@@ -1549,7 +1575,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"competitionId\":\"64e0000000000000000000e1\",\"team\":{\"_id\":\"64f0000000000000000000f2\",\"name\":\"Hawks\",\"coach\":\"64a0000000000000000000c1\",\"coCoaches\":[],\"isActive\":true,\"createdAt\":\"2026-12-24T09:30:00.000Z\",\"updatedAt\":\"2026-12-24T09:30:00.000Z\",\"__v\":0}}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "team: no hold at the level, their own team",
@@ -1567,7 +1594,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"competitionId\":\"64e0000000000000000000e2\",\"team\":{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\",\"coach\":\"64a0000000000000000000c1\",\"coCoaches\":[],\"isActive\":true,\"createdAt\":\"2026-12-23T09:30:00.000Z\",\"updatedAt\":\"2026-12-23T09:30:00.000Z\",\"__v\":0,\"description\":\"Pune club\"}}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "join: nothing given",
@@ -1582,7 +1610,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "join: a bad team id",
@@ -1597,7 +1626,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "join: a bad meet id and level",
@@ -1612,7 +1642,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "join: no such team",
@@ -1627,7 +1658,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "join: no level, no team yet (the coach gets the Player ID)",
@@ -1659,7 +1691,8 @@
     "e2e_outbox": [
      "{\"_id\":{\"$oid\":\"<oid#1>\"},\"to\":\"coach@x.test\",\"subject\":\"Player ID for Ana Kid - Mallakhamb Competition\",\"text\":\"Hello Cy,\\n\\nPlayer ID for Ana Kid\\n\\nAna Kid has joined your team (Tigers). They have no email address, so their Player ID comes to you:\\n\\nPlayer ID: ana.kid.010110\\n\\nPlease keep it for them. If they forget their password, they can ask for a reset, which you approve from your dashboard.\\n\\n\\n\\nBest regards,\\nMallakhamb Competition Team\",\"at\":{\"$date\":{\"$numberLong\":\"1798450200000\"}}}"
     ]
-   }
+   },
+   "frames": {}
   },
   {
    "name": "team: now Tigers",
@@ -1677,7 +1710,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"competitionId\":\"64e0000000000000000000e1\",\"team\":{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\",\"coach\":\"64a0000000000000000000c1\",\"coCoaches\":[],\"isActive\":true,\"createdAt\":\"2026-12-23T09:30:00.000Z\",\"updatedAt\":\"2026-12-23T09:30:00.000Z\",\"__v\":0,\"description\":\"Pune club\"}}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "join: the same team again (no second mail)",
@@ -1692,7 +1726,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "join: not a level",
@@ -1707,7 +1742,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "join: no level, on another team",
@@ -1722,7 +1758,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "join: at a level",
@@ -1754,7 +1791,8 @@
     "auditlogs": [
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"adminId\":{\"$oid\":\"64a00000000000000000dd04\"},\"adminType\":\"player\",\"action\":\"PLAYER_TEAM_SET\",\"resource\":\"player\",\"resourceId\":\"64a00000000000000000dd04\",\"details\":{\"level\":\"state\",\"team\":\"64f0000000000000000000f2\",\"via\":\"join-team\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
     ]
-   }
+   },
+   "frames": {}
   },
   {
    "name": "join: the meet's level",
@@ -1787,7 +1825,8 @@
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"adminId\":{\"$oid\":\"64a00000000000000000dd04\"},\"adminType\":\"player\",\"action\":\"PLAYER_TEAM_SET\",\"resource\":\"player\",\"resourceId\":\"64a00000000000000000dd04\",\"details\":{\"level\":\"state\",\"team\":\"64f0000000000000000000f2\",\"via\":\"join-team\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#3>\"},\"adminId\":{\"$oid\":\"64a00000000000000000dd04\"},\"adminType\":\"player\",\"action\":\"PLAYER_TEAM_SET\",\"resource\":\"player\",\"resourceId\":\"64a00000000000000000dd04\",\"details\":{\"level\":\"district\",\"team\":\"64f0000000000000000000f5\",\"via\":\"join-team\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
     ]
-   }
+   },
+   "frames": {}
   },
   {
    "name": "join: a level another team holds",
@@ -1802,7 +1841,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "join: the level they hold, again",
@@ -1817,7 +1857,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "add: no player",
@@ -1832,7 +1873,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "add: a bad team id",
@@ -1847,7 +1889,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "add: another coach's team",
@@ -1862,7 +1905,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "add: a hidden team",
@@ -1877,7 +1921,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "add: an inactive player",
@@ -1892,7 +1937,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "add: no such player",
@@ -1907,7 +1953,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "add: on another team",
@@ -1922,7 +1969,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "add",
@@ -1951,6 +1999,18 @@
      "{\"_id\":{\"$oid\":\"64a00000000000000000dd08\"},\"firstName\":\"Hal\",\"lastName\":\"Kid\",\"loginId\":\"hal.kid.010110\",\"emailType\":\"self\",\"email\":\"hal@x.io\",\"gender\":\"Male\",\"dateOfBirth\":{\"$date\":{\"$numberLong\":\"1367798400000\"}},\"password\":\"$2a$04$loginoracleloginoracleO7Uy8RvuNR0588demAQBJ6p4uocOj8K\",\"isActive\":true,\"levelTeams\":[{\"level\":\"district\",\"team\":{\"$oid\":\"64f0000000000000000000f1\"},\"setAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"setByType\":\"coach\",\"via\":\"seed\"}],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798277400000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798277400000\"}},\"__v\":{\"$numberInt\":\"0\"},\"team\":{\"$oid\":\"64f0000000000000000000f1\"}}",
      "{\"_id\":{\"$oid\":\"64a00000000000000000dd09\"},\"firstName\":\"Ivy\",\"lastName\":\"Kid\",\"loginId\":\"ivy.kid.010110\",\"emailType\":\"self\",\"email\":\"ivy@x.io\",\"gender\":\"Female\",\"dateOfBirth\":{\"$date\":{\"$numberLong\":\"1367798400000\"}},\"password\":\"$2a$04$loginoracleloginoraclevyQ2eeW9LE7LS3fMxEa18eTltmzTUKy\",\"isActive\":true,\"levelTeams\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"__v\":{\"$numberInt\":\"0\"},\"team\":{\"$oid\":\"64f0000000000000000000f1\"}}"
     ]
+   },
+   "frames": {
+    "coach": [
+     {
+      "event": "team_player_added",
+      "data": {
+       "teamId": "64f0000000000000000000f1",
+       "playerId": "64a00000000000000000dd05",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
+    ]
    }
   },
   {
@@ -1966,7 +2026,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "remove: not on the team",
@@ -1981,7 +2042,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "remove: final at a level",
@@ -1996,7 +2058,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "remove: no such player",
@@ -2011,7 +2074,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "remove: a bad player id",
@@ -2026,7 +2090,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "remove",
@@ -2054,6 +2119,18 @@
      "{\"_id\":{\"$oid\":\"64a00000000000000000dd07\"},\"firstName\":\"Gus\",\"lastName\":\"Kid\",\"loginId\":\"gus.kid.010110\",\"emailType\":\"self\",\"email\":\"gus@x.io\",\"gender\":\"Male\",\"dateOfBirth\":{\"$date\":{\"$numberLong\":\"1367798400000\"}},\"password\":\"$2a$04$loginoracleloginoraclesK2v8McbPZWJVUu3GBFOgNA4G5BBPmq\",\"isActive\":true,\"levelTeams\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798191000000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798191000000\"}},\"__v\":{\"$numberInt\":\"0\"},\"team\":{\"$oid\":\"64f0000000000000000000f3\"}}",
      "{\"_id\":{\"$oid\":\"64a00000000000000000dd08\"},\"firstName\":\"Hal\",\"lastName\":\"Kid\",\"loginId\":\"hal.kid.010110\",\"emailType\":\"self\",\"email\":\"hal@x.io\",\"gender\":\"Male\",\"dateOfBirth\":{\"$date\":{\"$numberLong\":\"1367798400000\"}},\"password\":\"$2a$04$loginoracleloginoracleO7Uy8RvuNR0588demAQBJ6p4uocOj8K\",\"isActive\":true,\"levelTeams\":[{\"level\":\"district\",\"team\":{\"$oid\":\"64f0000000000000000000f1\"},\"setAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"setByType\":\"coach\",\"via\":\"seed\"}],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798277400000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798277400000\"}},\"__v\":{\"$numberInt\":\"0\"},\"team\":{\"$oid\":\"64f0000000000000000000f1\"}}",
      "{\"_id\":{\"$oid\":\"64a00000000000000000dd09\"},\"firstName\":\"Ivy\",\"lastName\":\"Kid\",\"loginId\":\"ivy.kid.010110\",\"emailType\":\"self\",\"email\":\"ivy@x.io\",\"gender\":\"Female\",\"dateOfBirth\":{\"$date\":{\"$numberLong\":\"1367798400000\"}},\"password\":\"$2a$04$loginoracleloginoraclevyQ2eeW9LE7LS3fMxEa18eTltmzTUKy\",\"isActive\":true,\"levelTeams\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"},\"team\":null}"
+    ]
+   },
+   "frames": {
+    "coach": [
+     {
+      "event": "team_player_removed",
+      "data": {
+       "teamId": "64f0000000000000000000f1",
+       "playerId": "64a00000000000000000dd09",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
     ]
    }
   },
@@ -2084,6 +2161,18 @@
      "{\"_id\":{\"$oid\":\"64a00000000000000000dd08\"},\"firstName\":\"Hal\",\"lastName\":\"Kid\",\"loginId\":\"hal.kid.010110\",\"emailType\":\"self\",\"email\":\"hal@x.io\",\"gender\":\"Male\",\"dateOfBirth\":{\"$date\":{\"$numberLong\":\"1367798400000\"}},\"password\":\"$2a$04$loginoracleloginoracleO7Uy8RvuNR0588demAQBJ6p4uocOj8K\",\"isActive\":true,\"levelTeams\":[{\"level\":\"district\",\"team\":{\"$oid\":\"64f0000000000000000000f1\"},\"setAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"setByType\":\"coach\",\"via\":\"seed\"}],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798277400000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798277400000\"}},\"__v\":{\"$numberInt\":\"0\"},\"team\":{\"$oid\":\"64f0000000000000000000f1\"}}",
      "{\"_id\":{\"$oid\":\"64a00000000000000000dd09\"},\"firstName\":\"Ivy\",\"lastName\":\"Kid\",\"loginId\":\"ivy.kid.010110\",\"emailType\":\"self\",\"email\":\"ivy@x.io\",\"gender\":\"Female\",\"dateOfBirth\":{\"$date\":{\"$numberLong\":\"1367798400000\"}},\"password\":\"$2a$04$loginoracleloginoraclevyQ2eeW9LE7LS3fMxEa18eTltmzTUKy\",\"isActive\":true,\"levelTeams\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"},\"team\":null}"
     ]
+   },
+   "frames": {
+    "coach": [
+     {
+      "event": "team_player_removed",
+      "data": {
+       "teamId": "64f0000000000000000000f1",
+       "playerId": "64a00000000000000000dd02",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
+    ]
    }
   },
   {
@@ -2099,7 +2188,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   }
  ]
 }

@@ -1643,7 +1643,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "super admin: signs in",
@@ -1659,6 +1660,178 @@
    ],
    "headers": {
     "content-type": "application/json; charset=utf-8"
+   },
+   "db": {},
+   "frames": {}
+  },
+  {
+   "name": "admin: a socket in no room",
+   "socket": "connect",
+   "as": "idle",
+   "actor": "admin",
+   "auth": {
+    "token": "<token>"
+   },
+   "result": {
+    "connected": true
+   },
+   "frames": {},
+   "db": {}
+  },
+  {
+   "name": "super: a socket that watches",
+   "socket": "connect",
+   "as": "watch",
+   "actor": "super",
+   "auth": {
+    "token": "<token>"
+   },
+   "result": {
+    "connected": true
+   },
+   "frames": {},
+   "db": {}
+  },
+  {
+   "name": "super: joins the rooms it watches",
+   "socket": "emit",
+   "as": "watch",
+   "emits": [
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under14_competition_1"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under14_Competition I"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under14_competition_2"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under14_Competition II"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under14_competition_3"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under14_Competition III"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Female_Under14_competition_1"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Female_Under14_Competition I"
+     }
+    ],
+    [
+     "join_competition_room",
+     {
+      "competitionId": "64c000000000000000000009"
+     }
+    ],
+    [
+     "join_competition_room",
+     {
+      "competitionId": "64c0000000000000000000ca"
+     }
+    ]
+   ],
+   "result": null,
+   "frames": {
+    "watch": [
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under14_competition_1",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under14_Competition I",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under14_competition_2",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under14_Competition II",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under14_competition_3",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under14_Competition III",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Female_Under14_competition_1",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Female_Under14_Competition I",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "competition_64c000000000000000000009",
+       "message": "Joined competition room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "competition_64c0000000000000000000ca",
+       "message": "Joined competition room"
+      }
+     }
+    ]
    },
    "db": {}
   },
@@ -1677,7 +1850,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "unlock: a score id that is not an id",
@@ -1696,7 +1870,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Validation error\",\"code\":\"VALIDATION_ERROR\",\"correlationId\":\"<correlation>\",\"details\":{\"scoreId\":\"Invalid scoreId format\"}}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "unlock: no such sheet",
@@ -1715,7 +1890,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Score not found\",\"code\":\"NOT_FOUND\",\"correlationId\":\"<correlation>\"}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "unlock: another meet's sheet",
@@ -1734,7 +1910,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Score not found\",\"code\":\"NOT_FOUND\",\"correlationId\":\"<correlation>\"}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "unlock: the sheet, every athlete but the absent one reopened",
@@ -1766,6 +1943,62 @@
     "auditlogs": [
      "{\"_id\":{\"$oid\":\"<oid#1>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a1\"},\"adminType\":\"admin\",\"action\":\"SCORE_UPDATED\",\"resource\":\"API\",\"resourceId\":\"system\",\"details\":{\"operation\":\"SCORE_UPDATED\",\"timestamp\":\"2026-12-28T09:30:00.000Z\",\"correlationId\":\"<correlation>\",\"userId\":\"64a0000000000000000000a1\",\"userType\":\"admin\",\"competitionId\":\"64c000000000000000000009\",\"ip\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"method\":\"PUT\",\"path\":\"/scores/64d0000000000000000000a1/unlock\",\"url\":\"/api/admin/scores/64d0000000000000000000a1/unlock?competitionId=64c000000000000000000009\",\"scoreId\":\"64d0000000000000000000a1\",\"updatedFields\":[\"note\"],\"statusCode\":{\"$numberInt\":\"200\"},\"success\":true},\"ipAddress\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd01",
+       "playerName": "P1",
+       "teamId": "64f0000000000000000000f1",
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd02",
+       "playerName": "P2",
+       "teamId": "64f0000000000000000000f1",
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd01",
+       "playerName": "P1",
+       "teamId": "64f0000000000000000000f1",
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd02",
+       "playerName": "P2",
+       "teamId": "64f0000000000000000000f1",
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
+    ]
    }
   },
   {
@@ -1794,6 +2027,36 @@
      "{\"_id\":{\"$oid\":\"64d0000000000000000000a5\"},\"competition\":{\"$oid\":\"64c0000000000000000000ca\"},\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"teamId\":{\"$oid\":\"64f0000000000000000000f1\"},\"playerScores\":[{\"_id\":{\"$oid\":\"64d000000000000000010011\"},\"playerId\":{\"$oid\":\"64a00000000000000000dd01\"},\"playerName\":\"P1\",\"isFinalized\":false}],\"isLocked\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"__v\":{\"$numberInt\":\"0\"},\"lockedApparatus\":[],\"unlockedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"unlockedBy\":{\"$oid\":\"64a0000000000000000000a2\"}}",
      "{\"_id\":{\"$oid\":\"64d0000000000000000000a6\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"teamId\":{\"$oid\":\"64f0000000000000000000f3\"},\"playerScores\":[{\"_id\":{\"$oid\":\"64d000000000000000010016\"},\"playerId\":{\"$oid\":\"64a00000000000000000dd05\"},\"playerName\":\"P5\",\"apparatus\":\"Pole Mallakhamb\",\"judgeSlips\":[{\"_id\":{\"$oid\":\"64d000000000000000000012\"},\"judgeRole\":\"SR_JUDGE\",\"editCount\":{\"$numberInt\":\"3\"},\"total\":{\"$numberInt\":\"8\"}},{\"_id\":{\"$oid\":\"64d000000000000000000013\"},\"judgeRole\":\"J1\",\"editCount\":{\"$numberInt\":\"3\"},\"total\":{\"$numberInt\":\"8\"}},{\"_id\":{\"$oid\":\"64d000000000000000000014\"},\"judgeRole\":\"J2\",\"editCount\":{\"$numberInt\":\"1\"},\"total\":{\"$numberInt\":\"8\"}},{\"_id\":{\"$oid\":\"64d000000000000000000015\"},\"judgeRole\":\"CHIEF\",\"editCount\":{\"$numberInt\":\"2\"},\"total\":{\"$numberInt\":\"8\"}}]},{\"_id\":{\"$oid\":\"64d000000000000000010018\"},\"playerId\":{\"$oid\":\"64a00000000000000000dd05\"},\"playerName\":\"P5\",\"apparatus\":\"Rope Mallakhamb\",\"judgeSlips\":[{\"_id\":{\"$oid\":\"64d000000000000000000017\"},\"judgeRole\":\"SR_JUDGE\",\"editCount\":{\"$numberInt\":\"3\"},\"total\":{\"$numberInt\":\"8\"}}]},{\"_id\":{\"$oid\":\"64d000000000000000010020\"},\"playerId\":{\"$oid\":\"64a00000000000000000dd06\"},\"playerName\":\"P6\",\"apparatus\":\"Pole Mallakhamb\",\"isFinalized\":true,\"finalizedAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"finalScore\":{\"$numberInt\":\"9\"},\"averageMarks\":{\"$numberInt\":\"9\"},\"judgeSlips\":[{\"_id\":{\"$oid\":\"64d000000000000000000019\"},\"judgeRole\":\"J1\",\"editCount\":{\"$numberInt\":\"3\"},\"total\":{\"$numberInt\":\"8\"}}]}],\"isLocked\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"64d0000000000000000000a7\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"teamId\":{\"$oid\":\"64f0000000000000000000f3\"},\"playerScores\":[{\"_id\":{\"$oid\":\"64d000000000000000010024\"},\"playerId\":{\"$oid\":\"64a00000000000000000dd07\"},\"playerName\":\"P7\",\"apparatus\":\"Pole Mallakhamb\",\"judgeSlips\":[{\"_id\":{\"$oid\":\"64d000000000000000000021\"},\"judgeRole\":\"J1\",\"editCount\":{\"$numberInt\":\"3\"},\"total\":{\"$numberInt\":\"8\"}},{\"_id\":{\"$oid\":\"64d000000000000000000022\"},\"judgeRole\":\"J2\",\"editCount\":\"2\",\"total\":{\"$numberInt\":\"8\"}},{\"_id\":{\"$oid\":\"64d000000000000000000023\"},\"judgeRole\":\"J3\",\"editCount\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}}]}],\"isLocked\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+    ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd01",
+       "playerName": "P1",
+       "teamId": "64f0000000000000000000f1",
+       "apparatus": null,
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd01",
+       "playerName": "P1",
+       "teamId": "64f0000000000000000000f1",
+       "apparatus": null,
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
     ]
    }
   },
@@ -1831,6 +2094,62 @@
      "{\"_id\":{\"$oid\":\"64d0000000000000000000c4\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"competitionType\":\"competition_3\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":\"Rope Mallakhamb\",\"status\":\"waiting\",\"qualifiers\":[],\"tied\":[],\"skipped\":[],\"slices\":[],\"waitingFor\":[],\"withdrawn\":[],\"drawOrders\":[],\"computedAt\":null,\"finalizedAt\":null,\"finalizedBy\":null,\"frozenAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"staleSince\":null,\"staleNote\":\"\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"64d0000000000000000000c5\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"competitionType\":\"competition_3\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":\"Hanging Mallakhamb\",\"status\":\"waiting\",\"qualifiers\":[],\"tied\":[],\"skipped\":[],\"slices\":[],\"waitingFor\":[],\"withdrawn\":[],\"drawOrders\":[],\"computedAt\":null,\"finalizedAt\":null,\"finalizedBy\":null,\"frozenAt\":null,\"staleSince\":null,\"staleNote\":\"\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd01",
+       "playerName": "P1",
+       "teamId": "64f0000000000000000000f1",
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd01",
+       "playerName": "P1",
+       "teamId": "64f0000000000000000000f1",
+       "apparatus": "Rope Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd01",
+       "playerName": "P1",
+       "teamId": "64f0000000000000000000f1",
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd01",
+       "playerName": "P1",
+       "teamId": "64f0000000000000000000f1",
+       "apparatus": "Rope Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
+    ]
    }
   },
   {
@@ -1850,7 +2169,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Invalid _id: nope\",\"code\":\"INVALID_INPUT\",\"correlationId\":\"<correlation>\"}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "athlete: ids that are not ids",
@@ -1869,7 +2189,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "athlete: not on the sheet",
@@ -1888,7 +2209,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "athlete: not on that apparatus",
@@ -1907,7 +2229,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "athlete: another meet's sheet",
@@ -1926,7 +2249,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "athlete: one apparatus reopened",
@@ -1958,6 +2282,36 @@
     "auditlogs": [
      "{\"_id\":{\"$oid\":\"<oid#1>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a1\"},\"adminType\":\"admin\",\"action\":\"SCORE_UPDATED\",\"resource\":\"API\",\"resourceId\":\"system\",\"details\":{\"operation\":\"SCORE_UPDATED\",\"timestamp\":\"2026-12-28T09:30:00.000Z\",\"correlationId\":\"<correlation>\",\"userId\":\"64a0000000000000000000a1\",\"userType\":\"admin\",\"competitionId\":\"64c000000000000000000009\",\"ip\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"method\":\"PUT\",\"path\":\"/scores/64d0000000000000000000a1/unlock\",\"url\":\"/api/admin/scores/64d0000000000000000000a1/unlock?competitionId=64c000000000000000000009\",\"scoreId\":\"64d0000000000000000000a1\",\"updatedFields\":[\"note\"],\"statusCode\":{\"$numberInt\":\"200\"},\"success\":true},\"ipAddress\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a1\"},\"adminType\":\"admin\",\"action\":\"SCORE_UPDATED\",\"resource\":\"API\",\"resourceId\":\"system\",\"details\":{\"operation\":\"SCORE_UPDATED\",\"timestamp\":\"2026-12-28T09:30:00.000Z\",\"correlationId\":\"<correlation>\",\"userId\":\"64a0000000000000000000a1\",\"userType\":\"admin\",\"competitionId\":\"64c000000000000000000009\",\"ip\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"method\":\"PUT\",\"path\":\"/scores/64d0000000000000000000a2/players/64a00000000000000000dd03/unlock\",\"url\":\"/api/admin/scores/64d0000000000000000000a2/players/64a00000000000000000dd03/unlock?competitionId=64c000000000000000000009\",\"scoreId\":\"64d0000000000000000000a2\",\"updatedFields\":[\"apparatus\"],\"statusCode\":{\"$numberInt\":\"200\"},\"success\":true},\"ipAddress\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+    ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd03",
+       "playerName": "P3",
+       "teamId": "64f0000000000000000000f2",
+       "apparatus": "Rope Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd03",
+       "playerName": "P3",
+       "teamId": "64f0000000000000000000f2",
+       "apparatus": "Rope Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
     ]
    }
   },
@@ -1992,6 +2346,36 @@
      "{\"_id\":{\"$oid\":\"<oid#1>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a1\"},\"adminType\":\"admin\",\"action\":\"SCORE_UPDATED\",\"resource\":\"API\",\"resourceId\":\"system\",\"details\":{\"operation\":\"SCORE_UPDATED\",\"timestamp\":\"2026-12-28T09:30:00.000Z\",\"correlationId\":\"<correlation>\",\"userId\":\"64a0000000000000000000a1\",\"userType\":\"admin\",\"competitionId\":\"64c000000000000000000009\",\"ip\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"method\":\"PUT\",\"path\":\"/scores/64d0000000000000000000a1/unlock\",\"url\":\"/api/admin/scores/64d0000000000000000000a1/unlock?competitionId=64c000000000000000000009\",\"scoreId\":\"64d0000000000000000000a1\",\"updatedFields\":[\"note\"],\"statusCode\":{\"$numberInt\":\"200\"},\"success\":true},\"ipAddress\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a1\"},\"adminType\":\"admin\",\"action\":\"SCORE_UPDATED\",\"resource\":\"API\",\"resourceId\":\"system\",\"details\":{\"operation\":\"SCORE_UPDATED\",\"timestamp\":\"2026-12-28T09:30:00.000Z\",\"correlationId\":\"<correlation>\",\"userId\":\"64a0000000000000000000a1\",\"userType\":\"admin\",\"competitionId\":\"64c000000000000000000009\",\"ip\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"method\":\"PUT\",\"path\":\"/scores/64d0000000000000000000a2/players/64a00000000000000000dd03/unlock\",\"url\":\"/api/admin/scores/64d0000000000000000000a2/players/64a00000000000000000dd03/unlock?competitionId=64c000000000000000000009\",\"scoreId\":\"64d0000000000000000000a2\",\"updatedFields\":[\"apparatus\"],\"statusCode\":{\"$numberInt\":\"200\"},\"success\":true},\"ipAddress\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#3>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a1\"},\"adminType\":\"admin\",\"action\":\"SCORE_UPDATED\",\"resource\":\"API\",\"resourceId\":\"system\",\"details\":{\"operation\":\"SCORE_UPDATED\",\"timestamp\":\"2026-12-28T09:30:00.000Z\",\"correlationId\":\"<correlation>\",\"userId\":\"64a0000000000000000000a1\",\"userType\":\"admin\",\"competitionId\":\"64c000000000000000000009\",\"ip\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"method\":\"PUT\",\"path\":\"/scores/64d0000000000000000000a2/players/64a00000000000000000dd04/unlock\",\"url\":\"/api/admin/scores/64d0000000000000000000a2/players/64a00000000000000000dd04/unlock?competitionId=64c000000000000000000009\",\"scoreId\":\"64d0000000000000000000a2\",\"updatedFields\":[\"apparatus\"],\"statusCode\":{\"$numberInt\":\"200\"},\"success\":true},\"ipAddress\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+    ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd04",
+       "playerName": "P4",
+       "teamId": "64f0000000000000000000f2",
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd04",
+       "playerName": "P4",
+       "teamId": "64f0000000000000000000f2",
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
     ]
    }
   },
@@ -2029,6 +2413,36 @@
      "{\"_id\":{\"$oid\":\"64d0000000000000000000c4\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"competitionType\":\"competition_3\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":\"Rope Mallakhamb\",\"status\":\"waiting\",\"qualifiers\":[],\"tied\":[],\"skipped\":[],\"slices\":[],\"waitingFor\":[],\"withdrawn\":[],\"drawOrders\":[],\"computedAt\":null,\"finalizedAt\":null,\"finalizedBy\":null,\"frozenAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"staleSince\":null,\"staleNote\":\"\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"64d0000000000000000000c5\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"competitionType\":\"competition_3\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":\"Hanging Mallakhamb\",\"status\":\"waiting\",\"qualifiers\":[],\"tied\":[],\"skipped\":[],\"slices\":[],\"waitingFor\":[],\"withdrawn\":[],\"drawOrders\":[],\"computedAt\":null,\"finalizedAt\":null,\"finalizedBy\":null,\"frozenAt\":null,\"staleSince\":null,\"staleNote\":\"\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd03",
+       "playerName": "P3",
+       "teamId": "64f0000000000000000000f2",
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd03",
+       "playerName": "P3",
+       "teamId": "64f0000000000000000000f2",
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
+    ]
    }
   },
   {
@@ -2048,7 +2462,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "judge: switches to the meet",
@@ -2065,7 +2480,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NGEwMDAwMDAwMDAwMDAwMDAwMDAwYjEiLCJ1c2VyVHlwZSI6Imp1ZGdlIiwiY29tcGV0aXRpb25JZCI6IjY0YzAwMDAwMDAwMDAwMDAwMDAwMDAwOSIsImF1dGhfdGltZSI6MTc5ODQ1MDIwMCwiaWF0IjoxNzk4NDUwMjAwLCJleHAiOjE3OTg1MzY2MDB9.nG7K0n29ncq51WWX2FE3PnPIXSu4o1zk2O49G9PqVrk\",\"competition\":{\"_id\":\"64c000000000000000000009\",\"name\":\"Admin Meet\",\"level\":\"district\",\"place\":\"Pune\",\"year\":2026,\"status\":\"ongoing\",\"legacyFinals\":true,\"startDate\":\"2026-12-27T09:30:00.000Z\",\"endDate\":\"2027-01-03T09:30:00.000Z\",\"competitionTypes\":[\"competition_1\",\"competition_2\",\"competition_3\"],\"admins\":[],\"ageGroups\":[],\"customAgeGroups\":[],\"isDeleted\":false,\"registeredTeams\":[],\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0},\"assignments\":[{\"_id\":\"64e00000000000000000ac01\",\"competition\":\"64c000000000000000000009\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionTypes\":[\"competition_1\"],\"apparatus\":\"Pole Mallakhamb\",\"judgeType\":\"Senior Judge\",\"judgeNo\":1},{\"_id\":\"64e00000000000000000ac02\",\"competition\":\"64c000000000000000000009\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionTypes\":[\"competition_1\"],\"apparatus\":\"Rope Mallakhamb\",\"judgeType\":\"Judge 1\",\"judgeNo\":2}]},\"message\":\"Competition context set successfully\"}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "senior: no seat named",
@@ -2084,7 +2500,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "senior: ids that are not ids",
@@ -2103,7 +2520,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "senior: no such sheet",
@@ -2122,7 +2540,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "senior: not the Senior Judge on this apparatus",
@@ -2141,7 +2560,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "senior: not seated on this category",
@@ -2160,7 +2580,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "senior: a seat that is not a panel judge",
@@ -2179,7 +2600,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "senior: a Competition II sheet (the seat is Competition I)",
@@ -2198,7 +2620,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "senior: the seat still has edits left",
@@ -2217,7 +2640,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "senior: the athlete is final",
@@ -2236,7 +2660,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "senior: one seat restored",
@@ -2265,6 +2690,30 @@
      "{\"_id\":{\"$oid\":\"64d0000000000000000000a6\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"teamId\":{\"$oid\":\"64f0000000000000000000f3\"},\"playerScores\":[{\"judgeScores\":{\"seniorJudge\":{\"$numberInt\":\"0\"},\"judge1\":{\"$numberInt\":\"0\"},\"judge2\":{\"$numberInt\":\"0\"},\"judge3\":{\"$numberInt\":\"0\"},\"judge4\":{\"$numberInt\":\"0\"}},\"scoreBreakdown\":{\"difficulty\":{\"aClass\":{\"$numberInt\":\"0\"},\"bClass\":{\"$numberInt\":\"0\"},\"cClass\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"0\"}},\"combination\":{\"fullApparatusUtilization\":true,\"rightLeftExecution\":true,\"forwardBackwardFlexibility\":true,\"minimumElementCount\":true,\"total\":{\"$numberDouble\":\"1.6\"}},\"execution\":{\"$numberInt\":\"0\"},\"originality\":{\"$numberInt\":\"0\"}},\"tieBreakResolution\":{\"step\":null,\"method\":null,\"resolvedAt\":null},\"time\":\"\",\"executionAverage\":{\"$numberInt\":\"0\"},\"baseScore\":{\"$numberInt\":\"0\"},\"baseScoreApplied\":false,\"toleranceUsed\":{\"$numberInt\":\"0\"},\"averageMarks\":{\"$numberInt\":\"0\"},\"deduction\":{\"$numberInt\":\"0\"},\"otherDeduction\":{\"$numberInt\":\"0\"},\"finalScore\":{\"$numberInt\":\"0\"},\"isAbsent\":false,\"isFinalized\":false,\"finalizedAt\":null,\"tieBreakRank\":null,\"tieBreakNotes\":\"\",\"panelSize\":null,\"bonusAwarded\":false,\"bonusElementRef\":null,\"chestNo\":null,\"sequenceNo\":null,\"_id\":{\"$oid\":\"64d000000000000000010016\"},\"playerId\":{\"$oid\":\"64a00000000000000000dd05\"},\"playerName\":\"P5\",\"apparatus\":\"Pole Mallakhamb\",\"judgeSlips\":[{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000012\"},\"judgeRole\":\"SR_JUDGE\",\"editCount\":{\"$numberInt\":\"3\"},\"total\":{\"$numberInt\":\"8\"}},{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000013\"},\"judgeRole\":\"J1\",\"editCount\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}},{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000014\"},\"judgeRole\":\"J2\",\"editCount\":{\"$numberInt\":\"1\"},\"total\":{\"$numberInt\":\"8\"}},{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000015\"},\"judgeRole\":\"CHIEF\",\"editCount\":{\"$numberInt\":\"2\"},\"total\":{\"$numberInt\":\"8\"}}],\"elementSelections\":[]},{\"judgeScores\":{\"seniorJudge\":{\"$numberInt\":\"0\"},\"judge1\":{\"$numberInt\":\"0\"},\"judge2\":{\"$numberInt\":\"0\"},\"judge3\":{\"$numberInt\":\"0\"},\"judge4\":{\"$numberInt\":\"0\"}},\"scoreBreakdown\":{\"difficulty\":{\"aClass\":{\"$numberInt\":\"0\"},\"bClass\":{\"$numberInt\":\"0\"},\"cClass\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"0\"}},\"combination\":{\"fullApparatusUtilization\":true,\"rightLeftExecution\":true,\"forwardBackwardFlexibility\":true,\"minimumElementCount\":true,\"total\":{\"$numberDouble\":\"1.6\"}},\"execution\":{\"$numberInt\":\"0\"},\"originality\":{\"$numberInt\":\"0\"}},\"tieBreakResolution\":{\"step\":null,\"method\":null,\"resolvedAt\":null},\"time\":\"\",\"executionAverage\":{\"$numberInt\":\"0\"},\"baseScore\":{\"$numberInt\":\"0\"},\"baseScoreApplied\":false,\"toleranceUsed\":{\"$numberInt\":\"0\"},\"averageMarks\":{\"$numberInt\":\"0\"},\"deduction\":{\"$numberInt\":\"0\"},\"otherDeduction\":{\"$numberInt\":\"0\"},\"finalScore\":{\"$numberInt\":\"0\"},\"isAbsent\":false,\"isFinalized\":false,\"finalizedAt\":null,\"tieBreakRank\":null,\"tieBreakNotes\":\"\",\"panelSize\":null,\"bonusAwarded\":false,\"bonusElementRef\":null,\"chestNo\":null,\"sequenceNo\":null,\"_id\":{\"$oid\":\"64d000000000000000010018\"},\"playerId\":{\"$oid\":\"64a00000000000000000dd05\"},\"playerName\":\"P5\",\"apparatus\":\"Rope Mallakhamb\",\"judgeSlips\":[{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000017\"},\"judgeRole\":\"SR_JUDGE\",\"editCount\":{\"$numberInt\":\"3\"},\"total\":{\"$numberInt\":\"8\"}}],\"elementSelections\":[]},{\"judgeScores\":{\"seniorJudge\":{\"$numberInt\":\"0\"},\"judge1\":{\"$numberInt\":\"0\"},\"judge2\":{\"$numberInt\":\"0\"},\"judge3\":{\"$numberInt\":\"0\"},\"judge4\":{\"$numberInt\":\"0\"}},\"scoreBreakdown\":{\"difficulty\":{\"aClass\":{\"$numberInt\":\"0\"},\"bClass\":{\"$numberInt\":\"0\"},\"cClass\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"0\"}},\"combination\":{\"fullApparatusUtilization\":true,\"rightLeftExecution\":true,\"forwardBackwardFlexibility\":true,\"minimumElementCount\":true,\"total\":{\"$numberDouble\":\"1.6\"}},\"execution\":{\"$numberInt\":\"0\"},\"originality\":{\"$numberInt\":\"0\"}},\"tieBreakResolution\":{\"step\":null,\"method\":null,\"resolvedAt\":null},\"time\":\"\",\"executionAverage\":{\"$numberInt\":\"0\"},\"baseScore\":{\"$numberInt\":\"0\"},\"baseScoreApplied\":false,\"toleranceUsed\":{\"$numberInt\":\"0\"},\"deduction\":{\"$numberInt\":\"0\"},\"otherDeduction\":{\"$numberInt\":\"0\"},\"isAbsent\":false,\"tieBreakRank\":null,\"tieBreakNotes\":\"\",\"panelSize\":null,\"bonusAwarded\":false,\"bonusElementRef\":null,\"chestNo\":null,\"sequenceNo\":null,\"_id\":{\"$oid\":\"64d000000000000000010020\"},\"playerId\":{\"$oid\":\"64a00000000000000000dd06\"},\"playerName\":\"P6\",\"apparatus\":\"Pole Mallakhamb\",\"isFinalized\":true,\"finalizedAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"finalScore\":{\"$numberInt\":\"9\"},\"averageMarks\":{\"$numberInt\":\"9\"},\"judgeSlips\":[{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000019\"},\"judgeRole\":\"J1\",\"editCount\":{\"$numberInt\":\"3\"},\"total\":{\"$numberInt\":\"8\"}}],\"elementSelections\":[]}],\"isLocked\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"1\"},\"lockedApparatus\":[],\"remarks\":\"\",\"scorer\":\"\",\"timeKeeper\":\"\"}",
      "{\"_id\":{\"$oid\":\"64d0000000000000000000a7\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"teamId\":{\"$oid\":\"64f0000000000000000000f3\"},\"playerScores\":[{\"_id\":{\"$oid\":\"64d000000000000000010024\"},\"playerId\":{\"$oid\":\"64a00000000000000000dd07\"},\"playerName\":\"P7\",\"apparatus\":\"Pole Mallakhamb\",\"judgeSlips\":[{\"_id\":{\"$oid\":\"64d000000000000000000021\"},\"judgeRole\":\"J1\",\"editCount\":{\"$numberInt\":\"3\"},\"total\":{\"$numberInt\":\"8\"}},{\"_id\":{\"$oid\":\"64d000000000000000000022\"},\"judgeRole\":\"J2\",\"editCount\":\"2\",\"total\":{\"$numberInt\":\"8\"}},{\"_id\":{\"$oid\":\"64d000000000000000000023\"},\"judgeRole\":\"J3\",\"editCount\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}}]}],\"isLocked\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "edits_restored",
+      "data": {
+       "playerId": "64a00000000000000000dd05",
+       "teamId": "64f0000000000000000000f3",
+       "apparatus": "Pole Mallakhamb",
+       "judgeType": "Judge 1",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "edits_restored",
+      "data": {
+       "playerId": "64a00000000000000000dd05",
+       "teamId": "64f0000000000000000000f3",
+       "apparatus": "Pole Mallakhamb",
+       "judgeType": "Judge 1",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
+    ]
    }
   },
   {
@@ -2284,7 +2733,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "restore: the Senior Judge seat (with CHIEF)",
@@ -2318,6 +2768,30 @@
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a1\"},\"adminType\":\"admin\",\"action\":\"SCORE_UPDATED\",\"resource\":\"API\",\"resourceId\":\"system\",\"details\":{\"operation\":\"SCORE_UPDATED\",\"timestamp\":\"2026-12-28T09:30:00.000Z\",\"correlationId\":\"<correlation>\",\"userId\":\"64a0000000000000000000a1\",\"userType\":\"admin\",\"competitionId\":\"64c000000000000000000009\",\"ip\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"method\":\"PUT\",\"path\":\"/scores/64d0000000000000000000a2/players/64a00000000000000000dd03/unlock\",\"url\":\"/api/admin/scores/64d0000000000000000000a2/players/64a00000000000000000dd03/unlock?competitionId=64c000000000000000000009\",\"scoreId\":\"64d0000000000000000000a2\",\"updatedFields\":[\"apparatus\"],\"statusCode\":{\"$numberInt\":\"200\"},\"success\":true},\"ipAddress\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#3>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a1\"},\"adminType\":\"admin\",\"action\":\"SCORE_UPDATED\",\"resource\":\"API\",\"resourceId\":\"system\",\"details\":{\"operation\":\"SCORE_UPDATED\",\"timestamp\":\"2026-12-28T09:30:00.000Z\",\"correlationId\":\"<correlation>\",\"userId\":\"64a0000000000000000000a1\",\"userType\":\"admin\",\"competitionId\":\"64c000000000000000000009\",\"ip\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"method\":\"PUT\",\"path\":\"/scores/64d0000000000000000000a2/players/64a00000000000000000dd04/unlock\",\"url\":\"/api/admin/scores/64d0000000000000000000a2/players/64a00000000000000000dd04/unlock?competitionId=64c000000000000000000009\",\"scoreId\":\"64d0000000000000000000a2\",\"updatedFields\":[\"apparatus\"],\"statusCode\":{\"$numberInt\":\"200\"},\"success\":true},\"ipAddress\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#4>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a1\"},\"adminType\":\"admin\",\"action\":\"SCORE_UPDATED\",\"resource\":\"API\",\"resourceId\":\"system\",\"details\":{\"operation\":\"SCORE_UPDATED\",\"timestamp\":\"2026-12-28T09:30:00.000Z\",\"correlationId\":\"<correlation>\",\"userId\":\"64a0000000000000000000a1\",\"userType\":\"admin\",\"competitionId\":\"64c000000000000000000009\",\"ip\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"method\":\"PUT\",\"path\":\"/scores/64d0000000000000000000a6/players/64a00000000000000000dd05/restore-edits\",\"url\":\"/api/admin/scores/64d0000000000000000000a6/players/64a00000000000000000dd05/restore-edits?competitionId=64c000000000000000000009\",\"scoreId\":\"64d0000000000000000000a6\",\"updatedFields\":[\"apparatus\",\"judgeType\"],\"statusCode\":{\"$numberInt\":\"200\"},\"success\":true},\"ipAddress\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+    ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "edits_restored",
+      "data": {
+       "playerId": "64a00000000000000000dd05",
+       "teamId": "64f0000000000000000000f3",
+       "apparatus": "Pole Mallakhamb",
+       "judgeType": "Senior Judge",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "edits_restored",
+      "data": {
+       "playerId": "64a00000000000000000dd05",
+       "teamId": "64f0000000000000000000f3",
+       "apparatus": "Pole Mallakhamb",
+       "judgeType": "Senior Judge",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
     ]
    }
   },
@@ -2355,6 +2829,30 @@
      "{\"_id\":{\"$oid\":\"<oid#4>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a1\"},\"adminType\":\"admin\",\"action\":\"SCORE_UPDATED\",\"resource\":\"API\",\"resourceId\":\"system\",\"details\":{\"operation\":\"SCORE_UPDATED\",\"timestamp\":\"2026-12-28T09:30:00.000Z\",\"correlationId\":\"<correlation>\",\"userId\":\"64a0000000000000000000a1\",\"userType\":\"admin\",\"competitionId\":\"64c000000000000000000009\",\"ip\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"method\":\"PUT\",\"path\":\"/scores/64d0000000000000000000a6/players/64a00000000000000000dd05/restore-edits\",\"url\":\"/api/admin/scores/64d0000000000000000000a6/players/64a00000000000000000dd05/restore-edits?competitionId=64c000000000000000000009\",\"scoreId\":\"64d0000000000000000000a6\",\"updatedFields\":[\"apparatus\",\"judgeType\"],\"statusCode\":{\"$numberInt\":\"200\"},\"success\":true},\"ipAddress\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#5>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a1\"},\"adminType\":\"admin\",\"action\":\"SCORE_UPDATED\",\"resource\":\"API\",\"resourceId\":\"system\",\"details\":{\"operation\":\"SCORE_UPDATED\",\"timestamp\":\"2026-12-28T09:30:00.000Z\",\"correlationId\":\"<correlation>\",\"userId\":\"64a0000000000000000000a1\",\"userType\":\"admin\",\"competitionId\":\"64c000000000000000000009\",\"ip\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"method\":\"PUT\",\"path\":\"/scores/64d0000000000000000000a7/players/64a00000000000000000dd07/restore-edits\",\"url\":\"/api/admin/scores/64d0000000000000000000a7/players/64a00000000000000000dd07/restore-edits?competitionId=64c000000000000000000009\",\"scoreId\":\"64d0000000000000000000a7\",\"updatedFields\":[],\"statusCode\":{\"$numberInt\":\"200\"},\"success\":true},\"ipAddress\":\"203.0.113.7\",\"userAgent\":\"twinrun-scores/1\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "edits_restored",
+      "data": {
+       "playerId": "64a00000000000000000dd07",
+       "teamId": "64f0000000000000000000f3",
+       "apparatus": "Pole Mallakhamb",
+       "judgeType": null,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "edits_restored",
+      "data": {
+       "playerId": "64a00000000000000000dd07",
+       "teamId": "64f0000000000000000000f3",
+       "apparatus": "Pole Mallakhamb",
+       "judgeType": null,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
+    ]
    }
   },
   {
@@ -2374,7 +2872,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "restore: Super Admin, a row with no slips (its defaults saved)",
@@ -2403,6 +2902,30 @@
      "{\"_id\":{\"$oid\":\"64d0000000000000000000a6\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"teamId\":{\"$oid\":\"64f0000000000000000000f3\"},\"playerScores\":[{\"judgeScores\":{\"seniorJudge\":{\"$numberInt\":\"0\"},\"judge1\":{\"$numberInt\":\"0\"},\"judge2\":{\"$numberInt\":\"0\"},\"judge3\":{\"$numberInt\":\"0\"},\"judge4\":{\"$numberInt\":\"0\"}},\"scoreBreakdown\":{\"difficulty\":{\"aClass\":{\"$numberInt\":\"0\"},\"bClass\":{\"$numberInt\":\"0\"},\"cClass\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"0\"}},\"combination\":{\"fullApparatusUtilization\":true,\"rightLeftExecution\":true,\"forwardBackwardFlexibility\":true,\"minimumElementCount\":true,\"total\":{\"$numberDouble\":\"1.6\"}},\"execution\":{\"$numberInt\":\"0\"},\"originality\":{\"$numberInt\":\"0\"}},\"tieBreakResolution\":{\"step\":null,\"method\":null,\"resolvedAt\":null},\"time\":\"\",\"executionAverage\":{\"$numberInt\":\"0\"},\"baseScore\":{\"$numberInt\":\"0\"},\"baseScoreApplied\":false,\"toleranceUsed\":{\"$numberInt\":\"0\"},\"averageMarks\":{\"$numberInt\":\"0\"},\"deduction\":{\"$numberInt\":\"0\"},\"otherDeduction\":{\"$numberInt\":\"0\"},\"finalScore\":{\"$numberInt\":\"0\"},\"isAbsent\":false,\"isFinalized\":false,\"finalizedAt\":null,\"tieBreakRank\":null,\"tieBreakNotes\":\"\",\"panelSize\":null,\"bonusAwarded\":false,\"bonusElementRef\":null,\"chestNo\":null,\"sequenceNo\":null,\"_id\":{\"$oid\":\"64d000000000000000010016\"},\"playerId\":{\"$oid\":\"64a00000000000000000dd05\"},\"playerName\":\"P5\",\"apparatus\":\"Pole Mallakhamb\",\"judgeSlips\":[{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000012\"},\"judgeRole\":\"SR_JUDGE\",\"editCount\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}},{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000013\"},\"judgeRole\":\"J1\",\"editCount\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}},{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000014\"},\"judgeRole\":\"J2\",\"editCount\":{\"$numberInt\":\"1\"},\"total\":{\"$numberInt\":\"8\"}},{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000015\"},\"judgeRole\":\"CHIEF\",\"editCount\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}}],\"elementSelections\":[]},{\"judgeScores\":{\"seniorJudge\":{\"$numberInt\":\"0\"},\"judge1\":{\"$numberInt\":\"0\"},\"judge2\":{\"$numberInt\":\"0\"},\"judge3\":{\"$numberInt\":\"0\"},\"judge4\":{\"$numberInt\":\"0\"}},\"scoreBreakdown\":{\"difficulty\":{\"aClass\":{\"$numberInt\":\"0\"},\"bClass\":{\"$numberInt\":\"0\"},\"cClass\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"0\"}},\"combination\":{\"fullApparatusUtilization\":true,\"rightLeftExecution\":true,\"forwardBackwardFlexibility\":true,\"minimumElementCount\":true,\"total\":{\"$numberDouble\":\"1.6\"}},\"execution\":{\"$numberInt\":\"0\"},\"originality\":{\"$numberInt\":\"0\"}},\"tieBreakResolution\":{\"step\":null,\"method\":null,\"resolvedAt\":null},\"time\":\"\",\"executionAverage\":{\"$numberInt\":\"0\"},\"baseScore\":{\"$numberInt\":\"0\"},\"baseScoreApplied\":false,\"toleranceUsed\":{\"$numberInt\":\"0\"},\"averageMarks\":{\"$numberInt\":\"0\"},\"deduction\":{\"$numberInt\":\"0\"},\"otherDeduction\":{\"$numberInt\":\"0\"},\"finalScore\":{\"$numberInt\":\"0\"},\"isAbsent\":false,\"isFinalized\":false,\"finalizedAt\":null,\"tieBreakRank\":null,\"tieBreakNotes\":\"\",\"panelSize\":null,\"bonusAwarded\":false,\"bonusElementRef\":null,\"chestNo\":null,\"sequenceNo\":null,\"_id\":{\"$oid\":\"64d000000000000000010018\"},\"playerId\":{\"$oid\":\"64a00000000000000000dd05\"},\"playerName\":\"P5\",\"apparatus\":\"Rope Mallakhamb\",\"judgeSlips\":[{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000017\"},\"judgeRole\":\"SR_JUDGE\",\"editCount\":{\"$numberInt\":\"3\"},\"total\":{\"$numberInt\":\"8\"}}],\"elementSelections\":[]},{\"judgeScores\":{\"seniorJudge\":{\"$numberInt\":\"0\"},\"judge1\":{\"$numberInt\":\"0\"},\"judge2\":{\"$numberInt\":\"0\"},\"judge3\":{\"$numberInt\":\"0\"},\"judge4\":{\"$numberInt\":\"0\"}},\"scoreBreakdown\":{\"difficulty\":{\"aClass\":{\"$numberInt\":\"0\"},\"bClass\":{\"$numberInt\":\"0\"},\"cClass\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"0\"}},\"combination\":{\"fullApparatusUtilization\":true,\"rightLeftExecution\":true,\"forwardBackwardFlexibility\":true,\"minimumElementCount\":true,\"total\":{\"$numberDouble\":\"1.6\"}},\"execution\":{\"$numberInt\":\"0\"},\"originality\":{\"$numberInt\":\"0\"}},\"tieBreakResolution\":{\"step\":null,\"method\":null,\"resolvedAt\":null},\"time\":\"\",\"executionAverage\":{\"$numberInt\":\"0\"},\"baseScore\":{\"$numberInt\":\"0\"},\"baseScoreApplied\":false,\"toleranceUsed\":{\"$numberInt\":\"0\"},\"deduction\":{\"$numberInt\":\"0\"},\"otherDeduction\":{\"$numberInt\":\"0\"},\"isAbsent\":false,\"tieBreakRank\":null,\"tieBreakNotes\":\"\",\"panelSize\":null,\"bonusAwarded\":false,\"bonusElementRef\":null,\"chestNo\":null,\"sequenceNo\":null,\"_id\":{\"$oid\":\"64d000000000000000010020\"},\"playerId\":{\"$oid\":\"64a00000000000000000dd06\"},\"playerName\":\"P6\",\"apparatus\":\"Pole Mallakhamb\",\"isFinalized\":true,\"finalizedAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"finalScore\":{\"$numberInt\":\"9\"},\"averageMarks\":{\"$numberInt\":\"9\"},\"judgeSlips\":[{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000019\"},\"judgeRole\":\"J1\",\"editCount\":{\"$numberInt\":\"3\"},\"total\":{\"$numberInt\":\"8\"}}],\"elementSelections\":[]}],\"isLocked\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"2\"},\"lockedApparatus\":[],\"remarks\":\"\",\"scorer\":\"\",\"timeKeeper\":\"\"}",
      "{\"_id\":{\"$oid\":\"64d0000000000000000000a7\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"teamId\":{\"$oid\":\"64f0000000000000000000f3\"},\"playerScores\":[{\"judgeScores\":{\"seniorJudge\":{\"$numberInt\":\"0\"},\"judge1\":{\"$numberInt\":\"0\"},\"judge2\":{\"$numberInt\":\"0\"},\"judge3\":{\"$numberInt\":\"0\"},\"judge4\":{\"$numberInt\":\"0\"}},\"scoreBreakdown\":{\"difficulty\":{\"aClass\":{\"$numberInt\":\"0\"},\"bClass\":{\"$numberInt\":\"0\"},\"cClass\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"0\"}},\"combination\":{\"fullApparatusUtilization\":true,\"rightLeftExecution\":true,\"forwardBackwardFlexibility\":true,\"minimumElementCount\":true,\"total\":{\"$numberDouble\":\"1.6\"}},\"execution\":{\"$numberInt\":\"0\"},\"originality\":{\"$numberInt\":\"0\"}},\"tieBreakResolution\":{\"step\":null,\"method\":null,\"resolvedAt\":null},\"time\":\"\",\"executionAverage\":{\"$numberInt\":\"0\"},\"baseScore\":{\"$numberInt\":\"0\"},\"baseScoreApplied\":false,\"toleranceUsed\":{\"$numberInt\":\"0\"},\"averageMarks\":{\"$numberInt\":\"0\"},\"deduction\":{\"$numberInt\":\"0\"},\"otherDeduction\":{\"$numberInt\":\"0\"},\"finalScore\":{\"$numberInt\":\"0\"},\"isAbsent\":false,\"isFinalized\":false,\"finalizedAt\":null,\"tieBreakRank\":null,\"tieBreakNotes\":\"\",\"panelSize\":null,\"bonusAwarded\":false,\"bonusElementRef\":null,\"chestNo\":null,\"sequenceNo\":null,\"_id\":{\"$oid\":\"64d000000000000000010024\"},\"playerId\":{\"$oid\":\"64a00000000000000000dd07\"},\"playerName\":\"P7\",\"apparatus\":\"Pole Mallakhamb\",\"judgeSlips\":[{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000021\"},\"judgeRole\":\"J1\",\"editCount\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}},{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000022\"},\"judgeRole\":\"J2\",\"editCount\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}},{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000023\"},\"judgeRole\":\"J3\",\"editCount\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}}],\"elementSelections\":[]}],\"isLocked\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"1\"},\"lockedApparatus\":[],\"remarks\":\"\",\"scorer\":\"\",\"timeKeeper\":\"\"}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "edits_restored",
+      "data": {
+       "playerId": "64a00000000000000000dd01",
+       "teamId": "64f0000000000000000000f1",
+       "apparatus": "Pole Mallakhamb",
+       "judgeType": "Judge 4",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "edits_restored",
+      "data": {
+       "playerId": "64a00000000000000000dd01",
+       "teamId": "64f0000000000000000000f1",
+       "apparatus": "Pole Mallakhamb",
+       "judgeType": "Judge 4",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
+    ]
    }
   },
   {
@@ -2422,7 +2945,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "lock: a bad age group",
@@ -2441,7 +2965,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "lock: every sheet of the age group in the meet",
@@ -2470,6 +2995,16 @@
      "{\"_id\":{\"$oid\":\"64d0000000000000000000a6\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"teamId\":{\"$oid\":\"64f0000000000000000000f3\"},\"playerScores\":[{\"judgeScores\":{\"seniorJudge\":{\"$numberInt\":\"0\"},\"judge1\":{\"$numberInt\":\"0\"},\"judge2\":{\"$numberInt\":\"0\"},\"judge3\":{\"$numberInt\":\"0\"},\"judge4\":{\"$numberInt\":\"0\"}},\"scoreBreakdown\":{\"difficulty\":{\"aClass\":{\"$numberInt\":\"0\"},\"bClass\":{\"$numberInt\":\"0\"},\"cClass\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"0\"}},\"combination\":{\"fullApparatusUtilization\":true,\"rightLeftExecution\":true,\"forwardBackwardFlexibility\":true,\"minimumElementCount\":true,\"total\":{\"$numberDouble\":\"1.6\"}},\"execution\":{\"$numberInt\":\"0\"},\"originality\":{\"$numberInt\":\"0\"}},\"tieBreakResolution\":{\"step\":null,\"method\":null,\"resolvedAt\":null},\"time\":\"\",\"executionAverage\":{\"$numberInt\":\"0\"},\"baseScore\":{\"$numberInt\":\"0\"},\"baseScoreApplied\":false,\"toleranceUsed\":{\"$numberInt\":\"0\"},\"averageMarks\":{\"$numberInt\":\"0\"},\"deduction\":{\"$numberInt\":\"0\"},\"otherDeduction\":{\"$numberInt\":\"0\"},\"finalScore\":{\"$numberInt\":\"0\"},\"isAbsent\":false,\"isFinalized\":false,\"finalizedAt\":null,\"tieBreakRank\":null,\"tieBreakNotes\":\"\",\"panelSize\":null,\"bonusAwarded\":false,\"bonusElementRef\":null,\"chestNo\":null,\"sequenceNo\":null,\"_id\":{\"$oid\":\"64d000000000000000010016\"},\"playerId\":{\"$oid\":\"64a00000000000000000dd05\"},\"playerName\":\"P5\",\"apparatus\":\"Pole Mallakhamb\",\"judgeSlips\":[{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000012\"},\"judgeRole\":\"SR_JUDGE\",\"editCount\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}},{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000013\"},\"judgeRole\":\"J1\",\"editCount\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}},{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000014\"},\"judgeRole\":\"J2\",\"editCount\":{\"$numberInt\":\"1\"},\"total\":{\"$numberInt\":\"8\"}},{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000015\"},\"judgeRole\":\"CHIEF\",\"editCount\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}}],\"elementSelections\":[]},{\"judgeScores\":{\"seniorJudge\":{\"$numberInt\":\"0\"},\"judge1\":{\"$numberInt\":\"0\"},\"judge2\":{\"$numberInt\":\"0\"},\"judge3\":{\"$numberInt\":\"0\"},\"judge4\":{\"$numberInt\":\"0\"}},\"scoreBreakdown\":{\"difficulty\":{\"aClass\":{\"$numberInt\":\"0\"},\"bClass\":{\"$numberInt\":\"0\"},\"cClass\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"0\"}},\"combination\":{\"fullApparatusUtilization\":true,\"rightLeftExecution\":true,\"forwardBackwardFlexibility\":true,\"minimumElementCount\":true,\"total\":{\"$numberDouble\":\"1.6\"}},\"execution\":{\"$numberInt\":\"0\"},\"originality\":{\"$numberInt\":\"0\"}},\"tieBreakResolution\":{\"step\":null,\"method\":null,\"resolvedAt\":null},\"time\":\"\",\"executionAverage\":{\"$numberInt\":\"0\"},\"baseScore\":{\"$numberInt\":\"0\"},\"baseScoreApplied\":false,\"toleranceUsed\":{\"$numberInt\":\"0\"},\"averageMarks\":{\"$numberInt\":\"0\"},\"deduction\":{\"$numberInt\":\"0\"},\"otherDeduction\":{\"$numberInt\":\"0\"},\"finalScore\":{\"$numberInt\":\"0\"},\"isAbsent\":false,\"isFinalized\":false,\"finalizedAt\":null,\"tieBreakRank\":null,\"tieBreakNotes\":\"\",\"panelSize\":null,\"bonusAwarded\":false,\"bonusElementRef\":null,\"chestNo\":null,\"sequenceNo\":null,\"_id\":{\"$oid\":\"64d000000000000000010018\"},\"playerId\":{\"$oid\":\"64a00000000000000000dd05\"},\"playerName\":\"P5\",\"apparatus\":\"Rope Mallakhamb\",\"judgeSlips\":[{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000017\"},\"judgeRole\":\"SR_JUDGE\",\"editCount\":{\"$numberInt\":\"3\"},\"total\":{\"$numberInt\":\"8\"}}],\"elementSelections\":[]},{\"judgeScores\":{\"seniorJudge\":{\"$numberInt\":\"0\"},\"judge1\":{\"$numberInt\":\"0\"},\"judge2\":{\"$numberInt\":\"0\"},\"judge3\":{\"$numberInt\":\"0\"},\"judge4\":{\"$numberInt\":\"0\"}},\"scoreBreakdown\":{\"difficulty\":{\"aClass\":{\"$numberInt\":\"0\"},\"bClass\":{\"$numberInt\":\"0\"},\"cClass\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"0\"}},\"combination\":{\"fullApparatusUtilization\":true,\"rightLeftExecution\":true,\"forwardBackwardFlexibility\":true,\"minimumElementCount\":true,\"total\":{\"$numberDouble\":\"1.6\"}},\"execution\":{\"$numberInt\":\"0\"},\"originality\":{\"$numberInt\":\"0\"}},\"tieBreakResolution\":{\"step\":null,\"method\":null,\"resolvedAt\":null},\"time\":\"\",\"executionAverage\":{\"$numberInt\":\"0\"},\"baseScore\":{\"$numberInt\":\"0\"},\"baseScoreApplied\":false,\"toleranceUsed\":{\"$numberInt\":\"0\"},\"deduction\":{\"$numberInt\":\"0\"},\"otherDeduction\":{\"$numberInt\":\"0\"},\"isAbsent\":false,\"tieBreakRank\":null,\"tieBreakNotes\":\"\",\"panelSize\":null,\"bonusAwarded\":false,\"bonusElementRef\":null,\"chestNo\":null,\"sequenceNo\":null,\"_id\":{\"$oid\":\"64d000000000000000010020\"},\"playerId\":{\"$oid\":\"64a00000000000000000dd06\"},\"playerName\":\"P6\",\"apparatus\":\"Pole Mallakhamb\",\"isFinalized\":true,\"finalizedAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"finalScore\":{\"$numberInt\":\"9\"},\"averageMarks\":{\"$numberInt\":\"9\"},\"judgeSlips\":[{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000019\"},\"judgeRole\":\"J1\",\"editCount\":{\"$numberInt\":\"3\"},\"total\":{\"$numberInt\":\"8\"}}],\"elementSelections\":[]}],\"isLocked\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"2\"},\"lockedApparatus\":[],\"remarks\":\"\",\"scorer\":\"\",\"timeKeeper\":\"\",\"lockedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lockedBy\":{\"$oid\":\"64a0000000000000000000a1\"}}",
      "{\"_id\":{\"$oid\":\"64d0000000000000000000a7\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"teamId\":{\"$oid\":\"64f0000000000000000000f3\"},\"playerScores\":[{\"judgeScores\":{\"seniorJudge\":{\"$numberInt\":\"0\"},\"judge1\":{\"$numberInt\":\"0\"},\"judge2\":{\"$numberInt\":\"0\"},\"judge3\":{\"$numberInt\":\"0\"},\"judge4\":{\"$numberInt\":\"0\"}},\"scoreBreakdown\":{\"difficulty\":{\"aClass\":{\"$numberInt\":\"0\"},\"bClass\":{\"$numberInt\":\"0\"},\"cClass\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"0\"}},\"combination\":{\"fullApparatusUtilization\":true,\"rightLeftExecution\":true,\"forwardBackwardFlexibility\":true,\"minimumElementCount\":true,\"total\":{\"$numberDouble\":\"1.6\"}},\"execution\":{\"$numberInt\":\"0\"},\"originality\":{\"$numberInt\":\"0\"}},\"tieBreakResolution\":{\"step\":null,\"method\":null,\"resolvedAt\":null},\"time\":\"\",\"executionAverage\":{\"$numberInt\":\"0\"},\"baseScore\":{\"$numberInt\":\"0\"},\"baseScoreApplied\":false,\"toleranceUsed\":{\"$numberInt\":\"0\"},\"averageMarks\":{\"$numberInt\":\"0\"},\"deduction\":{\"$numberInt\":\"0\"},\"otherDeduction\":{\"$numberInt\":\"0\"},\"finalScore\":{\"$numberInt\":\"0\"},\"isAbsent\":false,\"isFinalized\":false,\"finalizedAt\":null,\"tieBreakRank\":null,\"tieBreakNotes\":\"\",\"panelSize\":null,\"bonusAwarded\":false,\"bonusElementRef\":null,\"chestNo\":null,\"sequenceNo\":null,\"_id\":{\"$oid\":\"64d000000000000000010024\"},\"playerId\":{\"$oid\":\"64a00000000000000000dd07\"},\"playerName\":\"P7\",\"apparatus\":\"Pole Mallakhamb\",\"judgeSlips\":[{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000021\"},\"judgeRole\":\"J1\",\"editCount\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}},{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000022\"},\"judgeRole\":\"J2\",\"editCount\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}},{\"difficultyScore\":{\"$numberInt\":\"0\"},\"combinationScore\":{\"$numberInt\":\"0\"},\"executionScore\":{\"$numberInt\":\"0\"},\"bonusScore\":{\"$numberInt\":\"0\"},\"breakdown\":null,\"submittedAt\":null,\"isChiefPrefilled\":false,\"judgeAccountId\":null,\"attribution\":null,\"_id\":{\"$oid\":\"64d000000000000000000023\"},\"judgeRole\":\"J3\",\"editCount\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}}],\"elementSelections\":[]}],\"isLocked\":true,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"1\"},\"lockedApparatus\":[],\"remarks\":\"\",\"scorer\":\"\",\"timeKeeper\":\"\",\"lockedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lockedBy\":{\"$oid\":\"64a0000000000000000000a1\"}}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "scores_locked",
+      "data": {
+       "ageGroup": "Under14"
+      }
+     }
+    ]
    }
   },
   {
@@ -2489,7 +3024,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "coach: signs in",
@@ -2506,7 +3042,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "coach: refused",
@@ -2521,7 +3058,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Access denied. Insufficient permissions.\",\"code\":\"INSUFFICIENT_PERMISSIONS\",\"requiredRoles\":[\"admin\",\"superadmin\"]}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "judge: refused on the admin route",
@@ -2540,7 +3078,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Access denied. Insufficient permissions.\",\"code\":\"INSUFFICIENT_PERMISSIONS\",\"requiredRoles\":[\"admin\",\"superadmin\"]}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   }
  ]
 }

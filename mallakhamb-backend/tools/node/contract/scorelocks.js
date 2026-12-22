@@ -12,7 +12,7 @@
  */
 const path = require('node:path');
 const L = require('./login');
-const { recordSteps } = require('./browser-steps');
+const { recordSteps, watcher } = require('./browser-steps');
 
 const OUT = path.join(__dirname, '..', '..', '..', 'contract', 'scorelocks.json');
 const COMP = '64c000000000000000000009'; // the admin's meet in login.js
@@ -103,6 +103,9 @@ const J = '/api/judge/scores';
 const STEPS = [
   { name: 'admin: signs in', actor: 'admin', method: 'POST', path: L.P.admin, body: { email: 'admin@x.test', password: 'Admin-Pass-1' } },
   { name: 'super admin: signs in', actor: 'super', method: 'POST', path: L.P.superadmin, body: { email: 'super@x.test', password: 'Super-Pass-1' } },
+  // a super admin's socket that watches the broadcasts, and the admin's in no room (Stage 5)
+  { name: 'admin: a socket in no room', socket: 'connect', as: 'idle', actor: 'admin', auth: { token: '<token>' } },
+  ...watcher('super', 'watch', [['Male', 'Under14', 'competition_1'], ['Male', 'Under14', 'competition_2'], ['Male', 'Under14', 'competition_3'], ['Female', 'Under14', 'competition_1']], [COMP, COMP_A]),
   { name: 'judge: signs in', actor: 'judge', method: 'POST', path: L.P.judge, body: { email: 'judge@x.test', password: 'Judge-Pass-1' } },
   // ---- the sheet unlock
   ad('unlock: a score id that is not an id', `${A}/nope/unlock${q}`),

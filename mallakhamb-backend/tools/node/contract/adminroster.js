@@ -13,7 +13,7 @@
  */
 const path = require('node:path');
 const L = require('./login');
-const { recordSteps } = require('./browser-steps');
+const { recordSteps, watcher } = require('./browser-steps');
 
 const OUT = path.join(__dirname, '..', '..', '..', 'contract', 'adminroster.json');
 const COMP = '64c000000000000000000009'; // the admin's meet in login.js
@@ -90,6 +90,8 @@ const q = (rest = '') => `?competitionId=${COMP}${rest}`;
 const STEPS = [
   { name: 'admin: signs in', actor: 'admin', method: 'POST', path: L.P.admin, body: { email: 'admin@x.test', password: 'Admin-Pass-1' } },
   { name: 'super admin: signs in', actor: 'super', method: 'POST', path: L.P.superadmin, body: { email: 'super@x.test', password: 'Super-Pass-1' } },
+  // a super admin's socket in the room Node sends team approvals to (Stage 5): a team has no competition path
+  ...watcher('super', 'watch', [], ['undefined']),
   // ---- the team list
   ad('teams: the meet\'s active entries, newest team first', 'GET', `${A}/teams${q()}`),
   ad('teams: a page of one', 'GET', `${A}/teams${q('&page=2&limit=1')}`),

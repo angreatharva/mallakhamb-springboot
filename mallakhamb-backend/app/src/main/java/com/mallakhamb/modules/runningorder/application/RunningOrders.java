@@ -35,6 +35,8 @@ import org.springframework.stereotype.Service;
 @Service
 public class RunningOrders {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RunningOrders.class);
+
     /** judge-assignment.util.js {@code SEQUENCE_JUDGE_TYPES}. */
     private static final List<String> SEQUENCE_JUDGE_TYPES = List.of("Senior Judge", "Scorer");
 
@@ -46,11 +48,94 @@ public class RunningOrders {
     private final Clock clock;
     private static final SecureRandom RANDOM = new SecureRandom();
 
-    public RunningOrders(MongoTemplate mongo, MongooseCompat compat, SubmittedTeams submitted, Clock clock) {
+    private final com.mallakhamb.realtime.api.RealtimePublisher publisher;
+
+    public RunningOrders(
+            MongoTemplate mongo,
+            MongooseCompat compat,
+            SubmittedTeams submitted,
+            Clock clock,
+            com.mallakhamb.realtime.api.RealtimePublisher publisher) {
         this.mongo = mongo;
         this.compat = compat;
         this.submitted = submitted;
         this.clock = clock;
+        this.publisher = publisher;
+    }
+
+    /**
+     * {@code broadcast(identity, reason, roster, actor, extra)}: {@code performance_order_updated} to both forms of the
+     * category's scoring room, once per socket, so every tablet on the panel sees the new order.
+     */
+    private void broadcast(
+            Map<String, Object> identity,
+            String reason,
+            Map<String, Object> roster,
+            Actor actor,
+            @Nullable String teamId) {
+        try {
+            Map<String, Object> p = new LinkedHashMap<>();
+            if (teamId != null) {
+                p.put("teamId", teamId);
+            }
+            p.put("reason", reason);
+            p.put("competition", idStr(identity.get("competition")));
+            p.put("gender", identity.get("gender"));
+            p.put("ageGroup", identity.get("ageGroup"));
+            p.put("competitionType", identity.get("competitionType"));
+            List<Object> teams = new ArrayList<>();
+            for (Object t : list(roster.get("teams"))) {
+                Map<String, Object> team = new LinkedHashMap<>();
+                team.put("_id", idStr(JsValues.get(t, "_id")));
+                copy(team, "lotNo", t);
+                copy(team, "position", t);
+                List<Object> players = new ArrayList<>();
+                for (Object pl : list(JsValues.get(t, "players"))) {
+                    Map<String, Object> player = new LinkedHashMap<>();
+                    player.put("_id", idStr(JsValues.get(pl, "_id")));
+                    copy(player, "lotNo", pl);
+                    copy(player, "position", pl);
+                    players.add(player);
+                }
+                team.put("players", players);
+                teams.add(team);
+            }
+            p.put("teams", teams);
+            p.put("playerWise", JsValues.truthy(roster.get("playerWise")));
+            List<Object> athletes = new ArrayList<>();
+            for (Object a : list(roster.get("athletes"))) {
+                Map<String, Object> athlete = new LinkedHashMap<>();
+                athlete.put("_id", idStr(JsValues.get(a, "_id")));
+                athlete.put("team", idStr(JsValues.get(JsValues.get(a, "team"), "_id")));
+                copy(athlete, "lotNo", a);
+                copy(athlete, "position", a);
+                athletes.add(athlete);
+            }
+            p.put("athletes", athletes);
+            p.put("updatedByName", JsValues.truthy(actor.name()) ? actor.name() : "");
+            p.put("updatedByRole", JsValues.truthy(actor.role()) ? actor.role() : "");
+            p.put("timestamp", com.mallakhamb.platform.json.JsJson.isoString(clock.millis()));
+            publisher.toRooms(
+                    com.mallakhamb.realtime.api.Rooms.scoringRoomIds(
+                            str(identity.get("gender")),
+                            str(identity.get("ageGroup")),
+                            str(identity.get("competitionType"))),
+                    "performance_order_updated",
+                    p);
+        } catch (RuntimeException e) {
+            log.atError().addKeyValue("error", e.getMessage()).log("Failed to broadcast performance order update");
+        }
+    }
+
+    /** {@code out[key] = src[key]}: a missing key stays out, a stored null is kept. */
+    private static void copy(Map<String, Object> out, String key, @Nullable Object src) {
+        if (src instanceof Map<?, ?> m && m.containsKey(key)) {
+            out.put(key, m.get(key));
+        }
+    }
+
+    private static @Nullable String raw(@Nullable Object v) {
+        return v == null ? null : JsValues.string(v);
     }
 
     /** The caller, for the audit fields: {@code { id, name, role }}. */
@@ -293,6 +378,7 @@ public class RunningOrders {
         stamp(updates, actor);
         Document saved = upsert(identity, updates);
         Map<String, Object> result = roster(competitionId, filters);
+        broadcast(identity, "lots_drawn", result, actor, null);
         putDefined(result, "_id", saved == null ? null : saved.get("_id"));
         return result;
     }
@@ -327,7 +413,9 @@ public class RunningOrders {
         updates.put("teamOrder", teamOrder);
         stamp(updates, actor);
         upsert(identity, updates);
-        return roster(competitionId, filters);
+        Map<String, Object> result = roster(competitionId, filters);
+        broadcast(identity, "team_order", result, actor, null);
+        return result;
     }
 
     /** {@code setPlayerOrder(competitionId, filters, teamId, playerIds, actor)}; a final's whole order when player-wise. */
@@ -393,7 +481,9 @@ public class RunningOrders {
         updates.put("playerOrders", playerOrders);
         stamp(updates, actor);
         upsert(identity, updates);
-        return roster(competitionId, filters);
+        Map<String, Object> result = roster(competitionId, filters);
+        broadcast(identity, "player_order", result, actor, idStr(teamId));
+        return result;
     }
 
     /** {@code setAthleteOrder}: a final's one flat order; lot numbers stay with the athlete who drew them. */
@@ -429,7 +519,9 @@ public class RunningOrders {
         updates.put("athleteOrder", athleteOrder);
         stamp(updates, actor);
         upsert(identity, updates);
-        return roster(competitionId, filters);
+        Map<String, Object> result = roster(competitionId, filters);
+        broadcast(identity, "player_order", result, actor, null);
+        return result;
     }
 
     /**

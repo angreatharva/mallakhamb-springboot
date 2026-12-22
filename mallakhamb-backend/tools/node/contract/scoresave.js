@@ -85,11 +85,18 @@ const STEPS = [
   { name: 'judge 1: signs in', actor: 'nia', method: 'POST', path: L.P.judge, body: { email: 'nopanel@x.test', password: 'Judge-Pass-2' } },
   { name: 'senior judge: signs in', actor: 'judge', method: 'POST', path: L.P.judge, body: { email: 'judge@x.test', password: 'Judge-Pass-1' } },
   { name: 'senior judge: switches to the meet', actor: 'judge', method: 'PUT', path: `/api/judge/competition/${COMP}/set`, userType: 'judge' },
+  // ---- sockets that watch the saves (Stage 5): the admin in both forms of the scoring room, judge 1 by its seats
+  { name: 'admin: a socket', socket: 'connect', as: 'adm', actor: 'admin', auth: { token: '<token>' } },
+  { name: 'admin: joins the scoring room', socket: 'emit', as: 'adm', event: 'join_scoring_room', data: { roomId: 'scoring_Male_Under14_competition_1' } },
+  { name: 'admin: joins its other form', socket: 'emit', as: 'adm', event: 'join_scoring_room', data: { roomId: 'scoring_Male_Under14_Competition I' } },
+  { name: 'admin: joins the Competition II room', socket: 'emit', as: 'adm', event: 'join_scoring_room', data: { roomId: 'scoring_Male_Under14_competition_2' } },
+  { name: 'judge 1: a socket (joins its seats)', socket: 'connect', as: 'nia', actor: 'nia', auth: { token: '<token>' } },
   // ---- the admin's sheet
   ad('admin: missing fields', {}),
   ad('admin: a whole sheet, first save', { ...cat(1), playerScores: [row(1, { judgeScores: marks, time: '1:30', deduction: 0, otherDeduction: 0, judgeSlips: [{ judgeRole: 'SR_JUDGE', total: 8, executionScore: 3 }] })],
     judgeDetails: { desk: 'D1', email: 'desk@x.io', phone: '9', seniorJudge: { name: 'Jo', email: 'jo@x.io', phone: '1' } }, timeKeeper: 'Tim', scorer: 'Sue' }),
   ad('admin: the sheet again, merged (a mark added, a second athlete)', { ...cat(1), playerScores: [row(1, { judgeScores: { judge4: 7.25 }, judgeSlips: [{ judgeRole: 'J4', total: 7.25 }] }), row(2, { judgeScores: marks })] }),
+  ad('admin: two marks and a breakdown, no slip (the breakdown is no one judge\'s)', { ...cat(1), playerScores: [row(8, { judgeScores: { seniorJudge: 8, judge1: 7 }, breakdown: okSlip })] }),
   ad('admin: a slip recorded for Judge 2', { ...cat(1), playerId: pid(1), playerName: 'P1', apparatus: 'Pole Mallakhamb', score: 7.8, judgeType: 'Judge 2', breakdown: { difficulty: { total: 2 }, combination: { total: 1.6 }, execution: 4, bonus: 0.2 } }),
   ad('admin: a slip over the ceiling', { ...cat(1), playerId: pid(1), score: 9, judgeType: 'Judge 2', breakdown: { difficulty: { total: 4 }, execution: 1 } }),
   ad('admin: a slip under the Execution floor', { ...cat(1), playerId: pid(1), score: 5, judgeType: 'Judge 2', breakdown: { execution: 0.05 } }),

@@ -83,6 +83,8 @@ const T = (n) => `/api/teams/${tid(n)}/players`;
 const STEPS = [
   signIn('ana', 1), signIn('ben', 2), signIn('cal', 3), signIn('dan', 4),
   { name: 'coach: signs in', actor: 'coach', method: 'POST', path: L.P.coach, body: { email: 'coach@x.test', password: 'Coach-Pass-1' } },
+  // the coach's socket (Stage 5): a roster change is sent to the coach the team answers to
+  { name: 'coach: a socket', socket: 'connect', as: 'coach', actor: 'coach', auth: { token: '<token>' } },
   // ---- teams to choose from
   ana('teams: every active team, newest first, coach populated', 'GET', '/api/players/teams'),
   ana('teams: entered at district (active entries, meets not deleted)', 'GET', '/api/players/teams?level=district'),

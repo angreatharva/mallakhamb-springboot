@@ -120,6 +120,12 @@ Wave 4b: `registration` (38 ops, plus the 5 moved from competition), `panel`.
 - [~] `notification`. N1 (K98): the email service (none with capture, Gmail API), Node's templates, the account mail wired into identity (`contract:notifications`, 14 steps; `contract:email-templates`, 9 cases). Left: smtp and resend providers (not used in production); the other modules' notices come with those modules.
 - [x] `audit` (K99): no operation to port; the services' own audit entries came with their modules and History with K97. The `auditOperation` wrapper comes with panel (`/api/admin/judges`) and scoring (the score unlocks), its only users.
 
+## Stage 5 — real-time (started 2026-12-22, branch `stage/5-realtime`)
+
+- [x] RT1 (K147): the Socket.IO server: handshake, judge auto-join, scoring and competition rooms, `score_update`, `time_record`, `scores_saved`; `contract:realtime` (46 steps) Diff-green.
+- [x] RT2 (K148): the business modules' broadcasts through `RealtimePublisher` (scoring, corrections, running order, competition, age groups, teams, approvals); nine oracles re-recorded with watching sockets, all Diff-green.
+- [ ] Stage 5 gate: the nine Web socket screens checked against Java in a browser (admin scoring, judge dashboard, sequence, team players, slip and panel review, Scorer, Time Keeper). Needs the React app pointed at the Java server and its Socket.IO port: the owner's check (03 §5 gate).
+
 ## Log
 
 | Date | Task | Note |
@@ -212,6 +218,8 @@ Wave 4b: `registration` (38 ops, plus the 5 moved from competition), `panel`.
 | 2026-12-18 | stats ST1 (K143) | results merged into master; `module/stats` started. The player and coach stats, 13 steps Diff-green, mutation 26/28 caught (2 equivalent). |
 | 2026-12-19 | stats ST2 (K144) | The judge stats and the fairness board, 19 steps Diff-green, mutation 27/29 caught (1 equivalent, 1 boundary not covered). stats 4/4. |
 | 2026-12-22 | platform, player teams (K145, K146) | stats merged; `module/remaining`. Platform 8 steps (mutation 6/7), player teams 56 steps (mutation 34/35). Stage 4's 298 operations all Diff-green. |
+| 2026-12-22 | Stage 5 RT1 (K147) | remaining merged; `stage/5-realtime`. The Socket.IO server, 46 socket steps Diff-green against Node's frames, mutation 28/30. |
+| 2026-12-22 | Stage 5 RT2 (K148) | The broadcasts through `RealtimePublisher`, nine oracles re-recorded with watching sockets, all Diff-green, mutation 27/27. |
 | 2026-11-29 | I5b, S3-1..S3-4 | Twin-run against Java (`--side=java`): identity 0 diffs through `judges`; the rest are knock-ons of modules not ported (K79). Rulebook runtime (K80). Eligibility, scoring and fee engines: every committed and full vector, 21 mutations caught (K81). Gradle 235+ tests. |
 | 2026-11-29 | Identity I6g-2 | `AccountsAdminService` (search, view, edits through save, temporary password, sign-out, active), `AccountsAdminController` (six routes), `MongooseCompat.setAndSave`. New oracle `contract:accounts` (36 steps); Java matches all; seven mutations caught with the new `build/mutate.py` (K78). Players with squad entries refused until the eligibility engine. Gradle 215 tests + smoke. |
 | 2026-11-28 | Identity I6g-1 | `SuperAdminService` (admins CRUD, coaches list and status), `SuperAdminController` (six routes), `Corrections` with the diff and undo, `MongooseCompat.hydrated`. New oracle `contract:superadmins` (26 steps); Java matches all; six mutations caught, one equivalent (K77). Gradle 214 tests + smoke. |

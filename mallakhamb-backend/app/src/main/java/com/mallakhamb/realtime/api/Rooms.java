@@ -52,7 +52,10 @@ public final class Rooms {
      * Node's scoringRoomIds on raw values; {@code null} means absent (JS {@code undefined}, which Node's template
      * literal writes as "undefined"). No gender or age group: no rooms.
      */
-    static List<String> scoringRoomIds(String gender, String ageGroup, String competitionType) {
+    public static List<String> scoringRoomIds(
+            @org.jspecify.annotations.Nullable String gender,
+            @org.jspecify.annotations.Nullable String ageGroup,
+            @org.jspecify.annotations.Nullable String competitionType) {
         if (gender == null || gender.isEmpty() || ageGroup == null || ageGroup.isEmpty()) {
             return List.of();
         }
@@ -63,7 +66,7 @@ public final class Rooms {
     }
 
     /** Node's normalizeCompetitionType: missing or empty is "Competition I"; a slug becomes its display form. */
-    static String normalizeCompetitionType(String competitionType) {
+    static String normalizeCompetitionType(@org.jspecify.annotations.Nullable String competitionType) {
         if (competitionType == null || competitionType.isEmpty()) {
             return CompetitionType.COMPETITION_1.display();
         }

@@ -30,10 +30,17 @@ public class AgeGroupService {
     private final MongooseCompat compat;
     private final Clock clock;
 
-    public AgeGroupService(MongoTemplate mongo, MongooseCompat compat, Clock clock) {
+    private final com.mallakhamb.realtime.api.RealtimePublisher publisher;
+
+    public AgeGroupService(
+            MongoTemplate mongo,
+            MongooseCompat compat,
+            Clock clock,
+            com.mallakhamb.realtime.api.RealtimePublisher publisher) {
         this.mongo = mongo;
         this.compat = compat;
         this.clock = clock;
+        this.publisher = publisher;
     }
 
     private static ApiException notFound(String what) {
@@ -89,7 +96,11 @@ public class AgeGroupService {
         if (modified == 0) {
             throw ApiException.of(ErrorCode.VALIDATION_ERROR, what + " has already been started", Map.of());
         }
-        // Socket.IO AGE_GROUP_STARTED to competition_<id>: Stage 5
+        Map<String, Object> started = new LinkedHashMap<>();
+        started.put("gender", gender);
+        started.put("ageGroup", ageGroup);
+        started.put("competitionType", competitionType);
+        publisher.toRoom("competition_" + JsValues.string(competitionId), "age_group_started", started);
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("success", true);
         out.put("message", what + " started successfully");
