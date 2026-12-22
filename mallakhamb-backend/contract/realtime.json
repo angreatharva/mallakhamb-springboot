@@ -776,7 +776,12 @@
      "competition_2"
     ],
     "admins": [],
-    "ageGroups": [],
+    "ageGroups": [
+     {
+      "gender": "Male",
+      "ageGroup": "Under14"
+     }
+    ],
     "customAgeGroups": [],
     "isDeleted": false,
     "registeredTeams": [],
@@ -837,7 +842,7 @@
    "actor": "nia",
    "method": "POST",
    "path": "/api/judge/login",
-   "body": "{\"success\":true,\"data\":{\"judge\":{\"_id\":\"64a0000000000000000000b2\",\"firstName\":\"Nia\",\"name\":\"Nia\",\"email\":\"nopanel@x.test\",\"competition\":\"64c000000000000000000009\",\"judgeType\":\"Judge 3\",\"judgeNo\":4,\"gender\":\"Male\",\"ageGroup\":null,\"competitionTypes\":[\"competition_1\"],\"allAssignments\":[{\"_id\":\"64e00000000000000000af04\",\"competition\":\"64c000000000000000000009\",\"gender\":\"Male\",\"competitionTypes\":[\"competition_1\"],\"apparatus\":\"Pole Mallakhamb\",\"judgeType\":\"Judge 3\",\"judgeNo\":4},{\"_id\":\"64e00000000000000000af01\",\"competition\":\"64c000000000000000000009\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"apparatus\":\"Pole Mallakhamb\",\"judgeType\":\"Judge 1\",\"judgeNo\":1}]},\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NGEwMDAwMDAwMDAwMDAwMDAwMDAwYjIiLCJ1c2VyVHlwZSI6Imp1ZGdlIiwiY29tcGV0aXRpb25JZCI6IjY0YzAwMDAwMDAwMDAwMDAwMDAwMDAwOSIsImF1dGhfdGltZSI6MTc5ODQ1MDIwMCwiaWF0IjoxNzk4NDUwMjAwLCJleHAiOjE3OTg1MzY2MDB9.pf6GADBlOwqr0iE7Brs6GaoIiG4OWYPo4p-5H8dkOaY\",\"competition\":{\"_id\":\"64c000000000000000000009\",\"name\":\"Admin Meet\",\"level\":\"district\",\"place\":\"Pune\",\"status\":\"ongoing\",\"startDate\":\"2026-12-27T09:30:00.000Z\",\"endDate\":\"2027-01-03T09:30:00.000Z\",\"ageGroups\":[],\"customAgeGroups\":[]},\"competitions\":[{\"_id\":\"64c000000000000000000009\",\"name\":\"Admin Meet\",\"level\":\"district\",\"place\":\"Pune\",\"status\":\"ongoing\",\"startDate\":\"2026-12-27T09:30:00.000Z\",\"endDate\":\"2027-01-03T09:30:00.000Z\",\"ageGroups\":[],\"customAgeGroups\":[]}]},\"message\":\"Login successful\"}",
+   "body": "{\"success\":true,\"data\":{\"judge\":{\"_id\":\"64a0000000000000000000b2\",\"firstName\":\"Nia\",\"name\":\"Nia\",\"email\":\"nopanel@x.test\",\"competition\":\"64c000000000000000000009\",\"judgeType\":\"Judge 3\",\"judgeNo\":4,\"gender\":\"Male\",\"ageGroup\":null,\"competitionTypes\":[\"competition_1\"],\"allAssignments\":[{\"_id\":\"64e00000000000000000af04\",\"competition\":\"64c000000000000000000009\",\"gender\":\"Male\",\"competitionTypes\":[\"competition_1\"],\"apparatus\":\"Pole Mallakhamb\",\"judgeType\":\"Judge 3\",\"judgeNo\":4},{\"_id\":\"64e00000000000000000af01\",\"competition\":\"64c000000000000000000009\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"apparatus\":\"Pole Mallakhamb\",\"judgeType\":\"Judge 1\",\"judgeNo\":1}]},\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NGEwMDAwMDAwMDAwMDAwMDAwMDAwYjIiLCJ1c2VyVHlwZSI6Imp1ZGdlIiwiY29tcGV0aXRpb25JZCI6IjY0YzAwMDAwMDAwMDAwMDAwMDAwMDAwOSIsImF1dGhfdGltZSI6MTc5ODQ1MDIwMCwiaWF0IjoxNzk4NDUwMjAwLCJleHAiOjE3OTg1MzY2MDB9.pf6GADBlOwqr0iE7Brs6GaoIiG4OWYPo4p-5H8dkOaY\",\"competition\":{\"_id\":\"64c000000000000000000009\",\"name\":\"Admin Meet\",\"level\":\"district\",\"place\":\"Pune\",\"status\":\"ongoing\",\"startDate\":\"2026-12-27T09:30:00.000Z\",\"endDate\":\"2027-01-03T09:30:00.000Z\",\"ageGroups\":[{\"gender\":\"Male\",\"ageGroup\":\"Under14\"}],\"customAgeGroups\":[]},\"competitions\":[{\"_id\":\"64c000000000000000000009\",\"name\":\"Admin Meet\",\"level\":\"district\",\"place\":\"Pune\",\"status\":\"ongoing\",\"startDate\":\"2026-12-27T09:30:00.000Z\",\"endDate\":\"2027-01-03T09:30:00.000Z\",\"ageGroups\":[{\"gender\":\"Male\",\"ageGroup\":\"Under14\"}],\"customAgeGroups\":[]}]},\"message\":\"Login successful\"}",
    "request": "{\"email\":\"nopanel@x.test\",\"password\":\"Judge-Pass-2\"}",
    "status": 200,
    "setCookie": [
@@ -855,7 +860,7 @@
    "actor": "tia",
    "method": "POST",
    "path": "/api/judge/login",
-   "body": "{\"success\":true,\"data\":{\"judge\":{\"_id\":\"64a0000000000000000000b6\",\"firstName\":\"Tia\",\"lastName\":\"Timer\",\"name\":\"Tia Timer\",\"email\":\"timer@x.test\",\"competition\":\"64c000000000000000000009\",\"judgeType\":\"Time Keeper\",\"judgeNo\":2,\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionTypes\":[],\"allAssignments\":[{\"_id\":\"64e00000000000000000af02\",\"competition\":\"64c000000000000000000009\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionTypes\":[],\"apparatus\":\"Pole Mallakhamb\",\"judgeType\":\"Time Keeper\",\"judgeNo\":2}]},\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NGEwMDAwMDAwMDAwMDAwMDAwMDAwYjYiLCJ1c2VyVHlwZSI6Imp1ZGdlIiwiY29tcGV0aXRpb25JZCI6IjY0YzAwMDAwMDAwMDAwMDAwMDAwMDAwOSIsImF1dGhfdGltZSI6MTc5ODQ1MDIwMCwiaWF0IjoxNzk4NDUwMjAwLCJleHAiOjE3OTg1MzY2MDB9.G7TtoEjbWyd53L_0NMC2nx7nAmp_NmLnvktxo_JMFAA\",\"competition\":{\"_id\":\"64c000000000000000000009\",\"name\":\"Admin Meet\",\"level\":\"district\",\"place\":\"Pune\",\"status\":\"ongoing\",\"startDate\":\"2026-12-27T09:30:00.000Z\",\"endDate\":\"2027-01-03T09:30:00.000Z\",\"ageGroups\":[],\"customAgeGroups\":[]},\"competitions\":[{\"_id\":\"64c000000000000000000009\",\"name\":\"Admin Meet\",\"level\":\"district\",\"place\":\"Pune\",\"status\":\"ongoing\",\"startDate\":\"2026-12-27T09:30:00.000Z\",\"endDate\":\"2027-01-03T09:30:00.000Z\",\"ageGroups\":[],\"customAgeGroups\":[]}]},\"message\":\"Login successful\"}",
+   "body": "{\"success\":true,\"data\":{\"judge\":{\"_id\":\"64a0000000000000000000b6\",\"firstName\":\"Tia\",\"lastName\":\"Timer\",\"name\":\"Tia Timer\",\"email\":\"timer@x.test\",\"competition\":\"64c000000000000000000009\",\"judgeType\":\"Time Keeper\",\"judgeNo\":2,\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionTypes\":[],\"allAssignments\":[{\"_id\":\"64e00000000000000000af02\",\"competition\":\"64c000000000000000000009\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionTypes\":[],\"apparatus\":\"Pole Mallakhamb\",\"judgeType\":\"Time Keeper\",\"judgeNo\":2}]},\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NGEwMDAwMDAwMDAwMDAwMDAwMDAwYjYiLCJ1c2VyVHlwZSI6Imp1ZGdlIiwiY29tcGV0aXRpb25JZCI6IjY0YzAwMDAwMDAwMDAwMDAwMDAwMDAwOSIsImF1dGhfdGltZSI6MTc5ODQ1MDIwMCwiaWF0IjoxNzk4NDUwMjAwLCJleHAiOjE3OTg1MzY2MDB9.G7TtoEjbWyd53L_0NMC2nx7nAmp_NmLnvktxo_JMFAA\",\"competition\":{\"_id\":\"64c000000000000000000009\",\"name\":\"Admin Meet\",\"level\":\"district\",\"place\":\"Pune\",\"status\":\"ongoing\",\"startDate\":\"2026-12-27T09:30:00.000Z\",\"endDate\":\"2027-01-03T09:30:00.000Z\",\"ageGroups\":[{\"gender\":\"Male\",\"ageGroup\":\"Under14\"}],\"customAgeGroups\":[]},\"competitions\":[{\"_id\":\"64c000000000000000000009\",\"name\":\"Admin Meet\",\"level\":\"district\",\"place\":\"Pune\",\"status\":\"ongoing\",\"startDate\":\"2026-12-27T09:30:00.000Z\",\"endDate\":\"2027-01-03T09:30:00.000Z\",\"ageGroups\":[{\"gender\":\"Male\",\"ageGroup\":\"Under14\"}],\"customAgeGroups\":[]}]},\"message\":\"Login successful\"}",
    "request": "{\"email\":\"timer@x.test\",\"password\":\"Judge-Pass-6\"}",
    "status": 200,
    "setCookie": [
@@ -1196,6 +1201,43 @@
     ]
    },
    "db": {}
+  },
+  {
+   "name": "admin: starts an age group (to the competition room)",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/admin/age-groups/start?competitionId=64c000000000000000000009",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"success\":true,\"message\":\"competition_1 for Male Under14 started successfully\"}}",
+   "request": "{\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"competition_1\"}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8"
+   },
+   "db": {},
+   "frames": {
+    "nia": [
+     {
+      "event": "age_group_started",
+      "data": {
+       "gender": "Male",
+       "ageGroup": "Under14",
+       "competitionType": "competition_1"
+      }
+     }
+    ],
+    "tia": [
+     {
+      "event": "age_group_started",
+      "data": {
+       "gender": "Male",
+       "ageGroup": "Under14",
+       "competitionType": "competition_1"
+      }
+     }
+    ]
+   }
   },
   {
    "name": "admin: joins the competition room",

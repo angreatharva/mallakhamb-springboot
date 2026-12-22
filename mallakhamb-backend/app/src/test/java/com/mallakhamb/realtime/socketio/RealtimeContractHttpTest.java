@@ -1,10 +1,15 @@
 package com.mallakhamb.realtime.socketio;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import com.mallakhamb.modules.identity.web.LoginContractTestBase;
 import com.mallakhamb.modules.identity.web.StepsContractTestBase;
 import com.mallakhamb.testing.PrivateMongod;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -54,5 +59,23 @@ class RealtimeContractHttpTest extends StepsContractTestBase {
     void javaSocketsAnswerAsNode() throws Exception {
         assumeTrue(mongod != null, "no mongod binary (set TWINRUN_MONGOD)");
         replaySteps("realtime.json", COLLECTIONS);
+    }
+
+    /** Node sets no io cookie, and a handshake never takes its session id from one (the K149 browser finding). */
+    @Test
+    void aHandshakeIgnoresAnIoCookieAndSetsNone() throws Exception {
+        assumeTrue(mongod != null, "no mongod binary (set TWINRUN_MONGOD)");
+        String planted = "11111111-2222-3333-4444-555555555555";
+        HttpResponse<String> response = HttpClient.newHttpClient()
+                .send(
+                        HttpRequest.newBuilder(URI.create(
+                                        "http://127.0.0.1:" + SOCKET_PORT + "/socket.io/?EIO=4&transport=polling"))
+                                .header("Cookie", "a=1; io=" + planted)
+                                .header("io", planted)
+                                .build(),
+                        HttpResponse.BodyHandlers.ofString());
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.body()).startsWith("0{\"sid\":\"").doesNotContain(planted);
+        assertThat(response.headers().allValues("set-cookie")).noneMatch(c -> c.startsWith("io="));
     }
 }

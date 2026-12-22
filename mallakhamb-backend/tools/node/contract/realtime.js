@@ -32,7 +32,7 @@ function seed() {
   s.competitions = [...s.competitions, {
     _id: L.oid(COMP), name: 'Admin Meet', level: 'district', place: 'Pune', year: 2026, status: 'ongoing',
     startDate: L.date(L.NOW - DAY), endDate: L.date(L.NOW + 6 * DAY), competitionTypes: ['competition_1', 'competition_2'],
-    admins: [], ageGroups: [], customAgeGroups: [], isDeleted: false, registeredTeams: [], ...at(DAY),
+    admins: [], ageGroups: [{ gender: 'Male', ageGroup: 'Under14' }], customAgeGroups: [], isDeleted: false, registeredTeams: [], ...at(DAY),
   }];
   const seat = (n, account, judgeType, extra) => ({
     _id: L.oid(`64e00000000000000000af0${n}`), judgeAccount: L.oid(account), competition: L.oid(COMP), gender: 'Male', ageGroup: 'Under14',
@@ -75,6 +75,8 @@ const STEPS = [
   emit('judge: another category is refused', 'nia', 'join_scoring_room', { roomId: 'scoring_Female_Under12_competition_1' }),
   emit('judge: a room that is not a scoring room', 'nia', 'join_scoring_room', { roomId: 'lobby' }),
   emit('super admin: a room id that is not a string', 'sup', 'join_scoring_room', { roomId: 42 }),
+  // the judge's token names the meet, so its socket is already in competition_<id>: it hears this, the admin (not yet in the room) does not
+  { name: 'admin: starts an age group (to the competition room)', actor: 'admin', method: 'POST', path: `/api/admin/age-groups/start?competitionId=${COMP}`, userType: 'admin', body: { gender: 'Male', ageGroup: 'Under14', competitionType: 'competition_1' } },
   emit('admin: joins the competition room', 'adm', 'join_competition_room', { competitionId: COMP }),
   emit('coach: another competition is refused', 'coach', 'join_competition_room', { competitionId: COMP }),
   emit('judge: its own competition', 'nia', 'join_competition_room', { competitionId: COMP }),
