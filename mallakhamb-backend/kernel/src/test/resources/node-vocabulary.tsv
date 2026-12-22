@@ -2,7 +2,7 @@
 enum	Gender	Male	Female
 enum	Apparatus	Pole Mallakhamb	Hanging Mallakhamb	Rope Mallakhamb
 enum	CompetitionType	competition_1	competition_2	competition_3
-enum	CompetitionLevel	district	zonal	state	national	international	university	dso
+enum	CompetitionLevel	district	zonal	state	national	international	university	dso	schools
 enum	JudgeSeat	Senior Judge	Judge 1	Judge 2	Judge 3	Judge 4	Scorer	Time Keeper
 enum	JudgeRole	CHIEF	SR_JUDGE	J1	J2	J3	J4	J5
 enum	Role	player	coach	admin	judge	superadmin
@@ -26,11 +26,29 @@ enum	ImportKind	excel
 enum	ElementPhase	MOUNT	HOLD	ACROBATIC	CATCH	DISMOUNT
 enum	ElementClass	A	B	C
 enum	SlipAttribution	recorded	inferred
+enum	CertificateEmailStatus	queued	sending	sent	failed	uncertain	cancelled
+enum	CertificateIssueStatus	issued	revoked
+enum	CertificateTemplateStatus	draft	verified	archived
+enum	CertificateTemplateKind	pdf	image
+enum	CertificateTemplateDetectedBy	text-layer	manual
+enum	CertificateTemplateType	text	choice
+enum	CertificateTemplateAlign	left	center	right
+enum	CertificateTemplateCase	as-is	upper	title
+enum	CertificateTemplateMode	strike	circle	tick
+enum	CertificateTemplateWhenNoMatch	strike-all	leave
+enum	EmailSendLogKind	password_reset	password_changed	email_change	player_id	level_team	qualifiers	certificates	other
+enum	EmailSendLogAccount	main	bulk
+enum	EmailSendLogOutcome	reserved	sent	failed	refused_quota
+enum	PasswordResetRequestKind	password_reset	email_change
+enum	PasswordResetRequestDelivery	pending	sent	failed	held_quota	no_email	desk
+enum	PasswordResetRequestSource	self	helpdesk
+enum	PasswordResetRequestClosedReason	used	expired	superseded	too_many_guesses	cancelled
 subset	Role.ACCOUNT_REQUESTERS	player	coach	admin	judge
 subset	EmailType.CONTACT	self	guardian
 subset	Role.REQUEST_DECIDERS	coach	superadmin
 subset	Role.ADMIN_ROLES	admin	superadmin
 subset	Role.AUDITED_ACTORS	admin	superadmin	coach	player
+subset	Role.RESET_ACCOUNTS	player	coach	admin	judge
 subset	CompetitionType.FINALS	competition_2	competition_3
 display	CompetitionType	competition_1	Competition I
 display	CompetitionType	competition_2	Competition II
@@ -50,10 +68,17 @@ agegroup.customPattern	^Custom[A-Za-z0-9]{1,40}$
 id	AccountRequestId	accountrequests
 id	AdminId	admins
 id	AuditLogId	auditlogs
+id	CertificateEmailId	certificateemails
+id	CertificateIssueId	certificateissues
+id	CertificateMeetId	certificatemeets
+id	CertificateTemplateId	certificatetemplates
 id	CoachId	coaches
 id	CompetitionId	competitions
+id	EmailSendLogId	emailsendlogs
+id	EmailSettingsId	emailsettings
 id	JudgeId	judgeassignments
 id	JudgeAccountId	judges
+id	PasswordResetRequestId	passwordresetrequests
 id	PerformanceOrderId	performanceorders
 id	PlayerId	players
 id	PlayerTeamConflictId	playerteamconflicts
@@ -72,6 +97,18 @@ field	AccountRequest.newEmailType	EmailType.CONTACT	nullable
 field	AccountRequest.decidedBy.userType	Role.REQUEST_DECIDERS	nullable
 field	Admin.role	Role.ADMIN_ROLES	-
 field	AuditLog.adminType	Role.AUDITED_ACTORS	-
+field	CertificateEmail.status	CertificateEmailStatus	-
+field	CertificateIssue.status	CertificateIssueStatus	-
+field	CertificateMeet.publicCode	pattern ^[a-z0-9-]{3,24}$ (certificates module)	-
+field	CertificateTemplate.status	CertificateTemplateStatus	-
+field	CertificateTemplate.source.kind	CertificateTemplateKind	-
+field	CertificateTemplate.detectedBy	CertificateTemplateDetectedBy	-
+field	CertificateTemplate.fields[].type	CertificateTemplateType	-
+field	CertificateTemplate.fields[].align	CertificateTemplateAlign	-
+field	CertificateTemplate.fields[].case	CertificateTemplateCase	-
+field	CertificateTemplate.fields[].color	pattern ^#[0-9a-fA-F]{6}$ (CertificateTemplate)	-
+field	CertificateTemplate.fields[].mode	CertificateTemplateMode	-
+field	CertificateTemplate.fields[].whenNoMatch	CertificateTemplateWhenNoMatch	-
 field	Competition.level	CompetitionLevel	-
 field	Competition.competitionTypes[]	CompetitionType	-
 field	Competition.apparatusConfig.$*[]	Apparatus	-
@@ -89,11 +126,19 @@ field	Competition.startedAgeGroups[].gender	Gender	-
 field	Competition.startedAgeGroups[].ageGroup	AgeGroup.category	-
 field	Competition.startedAgeGroups[].competitionType	CompetitionType	-
 field	Competition.championshipType	ChampionshipType	nullable
+field	EmailSendLog.kind	EmailSendLogKind	-
+field	EmailSendLog.account	EmailSendLogAccount	-
+field	EmailSendLog.outcome	EmailSendLogOutcome	-
 field	Judge.competitionTypes[]	CompetitionType	-
 field	Judge.gender	Gender	-
 field	Judge.ageGroup	AgeGroup.category	-
 field	Judge.judgeType	JudgeSeat	-
 field	JudgeAccount.certificationLevel	CertificationLevel	nullable
+field	PasswordResetRequest.kind	PasswordResetRequestKind	-
+field	PasswordResetRequest.accountType	Role.RESET_ACCOUNTS	-
+field	PasswordResetRequest.delivery	PasswordResetRequestDelivery	-
+field	PasswordResetRequest.source	PasswordResetRequestSource	-
+field	PasswordResetRequest.closedReason	PasswordResetRequestClosedReason	nullable
 field	PerformanceOrder.gender	Gender	-
 field	PerformanceOrder.ageGroup	AgeGroup.category	-
 field	PerformanceOrder.competitionType	CompetitionType	-

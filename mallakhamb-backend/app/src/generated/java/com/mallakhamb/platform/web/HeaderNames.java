@@ -17,7 +17,7 @@ public final class HeaderNames {
     /** Read by Node at infrastructure/createApp.js:48. */
     public static final String REQ_HOST = "host";
 
-    /** Read by Node at controllers/public.controller.js:90. */
+    /** Read by Node at controllers/public.controller.js:101. */
     public static final String REQ_IF_NONE_MATCH = "if-none-match";
 
     /** Read by Node at infrastructure/createApp.js:142. */
@@ -35,7 +35,7 @@ public final class HeaderNames {
     /** Read by Node at middleware/csrf.middleware.js. */
     public static final String REQ_X_CSRF_TOKEN = "x-csrf-token";
 
-    /** Read by Node at middleware/security.middleware.js:376. */
+    /** Read by Node at middleware/security.middleware.js:379. */
     public static final String REQ_X_FORWARDED_FOR = "x-forwarded-for";
 
     /** Read by Node at infrastructure/createApp.js:47. */
@@ -53,26 +53,32 @@ public final class HeaderNames {
     /** Set by Node at controllers/coach-player.controller.js:19. */
     public static final String RES_CACHE_CONTROL = "Cache-Control";
 
-    /** Set by Node at controllers/walk-in.controller.js:55. */
+    /** Set by Node at controllers/performance-order.controller.js:113. */
     public static final String RES_CONTENT_DISPOSITION = "Content-Disposition";
 
     /** Set by Node at routes/docs.routes.js:102. */
     public static final String RES_CONTENT_SECURITY_POLICY = "Content-Security-Policy";
 
-    /** Set by Node at controllers/walk-in.controller.js:54. */
+    /** Set by Node at controllers/performance-order.controller.js:112. */
     public static final String RES_CONTENT_TYPE = "Content-Type";
 
-    /** Set by Node at controllers/public.controller.js:87. */
+    /** Set by Node at controllers/public.controller.js:98. */
     public static final String RES_ETAG = "ETag";
 
     /** Set by Node at middleware/metrics-auth.middleware.js:65. */
     public static final String RES_WWW_AUTHENTICATE = "WWW-Authenticate";
+
+    /** Set by Node at routes/certificates.routes.js:111. */
+    public static final String RES_X_CERTIFICATE_WARNINGS = "X-Certificate-Warnings";
 
     /** Set by Node at middleware/correlation.middleware.js:43. */
     public static final String RES_X_CORRELATION_ID = "X-Correlation-ID";
 
     /** Set by Node at middleware/auth.middleware.js:299. */
     public static final String RES_X_NEW_TOKEN = "X-New-Token";
+
+    /** Set by Node at routes/certificates.routes.js:59. */
+    public static final String RES_X_ROBOTS_TAG = "X-Robots-Tag";
 
     private HeaderNames() {}
 }

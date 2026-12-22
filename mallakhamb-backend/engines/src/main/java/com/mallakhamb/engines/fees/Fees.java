@@ -225,15 +225,46 @@ public final class Fees {
         return out;
     }
 
-    public static List<Object> unpaidPlayers(@Nullable Object players, @Nullable Object paidEntries) {
-        Set<String> paid = paidPlayerIds(paidEntries);
+    /**
+     * {@code vacatedPaidEntries(players, paidEntries)}: paid places left by players removed after the team paid, the
+     * {@code paidEntries} whose player is no longer in the squad (owner 2026-12-09).
+     */
+    public static List<Object> vacatedPaidEntries(@Nullable Object players, @Nullable Object paidEntries) {
+        Set<String> inSquad = new LinkedHashSet<>();
+        for (Object entry : list(players)) {
+            String id = entryPlayerId(entry);
+            if (id != null && !id.isEmpty()) {
+                inSquad.add(id);
+            }
+        }
         List<Object> out = new ArrayList<>();
-        for (Object entry : Js.truthy(players) && players instanceof List<?> l ? l : List.of()) {
-            if (!paid.contains(entryPlayerId(entry))) {
-                out.add(entry);
+        for (Object e : list(paidEntries)) {
+            String id = entryPlayerId(e);
+            if (id != null && !id.isEmpty() && !inSquad.contains(id)) {
+                out.add(e);
             }
         }
         return out;
+    }
+
+    /**
+     * {@code unpaidPlayers(players, paidEntries)}: the entries that still owe their fee. A paid player is never charged
+     * again, and each vacated paid place covers the next new player for free (owner 2026-12-09).
+     */
+    public static List<Object> unpaidPlayers(@Nullable Object players, @Nullable Object paidEntries) {
+        Set<String> paid = paidPlayerIds(paidEntries);
+        List<Object> notPaid = new ArrayList<>();
+        for (Object entry : list(players)) {
+            if (!paid.contains(entryPlayerId(entry))) {
+                notPaid.add(entry);
+            }
+        }
+        int free = vacatedPaidEntries(players, paidEntries).size();
+        return free >= notPaid.size() ? new ArrayList<>() : new ArrayList<>(notPaid.subList(free, notPaid.size()));
+    }
+
+    private static List<?> list(@Nullable Object value) {
+        return Js.truthy(value) && value instanceof List<?> l ? l : List.of();
     }
 
     /** {@code calculateTeamPaymentAmount(players, competition, at, paidEntries)}: what the unpaid entries owe now. */
@@ -262,9 +293,22 @@ public final class Fees {
         return Js.isNullish(id) ? p : id;
     }
 
+    /** {@code copy(e)}: {@code {player: e.player?._id ?? e.player, amount, paidAt}}. */
+    private static Map<String, Object> copyPaid(@Nullable Object e) {
+        if (Js.isNullish(e)) {
+            throw JsTypeError.readOf(e, "player");
+        }
+        Map<String, Object> row = new LinkedHashMap<>();
+        row.put("player", playerRef(e));
+        row.put("amount", Js.get(e, "amount"));
+        row.put("paidAt", Js.get(e, "paidAt"));
+        return row;
+    }
+
     /**
-     * {@code paidEntriesAfterPayment(players, paidEntries, competition, at)}: the paid entries kept, then each unpaid
-     * entry with its fee now (0 when it cannot be priced) and {@code at}.
+     * {@code paidEntriesAfterPayment(players, paidEntries, competition, at)}: the paid players still in the squad; each
+     * new player takes over a vacated paid place (its amount and date) while any are left, the rest get their fee now
+     * (0 when it cannot be priced) and {@code at}; vacated places nobody took stay as the record.
      */
     public static List<Object> paidEntriesAfterPayment(
             @Nullable Object players,
@@ -273,32 +317,45 @@ public final class Fees {
             @Nullable Object at,
             double nowMillis) {
         Object when = Js.isUndefined(at) ? new Js.JsDateValue(nowMillis) : at;
+        List<Object> vacated = vacatedPaidEntries(players, paidEntries);
         List<Object> kept = new ArrayList<>();
-        for (Object e : Js.truthy(paidEntries) && paidEntries instanceof List<?> l ? l : List.of()) {
-            if (Js.isNullish(e)) {
-                throw JsTypeError.readOf(e, "player");
+        for (Object e : list(paidEntries)) {
+            boolean isVacated = false;
+            for (Object v : vacated) {
+                isVacated |= v == e; // Array.prototype.includes: the same entry object
             }
-            Map<String, Object> row = new LinkedHashMap<>();
-            row.put("player", playerRef(e));
-            row.put("amount", Js.get(e, "amount"));
-            row.put("paidAt", Js.get(e, "paidAt"));
-            kept.add(row);
+            if (!isVacated) {
+                kept.add(copyPaid(e));
+            }
         }
-        for (Object entry : unpaidPlayers(players, paidEntries)) {
-            if (entryPlayerId(entry) == null) {
+        Set<String> paid = paidPlayerIds(paidEntries);
+        int i = 0;
+        for (Object entry : list(players)) {
+            String id = entryPlayerId(entry);
+            if (id == null || id.isEmpty() || paid.contains(id)) {
                 continue;
             }
-            double fee;
-            try {
-                fee = calculatePlayerFee(entry, competition) + lateFeePerPlayer(competition, when, nowMillis);
-            } catch (RuntimeException ex) {
-                fee = 0;
-            }
+            Object place = i < vacated.size() ? vacated.get(i) : null;
+            i++;
             Map<String, Object> row = new LinkedHashMap<>();
             row.put("player", playerRef(entry));
-            row.put("amount", fee);
-            row.put("paidAt", when);
+            if (place != null) {
+                row.put("amount", Js.get(place, "amount"));
+                row.put("paidAt", Js.get(place, "paidAt"));
+            } else {
+                double fee;
+                try {
+                    fee = calculatePlayerFee(entry, competition) + lateFeePerPlayer(competition, when, nowMillis);
+                } catch (RuntimeException ex) {
+                    fee = 0;
+                }
+                row.put("amount", fee);
+                row.put("paidAt", when);
+            }
             kept.add(row);
+        }
+        for (int v = i; v < vacated.size(); v++) {
+            kept.add(copyPaid(vacated.get(v)));
         }
         return kept;
     }

@@ -12,7 +12,7 @@ import java.util.Set;
 /**
  * Wire values from the Mongoose enum on RefreshToken.userType.
  *
- * <p>Stored in: {@code AccountRequest.userType} as {@link #ACCOUNT_REQUESTERS}, {@code AccountRequest.decidedBy.userType} (nullable) as {@link #REQUEST_DECIDERS}, {@code Admin.role} as {@link #ADMIN_ROLES}, {@code AuditLog.adminType} as {@link #AUDITED_ACTORS}, {@code RefreshToken.userType}.
+ * <p>Stored in: {@code AccountRequest.userType} as {@link #ACCOUNT_REQUESTERS}, {@code AccountRequest.decidedBy.userType} (nullable) as {@link #REQUEST_DECIDERS}, {@code Admin.role} as {@link #ADMIN_ROLES}, {@code AuditLog.adminType} as {@link #AUDITED_ACTORS}, {@code PasswordResetRequest.accountType} as {@link #RESET_ACCOUNTS}, {@code RefreshToken.userType}.
  */
 public enum Role implements WireEnum {
     PLAYER("player"),
@@ -32,6 +32,9 @@ public enum Role implements WireEnum {
 
     /** The values {@code AuditLog.adminType} accepts. */
     public static final Set<Role> AUDITED_ACTORS = Collections.unmodifiableSet(EnumSet.of(ADMIN, SUPERADMIN, COACH, PLAYER));
+
+    /** The values {@code PasswordResetRequest.accountType} accepts. */
+    public static final Set<Role> RESET_ACCOUNTS = Collections.unmodifiableSet(EnumSet.of(PLAYER, COACH, ADMIN, JUDGE));
 
     private static final Map<String, Role> BY_WIRE = WireEnums.index(values());
 

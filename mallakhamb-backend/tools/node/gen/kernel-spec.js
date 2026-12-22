@@ -36,6 +36,23 @@ const CONCEPTS = {
   ElementPhase: { field: 'Score.playerScores[].elementSelections[].phase' },
   ElementClass: { field: 'Score.playerScores[].elementSelections[].class' },
   SlipAttribution: { field: 'Score.playerScores[].judgeSlips[].attribution' },
+  CertificateEmailStatus: { field: 'CertificateEmail.status' },
+  CertificateIssueStatus: { field: 'CertificateIssue.status' },
+  CertificateTemplateStatus: { field: 'CertificateTemplate.status' },
+  CertificateTemplateKind: { field: 'CertificateTemplate.source.kind' },
+  CertificateTemplateDetectedBy: { field: 'CertificateTemplate.detectedBy' },
+  CertificateTemplateType: { field: 'CertificateTemplate.fields[].type' },
+  CertificateTemplateAlign: { field: 'CertificateTemplate.fields[].align' },
+  CertificateTemplateCase: { field: 'CertificateTemplate.fields[].case' },
+  CertificateTemplateMode: { field: 'CertificateTemplate.fields[].mode' },
+  CertificateTemplateWhenNoMatch: { field: 'CertificateTemplate.fields[].whenNoMatch' },
+  EmailSendLogKind: { field: 'EmailSendLog.kind' },
+  EmailSendLogAccount: { field: 'EmailSendLog.account' },
+  EmailSendLogOutcome: { field: 'EmailSendLog.outcome' },
+  PasswordResetRequestKind: { field: 'PasswordResetRequest.kind' },
+  PasswordResetRequestDelivery: { field: 'PasswordResetRequest.delivery' },
+  PasswordResetRequestSource: { field: 'PasswordResetRequest.source' },
+  PasswordResetRequestClosedReason: { field: 'PasswordResetRequest.closedReason' },
 };
 
 /** Named subsets: a field that accepts fewer values than its concept (decisions E3, E5). */
@@ -46,6 +63,7 @@ const SUBSETS = {
   'Role.ADMIN_ROLES': 'Admin.role',
   'EmailType.CONTACT': 'AccountRequest.newEmailType',
   'CompetitionType.FINALS': 'Qualification.competitionType',
+  'Role.RESET_ACCOUNTS': 'PasswordResetRequest.accountType',
 };
 
 /** Fields whose value set fits several concepts: the decision, stated once. */
@@ -64,4 +82,10 @@ const PATTERN_FIELDS = {
   'cop-rules.CUSTOM_AGE_GROUP_RE': 'AgeGroup.custom key',
 };
 
-module.exports = { CONCEPTS, SUBSETS, FIELD_CONCEPT, DISPLAY_FORM_FIELDS, PATTERN_FIELDS };
+/** Pattern fields whose regex is the model's own (no shared config constant): validated by that module. */
+const FIELD_PATTERNS = {
+  'CertificateTemplate.fields[].color': 'pattern ^#[0-9a-fA-F]{6}$ (CertificateTemplate)',
+  'CertificateMeet.publicCode': 'pattern ^[a-z0-9-]{3,24}$ (certificates module)',
+};
+
+module.exports = { CONCEPTS, SUBSETS, FIELD_CONCEPT, DISPLAY_FORM_FIELDS, PATTERN_FIELDS, FIELD_PATTERNS };

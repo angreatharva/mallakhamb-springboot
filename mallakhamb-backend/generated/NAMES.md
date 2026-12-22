@@ -8,15 +8,17 @@ Each `rateLimit({...})` / limiter definition: window, max, key and refusal.
 
 | Where | Node |
 |---|---|
-| middleware/security.middleware.js:219 | `{ windowMs, max, message: { success: false, error: { message: 'Too many requests from this IP, please ` |
-| middleware/security.middleware.js:323 | `{ windowMs, max, keyGenerator: (req) => resolveUserId(req), message: { success: false, error: { m` |
-| middleware/security.middleware.js:371 | `{ windowMs, max, keyGenerator: (req) => { // Use user ID if authenticated, otherwise IP return req.user?._id?.t` |
-| middleware/security.middleware.js:403 | `{ windowMs, max, message: { success: false, error: { message: 'Too many authentication attempts, pleas` |
-| middleware/security.middleware.js:476 | `{ windowMs, max, keyGenerator: (req) => { const identifier = judgeLoginIdentifier(req); // Namespaced so an acc` |
-| middleware/security.middleware.js:549 | `{ windowMs, max, // Namespaced by the route (/coaches/login, /judge/login …) so one address // that is a coach and a jud` |
-| middleware/security.middleware.js:572 | `{ name: 'login', windowMs: 15 * 60 * 1000, max: 10, failedOnly: true, message: 'Too many failed sign-in a` |
-| middleware/security.middleware.js:579 | `{ name: 'reset-request', windowMs: 60 * 60 * 1000, max: 5, failedOnly: false, message: 'Too many reset co` |
-| middleware/security.middleware.js:586 | `{ name: 'reset-guess', windowMs: 15 * 60 * 1000, max: 10, failedOnly: true, message: 'Too many wrong code` |
+| middleware/security.middleware.js:222 | `{ windowMs, max, message: { success: false, error: { message: 'Too many requests from this IP, please ` |
+| middleware/security.middleware.js:326 | `{ windowMs, max, keyGenerator: (req) => resolveUserId(req), message: { success: false, error: { m` |
+| middleware/security.middleware.js:374 | `{ windowMs, max, keyGenerator: (req) => { // Use user ID if authenticated, otherwise IP return req.user?._id?.t` |
+| middleware/security.middleware.js:406 | `{ windowMs, max, message: { success: false, error: { message: 'Too many authentication attempts, pleas` |
+| middleware/security.middleware.js:479 | `{ windowMs, max, keyGenerator: (req) => { const identifier = judgeLoginIdentifier(req); // Namespaced so an acc` |
+| middleware/security.middleware.js:552 | `{ windowMs, max, // Namespaced by the route (/coaches/login, /judge/login …) so one address // that is a coach and a jud` |
+| middleware/security.middleware.js:575 | `{ name: 'login', windowMs: 15 * 60 * 1000, max: 10, failedOnly: true, message: 'Too many failed sign-in a` |
+| middleware/security.middleware.js:582 | `{ name: 'reset-request', windowMs: 60 * 60 * 1000, max: 5, failedOnly: false, message: 'Too many reset co` |
+| middleware/security.middleware.js:589 | `{ name: 'reset-guess', windowMs: 15 * 60 * 1000, max: 10, failedOnly: true, message: 'Too many wrong code` |
+| routes/certificates.routes.js:221 | `{ windowMs, max, skip, standardHeaders: true, legacyHeaders: false, message: { success: false, error: { message: 'Too many request` |
+| routes/password-helpdesk.routes.js:55 | `{ windowMs: 60 * 60 * 1000, max: 30, keyGenerator: (req) => 'helpdesk:${req.user?._id \|\| 'anon'}', skip: () => config.ge` |
 
 ## Cache keys
 
@@ -29,18 +31,18 @@ Keys passed to the cache service.
 | services/competition/competition.service.js:325 | `'competition:${competitionId}'` |
 | services/competition/competition.service.js:366 | `'competition:${competitionId}'` |
 | services/competition/competition.service.js:575 | `'competition:${competitionId}'` |
-| services/competition/registration.service.js:111 | `'competition:${competitionId}'` |
-| services/competition/registration.service.js:211 | `'competition:${competitionId}'` |
-| services/competition/registration.service.js:319 | `'competition:${competitionId}'` |
-| services/competition/registration.service.js:399 | `'competition:${competitionId}'` |
-| services/competition/registration.service.js:486 | `'competition:${competitionId}'` |
+| services/competition/registration.service.js:117 | `'competition:${competitionId}'` |
+| services/competition/registration.service.js:217 | `'competition:${competitionId}'` |
+| services/competition/registration.service.js:325 | `'competition:${competitionId}'` |
+| services/competition/registration.service.js:405 | `'competition:${competitionId}'` |
+| services/competition/registration.service.js:492 | `'competition:${competitionId}'` |
 | services/team/team.service.js:174 | `'team:${teamId}'` |
 | services/team/team.service.js:249 | `'team:${teamId}'` |
 | services/team/team.service.js:432 | `'team:${teamId}'` |
 | services/team/team.service.js:433 | `'team:${teamId}:roster'` |
 | services/team/team.service.js:519 | `'team:${teamId}'` |
 | services/team/team.service.js:520 | `'team:${teamId}:roster'` |
-| services/user/admin.service.js:648 | `'health_check'` |
+| services/user/admin.service.js:651 | `'health_check'` |
 | services/user/user.service.js:151 | `'user:${this.userType}:${userId}'` |
 | services/user/user.service.js:217 | `'user:${this.userType}:${userId}'` |
 | services/user/user.service.js:265 | `'user:${this.userType}:${userId}'` |
@@ -72,7 +74,8 @@ Email sends.
 
 | Where | Node |
 |---|---|
-| services/email/email.service.js:131 | `this.provider.sendEmail(options)` |
-| services/email/email.service.js:305 | `this.sendEmail({ to, subject, text, html })` |
-| services/email/email.service.js:324 | `this.sendEmail({ to, subject, text, html })` |
-| services/email/email.service.js:346 | `this.sendEmail({ to, subject, text, html })` |
+| services/certificates/certificate-mail.service.js:297 | `this.email.sendEmail({ to, subject: dry ? '[DRY RUN for ${row.email}] ${subject}' : subject, text, html, kind: 'certificates', ` |
+| services/email/email.service.js:197 | `this.provider.sendEmail(options)` |
+| services/email/email.service.js:427 | `this.sendEmail({ kind: 'password_reset', to, subject, text, html })` |
+| services/email/email.service.js:447 | `this.sendEmail({ kind: 'password_changed', to, subject, text, html })` |
+| services/email/email.service.js:470 | `this.sendEmail({ kind, competition, to, subject, text, html })` |

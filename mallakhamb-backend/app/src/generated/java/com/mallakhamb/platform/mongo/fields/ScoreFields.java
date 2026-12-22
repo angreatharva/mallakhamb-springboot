@@ -78,6 +78,7 @@ public final class ScoreFields {
     public static final String PLAYER_SCORES_SCORE_BREAKDOWN_DIFFICULTY_TOTAL = "playerScores.scoreBreakdown.difficulty.total";
     public static final String PLAYER_SCORES_SCORE_BREAKDOWN_EXECUTION = "playerScores.scoreBreakdown.execution";
     public static final String PLAYER_SCORES_SCORE_BREAKDOWN_ORIGINALITY = "playerScores.scoreBreakdown.originality";
+    public static final String PLAYER_SCORES_SCORER_LOCKED = "playerScores.scorerLocked";
     public static final String PLAYER_SCORES_SEQUENCE_NO = "playerScores.sequenceNo";
     public static final String PLAYER_SCORES_TIE_BREAK_NOTES = "playerScores.tieBreakNotes";
     public static final String PLAYER_SCORES_TIE_BREAK_RANK = "playerScores.tieBreakRank";

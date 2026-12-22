@@ -17,6 +17,54 @@ public final class ApiRoutes {
     /** {@code PUT /api/admin/players/{playerId}/team} (adminAssignPlayerTeam). */
     public static final String ADMIN_ASSIGN_PLAYER_TEAM = "/admin/players/{playerId}/team";
 
+    /** {@code GET /api/admin/certificates/meets/{competitionId}/list} (adminCertBoard). */
+    public static final String ADMIN_CERT_BOARD = "/admin/certificates/meets/{competitionId}/list";
+
+    /** {@code PUT /api/admin/certificates/issues/{issueId}} (adminCertCorrect). */
+    public static final String ADMIN_CERT_CORRECT = "/admin/certificates/issues/{issueId}";
+
+    /** {@code POST /api/admin/certificates/meets/{competitionId}/email/cancel} (adminCertEmailCancel). */
+    public static final String ADMIN_CERT_EMAIL_CANCEL = "/admin/certificates/meets/{competitionId}/email/cancel";
+
+    /** {@code POST /api/admin/certificates/meets/{competitionId}/email/continue} (adminCertEmailContinue). */
+    public static final String ADMIN_CERT_EMAIL_CONTINUE = "/admin/certificates/meets/{competitionId}/email/continue";
+
+    /** {@code POST /api/admin/certificates/meets/{competitionId}/email/retry} (adminCertEmailRetry). */
+    public static final String ADMIN_CERT_EMAIL_RETRY = "/admin/certificates/meets/{competitionId}/email/retry";
+
+    /** {@code POST /api/admin/certificates/meets/{competitionId}/email/send} (adminCertEmailSend). */
+    public static final String ADMIN_CERT_EMAIL_SEND = "/admin/certificates/meets/{competitionId}/email/send";
+
+    /** {@code GET /api/admin/certificates/meets/{competitionId}/email} (adminCertEmailStatus). */
+    public static final String ADMIN_CERT_EMAIL_STATUS = "/admin/certificates/meets/{competitionId}/email";
+
+    /** {@code POST /api/admin/certificates/meets/{competitionId}/issue-now} (adminCertIssueNow). */
+    public static final String ADMIN_CERT_ISSUE_NOW = "/admin/certificates/meets/{competitionId}/issue-now";
+
+    /** {@code GET /api/admin/certificates/issues/{issueId}/pdf} (adminCertIssuePdf). */
+    public static final String ADMIN_CERT_ISSUE_PDF = "/admin/certificates/issues/{issueId}/pdf";
+
+    /** {@code GET /api/admin/certificates/meets/{competitionId}/poster.pdf} (adminCertPoster). */
+    public static final String ADMIN_CERT_POSTER = "/admin/certificates/meets/{competitionId}/poster.pdf";
+
+    /** {@code GET /api/admin/certificates/meets/{competitionId}/qr.png} (adminCertQr). */
+    public static final String ADMIN_CERT_QR = "/admin/certificates/meets/{competitionId}/qr.png";
+
+    /** {@code POST /api/admin/certificates/meets/{competitionId}/reset-dry-run} (adminCertResetDryRun). */
+    public static final String ADMIN_CERT_RESET_DRY_RUN = "/admin/certificates/meets/{competitionId}/reset-dry-run";
+
+    /** {@code POST /api/admin/certificates/issues/{issueId}/revoke} (adminCertRevoke). */
+    public static final String ADMIN_CERT_REVOKE = "/admin/certificates/issues/{issueId}/revoke";
+
+    /** {@code PUT /api/admin/certificates/meets/{competitionId}} (adminCertSaveSettings). */
+    public static final String ADMIN_CERT_SAVE_SETTINGS = "/admin/certificates/meets/{competitionId}";
+
+    /** {@code GET /api/admin/certificates/meets/{competitionId}} (adminCertSettings). */
+    public static final String ADMIN_CERT_SETTINGS = "/admin/certificates/meets/{competitionId}";
+
+    /** {@code GET /api/admin/certificates/meets/{competitionId}/zip} (adminCertZip). */
+    public static final String ADMIN_CERT_ZIP = "/admin/certificates/meets/{competitionId}/zip";
+
     /** {@code DELETE /api/admin/tie-break/draws} (adminClearTieBreakDraw). */
     public static final String ADMIN_CLEAR_TIE_BREAK_DRAW = "/admin/tie-break/draws";
 
@@ -38,11 +86,32 @@ public final class ApiRoutes {
     /** {@code POST /api/admin/age-groups/{ageGroup}/end} (adminEndAgeGroup). */
     public static final String ADMIN_END_AGE_GROUP = "/admin/age-groups/{ageGroup}/end";
 
+    /** {@code GET /api/admin/lots/export} (adminExportLots). */
+    public static final String ADMIN_EXPORT_LOTS = "/admin/lots/export";
+
+    /** {@code GET /api/admin/invited-coaches} (adminGetInvitedCoaches). */
+    public static final String ADMIN_GET_INVITED_COACHES = "/admin/invited-coaches";
+
     /** {@code GET /api/admin/judges} (adminGetJudges). */
     public static final String ADMIN_GET_JUDGES = "/admin/judges";
 
     /** {@code GET /api/admin/lots} (adminGetLots). */
     public static final String ADMIN_GET_LOTS = "/admin/lots";
+
+    /** {@code POST /api/admin/helpdesk/accounts/{type}/{accountId}/email} (adminHelpdeskChangeEmail). */
+    public static final String ADMIN_HELPDESK_CHANGE_EMAIL = "/admin/helpdesk/accounts/{type}/{accountId}/email";
+
+    /** {@code POST /api/admin/helpdesk/accounts/{type}/{accountId}/code} (adminHelpdeskIssueCode). */
+    public static final String ADMIN_HELPDESK_ISSUE_CODE = "/admin/helpdesk/accounts/{type}/{accountId}/code";
+
+    /** {@code GET /api/admin/helpdesk/requests} (adminHelpdeskRequests). */
+    public static final String ADMIN_HELPDESK_REQUESTS = "/admin/helpdesk/requests";
+
+    /** {@code GET /api/admin/helpdesk/accounts} (adminHelpdeskSearch). */
+    public static final String ADMIN_HELPDESK_SEARCH = "/admin/helpdesk/accounts";
+
+    /** {@code POST /api/admin/helpdesk/accounts/{type}/{accountId}/temporary-password} (adminHelpdeskTemporaryPassword). */
+    public static final String ADMIN_HELPDESK_TEMPORARY_PASSWORD = "/admin/helpdesk/accounts/{type}/{accountId}/temporary-password";
 
     /** {@code GET /api/admin/rankings/individual} (adminIndividualRankings). */
     public static final String ADMIN_INDIVIDUAL_RANKINGS = "/admin/rankings/individual";
@@ -85,6 +154,9 @@ public final class ApiRoutes {
 
     /** {@code GET /api/admin/judge-accounts} (adminSearchJudgeAccounts). */
     public static final String ADMIN_SEARCH_JUDGE_ACCOUNTS = "/admin/judge-accounts";
+
+    /** {@code PUT /api/admin/invited-coaches} (adminSetInvitedCoaches). */
+    public static final String ADMIN_SET_INVITED_COACHES = "/admin/invited-coaches";
 
     /** {@code PUT /api/admin/lots/players} (adminSetPlayerOrder). */
     public static final String ADMIN_SET_PLAYER_ORDER = "/admin/lots/players";
@@ -205,6 +277,18 @@ public final class ApiRoutes {
 
     /** {@code POST /api/coaches/account-requests/{requestId}/approve} (coachApproveAccountRequest). */
     public static final String COACH_APPROVE_ACCOUNT_REQUEST = "/coaches/account-requests/{requestId}/approve";
+
+    /** {@code GET /api/coaches/certificates/competitions} (coachCertificateMeets). */
+    public static final String COACH_CERTIFICATE_MEETS = "/coaches/certificates/competitions";
+
+    /** {@code GET /api/coaches/certificates/{issueId}/pdf} (coachCertificatePdf). */
+    public static final String COACH_CERTIFICATE_PDF = "/coaches/certificates/{issueId}/pdf";
+
+    /** {@code GET /api/coaches/certificates} (coachCertificates). */
+    public static final String COACH_CERTIFICATES = "/coaches/certificates";
+
+    /** {@code GET /api/coaches/certificates/zip} (coachCertificateZip). */
+    public static final String COACH_CERTIFICATE_ZIP = "/coaches/certificates/zip";
 
     /** {@code POST /api/coaches/payments/create-order} (coachCreateOrder). */
     public static final String COACH_CREATE_ORDER = "/coaches/payments/create-order";
@@ -334,6 +418,15 @@ public final class ApiRoutes {
 
     /** {@code POST /api/desk/coaches/{coachId}/team} (deskEnsureTeam). */
     public static final String DESK_ENSURE_TEAM = "/desk/coaches/{coachId}/team";
+
+    /** {@code POST /api/desk/excel/preview} (deskExcelPreview). */
+    public static final String DESK_EXCEL_PREVIEW = "/desk/excel/preview";
+
+    /** {@code POST /api/desk/excel/report} (deskExcelReport). */
+    public static final String DESK_EXCEL_REPORT = "/desk/excel/report";
+
+    /** {@code POST /api/desk/excel/start} (deskExcelStart). */
+    public static final String DESK_EXCEL_START = "/desk/excel/start";
 
     /** {@code GET /api/desk/excel-template} (deskExcelTemplate). */
     public static final String DESK_EXCEL_TEMPLATE = "/desk/excel-template";
@@ -545,6 +638,18 @@ public final class ApiRoutes {
     /** {@code GET /api/players/team/level} (playerTeamAtLevel). */
     public static final String PLAYER_TEAM_AT_LEVEL = "/players/team/level";
 
+    /** {@code GET /api/public/certificates/list} (publicCertificateList). */
+    public static final String PUBLIC_CERTIFICATE_LIST = "/public/certificates/list";
+
+    /** {@code GET /api/public/certificates/competitions} (publicCertificateMeets). */
+    public static final String PUBLIC_CERTIFICATE_MEETS = "/public/certificates/competitions";
+
+    /** {@code GET /api/public/certificates/{issueId}/pdf} (publicCertificatePdf). */
+    public static final String PUBLIC_CERTIFICATE_PDF = "/public/certificates/{issueId}/pdf";
+
+    /** {@code GET /api/public/certificates/zip} (publicCertificateZip). */
+    public static final String PUBLIC_CERTIFICATE_ZIP = "/public/certificates/zip";
+
     /** {@code GET /api/public/competitions} (publicCompetitions). */
     public static final String PUBLIC_COMPETITIONS = "/public/competitions";
 
@@ -556,6 +661,9 @@ public final class ApiRoutes {
 
     /** {@code GET /api/public/judges} (publicJudges). */
     public static final String PUBLIC_JUDGES = "/public/judges";
+
+    /** {@code GET /api/public/overall-team-championship} (publicOverallTeamChampionship). */
+    public static final String PUBLIC_OVERALL_TEAM_CHAMPIONSHIP = "/public/overall-team-championship";
 
     /** {@code POST /api/public/save-score} (publicSaveScore). */
     public static final String PUBLIC_SAVE_SCORE = "/public/save-score";
@@ -599,6 +707,87 @@ public final class ApiRoutes {
     /** {@code POST /api/auth/reset-password-otp} (resetPasswordOtp). */
     public static final String RESET_PASSWORD_OTP = "/auth/reset-password-otp";
 
+    /** {@code DELETE /api/superadmin/certificates/templates/{templateId}} (saCertArchiveTemplate). */
+    public static final String SA_CERT_ARCHIVE_TEMPLATE = "/superadmin/certificates/templates/{templateId}";
+
+    /** {@code GET /api/superadmin/certificates/meets/{competitionId}/list} (saCertBoard). */
+    public static final String SA_CERT_BOARD = "/superadmin/certificates/meets/{competitionId}/list";
+
+    /** {@code GET /api/superadmin/certificates/catalogue} (saCertCatalogue). */
+    public static final String SA_CERT_CATALOGUE = "/superadmin/certificates/catalogue";
+
+    /** {@code PUT /api/superadmin/certificates/issues/{issueId}} (saCertCorrect). */
+    public static final String SA_CERT_CORRECT = "/superadmin/certificates/issues/{issueId}";
+
+    /** {@code POST /api/superadmin/certificates/templates/{templateId}/duplicate} (saCertDuplicate). */
+    public static final String SA_CERT_DUPLICATE = "/superadmin/certificates/templates/{templateId}/duplicate";
+
+    /** {@code POST /api/superadmin/certificates/meets/{competitionId}/email/cancel} (saCertEmailCancel). */
+    public static final String SA_CERT_EMAIL_CANCEL = "/superadmin/certificates/meets/{competitionId}/email/cancel";
+
+    /** {@code POST /api/superadmin/certificates/meets/{competitionId}/email/continue} (saCertEmailContinue). */
+    public static final String SA_CERT_EMAIL_CONTINUE = "/superadmin/certificates/meets/{competitionId}/email/continue";
+
+    /** {@code POST /api/superadmin/certificates/meets/{competitionId}/email/retry} (saCertEmailRetry). */
+    public static final String SA_CERT_EMAIL_RETRY = "/superadmin/certificates/meets/{competitionId}/email/retry";
+
+    /** {@code POST /api/superadmin/certificates/meets/{competitionId}/email/send} (saCertEmailSend). */
+    public static final String SA_CERT_EMAIL_SEND = "/superadmin/certificates/meets/{competitionId}/email/send";
+
+    /** {@code GET /api/superadmin/certificates/meets/{competitionId}/email} (saCertEmailStatus). */
+    public static final String SA_CERT_EMAIL_STATUS = "/superadmin/certificates/meets/{competitionId}/email";
+
+    /** {@code POST /api/superadmin/certificates/meets/{competitionId}/issue-now} (saCertIssueNow). */
+    public static final String SA_CERT_ISSUE_NOW = "/superadmin/certificates/meets/{competitionId}/issue-now";
+
+    /** {@code GET /api/superadmin/certificates/issues/{issueId}/pdf} (saCertIssuePdf). */
+    public static final String SA_CERT_ISSUE_PDF = "/superadmin/certificates/issues/{issueId}/pdf";
+
+    /** {@code GET /api/superadmin/certificates/meets/{competitionId}/poster.pdf} (saCertPoster). */
+    public static final String SA_CERT_POSTER = "/superadmin/certificates/meets/{competitionId}/poster.pdf";
+
+    /** {@code POST /api/superadmin/certificates/templates/{templateId}/preview} (saCertPreview). */
+    public static final String SA_CERT_PREVIEW = "/superadmin/certificates/templates/{templateId}/preview";
+
+    /** {@code GET /api/superadmin/certificates/meets/{competitionId}/qr.png} (saCertQr). */
+    public static final String SA_CERT_QR = "/superadmin/certificates/meets/{competitionId}/qr.png";
+
+    /** {@code POST /api/superadmin/certificates/templates/{templateId}/rename} (saCertRenameTemplate). */
+    public static final String SA_CERT_RENAME_TEMPLATE = "/superadmin/certificates/templates/{templateId}/rename";
+
+    /** {@code POST /api/superadmin/certificates/meets/{competitionId}/reset-dry-run} (saCertResetDryRun). */
+    public static final String SA_CERT_RESET_DRY_RUN = "/superadmin/certificates/meets/{competitionId}/reset-dry-run";
+
+    /** {@code POST /api/superadmin/certificates/issues/{issueId}/revoke} (saCertRevoke). */
+    public static final String SA_CERT_REVOKE = "/superadmin/certificates/issues/{issueId}/revoke";
+
+    /** {@code PUT /api/superadmin/certificates/meets/{competitionId}} (saCertSaveSettings). */
+    public static final String SA_CERT_SAVE_SETTINGS = "/superadmin/certificates/meets/{competitionId}";
+
+    /** {@code PUT /api/superadmin/certificates/templates/{templateId}} (saCertSaveTemplate). */
+    public static final String SA_CERT_SAVE_TEMPLATE = "/superadmin/certificates/templates/{templateId}";
+
+    /** {@code GET /api/superadmin/certificates/meets/{competitionId}} (saCertSettings). */
+    public static final String SA_CERT_SETTINGS = "/superadmin/certificates/meets/{competitionId}";
+
+    /** {@code GET /api/superadmin/certificates/templates/{templateId}} (saCertTemplate). */
+    public static final String SA_CERT_TEMPLATE = "/superadmin/certificates/templates/{templateId}";
+
+    /** {@code GET /api/superadmin/certificates/templates/{templateId}/pdf} (saCertTemplatePdf). */
+    public static final String SA_CERT_TEMPLATE_PDF = "/superadmin/certificates/templates/{templateId}/pdf";
+
+    /** {@code GET /api/superadmin/certificates/templates} (saCertTemplates). */
+    public static final String SA_CERT_TEMPLATES = "/superadmin/certificates/templates";
+
+    /** {@code POST /api/superadmin/certificates/templates} (saCertUpload). */
+    public static final String SA_CERT_UPLOAD = "/superadmin/certificates/templates";
+
+    /** {@code POST /api/superadmin/certificates/templates/{templateId}/verify} (saCertVerify). */
+    public static final String SA_CERT_VERIFY = "/superadmin/certificates/templates/{templateId}/verify";
+
+    /** {@code GET /api/superadmin/certificates/meets/{competitionId}/zip} (saCertZip). */
+    public static final String SA_CERT_ZIP = "/superadmin/certificates/meets/{competitionId}/zip";
+
     /** {@code POST /api/superadmin/fix/teams/{teamId}/change-coach} (saChangeCoach). */
     public static final String SA_CHANGE_COACH = "/superadmin/fix/teams/{teamId}/change-coach";
 
@@ -634,6 +823,24 @@ public final class ApiRoutes {
 
     /** {@code GET /api/superadmin/accounts/{type}/{accountId}} (saGetAccount). */
     public static final String SA_GET_ACCOUNT = "/superadmin/accounts/{type}/{accountId}";
+
+    /** {@code POST /api/superadmin/helpdesk/accounts/{type}/{accountId}/email} (saHelpdeskChangeEmail). */
+    public static final String SA_HELPDESK_CHANGE_EMAIL = "/superadmin/helpdesk/accounts/{type}/{accountId}/email";
+
+    /** {@code PUT /api/superadmin/helpdesk/email-settings} (saHelpdeskEmailSettings). */
+    public static final String SA_HELPDESK_EMAIL_SETTINGS = "/superadmin/helpdesk/email-settings";
+
+    /** {@code POST /api/superadmin/helpdesk/accounts/{type}/{accountId}/code} (saHelpdeskIssueCode). */
+    public static final String SA_HELPDESK_ISSUE_CODE = "/superadmin/helpdesk/accounts/{type}/{accountId}/code";
+
+    /** {@code GET /api/superadmin/helpdesk/requests} (saHelpdeskRequests). */
+    public static final String SA_HELPDESK_REQUESTS = "/superadmin/helpdesk/requests";
+
+    /** {@code GET /api/superadmin/helpdesk/accounts} (saHelpdeskSearch). */
+    public static final String SA_HELPDESK_SEARCH = "/superadmin/helpdesk/accounts";
+
+    /** {@code POST /api/superadmin/helpdesk/accounts/{type}/{accountId}/temporary-password} (saHelpdeskTemporaryPassword). */
+    public static final String SA_HELPDESK_TEMPORARY_PASSWORD = "/superadmin/helpdesk/accounts/{type}/{accountId}/temporary-password";
 
     /** {@code GET /api/superadmin/history} (saHistory). */
     public static final String SA_HISTORY = "/superadmin/history";
@@ -770,8 +977,17 @@ public final class ApiRoutes {
     /** {@code POST /api/superadmin/lots/draw} (superAdminDrawLots). */
     public static final String SUPER_ADMIN_DRAW_LOTS = "/superadmin/lots/draw";
 
+    /** {@code GET /api/superadmin/entries/export} (superAdminExportEntries). */
+    public static final String SUPER_ADMIN_EXPORT_ENTRIES = "/superadmin/entries/export";
+
+    /** {@code GET /api/superadmin/lots/export} (superAdminExportLots). */
+    public static final String SUPER_ADMIN_EXPORT_LOTS = "/superadmin/lots/export";
+
     /** {@code GET /api/superadmin/competitions/{id}} (superAdminGetCompetition). */
     public static final String SUPER_ADMIN_GET_COMPETITION = "/superadmin/competitions/{id}";
+
+    /** {@code GET /api/superadmin/invited-coaches} (superAdminGetInvitedCoaches). */
+    public static final String SUPER_ADMIN_GET_INVITED_COACHES = "/superadmin/invited-coaches";
 
     /** {@code GET /api/superadmin/judges} (superAdminGetJudges). */
     public static final String SUPER_ADMIN_GET_JUDGES = "/superadmin/judges";
@@ -823,6 +1039,9 @@ public final class ApiRoutes {
 
     /** {@code GET /api/superadmin/judge-accounts} (superAdminSearchJudgeAccounts). */
     public static final String SUPER_ADMIN_SEARCH_JUDGE_ACCOUNTS = "/superadmin/judge-accounts";
+
+    /** {@code PUT /api/superadmin/invited-coaches} (superAdminSetInvitedCoaches). */
+    public static final String SUPER_ADMIN_SET_INVITED_COACHES = "/superadmin/invited-coaches";
 
     /** {@code PUT /api/superadmin/lots/players} (superAdminSetPlayerOrder). */
     public static final String SUPER_ADMIN_SET_PLAYER_ORDER = "/superadmin/lots/players";

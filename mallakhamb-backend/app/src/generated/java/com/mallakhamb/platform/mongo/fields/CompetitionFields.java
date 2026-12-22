@@ -34,6 +34,7 @@ public final class CompetitionFields {
     public static final String EDITION_REF = "editionRef";
     public static final String END_DATE = "endDate";
     public static final String FEE_DUE_DATE = "feeDueDate";
+    public static final String INVITED_COACHES = "invitedCoaches";
     public static final String IS_DELETED = "isDeleted";
     public static final String LATE_FEE = "lateFee";
     public static final String LEGACY_FINALS = "legacyFinals";

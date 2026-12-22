@@ -20,10 +20,14 @@ const fail = (msg) => {
   throw new Error(`gen-fields: ${msg}`);
 };
 
-/** registeredTeams.players.ageGroup -> REGISTERED_TEAMS_PLAYERS_AGE_GROUP; _id -> ID; __v -> VERSION. */
+/**
+ * registeredTeams.players.ageGroup -> REGISTERED_TEAMS_PLAYERS_AGE_GROUP; _id -> ID; __v -> VERSION; a real `version`
+ * field (CertificateTemplate) -> VERSION_FIELD, so VERSION keeps meaning __v everywhere (K151).
+ */
 function constName(p) {
   if (p === '_id') return 'ID';
   if (p === '__v') return 'VERSION';
+  if (p === 'version') return 'VERSION_FIELD';
   return p
     .split('.')
     .map((part) => part.replace(/^_+/, '').replace(/([a-z0-9])([A-Z])/g, '$1_$2').toUpperCase())

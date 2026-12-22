@@ -27,11 +27,15 @@ response-header	RES_CONTENT_SECURITY_POLICY	Content-Security-Policy
 response-header	RES_CONTENT_TYPE	Content-Type
 response-header	RES_ETAG	ETag
 response-header	RES_WWW_AUTHENTICATE	WWW-Authenticate
+response-header	RES_X_CERTIFICATE_WARNINGS	X-Certificate-Warnings
 response-header	RES_X_CORRELATION_ID	X-Correlation-ID
 response-header	RES_X_NEW_TOKEN	X-New-Token
+response-header	RES_X_ROBOTS_TAG	X-Robots-Tag
 metric	APP_INFO	app_info	gauge	version,service,node	
 metric	HTTP_SERVER_REQUESTS_SECONDS	http_server_requests_seconds	histogram	method,uri,status,outcome	0.025,0.05,0.1,0.25,0.5,1,2.5,5,10
 metric	MALLAKHAMB_AUTH_LOGINS_TOTAL	mallakhamb_auth_logins_total	counter	role,outcome	
+metric	MALLAKHAMB_CERTIFICATE_DOWNLOADS_TOTAL	mallakhamb_certificate_downloads_total	counter	kind	
+metric	MALLAKHAMB_CERTIFICATES_ISSUED_TOTAL	mallakhamb_certificates_issued_total	counter		
 metric	MALLAKHAMB_EMAILS_SENT_TOTAL	mallakhamb_emails_sent_total	counter	provider,outcome	
 metric	MALLAKHAMB_PAYMENT_WEBHOOKS_TOTAL	mallakhamb_payment_webhooks_total	counter	event,outcome	
 metric	MALLAKHAMB_SCORES_SUBMITTED_TOTAL	mallakhamb_scores_submitted_total	counter	outcome	

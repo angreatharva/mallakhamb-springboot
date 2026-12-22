@@ -197,7 +197,8 @@
          "national",
          "international",
          "university",
-         "dso"
+         "dso",
+         "schools"
         ],
         "required": true,
         "validators": [
@@ -1099,7 +1100,8 @@
       "national",
       "international",
       "university",
-      "dso"
+      "dso",
+      "schools"
      ],
      "validators": [
       {
@@ -1108,9 +1110,21 @@
       },
       {
        "type": "enum",
-       "message": "Level must be district, zonal, state, national, international, university, or dso"
+       "message": "Level must be district, zonal, state, national, international, university, dso, or schools"
       }
      ]
+    },
+    {
+     "path": "invitedCoaches",
+     "instance": "Array",
+     "default": {
+      "fn": "defaultFn"
+     },
+     "items": {
+      "path": "$",
+      "instance": "ObjectId",
+      "ref": "Coach"
+     }
     },
     {
      "path": "competitionTypes",
@@ -2607,6 +2621,13 @@
        },
        {
         "path": "isAbsent",
+        "instance": "Boolean",
+        "default": {
+         "value": false
+        }
+       },
+       {
+        "path": "scorerLocked",
         "instance": "Boolean",
         "default": {
          "value": false
@@ -4516,6 +4537,430 @@
    ]
   },
   {
+   "model": "EmailSendLog",
+   "collection": "emailsendlogs",
+   "timestamps": null,
+   "versionKey": null,
+   "minimize": true,
+   "paths": [
+    {
+     "path": "at",
+     "instance": "Date",
+     "default": {
+      "fn": "Date.now"
+     },
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "kind",
+     "instance": "String",
+     "default": {
+      "value": "other"
+     },
+     "enum": [
+      "password_reset",
+      "password_changed",
+      "email_change",
+      "player_id",
+      "level_team",
+      "qualifiers",
+      "certificates",
+      "other"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
+    },
+    {
+     "path": "account",
+     "instance": "String",
+     "default": {
+      "value": "main"
+     },
+     "enum": [
+      "main",
+      "bulk"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
+    },
+    {
+     "path": "competition",
+     "instance": "ObjectId",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "outcome",
+     "instance": "String",
+     "enum": [
+      "reserved",
+      "sent",
+      "failed",
+      "refused_quota"
+     ],
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
+    },
+    {
+     "path": "_id",
+     "instance": "ObjectId",
+     "default": {
+      "fn": "defaultId"
+     }
+    }
+   ]
+  },
+  {
+   "model": "EmailSettings",
+   "collection": "emailsettings",
+   "timestamps": null,
+   "versionKey": null,
+   "minimize": true,
+   "paths": [
+    {
+     "path": "_id",
+     "instance": "String",
+     "default": {
+      "value": "main"
+     }
+    },
+    {
+     "path": "dailyLimit",
+     "instance": "Number",
+     "default": {
+      "value": 500
+     },
+     "validators": [
+      {
+       "type": "min",
+       "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (1).",
+       "value": 1
+      },
+      {
+       "type": "max",
+       "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (100000).",
+       "value": 100000
+      }
+     ]
+    },
+    {
+     "path": "reserve",
+     "instance": "Number",
+     "default": {
+      "value": 100
+     },
+     "validators": [
+      {
+       "type": "min",
+       "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0).",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "path": "quotaExhaustedUntil",
+     "instance": "Date",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "reservingUntil",
+     "instance": "Date",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "reservingBy",
+     "instance": "String",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "updatedAt",
+     "instance": "Date",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "updatedBy",
+     "instance": "String",
+     "default": {
+      "value": null
+     }
+    }
+   ]
+  },
+  {
+   "model": "PasswordResetRequest",
+   "collection": "passwordresetrequests",
+   "timestamps": null,
+   "versionKey": "__v",
+   "minimize": true,
+   "paths": [
+    {
+     "path": "kind",
+     "instance": "String",
+     "enum": [
+      "password_reset",
+      "email_change"
+     ],
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
+    },
+    {
+     "path": "accountType",
+     "instance": "String",
+     "enum": [
+      "player",
+      "coach",
+      "admin",
+      "judge"
+     ],
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      },
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
+    },
+    {
+     "path": "account",
+     "instance": "ObjectId",
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "accountRole",
+     "instance": "String",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "name",
+     "instance": "String",
+     "default": {
+      "value": ""
+     }
+    },
+    {
+     "path": "login",
+     "instance": "String",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "sentTo",
+     "instance": "String",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "requestedAt",
+     "instance": "Date",
+     "default": {
+      "fn": "Date.now"
+     }
+    },
+    {
+     "path": "expiresAt",
+     "instance": "Date",
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "codeEncrypted",
+     "instance": "String",
+     "default": {
+      "value": null
+     },
+     "select": false
+    },
+    {
+     "path": "delivery",
+     "instance": "String",
+     "default": {
+      "value": "pending"
+     },
+     "enum": [
+      "pending",
+      "sent",
+      "failed",
+      "held_quota",
+      "no_email",
+      "desk"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
+    },
+    {
+     "path": "source",
+     "instance": "String",
+     "default": {
+      "value": "self"
+     },
+     "enum": [
+      "self",
+      "helpdesk"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
+    },
+    {
+     "path": "issuedBy",
+     "instance": "ObjectId",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "usedAt",
+     "instance": "Date",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "closedAt",
+     "instance": "Date",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "closedReason",
+     "instance": "String",
+     "default": {
+      "value": null
+     },
+     "enum": [
+      "used",
+      "expired",
+      "superseded",
+      "too_many_guesses",
+      "cancelled",
+      null
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
+    },
+    {
+     "path": "revealedBy",
+     "instance": "Array",
+     "default": {
+      "fn": "function() { let arr = fn.call(this); if (arr != null && !Array.isArray(arr)) { arr = [arr]; } // Leave it up to `cast()` to convert this to a documentarray return arr; }"
+     },
+     "items": {
+      "instance": "Embedded",
+      "paths": [
+       {
+        "path": "admin",
+        "instance": "ObjectId",
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
+       },
+       {
+        "path": "name",
+        "instance": "String",
+        "default": {
+         "value": null
+        }
+       },
+       {
+        "path": "at",
+        "instance": "Date",
+        "default": {
+         "fn": "Date.now"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "path": "_id",
+     "instance": "ObjectId",
+     "default": {
+      "fn": "defaultId"
+     }
+    },
+    {
+     "path": "__v",
+     "instance": "Number"
+    }
+   ]
+  },
+  {
    "model": "Qualification",
    "collection": "qualifications",
    "timestamps": {
@@ -5135,7 +5580,8 @@
       "national",
       "international",
       "university",
-      "dso"
+      "dso",
+      "schools"
      ],
      "required": true,
      "validators": [
@@ -5220,6 +5666,1161 @@
       "value": null
      },
      "ref": "Team"
+    },
+    {
+     "path": "_id",
+     "instance": "ObjectId",
+     "default": {
+      "fn": "defaultId"
+     }
+    },
+    {
+     "path": "createdAt",
+     "instance": "Date"
+    },
+    {
+     "path": "updatedAt",
+     "instance": "Date"
+    },
+    {
+     "path": "__v",
+     "instance": "Number"
+    }
+   ]
+  },
+  {
+   "model": "CertificateIssue",
+   "collection": "certificateissues",
+   "timestamps": {
+    "createdAt": "createdAt",
+    "updatedAt": "updatedAt"
+   },
+   "versionKey": "__v",
+   "minimize": true,
+   "paths": [
+    {
+     "path": "competition",
+     "instance": "ObjectId",
+     "required": true,
+     "ref": "Competition",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "player",
+     "instance": "ObjectId",
+     "required": true,
+     "ref": "Player",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "team",
+     "instance": "ObjectId",
+     "required": true,
+     "ref": "Team",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "coach",
+     "instance": "ObjectId",
+     "required": true,
+     "ref": "Coach",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "template",
+     "instance": "ObjectId",
+     "required": true,
+     "ref": "CertificateTemplate",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "number",
+     "instance": "String",
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "status",
+     "instance": "String",
+     "default": {
+      "value": "issued"
+     },
+     "enum": [
+      "issued",
+      "revoked"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
+    },
+    {
+     "path": "snapshot",
+     "nested": [
+      {
+       "path": "fullName",
+       "instance": "String",
+       "required": true,
+       "validators": [
+        {
+         "type": "required",
+         "message": "Path `{PATH}` is required."
+        }
+       ]
+      },
+      {
+       "path": "firstName",
+       "instance": "String",
+       "default": {
+        "value": ""
+       }
+      },
+      {
+       "path": "lastName",
+       "instance": "String",
+       "default": {
+        "value": ""
+       }
+      },
+      {
+       "path": "teamName",
+       "instance": "String",
+       "default": {
+        "value": ""
+       }
+      },
+      {
+       "path": "coachName",
+       "instance": "String",
+       "default": {
+        "value": ""
+       }
+      },
+      {
+       "path": "gender",
+       "instance": "String",
+       "default": {
+        "value": ""
+       }
+      },
+      {
+       "path": "ageGroup",
+       "instance": "String",
+       "default": {
+        "value": ""
+       }
+      },
+      {
+       "path": "ageGroupLabel",
+       "instance": "String",
+       "default": {
+        "value": ""
+       }
+      },
+      {
+       "path": "apparatus",
+       "instance": "Array",
+       "default": {
+        "fn": "defaultFn"
+       },
+       "items": {
+        "path": "$",
+        "instance": "String"
+       }
+      }
+     ]
+    },
+    {
+     "path": "issuedAt",
+     "instance": "Date",
+     "default": {
+      "fn": "Date.now"
+     }
+    },
+    {
+     "path": "downloads",
+     "instance": "Number",
+     "default": {
+      "value": 0
+     }
+    },
+    {
+     "path": "lastDownloadedAt",
+     "instance": "Date",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "revokedAt",
+     "instance": "Date",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "revokedBy",
+     "instance": "ObjectId",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "revokedReason",
+     "instance": "String",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "correctedAt",
+     "instance": "Date",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "dryRun",
+     "instance": "Boolean",
+     "default": {
+      "value": false
+     }
+    },
+    {
+     "path": "_id",
+     "instance": "ObjectId",
+     "default": {
+      "fn": "defaultId"
+     }
+    },
+    {
+     "path": "createdAt",
+     "instance": "Date"
+    },
+    {
+     "path": "updatedAt",
+     "instance": "Date"
+    },
+    {
+     "path": "__v",
+     "instance": "Number"
+    }
+   ]
+  },
+  {
+   "model": "CertificateMeet",
+   "collection": "certificatemeets",
+   "timestamps": {
+    "createdAt": "createdAt",
+    "updatedAt": "updatedAt"
+   },
+   "versionKey": "__v",
+   "minimize": true,
+   "paths": [
+    {
+     "path": "competition",
+     "instance": "ObjectId",
+     "required": true,
+     "ref": "Competition",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "enabled",
+     "instance": "Boolean",
+     "default": {
+      "value": false
+     }
+    },
+    {
+     "path": "template",
+     "instance": "ObjectId",
+     "default": {
+      "value": null
+     },
+     "ref": "CertificateTemplate"
+    },
+    {
+     "path": "publicCode",
+     "instance": "String",
+     "lowercase": true,
+     "trim": true,
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      },
+      {
+       "type": "regexp",
+       "message": "Path `{PATH}` is invalid ({VALUE}).",
+       "regexp": {
+        "source": "^[a-z0-9-]{3,24}$",
+        "flags": ""
+       }
+      }
+     ]
+    },
+    {
+     "path": "paused",
+     "instance": "Boolean",
+     "default": {
+      "value": false
+     }
+    },
+    {
+     "path": "nextNumber",
+     "instance": "Number",
+     "default": {
+      "value": 1
+     }
+    },
+    {
+     "path": "enabledAt",
+     "instance": "Date",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "updatedBy",
+     "instance": "ObjectId",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "reconciledAt",
+     "instance": "Date",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "_id",
+     "instance": "ObjectId",
+     "default": {
+      "fn": "defaultId"
+     }
+    },
+    {
+     "path": "createdAt",
+     "instance": "Date"
+    },
+    {
+     "path": "updatedAt",
+     "instance": "Date"
+    },
+    {
+     "path": "__v",
+     "instance": "Number"
+    }
+   ]
+  },
+  {
+   "model": "CertificateTemplate",
+   "collection": "certificatetemplates",
+   "timestamps": {
+    "createdAt": "createdAt",
+    "updatedAt": "updatedAt"
+   },
+   "versionKey": "__v",
+   "minimize": true,
+   "paths": [
+    {
+     "path": "name",
+     "instance": "String",
+     "trim": true,
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      },
+      {
+       "type": "maxlength",
+       "value": 120
+      }
+     ]
+    },
+    {
+     "path": "version",
+     "instance": "Number",
+     "default": {
+      "value": 1
+     }
+    },
+    {
+     "path": "parent",
+     "instance": "ObjectId",
+     "default": {
+      "value": null
+     },
+     "ref": "CertificateTemplate"
+    },
+    {
+     "path": "status",
+     "instance": "String",
+     "default": {
+      "value": "draft"
+     },
+     "enum": [
+      "draft",
+      "verified",
+      "archived"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
+    },
+    {
+     "path": "source",
+     "nested": [
+      {
+       "path": "kind",
+       "instance": "String",
+       "enum": [
+        "pdf",
+        "image"
+       ],
+       "required": true,
+       "validators": [
+        {
+         "type": "required",
+         "message": "Path `{PATH}` is required."
+        },
+        {
+         "type": "enum",
+         "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+        }
+       ]
+      },
+      {
+       "path": "fileName",
+       "instance": "String",
+       "default": {
+        "value": ""
+       }
+      },
+      {
+       "path": "contentType",
+       "instance": "String",
+       "default": {
+        "value": ""
+       }
+      },
+      {
+       "path": "sha256",
+       "instance": "String",
+       "required": true,
+       "validators": [
+        {
+         "type": "required",
+         "message": "Path `{PATH}` is required."
+        }
+       ]
+      },
+      {
+       "path": "size",
+       "instance": "Number",
+       "default": {
+        "value": 0
+       }
+      }
+     ]
+    },
+    {
+     "path": "pdf",
+     "instance": "Buffer",
+     "required": true,
+     "select": false,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "page",
+     "nested": [
+      {
+       "path": "width",
+       "instance": "Number",
+       "required": true,
+       "validators": [
+        {
+         "type": "required",
+         "message": "Path `{PATH}` is required."
+        }
+       ]
+      },
+      {
+       "path": "height",
+       "instance": "Number",
+       "required": true,
+       "validators": [
+        {
+         "type": "required",
+         "message": "Path `{PATH}` is required."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "path": "detectedBy",
+     "instance": "String",
+     "default": {
+      "value": "manual"
+     },
+     "enum": [
+      "text-layer",
+      "manual"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
+    },
+    {
+     "path": "fields",
+     "instance": "Array",
+     "default": {
+      "fn": "function() { let arr = fn.call(this); if (arr != null && !Array.isArray(arr)) { arr = [arr]; } // Leave it up to `cast()` to convert this to a documentarray return arr; }"
+     },
+     "items": {
+      "instance": "Embedded",
+      "paths": [
+       {
+        "path": "key",
+        "instance": "String",
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
+       },
+       {
+        "path": "type",
+        "instance": "String",
+        "enum": [
+         "text",
+         "choice"
+        ],
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         },
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
+        ]
+       },
+       {
+        "path": "bind",
+        "instance": "String",
+        "required": true,
+        "validators": [
+         {
+          "type": "required",
+          "message": "Path `{PATH}` is required."
+         }
+        ]
+       },
+       {
+        "path": "label",
+        "instance": "String",
+        "default": {
+         "value": ""
+        }
+       },
+       {
+        "path": "rect",
+        "instance": "Embedded",
+        "paths": [
+         {
+          "path": "x",
+          "instance": "Number",
+          "required": true,
+          "validators": [
+           {
+            "type": "required",
+            "message": "Path `{PATH}` is required."
+           }
+          ]
+         },
+         {
+          "path": "y",
+          "instance": "Number",
+          "required": true,
+          "validators": [
+           {
+            "type": "required",
+            "message": "Path `{PATH}` is required."
+           }
+          ]
+         },
+         {
+          "path": "w",
+          "instance": "Number",
+          "required": true,
+          "validators": [
+           {
+            "type": "required",
+            "message": "Path `{PATH}` is required."
+           },
+           {
+            "type": "min",
+            "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (1).",
+            "value": 1
+           }
+          ]
+         },
+         {
+          "path": "h",
+          "instance": "Number",
+          "required": true,
+          "validators": [
+           {
+            "type": "required",
+            "message": "Path `{PATH}` is required."
+           },
+           {
+            "type": "min",
+            "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (1).",
+            "value": 1
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "path": "font",
+        "instance": "String",
+        "default": {
+         "value": "poppins-600"
+        }
+       },
+       {
+        "path": "size",
+        "instance": "Number",
+        "default": {
+         "value": 28
+        },
+        "validators": [
+         {
+          "type": "min",
+          "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (4).",
+          "value": 4
+         },
+         {
+          "type": "max",
+          "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (200).",
+          "value": 200
+         }
+        ]
+       },
+       {
+        "path": "minSize",
+        "instance": "Number",
+        "default": {
+         "value": 12
+        },
+        "validators": [
+         {
+          "type": "min",
+          "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (4).",
+          "value": 4
+         },
+         {
+          "type": "max",
+          "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (200).",
+          "value": 200
+         }
+        ]
+       },
+       {
+        "path": "align",
+        "instance": "String",
+        "default": {
+         "value": "left"
+        },
+        "enum": [
+         "left",
+         "center",
+         "right"
+        ],
+        "validators": [
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
+        ]
+       },
+       {
+        "path": "case",
+        "instance": "String",
+        "default": {
+         "value": "title"
+        },
+        "enum": [
+         "as-is",
+         "upper",
+         "title"
+        ],
+        "validators": [
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
+        ]
+       },
+       {
+        "path": "color",
+        "instance": "String",
+        "default": {
+         "value": "#2E2A7A"
+        },
+        "validators": [
+         {
+          "type": "regexp",
+          "message": "Path `{PATH}` is invalid ({VALUE}).",
+          "regexp": {
+           "source": "^#[0-9a-fA-F]{6}$",
+           "flags": ""
+          }
+         }
+        ]
+       },
+       {
+        "path": "mode",
+        "instance": "String",
+        "default": {
+         "value": "strike"
+        },
+        "enum": [
+         "strike",
+         "circle",
+         "tick"
+        ],
+        "validators": [
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
+        ]
+       },
+       {
+        "path": "multi",
+        "instance": "Boolean",
+        "default": {
+         "value": false
+        }
+       },
+       {
+        "path": "whenNoMatch",
+        "instance": "String",
+        "default": {
+         "value": "strike-all"
+        },
+        "enum": [
+         "strike-all",
+         "leave"
+        ],
+        "validators": [
+         {
+          "type": "enum",
+          "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+         }
+        ]
+       },
+       {
+        "path": "thickness",
+        "instance": "Number",
+        "default": {
+         "value": 2
+        },
+        "validators": [
+         {
+          "type": "min",
+          "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (0.5).",
+          "value": 0.5
+         },
+         {
+          "type": "max",
+          "message": "Path `{PATH}` ({VALUE}) is more than maximum allowed value (12).",
+          "value": 12
+         }
+        ]
+       },
+       {
+        "path": "options",
+        "instance": "Array",
+        "items": {
+         "instance": "Embedded",
+         "paths": [
+          {
+           "path": "label",
+           "instance": "String",
+           "default": {
+            "value": ""
+           }
+          },
+          {
+           "path": "value",
+           "instance": "String",
+           "required": true,
+           "validators": [
+            {
+             "type": "required",
+             "message": "Path `{PATH}` is required."
+            }
+           ]
+          },
+          {
+           "path": "rect",
+           "instance": "Embedded",
+           "required": true,
+           "validators": [
+            {
+             "type": "required",
+             "message": "Path `{PATH}` is required."
+            }
+           ],
+           "paths": [
+            {
+             "path": "x",
+             "instance": "Number",
+             "required": true,
+             "validators": [
+              {
+               "type": "required",
+               "message": "Path `{PATH}` is required."
+              }
+             ]
+            },
+            {
+             "path": "y",
+             "instance": "Number",
+             "required": true,
+             "validators": [
+              {
+               "type": "required",
+               "message": "Path `{PATH}` is required."
+              }
+             ]
+            },
+            {
+             "path": "w",
+             "instance": "Number",
+             "required": true,
+             "validators": [
+              {
+               "type": "required",
+               "message": "Path `{PATH}` is required."
+              },
+              {
+               "type": "min",
+               "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (1).",
+               "value": 1
+              }
+             ]
+            },
+            {
+             "path": "h",
+             "instance": "Number",
+             "required": true,
+             "validators": [
+              {
+               "type": "required",
+               "message": "Path `{PATH}` is required."
+              },
+              {
+               "type": "min",
+               "message": "Path `{PATH}` ({VALUE}) is less than minimum allowed value (1).",
+               "value": 1
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "path": "createdBy",
+     "instance": "ObjectId",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "verifiedBy",
+     "instance": "ObjectId",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "verifiedAt",
+     "instance": "Date",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "_id",
+     "instance": "ObjectId",
+     "default": {
+      "fn": "defaultId"
+     }
+    },
+    {
+     "path": "createdAt",
+     "instance": "Date"
+    },
+    {
+     "path": "updatedAt",
+     "instance": "Date"
+    },
+    {
+     "path": "__v",
+     "instance": "Number"
+    }
+   ]
+  },
+  {
+   "model": "CertificateEmail",
+   "collection": "certificateemails",
+   "timestamps": {
+    "createdAt": "createdAt",
+    "updatedAt": "updatedAt"
+   },
+   "versionKey": "__v",
+   "minimize": true,
+   "paths": [
+    {
+     "path": "competition",
+     "instance": "ObjectId",
+     "required": true,
+     "ref": "Competition",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "batch",
+     "instance": "String",
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "coach",
+     "instance": "ObjectId",
+     "required": true,
+     "ref": "Coach",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "team",
+     "instance": "ObjectId",
+     "default": {
+      "value": null
+     },
+     "ref": "Team"
+    },
+    {
+     "path": "teamName",
+     "instance": "String",
+     "default": {
+      "value": ""
+     }
+    },
+    {
+     "path": "coachName",
+     "instance": "String",
+     "default": {
+      "value": ""
+     }
+    },
+    {
+     "path": "email",
+     "instance": "String",
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "status",
+     "instance": "String",
+     "default": {
+      "value": "queued"
+     },
+     "enum": [
+      "queued",
+      "sending",
+      "sent",
+      "failed",
+      "uncertain",
+      "cancelled"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
+    },
+    {
+     "path": "autoContinue",
+     "instance": "Boolean",
+     "default": {
+      "value": false
+     }
+    },
+    {
+     "path": "carriedOver",
+     "instance": "Boolean",
+     "default": {
+      "value": false
+     }
+    },
+    {
+     "path": "certificatesIncluded",
+     "instance": "Number",
+     "default": {
+      "value": 0
+     }
+    },
+    {
+     "path": "attempts",
+     "instance": "Number",
+     "default": {
+      "value": 0
+     }
+    },
+    {
+     "path": "lastError",
+     "instance": "String",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "leaseUntil",
+     "instance": "Date",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "messageId",
+     "instance": "String",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "queuedAt",
+     "instance": "Date",
+     "default": {
+      "fn": "Date.now"
+     }
+    },
+    {
+     "path": "sentAt",
+     "instance": "Date",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "createdBy",
+     "instance": "ObjectId",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "createdByName",
+     "instance": "String",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "dryRun",
+     "instance": "Boolean",
+     "default": {
+      "value": false
+     }
     },
     {
      "path": "_id",
