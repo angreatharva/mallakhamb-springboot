@@ -59,13 +59,13 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | competition | DELETE | `/api/superadmin/competitions/{id}/admins/{adminId}` | superAdminRemoveAdmin | Remove an admin from a competition | bearerAuth, cookieAuth | SuperAdminCompetitionController.removeAdmin | None | Diff-green | contract:competitionsa (K94) |
 | competition | POST | `/api/superadmin/competitions/{id}/restore` | saRestoreCompetition | Restore a deleted competition | bearerAuth, cookieAuth | SuperAdminCompetitionController.restore | None | Diff-green | contract:competitionsa (K94) |
 | competition | GET | `/api/superadmin/dashboard` | superAdminDashboard | Platform dashboard | bearerAuth, cookieAuth | AgeGroupController.superDashboard | None | Diff-green | contract:agegroups (K95) |
-| competition | POST | `/api/superadmin/fix/transfer` | saTransfer | Move a player to another team at a level (and their entries) | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | GET | `/api/superadmin/fix/transfer/preview` | saTransferPreview | What moving a player to another team at a level would change | bearerAuth, cookieAuth |  | None | Not started |  |
+| competition | POST | `/api/superadmin/fix/transfer` | saTransfer | Move a player to another team at a level (and their entries) | bearerAuth, cookieAuth | PlayerTeamsAdminController.transfer | None | Diff-green | contract:playerteams2 (K146) |
+| competition | GET | `/api/superadmin/fix/transfer/preview` | saTransferPreview | What moving a player to another team at a level would change | bearerAuth, cookieAuth | PlayerTeamsAdminController.transferPreview | None | Diff-green | contract:playerteams2 (K146) |
 | competition | GET | `/api/superadmin/history` | saHistory | Everything on record, newest first (corrections and audited actions) | bearerAuth, cookieAuth | HistoryController.list | None | Diff-green | contract:history (K97) |
 | competition | POST | `/api/superadmin/history/{logId}/undo` | saUndo | Undo a plain field edit (replayed through the same service) | bearerAuth, cookieAuth | HistoryController.undo | None | Diff-green | contract:history (K97) |
-| competition | GET | `/api/superadmin/player-teams/conflicts` | saPlayerTeamsConflicts | Players entered for two teams at one level (from before the rule) | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | POST | `/api/superadmin/player-teams/conflicts/{conflictId}/resolve` | saPlayerTeamsResolve | Resolve a conflict by choosing the team | bearerAuth, cookieAuth |  | None | Not started |  |
-| competition | GET | `/api/superadmin/player-teams/history` | saPlayerTeamsHistory | Changes to players’ teams per level | bearerAuth, cookieAuth |  | None | Not started |  |
+| competition | GET | `/api/superadmin/player-teams/conflicts` | saPlayerTeamsConflicts | Players entered for two teams at one level (from before the rule) | bearerAuth, cookieAuth | PlayerTeamsAdminController.conflicts | None | Diff-green | contract:playerteams2 (K146) |
+| competition | POST | `/api/superadmin/player-teams/conflicts/{conflictId}/resolve` | saPlayerTeamsResolve | Resolve a conflict by choosing the team | bearerAuth, cookieAuth | PlayerTeamsAdminController.resolve | None | Diff-green | contract:playerteams2 (K146) |
+| competition | GET | `/api/superadmin/player-teams/history` | saPlayerTeamsHistory | Changes to players’ teams per level | bearerAuth, cookieAuth | PlayerTeamsAdminController.history | None | Diff-green | contract:playerteams2 (K146) |
 | competition | GET | `/api/superadmin/stats` | superAdminStats | Platform-wide counts | bearerAuth, cookieAuth | AgeGroupController.stats | None | Diff-green | contract:agegroups (K95) |
 | identity | POST | `/api/admin/login` | loginAdmin | Admin login | none | LoginController.loginAdmin | None | Diff-green | contract:login (K64) |
 | identity | POST | `/api/admin/register` | registerAdmin | Create an admin | bearerAuth, cookieAuth | RegistrationController.registerAdmin | None | Diff-green | contract:register (K69) |
@@ -126,9 +126,9 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | identity | GET | `/api/superadmin/coaches` | superAdminListCoaches | All coaches | bearerAuth, cookieAuth | SuperAdminController.listCoaches | None | Diff-green | contract:superadmins (K77) |
 | identity | PUT | `/api/superadmin/coaches/{coachId}/status` | superAdminCoachStatus | Activate a coach | bearerAuth, cookieAuth | SuperAdminController.coachStatus | None | Diff-green | contract:superadmins (K77) |
 | identity | POST | `/api/superadmin/login` | loginSuperAdmin | Super admin login | none | LoginController.loginSuperAdmin | None | Diff-green | contract:login (K64) |
-| identity | GET | `/api/superadmin/player-teams/players` | saPlayerTeamsSearch | Find players and their team at each level | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | GET | `/api/superadmin/player-teams/players` | saPlayerTeamsSearch | Find players and their team at each level | bearerAuth, cookieAuth | PlayerTeamsAdminController.search | None | Diff-green | contract:playerteams2 (K146) |
 | identity | GET | `/api/superadmin/player-teams/players/{playerId}` | saPlayerTeamsDetail | A player’s team per level and their entries | bearerAuth, cookieAuth | PlayerTeamsAdminController.detail | None | Diff-green | contract:playerteamsadmin (K107) |
-| identity | POST | `/api/superadmin/player-teams/players/{playerId}/correct` | saPlayerTeamsCorrect | Correct a player’s team at a level | bearerAuth, cookieAuth |  | None | Not started |  |
+| identity | POST | `/api/superadmin/player-teams/players/{playerId}/correct` | saPlayerTeamsCorrect | Correct a player’s team at a level | bearerAuth, cookieAuth | PlayerTeamsAdminController.correct | None | Diff-green | contract:playerteams2 (K146) |
 | identity | POST | `/api/superadmin/players/add` | superAdminAddPlayer | Add an athlete to an entry directly | bearerAuth, cookieAuth | SuperAdminPlayersController.add | None | Diff-green | contract:saplayerpay (K128) |
 | panel | GET | `/api/admin/judge-accounts` | adminSearchJudgeAccounts | Search registered judges to seat | bearerAuth, cookieAuth | PanelReadsController.adminAccounts | None | Diff-green | contract:panelreads (K108) |
 | panel | GET | `/api/admin/judges` | adminGetJudges | The panel seated for a category and apparatus | bearerAuth, cookieAuth | PanelReadsController.adminJudges | None | Diff-green | contract:panelreads (K108) |
@@ -165,12 +165,12 @@ A Frontend change other than `None` needs owner approval first (02 §6).
 | payment | POST | `/api/superadmin/players/payment/verify` | superAdminVerifyPlayerPayment | Verify a per-athlete payment and add the athlete | bearerAuth, cookieAuth | SuperAdminPlayersController.verify | None | Diff-green | contract:saplayerpay (K128) |
 | payment | GET | `/api/superadmin/transactions` | superAdminTransactions | All payments | bearerAuth, cookieAuth | TransactionsController.all | None | Diff-green | contract:txreads (K127) |
 | payment | POST | `/api/webhooks/razorpay` | razorpayWebhook | Razorpay webhook (preferred path) | none | RazorpayWebhookController.reconcile | None | Diff-green | contract:webhook (K126) |
-| platform | GET | `/api/csrf-token` | csrfToken | Issue a CSRF token | none |  | None | Not started |  |
-| platform | GET | `/api/health` | health | Detailed health check | none |  | None | Not started |  |
-| platform | GET | `/api/health-legacy` | healthLegacy | Legacy liveness string | none |  | None | Not started |  |
-| platform | GET | `/api/health/live` | healthLive | Liveness probe | none |  | None | Not started |  |
-| platform | GET | `/api/health/ping` | healthPing | Uptime ping | none |  | None | Not started |  |
-| platform | GET | `/api/health/ready` | healthReady | Readiness probe | none |  | None | Not started |  |
+| platform | GET | `/api/csrf-token` | csrfToken | Issue a CSRF token | none | CsrfTokenController.token | None | Diff-green | contract:platform (K145) |
+| platform | GET | `/api/health` | health | Detailed health check | none | HealthController.health | None | Diff-green | contract:platform (K145) |
+| platform | GET | `/api/health-legacy` | healthLegacy | Legacy liveness string | none | HealthController.legacy | None | Diff-green | contract:platform (K145) |
+| platform | GET | `/api/health/live` | healthLive | Liveness probe | none | HealthController.live | None | Diff-green | contract:platform (K145) |
+| platform | GET | `/api/health/ping` | healthPing | Uptime ping | none | HealthController.ping | None | Diff-green | contract:platform (K145) |
+| platform | GET | `/api/health/ready` | healthReady | Readiness probe | none | HealthController.ready | None | Diff-green | contract:platform (K145) |
 | qualification | GET | `/api/admin/finals` | apiadminListFinals | Every final with its qualifiers and state | bearerAuth, cookieAuth | QualificationReadsController.adminList | None | Diff-green | contract:finalsreads (K136) |
 | qualification | POST | `/api/admin/finals/{finalId}/draw` | apiadminDrawFinal | Record the physical lucky draw that breaks a tie at the cut-off | bearerAuth, cookieAuth | QualificationReadsController.adminDraw | None | Diff-green | contract:finalsactions (K139) |
 | qualification | POST | `/api/admin/finals/{finalId}/finalize` | apiadminFinalizeFinal | Finalize one final | bearerAuth, cookieAuth | QualificationReadsController.adminFinalize | None | Diff-green | contract:finalsfinalize (K138) |
