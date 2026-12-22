@@ -11,8 +11,8 @@ import com.mallakhamb.platform.error.ErrorCode;
 import com.mallakhamb.platform.json.JsStrings;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.mongo.MongooseCompat;
+import com.mallakhamb.platform.random.RandomInts;
 import com.mallakhamb.platform.security.auth.SessionRevocations;
-import java.security.SecureRandom;
 import java.text.Collator;
 import java.time.Clock;
 import java.util.ArrayList;
@@ -80,8 +80,6 @@ public class AccountsAdminService {
 
     /** The models' own pre-save hash cost (genSalt(12)). */
     static final int HOOK_ROUNDS = 12;
-
-    private static final SecureRandom RANDOM = new SecureRandom();
 
     /** Who acts: {@code actorOf(req)}, the super admin's id and name. */
     public record Actor(String id, @Nullable String name) {}
@@ -164,13 +162,13 @@ public class AccountsAdminService {
         String digits = "23456789";
         String all = letters + upper + digits;
         char[] chars = new char[10];
-        chars[0] = upper.charAt(RANDOM.nextInt(upper.length()));
-        chars[1] = digits.charAt(RANDOM.nextInt(digits.length()));
+        chars[0] = upper.charAt(RandomInts.randomInt(upper.length()));
+        chars[1] = digits.charAt(RandomInts.randomInt(digits.length()));
         for (int i = 2; i < 10; i++) {
-            chars[i] = all.charAt(RANDOM.nextInt(all.length()));
+            chars[i] = all.charAt(RandomInts.randomInt(all.length()));
         }
         for (int i = chars.length - 1; i > 0; i--) {
-            int j = RANDOM.nextInt(i + 1);
+            int j = RandomInts.randomInt(i + 1);
             char t = chars[i];
             chars[i] = chars[j];
             chars[j] = t;

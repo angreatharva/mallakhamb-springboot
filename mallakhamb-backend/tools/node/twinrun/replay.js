@@ -115,6 +115,13 @@ const rulesFor = (rules, entry) => [
   ...SOCKET_RULES,
 ];
 
+/**
+ * Captured email (e2e_outbox) is left out of the per-entry net effect: Node writes it in the background after the
+ * response, so the recorder pins it to whichever entry is open then, and Java's capture runs inline (K149). The mail
+ * itself is compared by contract:notifications.
+ */
+const withoutOutbox = (db) => (Array.isArray(db) ? db.filter((c) => c.coll !== 'e2e_outbox') : db);
+
 /** Compare what one entry produced on replay (`got`: { status, headers, body, db }) with what was recorded. */
 function compareEntry(cmp, entry, got) {
   if (entry.kind === 'http') {
@@ -122,23 +129,21 @@ function compareEntry(cmp, entry, got) {
     cmp.headers('headers', entry.response.headers, got.headers);
     cmp.body('body', entry.response.body, got.body);
   }
-  compareNetEffect(cmp, entry.db, got.db);
+  compareNetEffect(cmp, withoutOutbox(entry.db), withoutOutbox(got.db));
   compareSockets(cmp, entry.sockets, got.sockets);
 }
 
 /** One entry compared and classified; on the Java side, what is not ported yet is counted instead (see forJava). */
 function evaluate({ report, allowed, cmp, entry, got, side }) {
-  if (side === 'java' && entry.kind === 'http' && notPortedOnJava(got)) {
+  if (side === 'java' && entry.kind === 'http' && notPortedOnJava(got) && !notPortedOnJava(entry.response)) { // Node's own 404 is compared
     const route = `${entry.request.method} ${entry.request.path.split('?')[0].replace(/[0-9a-f]{24}/g, ':id')}`;
     report.notPorted[route] = (report.notPorted[route] || 0) + 1;
     return;
   }
   const held = side === 'java' ? forJava(entry, report) : entry;
   compareEntry(cmp, held, got);
-  // Java has no realtime module yet: its socket frames are counted, not compared
-  const diffs = side === 'java' ? cmp.diffs.filter((d) => !String(d.where).startsWith('sockets')) : cmp.diffs;
-  report.socketDiffs += cmp.diffs.length - diffs.length;
-  classify(report, allowed, held, diffs);
+  // Stage 5: Java's socket frames are compared like Node's (K149)
+  classify(report, allowed, held, cmp.diffs);
 }
 
 /** Diffs of one entry as report rows, split into allowed and not. */
@@ -151,7 +156,7 @@ function classify(report, allowed, entry, diffs) {
 
 /**
  * What Java is held to, from what Node recorded (counted in the report, each tied to a decision):
- * - the email Node captured (e2e_outbox, EMAIL_CAPTURE) is not compared: the email module is not ported (K79);
+ * - the email Node captured (e2e_outbox) is counted here; withoutOutbox leaves it out of every entry (K149);
  * - Node in development adds `stack` and `name` to an error body; Java never sends a stack trace (K79, drift).
  */
 function forJava(entry, report) {
@@ -168,7 +173,14 @@ function forJava(entry, report) {
         delete body.error.stack;
         delete body.error.name;
         report.devStackStripped += 1;
-        out = { ...out, response: { ...out.response, body: { ...out.response.body, text: JSON.stringify(body) } } };
+        const stripped = JSON.stringify(body);
+        out = { ...out, response: { ...out.response, body: { ...out.response.body, text: stripped } } };
+        // the stack is what put Node's body over compression's 1 KB threshold: without it, no gzip either
+        if (Buffer.byteLength(stripped) < 1024) {
+          const { encoding: _gzip, ...plain } = out.response.body;
+          const headers = out.response.headers.filter(([k]) => k.toLowerCase() !== 'content-encoding');
+          out = { ...out, response: { ...out.response, headers, body: plain } };
+        }
       }
     } catch {
       /* not JSON */
@@ -210,7 +222,7 @@ async function replayOnce({ name, run, corpus, side = 'node', until = null }) {
     client = mongo.client(db);
     await client.connect();
     changes = await watchChanges(client, db);
-    observers = createObservers(node.url);
+    observers = createObservers(node.socketUrl || node.url);
     const env = clientEnv({ mongoUri: mongo.uriFor(db), apiUrl: node.url, clockStart: meta.clockStart });
 
     let step = null;
@@ -295,7 +307,7 @@ async function replay({ name, runs, side = 'node', until = null }) {
     const report = await replayOnce({ name, run, corpus, side, until });
     reports.push(report);
     const notPorted = Object.values(report.notPorted).reduce((a, b) => a + b, 0);
-    console.log(`  run ${run} (${side}${until ? `, until ${until}` : ''}): ${report.entries} entries, ${report.diffs.length} diffs, ${report.allowedDiffs.length} allowed, ${notPorted} not ported${side === 'java' ? `, ${report.socketDiffs} socket diffs (realtime not ported), ${report.emailNotPorted} captured emails not compared, ${report.devStackStripped} dev stack traces stripped` : ''}, ${report.bindings} identities bound, ${report.seconds}s`);
+    console.log(`  run ${run} (${side}${until ? `, until ${until}` : ''}): ${report.entries} entries, ${report.diffs.length} diffs, ${report.allowedDiffs.length} allowed, ${notPorted} not ported${side === 'java' ? `, ${report.emailNotPorted} captured emails not compared, ${report.devStackStripped} dev stack traces stripped` : ''}, ${report.bindings} identities bound, ${report.seconds}s`);
     for (const [route, n] of Object.entries(report.notPorted)) console.log(`    not ported: ${route} x${n}`);
     if (report.reference !== report.recordedFrom) console.log('  note: Node reference changed since the corpus was recorded');
     for (const d of report.diffs.slice(0, 20)) {

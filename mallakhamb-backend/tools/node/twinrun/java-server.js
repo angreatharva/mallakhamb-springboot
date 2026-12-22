@@ -9,7 +9,7 @@ const fs = require('node:fs');
 const net = require('node:net');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
-const { TWIN_SETTINGS } = require('./node-server');
+const { TWIN_SETTINGS, DEFAULT_SEED } = require('./node-server');
 const { assertTwinUri } = require('../lib/mongo');
 
 const BACKEND = path.resolve(__dirname, '..', '..', '..');
@@ -29,7 +29,7 @@ function javaBin() {
   return home && fs.existsSync(path.join(home, 'bin', exe)) ? path.join(home, 'bin', exe) : 'java';
 }
 
-async function startJavaServer({ port, mongoUri, mongoPort, clockStart, name, env: profile = {} }) {
+async function startJavaServer({ port, mongoUri, mongoPort, clockStart, seed = DEFAULT_SEED, name, env: profile = {} }) {
   assertTwinUri(mongoUri.replace(/\?.*$/, ''), mongoPort);
   if (!fs.existsSync(WAR)) throw new Error(`twinrun: ${WAR} is missing; build it with ./gradlew :app:bootWar`);
   const logFile = path.join(BACKEND, 'build', 'twinrun', `java-${name}.log`);
@@ -40,8 +40,10 @@ async function startJavaServer({ port, mongoUri, mongoPort, clockStart, name, en
     ...Object.fromEntries(keep.filter((k) => process.env[k]).map((k) => [k, process.env[k]])),
     ...TWIN_SETTINGS,
     PORT: String(port),
+    SOCKET_PORT: String(port + 1000), // Socket.IO on its own port, as Caddy splits it in production
     MONGODB_URI: mongoUri,
     TWINRUN_CLOCK_START: clockStart,
+    TWINRUN_SEED: String(seed), // the same seeded randomInt as Node's random-preload.js (RandomInts)
     ...profile,
   };
   const proc = spawn(javaBin(), ['-Duser.timezone=UTC', '-jar', WAR], { cwd: BACKEND, env, stdio: ['ignore', log, log], windowsHide: true });
@@ -67,6 +69,7 @@ async function startJavaServer({ port, mongoUri, mongoPort, clockStart, name, en
   }
   return {
     url: `http://127.0.0.1:${port}`,
+    socketUrl: `http://127.0.0.1:${port + 1000}`,
     logFile,
     async stop() {
       proc.kill();

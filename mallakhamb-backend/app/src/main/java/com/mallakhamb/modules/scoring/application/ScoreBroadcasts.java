@@ -195,6 +195,7 @@ public class ScoreBroadcasts {
     /** {@code _broadcastReopened(doc, rows)}: each row's reopen, to both forms of the category's room. */
     public void reopened(Map<?, ?> doc, List<?> rows) {
         try {
+            String at = now(); // one instant for both room forms, as Node's emits share a millisecond
             for (String room : rooms(doc)) {
                 for (Object o : rows) {
                     Map<?, ?> row = (Map<?, ?>) o;
@@ -206,7 +207,7 @@ public class ScoreBroadcasts {
                     p.put("isFinalized", false);
                     p.put("isLocked", false);
                     p.put("unlocked", true);
-                    p.put("timestamp", now());
+                    p.put("timestamp", at);
                     publisher.toRoom(room, "scores_saved_notification", p);
                 }
             }
@@ -218,13 +219,14 @@ public class ScoreBroadcasts {
     /** {@code _broadcastEditsRestored(doc, row, judgeType)}. */
     public void editsRestored(Map<?, ?> doc, Map<?, ?> row, @Nullable Object judgeType) {
         try {
+            String at = now(); // one instant for both room forms, as Node's emits share a millisecond
             for (String room : rooms(doc)) {
                 Map<String, Object> p = new LinkedHashMap<>();
                 p.put("playerId", row.get("playerId"));
                 p.put("teamId", teamOf(doc));
                 p.put("apparatus", orNull(row.get("apparatus")));
                 p.put("judgeType", orNull(judgeType));
-                p.put("timestamp", now());
+                p.put("timestamp", at);
                 publisher.toRoom(room, "edits_restored", p);
             }
         } catch (RuntimeException e) {
@@ -235,6 +237,7 @@ public class ScoreBroadcasts {
     /** score-correction.service.js {@code _afterCorrection}'s notice. */
     public void corrected(Map<?, ?> sheet, Map<?, ?> row) {
         try {
+            String at = now(); // one instant for both room forms, as Node's emits share a millisecond
             for (String room : rooms(sheet)) {
                 Map<String, Object> p = new LinkedHashMap<>();
                 p.put("playerId", row.get("playerId"));
@@ -245,7 +248,7 @@ public class ScoreBroadcasts {
                 p.put("isFinalized", JsValues.truthy(row.get("isFinalized")));
                 p.put("isLocked", JsValues.truthy(sheet.get("isLocked")));
                 p.put("corrected", true);
-                p.put("timestamp", now());
+                p.put("timestamp", at);
                 publisher.toRoom(room, "scores_saved_notification", p);
             }
         } catch (RuntimeException e) {

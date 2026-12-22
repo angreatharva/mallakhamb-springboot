@@ -10,6 +10,7 @@ import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.mongo.MongooseCompat;
+import com.mallakhamb.platform.random.RandomInts;
 import com.mallakhamb.platform.security.auth.SessionRevocations;
 import com.mallakhamb.platform.security.auth.TokenService;
 import java.time.Clock;
@@ -242,8 +243,6 @@ public class AccountService {
 
     static final String ADDRESS_TAKEN = "That email is already registered to another account";
 
-    private static final java.security.SecureRandom RANDOM = new java.security.SecureRandom();
-
     private static ApiException invalid(String message) {
         return ApiException.of(ErrorCode.VALIDATION_ERROR, message, Map.of());
     }
@@ -289,7 +288,7 @@ public class AccountService {
             }
         }
         requests.closeOpen(userId, userType, AccountRequests.EMAIL_CHANGE, "expired");
-        String code = String.valueOf(100000 + RANDOM.nextInt(900000));
+        String code = String.valueOf(RandomInts.randomInt(100000, 1000000));
         long now = clock.millis();
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("kind", AccountRequests.EMAIL_CHANGE);
