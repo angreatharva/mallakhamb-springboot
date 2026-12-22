@@ -125,6 +125,14 @@ Wave 4b: `registration` (38 ops, plus the 5 moved from competition), `panel`.
 - [x] RT1 (K147): the Socket.IO server: handshake, judge auto-join, scoring and competition rooms, `score_update`, `time_record`, `scores_saved`; `contract:realtime` (46 steps) Diff-green.
 - [x] RT2 (K148): the business modules' broadcasts through `RealtimePublisher` (scoring, corrections, running order, competition, age groups, teams, approvals); nine oracles re-recorded with watching sockets, all Diff-green.
 - [x] Stage 5 gate (K149): the Web socket screens checked against Java in a browser (admin scoring, judge dashboard, sequence, team players, slip and panel review, Scorer, Time Keeper). Done through the Java gate's front proxy (the Caddy stand-in): admin scoring, judge dashboard, team players, slip and panel review clicked through, a judge's mark live on the admin sheet. The check found the netty-socketio `io` session cookie and fixed it. Scorer, Time Keeper and sequence not clicked through: same transport, events covered by the oracles.
+- [x] Season twin-run against Java (K150): the recorded season (25,275 exchanges) replays on Java with **0 diffs**, socket frames compared (17 allowed: the local ip form, the Excel template's theme part).
+
+## Stage 5b — re-sync with the December Node changes (started 2026-12-23)
+
+Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation certificates, Password Help Desk + email ledger, desk bulk Excel import (MKXL2), invite-only State/National/International meets, Schools level, free meets, Overall Team Championship, per-athlete Scorer locks, and engine rule changes (no under-60 s deduction, custom-group play-up, slip total checks, published rule with `scorerLocked`).
+
+- [~] Sync `Server/` and `Web/` to `decb4c0` (`Sync Node reference to decb4c0`), regenerate catalogues and golden vectors, re-check every oracle; list what moved.
+- [ ] Port the changes module by module, each Diff-green, then a season re-record and replay.
 
 ## Log
 
@@ -221,6 +229,7 @@ Wave 4b: `registration` (38 ops, plus the 5 moved from competition), `panel`.
 | 2026-12-22 | Stage 5 RT1 (K147) | remaining merged; `stage/5-realtime`. The Socket.IO server, 46 socket steps Diff-green against Node's frames, mutation 28/30. |
 | 2026-12-22 | Stage 5 RT2 (K148) | The broadcasts through `RealtimePublisher`, nine oracles re-recorded with watching sockets, all Diff-green, mutation 27/27. |
 | 2026-12-22 | Stage 5 gate follow-ups (K149) | `stage/5-gate`. Browser check through the gate's front proxy: Java's `io` session cookie (sid reuse, reconnect churn) found and stripped (`NoSessionCookie`, regression test, mutant caught). smtp (Angus Mail) and resend providers with loopback fakes. Token auto-join step in `contract:realtime` (47 steps); `contract:judgelean` (52 comparisons, 7 describe, 10 deviations: the 0.30 edge). Caddy route files in docs/springboot-migration/deploy. |
+| 2026-12-23 | Season replay on Java (K150) | `stage/5-twinrun`. 19,717 diffs → 0: Java's randomInt callers share one source, seeded like Node's random-preload in the twin-run (RandomInts, TWINRUN_SEED); captured mail out of the per-entry comparison (timing); one timestamp per two-room broadcast; cop-rules ETag before Cache-Control; Node's own 404s compared; the dev-stack gzip artefact. |
 | 2026-11-29 | I5b, S3-1..S3-4 | Twin-run against Java (`--side=java`): identity 0 diffs through `judges`; the rest are knock-ons of modules not ported (K79). Rulebook runtime (K80). Eligibility, scoring and fee engines: every committed and full vector, 21 mutations caught (K81). Gradle 235+ tests. |
 | 2026-11-29 | Identity I6g-2 | `AccountsAdminService` (search, view, edits through save, temporary password, sign-out, active), `AccountsAdminController` (six routes), `MongooseCompat.setAndSave`. New oracle `contract:accounts` (36 steps); Java matches all; seven mutations caught with the new `build/mutate.py` (K78). Players with squad entries refused until the eligibility engine. Gradle 215 tests + smoke. |
 | 2026-11-28 | Identity I6g-1 | `SuperAdminService` (admins CRUD, coaches list and status), `SuperAdminController` (six routes), `Corrections` with the diff and undo, `MongooseCompat.hydrated`. New oracle `contract:superadmins` (26 steps); Java matches all; six mutations caught, one equivalent (K77). Gradle 214 tests + smoke. |

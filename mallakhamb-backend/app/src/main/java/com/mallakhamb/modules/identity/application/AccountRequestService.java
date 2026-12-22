@@ -9,6 +9,7 @@ import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.mongo.MongooseCompat;
+import com.mallakhamb.platform.random.RandomInts;
 import java.security.MessageDigest;
 import java.time.Clock;
 import java.util.ArrayList;
@@ -190,8 +191,6 @@ public class AccountRequestService {
 
     /** COACH_RELATION. */
     static final String COACH_RELATION = "Coach";
-
-    private static final java.security.SecureRandom RANDOM = new java.security.SecureRandom();
 
     /** Who decides: a coach (as their team's main coach) or a super admin. */
     public record Approver(Object userId, String userType) {}
@@ -391,7 +390,7 @@ public class AccountRequestService {
         assertMayDecide(request, approver);
         Object id = Objects.requireNonNull(request.get("_id"));
         if (PASSWORD_RESET.equals(request.get("kind"))) {
-            String code = String.valueOf(100000 + RANDOM.nextInt(900000));
+            String code = String.valueOf(RandomInts.randomInt(100000, 1000000));
             Date codeExpiresAt = new Date(clock.millis() + RESET_CODE_LIFETIME_MS);
             long requestExpires = request.get("expiresAt") instanceof Date d ? d.getTime() : Long.MIN_VALUE;
             Map<String, Object> set = decided(approver);

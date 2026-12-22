@@ -14,6 +14,7 @@ import com.mallakhamb.platform.web.validation.BodyChain;
 import com.mallakhamb.platform.web.validation.CommonRules;
 import com.mallakhamb.platform.web.validation.QueryRules;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -21,7 +22,6 @@ import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 
 /** public.controller.js {@code getPublicCompetitions}, {@code getCopRules}, {@code getPublicTeams} and {@code getPublicTeamChampionship}. */
@@ -43,16 +43,16 @@ class PublicBoardController {
     /** Static reference data: cached for an hour, with a weak ETag of the payload (a match answers 304). */
     @GetMapping(ApiRoutes.PUBLIC_COP_RULES)
     @Requires(Capability.PUBLIC)
-    ResponseEntity<?> copRules() throws NoSuchAlgorithmException {
+    Object copRules(HttpServletResponse response) throws NoSuchAlgorithmException {
         Map<String, Object> data = board.copRules();
         byte[] sha1 =
                 MessageDigest.getInstance("SHA-1").digest(JsJson.stringify(data).getBytes(StandardCharsets.UTF_8));
         String etag = "W/\"cop-" + HexFormat.of().formatHex(sha1).substring(0, 16) + "\"";
-        // a matching If-None-Match gets its 304 from ExpressSendFilter, as Express's own freshness check would
-        return ResponseEntity.ok()
-                .header("ETag", etag)
-                .header("Cache-Control", "public, max-age=3600")
-                .body(ApiEnvelope.ok(data));
+        // a matching If-None-Match gets its 304 from ExpressSendFilter, as Express's own freshness check would. Set on
+        // the response, not a ResponseEntity: Spring writes an entity's ETag after its other headers (K149).
+        response.setHeader("ETag", etag);
+        response.setHeader("Cache-Control", "public, max-age=3600");
+        return ApiEnvelope.ok(data);
     }
 
     /** public.validator.js {@code getPublicTeams()}: an optional meet id. */

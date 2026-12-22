@@ -9,12 +9,12 @@ import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.mongo.MongooseCompat;
+import com.mallakhamb.platform.random.RandomInts;
 import com.mallakhamb.platform.security.auth.SessionRevocations;
 import com.mallakhamb.platform.web.validation.CommonRules;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.security.SecureRandom;
 import java.time.Clock;
 import java.util.Date;
 import java.util.HexFormat;
@@ -57,7 +57,6 @@ public class PasswordResetService {
     static final List<String> LOOKUP_ORDER = List.of("player", "coach", "admin", "judge");
 
     private static final Pattern HASHED = Pattern.compile("[0-9a-f]{64}");
-    private static final SecureRandom RANDOM = new SecureRandom();
 
     /** A user and the type it was found as. */
     record Found(Document user, String userType) {}
@@ -174,7 +173,7 @@ public class PasswordResetService {
         int length = security.otpLength();
         int min = (int) Math.pow(10, length - 1);
         int max = (int) Math.pow(10, length) - 1;
-        String code = String.valueOf(min + RANDOM.nextInt(max - min + 1));
+        String code = String.valueOf(RandomInts.randomInt(min, max + 1));
         Date expiresAt = new Date(clock.millis() + security.otpExpiry() * 60L * 1000L);
         String model = UserAccounts.modelFor(userType);
         Map<String, Object> set = new LinkedHashMap<>();

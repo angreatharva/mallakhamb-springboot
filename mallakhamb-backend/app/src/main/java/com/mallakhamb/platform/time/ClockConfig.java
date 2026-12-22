@@ -1,5 +1,6 @@
 package com.mallakhamb.platform.time;
 
+import com.mallakhamb.platform.random.RandomInts;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -32,6 +33,26 @@ public class ClockConfig {
                 env.getProperty("MONGODB_URI"),
                 Clock.systemUTC());
     }
+
+    /** {@code TWINRUN_SEED}: the twin-run's seeded random draws (RandomInts), under the same database guard. */
+    @Bean
+    TwinrunRandom twinrunRandom(Environment env) {
+        String seed = env.getProperty("TWINRUN_SEED");
+        if (seed == null || seed.isBlank()) {
+            RandomInts.seed(null);
+            return new TwinrunRandom(false);
+        }
+        String mongoUri = env.getProperty("MONGODB_URI");
+        if (mongoUri == null || !TWIN_DB.matcher(mongoUri).matches()) {
+            throw new IllegalStateException(
+                    "TWINRUN_SEED is for the twin-run only: MONGODB_URI must be a twin_test_* database on 127.0.0.1");
+        }
+        RandomInts.seed((int) Long.parseLong(seed.trim()));
+        return new TwinrunRandom(true);
+    }
+
+    /** Whether RandomInts draws the twin-run's seeded sequence. */
+    record TwinrunRandom(boolean seeded) {}
 
     static Clock clockFor(@Nullable String start, @Nullable String frozen, @Nullable String mongoUri, Clock system) {
         if (start == null || start.isBlank()) {

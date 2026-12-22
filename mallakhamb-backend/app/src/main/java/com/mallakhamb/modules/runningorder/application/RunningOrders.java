@@ -8,8 +8,8 @@ import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.mongo.MongooseCompat;
+import com.mallakhamb.platform.random.RandomInts;
 import com.mallakhamb.platform.text.LocaleCompare;
-import java.security.SecureRandom;
 import java.time.Clock;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -46,7 +46,6 @@ public class RunningOrders {
     private final MongooseCompat compat;
     private final SubmittedTeams submitted;
     private final Clock clock;
-    private static final SecureRandom RANDOM = new SecureRandom();
 
     private final com.mallakhamb.realtime.api.RealtimePublisher publisher;
 
@@ -560,7 +559,7 @@ public class RunningOrders {
     static List<Object> shuffle(List<?> items) {
         List<Object> out = new ArrayList<>(items);
         for (int i = out.size() - 1; i > 0; i--) {
-            Collections.swap(out, i, RANDOM.nextInt(i + 1));
+            Collections.swap(out, i, RandomInts.randomInt(0, i + 1));
         }
         return out;
     }

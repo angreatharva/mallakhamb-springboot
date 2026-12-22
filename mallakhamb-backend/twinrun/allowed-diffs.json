@@ -22,6 +22,19 @@
       "route": "^/api/players/(login|profile)$",
       "where": "^(status|headers|body|db)$",
       "finding": "K79: these players were registered by their coach (POST /api/coaches/players, not ported: team module), so Java has no such account"
+    },
+    {
+      "side": "java",
+      "route": ".*",
+      "where": "^db\\.auditlogs\\.doc\\.(details\\.ip|ipAddress)$",
+      "finding": "K149: Node's local dual-stack listener reports ::ffff:127.0.0.1, Java 127.0.0.1; in production both read X-Forwarded-For from Caddy (plain IPv4)"
+    },
+    {
+      "side": "java",
+      "method": "GET",
+      "route": "^/api/desk/excel-template$",
+      "where": "^body$",
+      "finding": "K149: POI writes the template without exceljs's xl/theme/theme1.xml and directory entries (same sheets and cells; Excel falls back to its default theme). The template is replaced by MKXL2 in the December sync."
     }
   ]
 }
