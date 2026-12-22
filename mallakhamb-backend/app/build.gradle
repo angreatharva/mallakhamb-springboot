@@ -14,10 +14,12 @@ dependencies {
     implementation libs.pdfbox // the walk-in paper form PDF (W7b)
     implementation libs.zxing.core // its QR codes
     implementation libs.poi.ooxml // the walk-in Excel template and reader (W7c)
+    implementation libs.netty.socketio.core // Socket.IO v4 server (Stage 5, ADR-003)
     providedRuntime libs.spring.boot.starter.tomcat.runtime
 
     testImplementation libs.spring.boot.starter.test
     testImplementation libs.archunit.junit5
+    testImplementation libs.socketio.client // the socket contract tests' client
 }
 
 // Exactly one artifact: app/build/libs/mallakhamb-backend.war (runs with java -jar, D11).

@@ -186,8 +186,39 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
             Map<String, Map<String, String>> otps = new LinkedHashMap<>();
             learnCodes(before, otps, masker);
             int compared = 0;
+            Map<String, Sock> sockets = new java.util.TreeMap<>();
             for (JsonNode step : root.get("steps")) {
                 String name = step.get("name").asString();
+                if (step.has("socket")) {
+                    Jar sjar = jarOf.apply(step.path("actor").asString("anon"));
+                    JsonNode result = socketStep(step, sjar, tokens, sockets, origin);
+                    assertThat(normalize(result == null ? JSON.nullNode() : result))
+                            .as(name + " result")
+                            .isEqualTo(normalize(step.get("result")));
+                    compareFrames(name, step.get("frames"), sockets, masker);
+                    if ("disconnect".equals(step.get("socket").asString())) {
+                        sockets.remove(step.get("as").asString());
+                    }
+                    Map<String, List<String>> safter = settle(dump(db, collections));
+                    Map<String, List<String>> schanged = new LinkedHashMap<>();
+                    for (String coll : collections) {
+                        if (!safter.get(coll).equals(before.get(coll))) {
+                            schanged.put(
+                                    coll,
+                                    safter.get(coll).stream().map(masker::text).toList());
+                        }
+                    }
+                    before = safter;
+                    Map<String, List<String>> snode = new LinkedHashMap<>();
+                    for (Map.Entry<String, JsonNode> e : step.get("db").properties()) {
+                        List<String> docs = new ArrayList<>();
+                        e.getValue().forEach(d -> docs.add(JSON.writeValueAsString(JSON.readTree(d.asString()))));
+                        snode.put(e.getKey(), docs);
+                    }
+                    assertThat(schanged).as(name + " database").isEqualTo(snode);
+                    compared++;
+                    continue;
+                }
                 Jar jar = jarOf.apply(step.get("actor").asString());
                 JsonNode prep = step.get("prep");
                 if (prep != null && prep.has("copy")) {
@@ -344,8 +375,12 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                             .as(name + " body")
                             .isEqualTo(step.get("body").asString());
                 }
+                if (step.has("frames")) {
+                    compareFrames(name, step.get("frames"), sockets, masker);
+                }
                 compared++;
             }
+            sockets.values().forEach(k -> k.socket.close());
             assertThat(compared).isEqualTo(root.get("steps").size());
         }
     }
@@ -366,6 +401,162 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
     }
 
     /** A {@code binary} step's body (base64 in the recording): byte for byte unless a test knows better. */
+    /** The Socket.IO server's URI for socket steps (contract/browser-steps.js), when the test runs one. */
+    protected String socketUri() {
+        throw new IllegalStateException("this oracle has socket steps: override socketUri()");
+    }
+
+    /** One socket of a socket step, and what it has received in arrival order: [event, data as JSON]. */
+    private static final class Sock {
+        final io.socket.client.Socket socket;
+        final List<String[]> frames = java.util.Collections.synchronizedList(new ArrayList<>());
+
+        Sock(io.socket.client.Socket socket) {
+            this.socket = socket;
+        }
+    }
+
+    private static String jsonOf(Object o) {
+        if (o == null || o == org.json.JSONObject.NULL) {
+            return "null";
+        }
+        if (o instanceof org.json.JSONObject || o instanceof org.json.JSONArray) {
+            return o.toString();
+        }
+        if (o instanceof String str) {
+            return org.json.JSONObject.quote(str);
+        }
+        return String.valueOf(o);
+    }
+
+    /** A socket step: connect (the actor's token or role cookie), emit, or disconnect; the connect's outcome. */
+    private JsonNode socketStep(
+            JsonNode step, Jar jar, Map<String, String> tokens, Map<String, Sock> sockets, String origin)
+            throws Exception {
+        String kind = step.get("socket").asString();
+        String as = step.get("as").asString();
+        if (kind.equals("emit")) {
+            Object data = new org.json.JSONTokener(step.get("data").toString()).nextValue();
+            sockets.get(as).socket.emit(step.get("event").asString(), data);
+            return null;
+        }
+        if (kind.equals("disconnect")) {
+            sockets.get(as).socket.disconnect();
+            return null;
+        }
+        Map<String, String> auth = new LinkedHashMap<>();
+        step.path("auth").properties().forEach(e -> {
+            String v = e.getValue().asString();
+            auth.put(
+                    e.getKey(),
+                    e.getKey().equals("token") && v.equals("<token>")
+                            ? tokens.get(step.get("actor").asString())
+                            : v);
+        });
+        Map<String, List<String>> headers = new LinkedHashMap<>();
+        String o = step.has("origin") ? step.get("origin").asString() : origin;
+        headers.put("Origin", List.of(o));
+        if (step.path("cookie").asBoolean(false)) {
+            headers.put("Cookie", List.of(jar.header("/socket.io/")));
+        }
+        io.socket.client.IO.Options options = io.socket.client.IO.Options.builder()
+                .setTransports(new String[] {io.socket.engineio.client.transports.WebSocket.NAME})
+                .setReconnection(false)
+                .setForceNew(true)
+                .setTimeout(5000)
+                .setAuth(auth)
+                .setExtraHeaders(headers)
+                .build();
+        io.socket.client.Socket socket = io.socket.client.IO.socket(java.net.URI.create(socketUri()), options);
+        Sock sock = new Sock(socket);
+        socket.onAnyIncoming(args -> {
+            String event = String.valueOf(args[0]);
+            String data;
+            if (args.length == 2) {
+                data = jsonOf(args[1]);
+            } else {
+                org.json.JSONArray rest = new org.json.JSONArray();
+                for (int i = 1; i < args.length; i++) {
+                    rest.put(args[i]);
+                }
+                data = rest.toString();
+            }
+            sock.frames.add(new String[] {event, data});
+        });
+        java.util.concurrent.CompletableFuture<JsonNode> outcome = new java.util.concurrent.CompletableFuture<>();
+        socket.once(
+                io.socket.client.Socket.EVENT_CONNECT, args -> outcome.complete(JSON.readTree("{\"connected\":true}")));
+        socket.once(io.socket.client.Socket.EVENT_CONNECT_ERROR, args -> {
+            Object err = args.length > 0 ? args[0] : null;
+            String message = err instanceof org.json.JSONObject j
+                    ? j.optString("message")
+                    : err instanceof Exception x ? x.getMessage() : String.valueOf(err);
+            tools.jackson.databind.node.ObjectNode r = JSON.createObjectNode();
+            r.put("connected", false);
+            r.put("message", message);
+            outcome.complete(r);
+        });
+        socket.connect();
+        JsonNode result = outcome.get(10, java.util.concurrent.TimeUnit.SECONDS);
+        if (result.get("connected").asBoolean()) {
+            sockets.put(as, sock);
+        } else {
+            socket.close();
+        }
+        return result;
+    }
+
+    /** Every JSON number as a double: Node's and the client's JSON may spell 9 and 9.0 differently. */
+    private static JsonNode normalize(JsonNode n) {
+        if (n.isNumber()) {
+            return JSON.getNodeFactory().numberNode(n.asDouble());
+        }
+        if (n.isObject()) {
+            tools.jackson.databind.node.ObjectNode o = JSON.createObjectNode();
+            n.properties().forEach(e -> o.set(e.getKey(), normalize(e.getValue())));
+            return o;
+        }
+        if (n.isArray()) {
+            tools.jackson.databind.node.ArrayNode a = JSON.createArrayNode();
+            n.forEach(x -> a.add(normalize(x)));
+            return a;
+        }
+        return n;
+    }
+
+    /** What each socket received during the step (waited for until Node's count, then a moment for extras). */
+    private void compareFrames(String name, JsonNode expected, Map<String, Sock> sockets, Masker masker)
+            throws Exception {
+        long deadline = System.currentTimeMillis() + 5000;
+        for (Map.Entry<String, JsonNode> e : expected.properties()) {
+            Sock sock = sockets.get(e.getKey());
+            while (sock != null && sock.frames.size() < e.getValue().size() && System.currentTimeMillis() < deadline) {
+                Thread.sleep(10);
+            }
+        }
+        Thread.sleep(150);
+        tools.jackson.databind.node.ObjectNode actual = JSON.createObjectNode();
+        for (Map.Entry<String, Sock> e : sockets.entrySet()) {
+            List<String[]> got;
+            synchronized (e.getValue().frames) {
+                got = new ArrayList<>(e.getValue().frames);
+                e.getValue().frames.clear();
+            }
+            if (got.isEmpty()) {
+                continue;
+            }
+            tools.jackson.databind.node.ArrayNode list = JSON.createArrayNode();
+            for (String[] f : got) {
+                tools.jackson.databind.node.ObjectNode frame = JSON.createObjectNode();
+                frame.put("event", f[0]);
+                frame.set("data", JSON.readTree(masker.text(f[1])));
+                list.add(frame);
+            }
+            actual.set(e.getKey(), list);
+        }
+        assertThat(normalize(actual)).as(name + " frames").isEqualTo(normalize(expected));
+    }
+
     protected void compareBinary(String name, byte[] node, byte[] java) throws Exception {
         assertThat(java).as(name + " body").isEqualTo(node);
     }

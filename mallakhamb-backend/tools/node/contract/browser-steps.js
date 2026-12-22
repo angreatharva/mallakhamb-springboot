@@ -5,7 +5,10 @@
  * own cookie jars (cookie paths honoured, cleared cookies dropped). A step is { name, actor, method, path, userType
  * (X-User-Type), sendHeaders (more request headers), body, bearer (the actor's last login token as Authorization), keepHeaders (more reply headers to
  * record, lower-case), settleData (fields of the reply's `data` an upsert orders as mongod pleases: put in this order, as
- * settleFields does for a dump), prep }; prep copies another actor's jar
+ * settleFields does for a dump), prep }. A socket step is { name, socket: 'connect' | 'emit' | 'disconnect', as (the
+ * socket's label), actor (whose login token or cookies it uses), auth ({ token: '<token>' } for the actor's token, a raw
+ * token, or { userType } for the cookie), cookie (send the actor's cookies), origin, event, data }; from the first one on,
+ * every step also records `frames`: what each socket received, by label, in arrival order. prep copies another actor's jar
  * ({ copy }) or puts a cookie in ({ cookie: [name, value] }, value '<seed:NAME>' for a seeded refresh token or
  * '<cookie:ACTOR:NAME>' for another jar's cookie). Recorded per step: status, Set-Cookie, the rate-limit headers,
  * Content-Type, body and the collections that changed, masked as contract/login.js masks.
@@ -32,6 +35,9 @@ const { MongoClient, BSON } = require('mongodb');
 const { startMongo } = require('../lib/mongo');
 const { startNodeServer, DEFAULT_SEED } = require('../twinrun/node-server');
 const L = require('./login');
+const { io } = require('socket.io-client');
+
+const SOCKET_SETTLE_MS = 250;
 
 /** A browser's cookie jar: name -> { value, path }; a cleared cookie is dropped. */
 class Jar {
@@ -116,6 +122,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
     const db = client.db(dbName);
     await db.dropDatabase();
     const node = await startNodeServer({ port: nodePort, mongoUri: mongo.uriFor(dbName), mongoPort: mongo.port, clockStart: L.CLOCK, seed: DEFAULT_SEED, name: `contract-${label}`, env: { ...L.PRODUCTION, ...nodeEnv } });
+    const sockets = new Map(); // label -> { socket, frames }
     try {
       for (const [coll, docs] of Object.entries(seed)) {
         await db.collection(coll).insertMany(docs.map((d) => BSON.EJSON.parse(JSON.stringify(d), { relaxed: false })));
@@ -168,7 +175,51 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         return code;
       });
       const recorded = [];
+      const usesSockets = steps.some((s) => s.socket);
+      const frames = () => {
+        const out = {};
+        for (const label of [...sockets.keys()].sort()) {
+          const got = sockets.get(label).frames.splice(0);
+          if (got.length) out[label] = got;
+        }
+        return masker.exchange({ setCookie: [], db: {}, body: JSON.stringify(out) }).body;
+      };
+      const authOf = (step) => {
+        const a = step.auth || {};
+        return a.token === '<token>' ? { ...a, token: tokens.get(step.actor) } : a;
+      };
       for (const step of steps) {
+        if (step.socket) {
+          const jar = jarOf(step.actor);
+          let result = null;
+          if (step.socket === 'connect') {
+            const extraHeaders = { Origin: step.origin === undefined ? L.ORIGIN : step.origin };
+            if (step.cookie) extraHeaders.Cookie = jar.header('/socket.io/');
+            const socket = io(node.url, { transports: ['websocket'], reconnection: false, forceNew: true, timeout: 5000, auth: authOf(step), extraHeaders });
+            const entry = { socket, frames: [] };
+            socket.onAny((event, ...args) => entry.frames.push({ event, data: args.length === 1 ? args[0] : args }));
+            result = await new Promise((resolve) => {
+              socket.once('connect', () => resolve({ connected: true }));
+              socket.once('connect_error', (e) => resolve({ connected: false, message: e.message }));
+            });
+            if (result.connected) sockets.set(step.as, entry);
+            else socket.close();
+          } else if (step.socket === 'emit') {
+            sockets.get(step.as).socket.emit(step.event, step.data);
+          } else if (step.socket === 'disconnect') {
+            sockets.get(step.as).socket.disconnect();
+          }
+          await new Promise((r) => setTimeout(r, settle(step) || SOCKET_SETTLE_MS));
+          const got = frames();
+          if (step.socket === 'disconnect') sockets.delete(step.as);
+          const after = await dump();
+          const changed = {};
+          for (const c of collections) if (JSON.stringify(after[c]) !== JSON.stringify(before[c])) changed[c] = after[c];
+          before = after;
+          const { auth, ...rest } = step;
+          recorded.push({ ...rest, ...(auth ? { auth } : {}), result, frames: JSON.parse(got), db: masker.exchange({ setCookie: [], db: changed, body: '' }).db });
+          continue;
+        }
         const jar = jarOf(step.actor);
         if (step.prep?.copy) {
           for (const [n, c] of jarOf(step.prep.copy).cookies) jar.cookies.set(n, { ...c });
@@ -198,7 +249,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         } catch { /* not JSON */ }
         const kept = {};
         for (const [k, v] of res.headers) if (/^(ratelimit|retry-after|content-type|x-new-token)/i.test(k) || (step.keepHeaders || []).includes(k)) kept[k] = v;
-        const wait = settle(step);
+        const wait = settle(step) || (usesSockets && sockets.size ? SOCKET_SETTLE_MS : 0);
         if (wait) await new Promise((r) => setTimeout(r, wait));
         const after = await dump();
         learnCodes(after);
@@ -212,7 +263,8 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
           if (parsed.data && typeof parsed.data === 'object') parsed.data = settleFields(parsed.data, step.settleData);
           body = JSON.stringify(parsed);
         }
-        recorded.push(masker.exchange({ ...step, request: step.method === 'GET' ? null : step.raw ? null : JSON.stringify(step.body || {}), status: res.status, setCookie, headers: kept, body, db: changed }));
+        const exchange = masker.exchange({ ...step, request: step.method === 'GET' ? null : step.raw ? null : JSON.stringify(step.body || {}), status: res.status, setCookie, headers: kept, body, db: changed });
+        recorded.push(usesSockets ? { ...exchange, frames: JSON.parse(frames()) } : exchange);
       }
       json = `${JSON.stringify({
         about: `Generated by tools/node/contract/${script} from Node's server in production on a private mongod; do not edit.`,
@@ -225,6 +277,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         steps: recorded,
       }, null, 1)}\n`;
     } finally {
+      for (const s of sockets.values()) s.socket.close();
       await node.stop();
       await client.close();
     }
