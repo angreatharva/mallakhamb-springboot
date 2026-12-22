@@ -24,7 +24,7 @@ const C = (n) => `64a0000000000000000000c${n}`;
 const T = (n) => `64f0000000000000000000f${n}`;
 const P = (n) => `64a00000000000000000001${n}`;
 const Q = (n) => `64a00000000000000000002${n}`;
-const W = (n) => `64b10000000000000000000${n}`;
+const W = (n) => `64b1${String(n).padStart(20, '0')}`;
 const DAY = 864e5;
 
 /** data-encryption.util.js's cipher of the coach's default player password, with a fixed IV so the seed is stable. */
@@ -137,6 +137,11 @@ function seed() {
     draft(7, 2, 2, 'draft', [child(1, 'STALE', 'LOCK', '2015-01-01', 'Male', 'Under12', ['Pole Mallakhamb'])], { guardianConsent: true, submitLockedAt: L.date(L.NOW - 5 * 60e3) }),
     draft(8, 3, 3, 'draft', [child(1, 'LATE', 'KID', '2015-01-01', 'Male', 'Under12', ['Pole Mallakhamb'])], { guardianConsent: true }),
     draft(9, 1, 1, 'paid', [], { paidAt: L.date(L.NOW - 36e5) }),
+    // a form that came from a sheet: its Player IDs go to the coach in ONE mail, not one each
+    draft(10, 1, 1, 'draft', [
+      child(1, 'EXCEL', 'ONE', '2015-01-01', 'Male', 'Under12', ['Pole Mallakhamb'], { source: 'excel' }),
+      child(2, 'EXCEL', 'TWO', '2015-02-02', 'Female', 'Under12', ['Rope Mallakhamb'], { source: 'excel' }),
+    ], { guardianConsent: true }),
   ];
   return s;
 }
@@ -161,6 +166,7 @@ const STEPS = [
   ad('submit: submitted already, the form as it is', 'POST', submit(5)),
   ad('submit: registers, links, enters', 'POST', submit(1)),
   ad('submit: again, nothing more', 'POST', submit(1)),
+  ad('submit: a form from a sheet (one mail to the coach with every Player ID)', 'POST', submit(10)),
 ];
 
 recordSteps({
@@ -170,10 +176,12 @@ recordSteps({
   mongoPort: 27182,
   nodePort: 5154,
   db: 'twin_test_walkinsubmit_e2e',
-  collections: ['competitions', 'walkinregistrations', 'auditlogs', 'players'],
+  collections: ['competitions', 'walkinregistrations', 'auditlogs', 'players', 'e2e_outbox', 'emailsendlogs'],
+  unorderedDocs: ['emailsendlogs'],
+  nodeEnv: { EMAIL_CAPTURE: 'true' },
   seed: seed(),
   steps: STEPS,
-  settle: () => 0,
+  settle: (st) => (/submit$/.test(st.path) ? 300 : 0),
   recordIndexes: true,
 }).catch((e) => {
   console.error(e);

@@ -30,6 +30,30 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
 
     private static final JsonMapper JSON = JsonMapper.builder().build();
 
+    private static JsonNode sortKeysUnder(JsonNode value, List<String> names) {
+        if (value.isArray()) {
+            tools.jackson.databind.node.ArrayNode out = JSON.createArrayNode();
+            value.forEach(v -> out.add(sortKeysUnder(v, names)));
+            return out;
+        }
+        if (!value.isObject()) {
+            return value;
+        }
+        tools.jackson.databind.node.ObjectNode out = JSON.createObjectNode();
+        for (Map.Entry<String, JsonNode> e : value.properties()) {
+            JsonNode inner = sortKeysUnder(e.getValue(), names);
+            if (names.contains(e.getKey()) && inner.isObject()) {
+                tools.jackson.databind.node.ObjectNode sorted = JSON.createObjectNode();
+                new java.util.TreeMap<String, JsonNode>(inner.properties().stream()
+                                .collect(java.util.stream.Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue)))
+                        .forEach(sorted::set);
+                inner = sorted;
+            }
+            out.set(e.getKey(), inner);
+        }
+        return out;
+    }
+
     @Override
     protected int run() {
         return -1;
@@ -306,6 +330,12 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                         text = text.replaceAll(
                                 "\"" + key + "\":(?:-?[0-9.e+]+|\"[0-9a-f]{32}\")", "\"" + k.asString() + "\":\"<n>\"");
                     }
+                }
+                if (step.has("sortKeys")) {
+                    // browser-steps.js sortKeys: the named objects' keys in alphabetical order
+                    List<String> names = new ArrayList<>();
+                    step.get("sortKeys").forEach(k -> names.add(k.asString()));
+                    text = JSON.writeValueAsString(sortKeysUnder(JSON.readTree(text), names));
                 }
                 if (step.has("settleData")) {
                     // browser-steps.js settleData: an upsert's identity fields in the oracle's order, in the slots they

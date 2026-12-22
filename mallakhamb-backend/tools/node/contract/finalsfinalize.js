@@ -221,9 +221,9 @@ if (require.main === module) recordSteps({
   db: 'twin_test_finalsfinalize_e2e',
   // an upsert's base document takes the filter's equality fields in an order mongod does not fix
   unorderedFields: { qualifications: ['competition', 'competitionType', 'gender', 'ageGroup', 'apparatus'] },
-  collections: ['qualifications', 'competitions', 'e2e_outbox'],
+  collections: ['qualifications', 'competitions', 'e2e_outbox', 'emailsendlogs'],
   // the coaches' emails go out side by side: their order is a race
-  unorderedDocs: ['e2e_outbox'],
+  unorderedDocs: ['e2e_outbox', 'emailsendlogs'],
   seed: seed(),
   steps: STEPS,
   settle: (s) => (s.method !== 'GET' ? 300 : 0),

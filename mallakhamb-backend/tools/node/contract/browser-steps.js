@@ -2,7 +2,7 @@
 /**
  * Browsers against Node's real server (contract/session.js, contract/register.js): a private mongod, Node in
  * production with a frozen clock (contract/login.js's settings), seeded collections, then steps by actors with their
- * own cookie jars (cookie paths honoured, cleared cookies dropped). A step is { name, actor, method, path, userType
+ * own cookie jars (cookie paths honoured, cleared cookies dropped). A step is { name, actor, method, path, sortKeys (key names whose object value is put in alphabetical key order), userType
  * (X-User-Type), sendHeaders (more request headers), body, bearer (the actor's last login token as Authorization), keepHeaders (more reply headers to
  * record, lower-case), settleData (fields of the reply's `data` an upsert orders as mongod pleases: put in this order, as
  * settleFields does for a dump), prep }. A socket step is { name, socket: 'connect' | 'emit' | 'disconnect', as (the
@@ -97,6 +97,15 @@ const LEADING_ID = /^\{"_id":\{"\$oid":"[0-9a-f]{24}"\},/;
 function settleDocs(docs) {
   const key = (d) => d.replace(LEADING_ID, '');
   return [...docs].sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
+}
+
+function sortKeysUnder(value, names) {
+  if (Array.isArray(value)) return value.map((v) => sortKeysUnder(v, names));
+  if (value === null || typeof value !== 'object') return value;
+  return Object.fromEntries(Object.entries(value).map(([k, v]) => {
+    const inner = sortKeysUnder(v, names);
+    return [k, names.includes(k) && inner && typeof inner === 'object' ? Object.fromEntries(Object.entries(inner).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) : inner];
+  }));
 }
 
 function settleFields(doc, keys) {
@@ -268,6 +277,8 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         before = after;
         // a value that is the process's own (uptime, heap) is compared by its place only
         if (step.maskNumbers) body = maskNumbers(body, step.maskNumbers);
+        // an object mongod builds in an order it does not fix (a $group's keys): its keys in alphabetical order
+        if (step.sortKeys) body = JSON.stringify(sortKeysUnder(JSON.parse(body), step.sortKeys));
         if (step.settleData) {
           const parsed = JSON.parse(body);
           if (parsed.data && typeof parsed.data === 'object') parsed.data = settleFields(parsed.data, step.settleData);

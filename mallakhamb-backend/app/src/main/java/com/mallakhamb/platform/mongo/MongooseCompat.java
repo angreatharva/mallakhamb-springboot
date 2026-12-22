@@ -281,8 +281,8 @@ public final class MongooseCompat {
 
     /**
      * The document Mongoose would save, its keys in Mongoose's own order (the server moves {@code _id} first when it
-     * stores it): the schema's paths in order, {@code _id} where the schema has it; then the document arrays
-     * defaulted in Mongoose's second pass ({@code levelTeams}); then what a pre-validate hook set
+     * stores it): the schema's paths in order, {@code _id} where the schema has it; then the document arrays and
+     * {@code Date.now} defaults in Mongoose's second pass ({@code levelTeams}); then what a pre-validate hook set
      * ({@code setByHooks}, e.g. a player's {@code loginId}); validated; then the timestamps and the version key, which
      * {@code save()} adds. {@link #toObject} is this order.
      */
@@ -300,7 +300,8 @@ public final class MongooseCompat {
                 doc.put("_id", input.containsKey("_id") ? cast(model, p, input.get("_id")) : defaultValue(model, p));
                 continue;
             }
-            if (!input.containsKey(name) && documentArrayDefault(p)) {
+            // a function default (a document array's, Date.now) is applied after the given values are set
+            if (!input.containsKey(name) && (documentArrayDefault(p) || dateNowDefault(p))) {
                 deferred.add(p);
                 continue;
             }

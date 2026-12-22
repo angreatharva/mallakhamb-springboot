@@ -82,7 +82,12 @@ public class AccountsAdminService {
     static final int HOOK_ROUNDS = 12;
 
     /** Who acts: {@code actorOf(req)}, the super admin's id and name. */
-    public record Actor(String id, @Nullable String name) {}
+    public record Actor(
+            String id, @Nullable String name, @Nullable String type) {
+        public Actor(String id, @Nullable String name) {
+            this(id, name, null);
+        }
+    }
 
     private final MongoTemplate mongo;
     private final MongooseCompat compat;
@@ -419,7 +424,7 @@ public class AccountsAdminService {
             move.put("to", e.get("suggestion"));
             moved.add(move);
             corrections.record(
-                    new Corrections.Actor(actor.id(), actor.name(), null),
+                    new Corrections.Actor(actor.id(), actor.name(), actor.type()),
                     "entry",
                     java.util.Objects.requireNonNull(player.get("_id")),
                     "ENTRY_PLAYER_UPDATED",
@@ -548,7 +553,7 @@ public class AccountsAdminService {
             changed.add("loginId");
         }
         corrections.record(
-                new Corrections.Actor(actor.id(), actor.name(), null),
+                new Corrections.Actor(actor.id(), actor.name(), actor.type()),
                 type,
                 id,
                 type.toUpperCase(Locale.ROOT) + "_UPDATED",
@@ -614,7 +619,7 @@ public class AccountsAdminService {
     }
 
     /** {@code _signOut(id)}: every refresh token revoked, the logout recorded. */
-    private void signOut(Object id) {
+    void signOut(Object id) {
         refreshTokens.revokeAllForUser(JsValues.string(id));
         revocations.recordLogout(JsValues.string(id));
     }
@@ -633,20 +638,16 @@ public class AccountsAdminService {
         changes.put("password", password);
         changes.put("loginAttempts", 0);
         changes.put("lockUntil", null);
-        Map<String, Object> after;
-        try {
-            after = compat.setAndSave(
-                    mongo.getDb(), modelOf(type), doc, null, changes, pre -> preValidate(type, pre), set -> {
-                        if (set.get("password") instanceof String pw) {
-                            set.put("password", BcryptJs.hash(pw, HOOK_ROUNDS));
-                        }
-                    });
-        } catch (MongooseCompat.ValidationFailed e) {
-            throw invalid(String.valueOf(e.getMessage()));
-        }
+        // a Mongoose ValidationError is not wrapped here (only update's is): the error handler adds its details
+        Map<String, Object> after = compat.setAndSave(
+                mongo.getDb(), modelOf(type), doc, null, changes, pre -> preValidate(type, pre), set -> {
+                    if (set.get("password") instanceof String pw) {
+                        set.put("password", BcryptJs.hash(pw, HOOK_ROUNDS));
+                    }
+                });
         signOut(Objects.requireNonNull(doc.get("_id")));
         corrections.record(
-                new Corrections.Actor(actor.id(), actor.name(), null),
+                new Corrections.Actor(actor.id(), actor.name(), actor.type()),
                 type,
                 id,
                 "PASSWORD_RESET_BY_OWNER",
@@ -668,7 +669,7 @@ public class AccountsAdminService {
         Document doc = load(type, id);
         signOut(Objects.requireNonNull(doc.get("_id")));
         corrections.record(
-                new Corrections.Actor(actor.id(), actor.name(), null),
+                new Corrections.Actor(actor.id(), actor.name(), actor.type()),
                 type,
                 id,
                 "SIGNED_OUT_EVERYWHERE",
@@ -706,7 +707,7 @@ public class AccountsAdminService {
             signOut(Objects.requireNonNull(doc.get("_id")));
         }
         corrections.record(
-                new Corrections.Actor(actor.id(), actor.name(), null),
+                new Corrections.Actor(actor.id(), actor.name(), actor.type()),
                 type,
                 id,
                 active ? "ACCOUNT_REACTIVATED" : "ACCOUNT_DEACTIVATED",

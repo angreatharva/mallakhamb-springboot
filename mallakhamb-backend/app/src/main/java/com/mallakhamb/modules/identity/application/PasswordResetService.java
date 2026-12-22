@@ -1,6 +1,11 @@
 package com.mallakhamb.modules.identity.application;
 
+import com.mallakhamb.kernel.vocabulary.PasswordResetRequestClosedReason;
+import com.mallakhamb.kernel.vocabulary.PasswordResetRequestDelivery;
+import com.mallakhamb.kernel.vocabulary.PasswordResetRequestKind;
+import com.mallakhamb.kernel.vocabulary.PasswordResetRequestSource;
 import com.mallakhamb.modules.identity.domain.BcryptJs;
+import com.mallakhamb.modules.identity.infrastructure.PasswordResetLog;
 import com.mallakhamb.modules.identity.infrastructure.RefreshTokens;
 import com.mallakhamb.modules.identity.infrastructure.UserAccounts;
 import com.mallakhamb.modules.notification.api.Notifications;
@@ -70,6 +75,7 @@ public class PasswordResetService {
     private final AppProperties.Security security;
 
     private final Notifications notifications;
+    private final PasswordResetLog resetLog;
 
     public PasswordResetService(
             MongoTemplate mongo,
@@ -79,8 +85,10 @@ public class PasswordResetService {
             SessionRevocations revocations,
             Clock clock,
             AppProperties properties,
-            Notifications notifications) {
+            Notifications notifications,
+            PasswordResetLog resetLog) {
         this.notifications = notifications;
+        this.resetLog = resetLog;
         this.mongo = mongo;
         this.compat = compat;
         this.accounts = accounts;
@@ -132,6 +140,7 @@ public class PasswordResetService {
         Document user = found.user();
         if (!JsValues.truthy(user.get("email")) || "none".equals(emailTypeOf(user))) {
             log.info("Password reset requested for a player with no email (userId={})", user.get("_id"));
+            recordRequestWithoutEmail(user, found.userType());
             return;
         }
         generateAndStoreCode(user, found.userType());
@@ -166,10 +175,38 @@ public class PasswordResetService {
     }
 
     /**
-     * otp.service.js {@code generateAndSendOTP}: a fresh code, its hash stored ({@code updateById}) with its expiry
-     * and no attempts. The email waits for the email module.
+     * {@code recordRequestWithoutEmail(user, userType)}: a forgot-password request from an account with no address. No
+     * code is made, so a code the desk already gave them still works; the row only makes the request visible.
      */
+    private void recordRequestWithoutEmail(Document user, String userType) {
+        resetLog.open(
+                PasswordResetRequestKind.PASSWORD_RESET,
+                userType,
+                user,
+                null,
+                new Date(clock.millis() + security.otpExpiry() * 60L * 1000L),
+                null,
+                PasswordResetRequestDelivery.NO_EMAIL,
+                PasswordResetRequestSource.SELF,
+                null,
+                false);
+    }
+
+    /** A code made by {@link #issueCode}: its plain value (only when it was not emailed) and the log row. */
+    public record Issued(
+            @Nullable String code, Date expiresAt, @Nullable String requestId) {}
+
     private void generateAndStoreCode(Document user, String userType) {
+        issueCode(user, userType, true, null);
+    }
+
+    /**
+     * otp.service.js {@code generateAndSendOTP(user, userType, { send, issuedBy })}: a fresh code, its hash stored
+     * ({@code updateById}) with its expiry and no attempts; an encrypted copy in the Help Desk log; the email started in
+     * the background (its outcome noted on the log row), or, when {@code send} is false, the code handed back.
+     */
+    public Issued issueCode(
+            Document user, String userType, boolean send, PasswordResetLog.@Nullable IssuedBy issuedBy) {
         int length = security.otpLength();
         int min = (int) Math.pow(10, length - 1);
         int max = (int) Math.pow(10, length) - 1;
@@ -183,8 +220,29 @@ public class PasswordResetService {
         Map<String, Object> filter = new LinkedHashMap<>();
         filter.put("_id", user.get("_id"));
         compat.findOneAndUpdate(mongo.getDb(), model, compat.notDeleted(model, filter), Map.of("$set", set));
-        log.info("OTP generated (userId={}, userType={})", user.get("_id"), userType);
-        notifications.resetCode(user, code, security.otpExpiry());
+        log.info(
+                "OTP generated (userId={}, userType={}, source={})",
+                user.get("_id"),
+                userType,
+                send ? "self" : "helpdesk");
+        String requestId = resetLog.open(
+                PasswordResetRequestKind.PASSWORD_RESET,
+                userType,
+                user,
+                code,
+                expiresAt,
+                null,
+                send ? PasswordResetRequestDelivery.PENDING : PasswordResetRequestDelivery.DESK,
+                send ? PasswordResetRequestSource.SELF : PasswordResetRequestSource.HELPDESK,
+                issuedBy,
+                true);
+        if (!send) {
+            return new Issued(code, expiresAt, requestId);
+        }
+        notifications
+                .resetCode(user, code, security.otpExpiry())
+                .thenAccept(status -> resetLog.setDelivery(requestId, status));
+        return new Issued(null, expiresAt, requestId);
     }
 
     // ---- verify-otp and reset-password-otp
@@ -252,6 +310,11 @@ public class PasswordResetService {
             throw invalid(INVALID_CODE_MESSAGE);
         }
         endSessions(Objects.requireNonNull(user.get("_id")), found.userType());
+        resetLog.close(
+                PasswordResetRequestKind.PASSWORD_RESET,
+                found.userType(),
+                user.get("_id"),
+                PasswordResetRequestClosedReason.USED);
         notifications.passwordChanged(user);
         log.info("Password reset successful (userId={}, userType={})", user.get("_id"), found.userType());
     }
@@ -322,6 +385,11 @@ public class PasswordResetService {
                 set.put("resetPasswordAttempts", 0);
                 compat.updateOne(mongo.getDb(), model, filter, Map.of("$set", set), false);
                 log.warn("OTP discarded after too many wrong guesses (userId={})", user.get("_id"));
+                resetLog.close(
+                        PasswordResetRequestKind.PASSWORD_RESET,
+                        userType,
+                        user.get("_id"),
+                        PasswordResetRequestClosedReason.TOO_MANY_GUESSES);
             }
         } catch (RuntimeException e) {
             log.error("Failed to record wrong OTP guess (userId={}): {}", user.get("_id"), e.getMessage());

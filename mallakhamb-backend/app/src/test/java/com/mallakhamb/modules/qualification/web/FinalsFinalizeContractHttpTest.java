@@ -34,7 +34,8 @@ import org.springframework.test.context.DynamicPropertySource;
 class FinalsFinalizeContractHttpTest extends StepsContractTestBase {
 
     private static final int PORT = 27209;
-    private static final List<String> COLLECTIONS = List.of("qualifications", "competitions", "e2e_outbox");
+    private static final List<String> COLLECTIONS =
+            List.of("qualifications", "competitions", "e2e_outbox", "emailsendlogs");
     private static PrivateMongod mongod;
 
     @DynamicPropertySource
@@ -57,7 +58,7 @@ class FinalsFinalizeContractHttpTest extends StepsContractTestBase {
 
     @Override
     protected List<String> unorderedDocs() {
-        return List.of("e2e_outbox");
+        return List.of("e2e_outbox", "emailsendlogs");
     }
 
     @Test

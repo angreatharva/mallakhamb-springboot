@@ -1,7 +1,12 @@
 package com.mallakhamb.modules.identity.application;
 
+import com.mallakhamb.kernel.vocabulary.PasswordResetRequestClosedReason;
+import com.mallakhamb.kernel.vocabulary.PasswordResetRequestDelivery;
+import com.mallakhamb.kernel.vocabulary.PasswordResetRequestKind;
+import com.mallakhamb.kernel.vocabulary.PasswordResetRequestSource;
 import com.mallakhamb.modules.identity.domain.BcryptJs;
 import com.mallakhamb.modules.identity.infrastructure.AccountRequests;
+import com.mallakhamb.modules.identity.infrastructure.PasswordResetLog;
 import com.mallakhamb.modules.identity.infrastructure.RefreshTokens;
 import com.mallakhamb.modules.identity.infrastructure.UserAccounts;
 import com.mallakhamb.modules.notification.api.Notifications;
@@ -62,6 +67,7 @@ public class AccountService {
     private final int otpExpiry;
 
     private final Notifications notifications;
+    private final PasswordResetLog resetLog;
 
     /** account.service.js {@code displayName(user)}: the name, else first and last, else 'there'. */
     static String displayName(Map<String, ?> user) {
@@ -87,8 +93,10 @@ public class AccountService {
             Clock clock,
             AccountRequests requests,
             AppProperties properties,
-            Notifications notifications) {
+            Notifications notifications,
+            PasswordResetLog resetLog) {
         this.notifications = notifications;
+        this.resetLog = resetLog;
         this.mongo = mongo;
         this.compat = compat;
         this.accounts = accounts;
@@ -300,7 +308,21 @@ public class AccountService {
         data.put("codeExpiresAt", new Date(now + codeExpiryMinutes() * 60L * 1000L));
         data.put("expiresAt", new Date(now + REQUEST_LIFETIME_MS));
         Document request = requests.create(data);
-        notifications.emailChangeCode(JsValues.string(address), displayName(user), code, codeExpiryMinutes());
+        // otp.service.js sendEmailChangeCode: the code logged for the Help Desk, then mailed, then its delivery noted
+        String requestId = resetLog.open(
+                PasswordResetRequestKind.EMAIL_CHANGE,
+                userType,
+                user,
+                code,
+                new Date(clock.millis() + codeExpiryMinutes() * 60L * 1000L),
+                JsValues.string(address),
+                PasswordResetRequestDelivery.PENDING,
+                PasswordResetRequestSource.SELF,
+                null,
+                true);
+        notifications
+                .emailChangeCode(JsValues.string(address), displayName(user), code, codeExpiryMinutes())
+                .thenAccept(status -> resetLog.setDelivery(requestId, status));
         log.info("Email change started (userId={}, userType={})", userId, userType);
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("newEmail", request.get("newEmail"));
@@ -339,6 +361,8 @@ public class AccountService {
                             ? "Too many wrong codes. Start the change again to get a new one."
                             : "That code is not right. Check the email and try again.");
         }
+        // The code matched, so it is spent: wipe the Help Desk's readable copy.
+        resetLog.close(PasswordResetRequestKind.EMAIL_CHANGE, userType, userId, PasswordResetRequestClosedReason.USED);
         Document user = load(userId, userType, null);
         assertAddressFree(userId, userType, request.get("newEmail"), request.get("newEmailType"));
         Map<String, Object> out = new LinkedHashMap<>();
@@ -361,6 +385,8 @@ public class AccountService {
     /** {@code cancelEmailChange(userId, userType)}: every open change rejected. */
     public void cancelEmailChange(Object userId, String userType) {
         requests.closeOpen(userId, userType, AccountRequests.EMAIL_CHANGE, "rejected");
+        resetLog.close(
+                PasswordResetRequestKind.EMAIL_CHANGE, userType, userId, PasswordResetRequestClosedReason.CANCELLED);
     }
 
     /**

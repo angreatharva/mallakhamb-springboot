@@ -151,9 +151,11 @@ public final class GmailApiProvider implements EmailService.Provider {
                     accessToken = null;
                 }
             }
-            throw new IllegalStateException(("Gmail API send failed: " + response.statusCode() + " "
-                            + json.path("error").path("message").asString(""))
-                    .trim());
+            throw new EmailService.ProviderRefusedException(
+                    response.statusCode(),
+                    ("Gmail API send failed: " + response.statusCode() + " "
+                                    + json.path("error").path("message").asString(""))
+                            .trim());
         }
         log.atInfo().log("Email sent via Gmail API");
         return json.path("id").asString("");
