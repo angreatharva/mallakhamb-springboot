@@ -11,8 +11,10 @@ import com.mallakhamb.platform.security.auth.TokenService;
 import com.mallakhamb.platform.security.auth.UserDirectory;
 import com.mallakhamb.realtime.api.Rooms;
 import com.socketio4j.socketio.Configuration;
+import com.socketio4j.socketio.SocketIOChannelInitializer;
 import com.socketio4j.socketio.SocketIOClient;
 import com.socketio4j.socketio.namespace.Namespace;
+import io.netty.channel.ChannelPipeline;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Collection;
@@ -129,6 +131,13 @@ public class SocketIoServer implements SmartLifecycle, com.mallakhamb.realtime.a
         config.setAuthorizationListener(authenticator);
         config.setJsonSupport(new NodeJsonSupport());
         com.socketio4j.socketio.SocketIOServer s = new com.socketio4j.socketio.SocketIOServer(config);
+        s.setPipelineFactory(new SocketIOChannelInitializer() {
+            @Override
+            protected void addSocketioHandlers(ChannelPipeline pipeline) {
+                super.addSocketioHandlers(pipeline);
+                pipeline.addBefore(AUTHORIZE_HANDLER, "noSessionCookie", NoSessionCookie.INSTANCE);
+            }
+        });
         s.getNamespace(Namespace.DEFAULT_NAME).addAuthTokenListener(authenticator);
         s.addDisconnectListener(this::onDisconnected);
 

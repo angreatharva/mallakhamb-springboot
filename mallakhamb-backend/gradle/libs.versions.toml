@@ -41,6 +41,7 @@ pdfbox = { module = "org.apache.pdfbox:pdfbox", version.ref = "pdfbox" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 poi-ooxml = { module = "org.apache.poi:poi-ooxml", version.ref = "poi" }
 netty-socketio-core = { module = "com.socketio4j:netty-socketio-core", version.ref = "nettySocketio" }
+angus-mail = { module = "org.eclipse.angus:angus-mail" }
 socketio-client = { module = "io.socket:socket.io-client", version.ref = "socketioClient" }
 spotless-gradle-plugin = { module = "com.diffplug.spotless:spotless-plugin-gradle", version.ref = "spotless" }
 errorprone-gradle-plugin = { module = "net.ltgt.gradle:gradle-errorprone-plugin", version.ref = "errorpronePlugin" }

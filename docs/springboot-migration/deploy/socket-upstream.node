@@ -1,0 +1,3 @@
+# /etc/caddy/snippets/socket-upstream in Node mode (written by `mallakhamb-backend node`): Express serves Socket.IO
+# on the API port, so this is today's routing.
+reverse_proxy 127.0.0.1:5000

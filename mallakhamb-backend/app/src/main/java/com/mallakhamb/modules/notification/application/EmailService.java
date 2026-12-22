@@ -3,6 +3,8 @@ package com.mallakhamb.modules.notification.application;
 import com.mallakhamb.modules.notification.infrastructure.EmailTemplates.Email;
 import com.mallakhamb.modules.notification.infrastructure.GmailApiProvider;
 import com.mallakhamb.modules.notification.infrastructure.NoneProvider;
+import com.mallakhamb.modules.notification.infrastructure.ResendProvider;
+import com.mallakhamb.modules.notification.infrastructure.SmtpProvider;
 import com.mallakhamb.platform.config.AppProperties;
 import java.time.Clock;
 import java.util.concurrent.CompletableFuture;
@@ -37,19 +39,6 @@ public class EmailService {
         }
     }
 
-    /** A provider Java has not ported (smtp, resend): every send and check fails, and is logged. */
-    private record Unported(String name) implements Provider {
-        @Override
-        public String send(String to, Email email) {
-            throw new IllegalStateException("email provider '" + name + "' is not ported (K98)");
-        }
-
-        @Override
-        public boolean verify() {
-            throw new IllegalStateException("email provider '" + name + "' is not ported (K98)");
-        }
-    }
-
     /** validateEmail: {@code /^[^\s@]+@[^\s@]+\.[^\s@]+$/}. */
     private static final Pattern ADDRESS = Pattern.compile("[^\\s@]+@[^\\s@]+\\.[^\\s@]+");
 
@@ -64,7 +53,8 @@ public class EmailService {
         this.provider = switch (name) {
             case "none" -> new NoneProvider(props.email().capture(), mongo, clock);
             case "gmail-api" -> new GmailApiProvider(props.email().gmailApi());
-            default -> new Unported(name);
+            case "resend" -> new ResendProvider(props.email().resend());
+            default -> new SmtpProvider(props.email().nodemailer()); // Node: anything else is nodemailer
         };
         log.atInfo().addKeyValue("provider", name).log("Email service initialized");
     }

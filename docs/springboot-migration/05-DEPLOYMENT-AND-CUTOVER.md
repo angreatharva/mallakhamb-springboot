@@ -36,6 +36,18 @@ The same script swaps a Caddy snippet (`/etc/caddy/snippets/socket-upstream`)
 between `5001` (Java) and `5000` (Node), validates it as the `caddy` user (the
 known `caddy validate` root-owned-log trap), and reloads.
 
+The files, ready to copy into the old repo's `deploy/server/caddy/` when the
+owner applies Stage 6: [deploy/api.caddy.tmpl](deploy/api.caddy.tmpl) (today's
+template plus one `handle /socket.io/*` block, placed before the 2 MB body
+limit) and the two snippet bodies,
+[deploy/socket-upstream.java](deploy/socket-upstream.java) and
+[deploy/socket-upstream.node](deploy/socket-upstream.node). With the Node
+snippet in place the new template routes exactly as today, so it can ship
+before cutover. The same split is what the local Java gate does
+(`tools/node/gate/identity-gate.js`: a loopback front proxy on 5010), and a
+browser check through it found and fixed the netty-socketio `io` session cookie
+(MIGRATION-STATUS K149).
+
 ## 2. Memory budget (the real constraint)
 
 A1 VMs are 1 OCPU / 4 GB (6 GB only around meet days). What runs there today:
