@@ -171,7 +171,28 @@ class ConfigManager {
          * VITE_COACH_PAPER_FORM. The admin / super admin walk-in desk is a
          * separate surface and is not behind this flag.
          */
-        coachPaperForm: this.getBoolean('COACH_PAPER_FORM_ENABLED', false)
+        coachPaperForm: this.getBoolean('COACH_PAPER_FORM_ENABLED', false),
+        /**
+         * The Password Help Desk (docs/participation-certificates-plan.md,
+         * Part B): admins read reset codes when email cannot deliver them.
+         * On by default. false = its routes answer 404 and no readable copy
+         * of any code is kept. Switched in Vault + restart, no deploy.
+         */
+        passwordHelpdesk: this.getBoolean('PASSWORD_HELPDESK_ENABLED', true)
+      },
+      /**
+       * Participation certificates (docs/participation-certificates-plan.md).
+       * mode: live (default; each meet still has its own switch, off until the
+       * Super Admin turns it on) | dry-run (certificates are issued but hidden
+       * from the public page, coach emails go to dryRunTo only) | off (nothing
+       * is issued or emailed; templates can still be edited).
+       * The daily limit and the reserve kept for password resets are NOT
+       * here: they live in EmailSettings (Super Admin, Help Desk tab).
+       */
+      certificates: {
+        mode: this.getString('CERTIFICATES_MODE', 'live'),
+        dryRunTo: this.getString('CERTIFICATES_DRYRUN_TO', ''),
+        autoContinueHourIst: this.getNumber('CERTIFICATES_AUTO_CONTINUE_HOUR_IST', 7),
       },
       redis: {
         url: this.getString('REDIS_URL', ''),

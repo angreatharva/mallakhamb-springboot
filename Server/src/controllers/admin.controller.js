@@ -12,7 +12,7 @@ const mongoose = require('mongoose');
 const { asyncHandler } = require('../middleware/error.middleware');
 const { sendLoginResponse } = require('../utils/security/login-response.util');
 const { isProductionLike } = require('../utils/security/cookie.util');
-const { toCompetitionTypeDisplay, validateExecutionFloor } = require('../config/cop-rules');
+const { toCompetitionTypeDisplay, validateExecutionFloor, validateSlipTotal } = require('../config/cop-rules');
 const {
   PANEL_JUDGE_TYPES,
   buildJudgeSlipPlayerScore,
@@ -560,6 +560,17 @@ function createAdminController(container) {
             error: { message: floor.error, code: 'VALIDATION_ERROR' },
           });
         }
+        // F5: the total must be the sum of the slip's own sections, in 0-10.
+        // An absent mark stores every value as 0, whatever total it carries.
+        const totalCheck = req.body.markAbsent === true
+          ? { valid: true }
+          : validateSlipTotal(req.body.score, req.body.breakdown);
+        if (!totalCheck.valid) {
+          return res.status(400).json({
+            success: false,
+            error: { message: totalCheck.error, code: 'VALIDATION_ERROR' },
+          });
+        }
       }
 
       // If this is a judge submitting a single score (has playerId, judgeType, score)
@@ -604,6 +615,9 @@ function createAdminController(container) {
           });
         }
         scoreData.isFinalSubmit = true;
+        // The Senior Judge locks the stored marks, never the copy on their
+        // phone (judging e2e loop F2/F3); an admin still writes marks.
+        scoreData.finalSubmitFromStored = isSeniorJudge && !isAdmin;
         if (req.body.panelSize) scoreData.panelSize = req.body.panelSize;
         // Per-player finalize — do not lock the whole team score document
         // (other players on the team may still need scoring).
@@ -763,6 +777,21 @@ function createAdminController(container) {
     getTransactionDetails: asyncHandler(async (req, res) => {
       const transaction = await adminService.getTransactionDetails(req.params.transactionId);
       res.json({ success: true, data: transaction });
+    }),
+
+    /**
+     * @route GET /api/admin/invited-coaches (and /api/superadmin/invited-coaches?competitionId=)
+     * The admin's meet comes from the competition context; the super admin names it.
+     */
+    getInvitedCoaches: asyncHandler(async (req, res) => {
+      const data = await adminService.getInvitedCoaches(req.competitionId || req.query.competitionId);
+      res.json({ success: true, data });
+    }),
+
+    /** @route PUT /api/admin/invited-coaches (and /api/superadmin/invited-coaches) */
+    setInvitedCoaches: asyncHandler(async (req, res) => {
+      const data = await adminService.setInvitedCoaches(req.competitionId || req.body.competitionId, req.body.coachIds);
+      res.json({ success: true, data, message: 'Invited coaches saved' });
     }),
 
     /** @route GET /api/admin/transactions/summary */

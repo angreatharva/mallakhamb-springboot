@@ -313,6 +313,13 @@ describe('copRules — tolerance gate (COP §3.4)', () => {
     expect(calc.seniorScore).toBe(9.4);
     expect(calc.baseScoreApplied).toBe(true);
   });
+
+  it('a float gap equal to the tolerance stays within it (8.40 vs 8.20)', () => {
+    // 8.4 - 8.2 = 0.2000000000000011; COP applies the base only above it.
+    const calc = calculateAverageMarks({ seniorJudge: 8.2, judge1: 8.3, judge2: 8.4, judge3: 8.4, judge4: 8.5 }, 5);
+    expect(calc.baseScoreApplied).toBe(false);
+    expect(calc.average).toBeCloseTo(8.4, 3);
+  });
 });
 
 describe('copRules — panel-size rules', () => {
@@ -485,9 +492,9 @@ describe('copRules — averageSlipBreakdown (published per-section average)', ()
   });
 });
 
-describe('copRules — time deduction, short of 60 s as well as over 90 s', () => {
+describe('copRules — time deduction, over 90 s only', () => {
   it.each([
-    [0, 0], [45, 0.5], [50, 0.5], [51, 0.4], [55, 0.3], [56, 0.3], [57, 0.2], [59, 0.2],
+    [0, 0], [1, 0], [45, 0], [55, 0], [59, 0],
     [60, 0], [75, 0], [90, 0], [91, 0.2], [95, 0.3], [99, 0.4], [100, 0.5],
   ])('%is -> %f', (seconds, expected) => {
     expect(getTimeDeductionForTime(seconds)).toBe(expected);

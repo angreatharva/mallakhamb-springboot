@@ -38,6 +38,15 @@ function createSuperAdminRoutes(container) {
   router.post('/competitions/:id/admins', controller.assignAdminToCompetition);
   router.delete('/competitions/:id/admins/:adminId', controller.removeAdminFromCompetition);
   router.get('/stats', controller.getSystemStats);
+  // Invite-only meets (user rule 2026-12-14): the super admin names the meet.
+  router.get('/invited-coaches', query('competitionId').isMongoId(), handleValidationErrors,
+    container.resolve('adminController').getInvitedCoaches);
+  router.put('/invited-coaches',
+    body('competitionId').isMongoId(),
+    body('coachIds').isArray({ max: 5000 }).withMessage('coachIds must be a list'),
+    body('coachIds.*').isMongoId().withMessage('Each coach id must be valid'),
+    handleValidationErrors,
+    container.resolve('adminController').setInvitedCoaches);
   router.get('/dashboard', controller.getSuperAdminDashboard);
   router.get('/transactions', controller.getTransactions);
   
@@ -63,6 +72,8 @@ function createSuperAdminRoutes(container) {
   // `validateCompetitionContext` — a superadmin is not scoped to one
   // competition and sends `competitionId` explicitly.
   const performanceOrderController = container.resolve('performanceOrderController');
+  router.get('/lots/export', performanceOrderController.exportLots);
+  router.get('/entries/export', performanceOrderController.exportEntries);
   router.get('/lots', performanceOrderValidator.getOrder(), handleValidationErrors, performanceOrderController.getOrder);
   router.post('/lots/draw', performanceOrderValidator.drawLots(), handleValidationErrors, performanceOrderController.drawLots);
   router.put('/lots/teams', performanceOrderValidator.setTeamOrder(), handleValidationErrors, performanceOrderController.setTeamOrder);
@@ -121,6 +132,11 @@ function createSuperAdminRoutes(container) {
 
   // The owner's correction tools and History (docs/archive/superadmin-control-plan.md).
   require('./superadmin-corrections.routes')(router, container);
+  // Password Help Desk (participation-certificates-plan.md, Part B): every
+  // account but the owner's own. Already behind auth + requireSuperAdmin.
+  require('./password-helpdesk.routes')(router, container, [], { owner: true });
+  // Participation certificates: the template library + every meet.
+  require('./certificates.routes').mountCertificateAdminRoutes(router, container, [], { templates: true });
 
   return router;
 }

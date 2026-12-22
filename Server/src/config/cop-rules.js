@@ -245,7 +245,8 @@ function customAgeGroupKey(label, taken = []) {
  * Every bracket this player may enter, youngest first:
  *  - COP: their lowest bracket and each higher one of their gender (COP
  *    1.8.3.3 lets a player play up, never down);
- *  - custom: each group whose own age range admits them (owner, 2026-11-15).
+ *  - custom: each group whose upper age is at or above theirs — play up, as
+ *    COP does (owner, 2026-12-05; was "exactly its range" since 2026-11-15).
  * Narrowed to what the meet runs for the gender when `offered` is given.
  *
  * @param {number} age
@@ -262,7 +263,7 @@ function eligibleAgeGroups(age, gender, offered, custom = []) {
   const own = customAgeGroupsOf(custom)
     .filter((def) => {
       const range = ageGroupRange(def.key, custom);
-      return age >= range.min && age <= range.max;
+      return age <= range.max; // play up: any custom group they are not too old for (owner, 2026-12-05)
     })
     .map((def) => def.key);
   const all = own.length ? sortAgeGroups([...cop, ...own], custom) : cop;
@@ -324,9 +325,9 @@ function getTolerance(avgScore) {
   return tier ? tier.tolerance : TOLERANCE_BELOW_MINIMUM;
 }
 
-// §3.5 — time-deduction table. Applies both ways: to the seconds OVER the 90s
-// limit, and (added 2026-09-26) to the seconds SHORT of the 60s minimum — the
-// same bands, ≤3 → 0.20, ≤5 → 0.30, ≤9 → 0.40, 10+ → 0.50.
+// §3.5 — time-deduction table, for the seconds OVER the 90s limit: ≤3 → 0.20,
+// ≤5 → 0.30, ≤9 → 0.40, 10+ → 0.50. Short of 60s costs nothing (user rule
+// 2026-12-12; the under-60 deduction added 2026-09-26 is gone).
 const TIME_LIMIT_SECONDS = 90;
 const TIME_MINIMUM_SECONDS = 60;
 const TIME_DEDUCTION_TIERS = Object.freeze([
@@ -346,9 +347,7 @@ function getTimeDeduction(overageSeconds) {
 
 /**
  * The time deduction for a performance of `seconds`: the table applied to how
- * far it fell SHORT of the 60s minimum, or ran OVER the 90s limit. 60–90 s
- * (inclusive) costs nothing; no time at all (0 / blank) is not a performance
- * and costs nothing here.
+ * far it ran OVER the 90s limit. Up to 90 s, however short, costs nothing.
  *
  * @param {number|string} seconds
  * @returns {number}
@@ -356,7 +355,6 @@ function getTimeDeduction(overageSeconds) {
 function getTimeDeductionForTime(seconds) {
   const s = Number(seconds) || 0;
   if (s <= 0) return 0;
-  if (s < TIME_MINIMUM_SECONDS) return getTimeDeduction(TIME_MINIMUM_SECONDS - s);
   if (s > TIME_LIMIT_SECONDS) return getTimeDeduction(s - TIME_LIMIT_SECONDS);
   return 0;
 }
@@ -595,6 +593,17 @@ function validateSlipBreakdown(breakdown) {
   const execution = Number(breakdown.execution ?? 0);
   const bonus = Number(breakdown.bonus ?? breakdown.originality ?? 0);
 
+  // No section of a slip is ever below 0, and element counts are whole
+  // numbers from 0 (judging e2e loop F5: -3 A-class elements was stored).
+  for (const [name, value] of [['Difficulty', difficulty], ['Combination', combination], ['Execution', execution]]) {
+    if (!Number.isFinite(value) || value < -EPS) return { valid: false, error: `${name} must be a number from 0` };
+  }
+  for (const cls of ['aClass', 'bClass', 'cClass']) {
+    const n = breakdown.difficulty?.[cls];
+    if (n !== undefined && n !== null && !(Number.isInteger(Number(n)) && Number(n) >= 0)) {
+      return { valid: false, error: `${cls[0].toUpperCase()}-class count must be a whole number from 0` };
+    }
+  }
   if (difficulty > POINT_CEILINGS.difficulty + EPS) {
     return { valid: false, error: `Difficulty ${difficulty} exceeds ceiling ${POINT_CEILINGS.difficulty}` };
   }
@@ -610,6 +619,26 @@ function validateSlipBreakdown(breakdown) {
   const total = difficulty + combination + execution + bonus;
   if (total > POINT_CEILINGS.total + EPS) {
     return { valid: false, error: `Slip total ${total.toFixed(2)} exceeds ${POINT_CEILINGS.total}` };
+  }
+  return { valid: true, error: null };
+}
+
+/**
+ * A judge's own slip: its total must be a number from 0 to 10 and equal the
+ * sum of its sections (judging e2e loop F5: totals of 11, -1, or 1.50 above
+ * the breakdown were stored and averaged). Single slips only, like the
+ * Execution floor; bulk panel writes carry totals the server recomputes.
+ */
+function validateSlipTotal(score, breakdown) {
+  const total = Number(score);
+  if (typeof score === 'boolean' || score === null || score === '' || !Number.isFinite(total) || total < 0 || total > POINT_CEILINGS.total + 1e-6) {
+    return { valid: false, error: `A slip total must be a number from 0 to ${POINT_CEILINGS.total.toFixed(2)}` };
+  }
+  if (!breakdown || typeof breakdown !== 'object') return { valid: true, error: null };
+  const sum = Number(breakdown.difficulty?.total ?? 0) + Number(breakdown.combination?.total ?? 0)
+    + Number(breakdown.execution ?? 0) + Number(breakdown.bonus ?? breakdown.originality ?? 0);
+  if (Math.abs(sum - total) > 0.005) {
+    return { valid: false, error: `The slip total ${total.toFixed(2)} does not match its marks (${sum.toFixed(2)}). Re-open the slip and submit again.` };
   }
   return { valid: true, error: null };
 }
@@ -751,6 +780,7 @@ module.exports = {
   toCompetitionTypeDisplay,
   toCompetitionTypeSlug,
   validateSlipBreakdown,
+  validateSlipTotal,
   MIN_EXECUTION,
   validateExecutionFloor,
   isApparatusAllowedForGender,

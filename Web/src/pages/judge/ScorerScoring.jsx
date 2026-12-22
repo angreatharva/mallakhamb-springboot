@@ -8,7 +8,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import apiConfig from '@/config/api.config';
 import { StatusTag } from '@/components/ui';
-import { JudgeHeader, ToleranceModal } from './judgeShared';
+import { JudgeHeader, ToleranceModal, OriginalityModal, originalityAwards, seatLabel } from './judgeShared';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { io } from 'socket.io-client';
 import { Clock, Save, Lock, Eye, AlertCircle, AlertTriangle, ListOrdered } from 'lucide-react';
@@ -74,7 +74,7 @@ const timeToSeconds = (raw) => {
 const deductionForTime = (raw) => {
   const seconds = timeToSeconds(raw);
   if (seconds <= 0) return '';
-  // Short of 60 s or over 90 s — the same table both ways.
+  // Over 90 s only; short of 60 s costs nothing.
   const deduction = getTimeDeductionForTime(seconds);
   return deduction > 0 ? deduction.toFixed(2) : '';
 };
@@ -112,8 +112,12 @@ const ScorerScoring = () => {
    * existed have no apparatus, so this can still be undefined; everything below
    * falls back to the previous squad-derived behaviour when it is.
    */
-  const { selectedTeam, selectedCompetitionType, gender, ageGroup, apparatus: seatApparatus } =
+  const { selectedTeam, selectedCompetitionType, gender, ageGroup, apparatus: seatApparatus, selectedPlayerId } =
     activeSessionData || {};
+  // Competition II / III are individual events (user rule 2026-12-14): the
+  // sheet holds the one athlete tapped on the dashboard, and the server's lock
+  // is per athlete (`scorerLocked` on the row), not per apparatus.
+  const individualFinal = ['competition_2', 'competition_3'].includes(selectedCompetitionType?.value);
 
   /*
    * PER-ATHLETE TIME LOCKS (user rule 2026-11-07).
@@ -135,6 +139,9 @@ const ScorerScoring = () => {
   });
   // Read by loadExistingScores, a stable callback that would otherwise see
   // the locks as they were on the first render.
+  // The Time Keeper's pauses per row, as relayed with the time (user rule
+  // 2026-12-14). Shown in amber; not saved, like the relayed time itself.
+  const [timePauses, setTimePauses] = useState({});
   const timeLocksRef = useRef(timeLocks);
   timeLocksRef.current = timeLocks;
   useEffect(() => {
@@ -337,7 +344,10 @@ const ScorerScoring = () => {
           ? [apparatusKey(seatApparatus)]
           : [...new Set((currentPlayers || []).map(p => apparatusKey(p.apparatus)))];
         const lockedHere = onScreen.length > 0 && onScreen.every(a => lockedSet.has(a));
-        setIsLocked(!!scoreMetadata.isLocked || lockedHere);
+        const athletesLocked = individualFinal && (currentPlayers || []).length > 0
+          && currentPlayers.every((p) => teamData.scores.some((s) => s.scorerLocked
+            && String(s.playerId) === String(p.playerId) && apparatusKey(s.apparatus) === apparatusKey(p.apparatus)));
+        setIsLocked(!!scoreMetadata.isLocked || lockedHere || athletesLocked);
         setExistingScoreId(scoreMetadata._id);
         if (scoreMetadata.timeKeeper) setTimeKeeper(scoreMetadata.timeKeeper);
         if (scoreMetadata.scorer) setScorer(scoreMetadata.scorer);
@@ -462,6 +472,7 @@ const ScorerScoring = () => {
         ageGroup: selectedAgeGroup.value,
         competitionType: selectedCompetitionType?.value,
         apparatus: seatApparatus,
+        playerId: individualFinal ? selectedPlayerId : undefined,
       });
       setPlayers(teamPlayers);
 
@@ -671,9 +682,34 @@ const ScorerScoring = () => {
       return [{ rowId: p.id, name: p.name, key, analysis, panel }];
     });
   }, [players, scores, judges, seatedPanelSize, slipBreakdowns]);
+  /*
+   * ORIGINALITY (user rule 2026-12-12): every athlete a seated judge gave the
+   * Originality bonus. Its popup comes before any tolerance popup; keyed by
+   * who awarded it, so a changed award pops up again. Never blocks a submit.
+   */
+  const originalityHits = useMemo(() => {
+    const seats = judges.map((j) => j.judgeType);
+    return players.flatMap((p) => {
+      const panel = Object.fromEntries(Object.entries(slipBreakdowns[p.id] || {}).map(([jt, breakdown]) => [jt, { breakdown }]));
+      const awards = originalityAwards(panel, seats);
+      if (!awards.length) return [];
+      return [{ rowId: p.id, name: p.name, key: `${p.id}|${awards.map((a) => `${a.judgeType}:${a.value}`).join(',')}`, awards }];
+    });
+  }, [players, judges, slipBreakdowns]);
+  const [dismissedOriginality, setDismissedOriginality] = useState(() => new Set());
+  const [reopenOriginalityKey, setReopenOriginalityKey] = useState(null);
+  const shownOriginalityHit = originalityHits.find((h) => h.key === reopenOriginalityKey)
+    || (readOnly ? null : originalityHits.find((h) => !dismissedOriginality.has(h.key)))
+    || null;
+  const closeOriginality = () => {
+    if (shownOriginalityHit) setDismissedOriginality((prev) => new Set(prev).add(shownOriginalityHit.key));
+    setReopenOriginalityKey(null);
+  };
+
   const [dismissedTolerance, setDismissedTolerance] = useState(() => new Set());
   const [reopenToleranceKey, setReopenToleranceKey] = useState(null);
-  const shownToleranceHit = toleranceHits.find((h) => h.key === reopenToleranceKey)
+  const shownToleranceHit = shownOriginalityHit ? null
+    : toleranceHits.find((h) => h.key === reopenToleranceKey)
     || (readOnly ? null : toleranceHits.find((h) => !dismissedTolerance.has(h.key)))
     || null;
   const closeTolerance = () => {
@@ -830,6 +866,10 @@ const ScorerScoring = () => {
       return;
     }
     handleScoreChange(rowId, 'time', String(data.seconds));
+    setTimePauses((prev) => {
+      const { [rowId]: _old, ...rest } = prev;
+      return data.pauses > 0 ? { ...rest, [rowId]: { pauses: data.pauses, pausedSeconds: data.pausedSeconds || 0 } } : rest;
+    });
     if (data.timeKeeperName) setTimeKeeper(prev => (prev?.trim() ? prev : data.timeKeeperName));
     toast.success(`Time ${data.seconds} s recorded for ${row.name}`);
   };
@@ -966,7 +1006,8 @@ const ScorerScoring = () => {
       const onScreen = seatApparatus
         ? [apparatusKey(seatApparatus)]
         : [...new Set(players.map(p => apparatusKey(p.apparatus)))];
-      setIsLocked(!!responseLocked || (onScreen.length > 0 && onScreen.every(a => lockedSet.has(a))));
+      setIsLocked(!!responseLocked || (individualFinal && shouldLock)
+        || (onScreen.length > 0 && onScreen.every(a => lockedSet.has(a))));
       setExistingScoreId(scoreId);
 
       toast.success(
@@ -1114,6 +1155,25 @@ const ScorerScoring = () => {
           </div>
         </div> */}
 
+        {/* Every athlete given the Originality bonus, each re-opening its popup. */}
+        {originalityHits.length > 0 && (
+          <div className="space-y-2" role="status" aria-live="polite">
+            {originalityHits.map((hit) => (
+              <button key={hit.key} type="button" onClick={() => setReopenOriginalityKey(hit.key)}
+                className="w-full flex items-center justify-between gap-3 p-3.5 rounded-xl border text-left"
+                style={{ background: 'rgb(var(--danger-fg) / 0.08)', borderColor: 'rgb(var(--danger-fg) / 0.3)' }}>
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <AlertTriangle className="w-4 h-4 flex-shrink-0 text-danger-fg" aria-hidden="true" />
+                  <span className="text-sm font-bold text-ink truncate">
+                    Originality considered — {hit.name}: {hit.awards.map((a) => `${seatLabel(a.judgeType, judgeNameMap)} +${a.value.toFixed(2)}`).join(', ')}
+                  </span>
+                </span>
+                <span className="text-xs font-bold flex-shrink-0 text-danger-fg">View</span>
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* Every athlete with a tolerance hit, each re-opening its popup. */}
         {toleranceHits.length > 0 && (
           <div className="space-y-2" role="status" aria-live="polite">
@@ -1142,7 +1202,7 @@ const ScorerScoring = () => {
                 the Chief's copy on a 4-judge panel, and the size is what picks
                 the averaging rule. */}
             <ResponsiveScoringTable players={tableRows} scores={scores} judges={sheetSeats} panelSize={seatedPanelSize} onScoreChange={handleScoreChange} isLocked={readOnly}
-              editableFields={SCORER_EDITABLE_FIELDS} lockedRows={timeLocks} onToggleRowLock={toggleTimeLock}
+              editableFields={SCORER_EDITABLE_FIELDS} lockedRows={timeLocks} onToggleRowLock={toggleTimeLock} pausedRows={timePauses}
               onMarkAbsent={(row) => setAbsentTarget(row)} canMarkAbsent={canMarkAbsent} />
           </div>
         ) : (
@@ -1197,6 +1257,15 @@ const ScorerScoring = () => {
           </div>
         </div>
       </div>
+
+      <OriginalityModal
+        isOpen={!!shownOriginalityHit}
+        onClose={closeOriginality}
+        awards={shownOriginalityHit?.awards || []}
+        judgeNameMap={judgeNameMap}
+        viewer="scorer"
+        athleteName={shownOriginalityHit?.name}
+      />
 
       <ToleranceModal
         isOpen={!!shownToleranceHit}

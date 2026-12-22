@@ -1,6 +1,6 @@
 # Migration status
 
-Node reference: old-repo `master` at **`1ccade8`** (2026-11-23).
+Node reference: old-repo `master` at **`decb4c0`** (2026-12-16, synced 2026-12-23; before: `1ccade8`, 2026-11-23).
 Plan: revision 4 + [10-BRIEF-RECONCILIATION](../docs/springboot-migration/10-BRIEF-RECONCILIATION.md).
 Current stage: **4 — business modules**; Stages 2 and 3 signed off 2026-12-16 (O5, O6). See [TRACKER.md](TRACKER.md).
 

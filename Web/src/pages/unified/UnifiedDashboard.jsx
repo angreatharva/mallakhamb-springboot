@@ -24,10 +24,13 @@ const SuperAdminPlayerTeams = lazy(() => import('../superadmin/SuperAdminPlayerT
 const SuperAdminFix = lazy(() => import('../superadmin/SuperAdminFix'));
 const SuperAdminHistory = lazy(() => import('../superadmin/SuperAdminHistory'));
 const AdminFinals = lazy(() => import('../admin/AdminFinals'));
+const PasswordHelpDesk = lazy(() => import('../shared/PasswordHelpDesk'));
+const CertificatesAdmin = lazy(() => import('@/components/certificates/CertificatesAdmin'));
+import { adminCertificatesAPI, superAdminCertificatesAPI } from '@/services/certificates.api';
 import { useAgeGroupValues, ageGroupLabel } from '../../hooks/useAgeGroups';
 import { logger } from '@/infrastructure/logger';
 import ConfirmDialog from '@/components/auth/ConfirmDialog';
-import { Button, EmptyState, Heading, Panel, Stat, StatusTag, Tag } from '@/components/ui';
+import { Button, DataTable, EmptyState, Heading, Panel, Stat, StatusTag, Tag } from '@/components/ui';
 import { AppHeader } from '@/components/shell';
 
 // ─── Age group label helper ───────────────────────────────────────────────────
@@ -86,6 +89,28 @@ const _JudgeGroupCard = ({ item, startingCompTypes, onStart, loadingJudgesSummar
 const StatPanel = ({ label, value }) => (
   <Panel className="ui-fade-in"><Stat label={label} value={value ?? 0} /></Panel>
 );
+
+// ─── Entries per age group + gender, and how many have paid ──────────────────
+const GENDER_LABEL = { Male: 'Boys', Female: 'Girls' };
+export const AgeGenderTable = ({ rows, competition }) => {
+  if (!rows?.length) return null;
+  const sum = (k) => rows.reduce((n, r) => n + r[k], 0);
+  const all = [...rows, { ageGroup: 'ALL', gender: '', total: sum('total'), paid: sum('paid') }];
+  return (
+    <DataTable
+      caption="Players by age group"
+      getRowKey={(r) => `${r.ageGroup}|${r.gender}`}
+      rows={all}
+      columns={[
+        { key: 'ageGroup', header: 'Age group', render: (r) => (r.ageGroup === 'ALL' ? <strong>Total</strong> : ageGroupLabel(r.ageGroup, competition)) },
+        { key: 'gender', header: 'Gender', render: (r) => GENDER_LABEL[r.gender] || r.gender },
+        { key: 'total', header: 'Players', numeric: true },
+        { key: 'paid', header: 'Paid', numeric: true },
+        { key: 'unpaid', header: 'Not paid', numeric: true, render: (r) => r.total - r.paid },
+      ]}
+    />
+  );
+};
 
 /**
  * UnifiedDashboard - A unified dashboard component that adapts to admin and superadmin roles
@@ -246,6 +271,9 @@ const UnifiedDashboard = ({ routePrefix: routePrefixProp }) => {
     // (docs/archive/superadmin-control-plan.md).
     { id: 'fix', label: 'Fix' },
     { id: 'history', label: 'History' },
+    // Read reset codes when Gmail cannot deliver them (participation-certificates-plan.md, Part B).
+    { id: 'helpdesk', label: 'Help Desk' },
+    { id: 'certificates', label: 'Certificates' },
   ] : [
     { id: 'dashboard', label: 'Dashboard' },
     { id: 'teams', label: 'Teams' },
@@ -256,6 +284,8 @@ const UnifiedDashboard = ({ routePrefix: routePrefixProp }) => {
     { id: 'fairness', label: 'Fairness' },
     { id: 'transactions', label: 'Transactions' },
     { id: 'desk', label: 'Walk-in' },
+    { id: 'helpdesk', label: 'Help Desk' },
+    { id: 'certificates', label: 'Certificates' },
   ];
   // The tabs are links (TabNav): the base tab is the dashboard route itself.
   const baseTab = isSuperAdmin ? 'overview' : 'dashboard';
@@ -278,8 +308,8 @@ const UnifiedDashboard = ({ routePrefix: routePrefixProp }) => {
     if (isSuperAdmin && activeTab === 'overview') {
       fetchCompetitions();
       fetchSuperAdminData();
-    } else if (isSuperAdmin && activeTab === 'finals') {
-      // The Finals tab has its own meet picker, which needs the list.
+    } else if (isSuperAdmin && (activeTab === 'finals' || activeTab === 'certificates')) {
+      // The Finals and Certificates tabs have their own meet picker, which needs the list.
       if (!competitions.length) fetchCompetitions();
       setLoading(false);
     } else if (!isSuperAdmin && activeTab === 'dashboard') {
@@ -437,6 +467,7 @@ const UnifiedDashboard = ({ routePrefix: routePrefixProp }) => {
           <StatPanel label="Total Boys" value={stats?.totalBoys} />
           <StatPanel label="Total Girls" value={stats?.totalGirls} />
         </div>
+        <AgeGenderTable rows={stats?.ageGenderBreakdown} competition={currentCompetition} />
       </div>
 
       {/* Judges Assignment Status */}
@@ -556,6 +587,15 @@ const UnifiedDashboard = ({ routePrefix: routePrefixProp }) => {
           <StatPanel label="Total Girls" value={competitionStats?.totalGirls} />
         </div>
 
+        {selectedCompetition && (
+          <div className="mt-6">
+            <AgeGenderTable
+              rows={competitionStats?.ageGenderBreakdown}
+              competition={competitions.find(c => c._id === selectedCompetition)}
+            />
+          </div>
+        )}
+
         {!selectedCompetition && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <StatPanel label="Total Competitions" value={competitionStats?.totalCompetitions} />
@@ -594,6 +634,10 @@ const UnifiedDashboard = ({ routePrefix: routePrefixProp }) => {
           return <SuperAdminFix />;
         case 'history':
           return <SuperAdminHistory />;
+        case 'helpdesk':
+          return <PasswordHelpDesk api={superAdminAPI} canEditLimit />;
+        case 'certificates':
+          return <CertificatesAdmin api={superAdminCertificatesAPI} isSuperAdmin competitions={competitions} />;
         case 'finals':
           return (
             <AdminFinals isSuperAdmin competitionId={selectedCompetition || null}
@@ -635,6 +679,10 @@ const UnifiedDashboard = ({ routePrefix: routePrefixProp }) => {
           return <AdminJudgeFairness competitionId={currentCompetition?._id ? String(currentCompetition._id) : null} />;
         case 'finals':
           return <AdminFinals competitionId={currentCompetition?._id ? String(currentCompetition._id) : null} />;
+        case 'helpdesk':
+          return <PasswordHelpDesk api={adminAPI} />;
+        case 'certificates':
+          return <CertificatesAdmin api={adminCertificatesAPI} competitionId={currentCompetition?._id ? String(currentCompetition._id) : null} />;
         default:
           return null;
       }
@@ -686,7 +734,7 @@ const UnifiedDashboard = ({ routePrefix: routePrefixProp }) => {
         role={isSuperAdmin ? 'superadmin' : 'admin'}
         nav={navItems}
         navLabel={`${isSuperAdmin ? 'Super admin' : 'Admin'} navigation`}
-        navFrom={isSuperAdmin ? 'row' : 'xl'}
+        navFrom="row"
         compactBrand
         homeTo={`${routePrefix}/dashboard`}
         extra={!isSuperAdmin ? <CompetitionSelector userType={storagePrefix} /> : null}

@@ -7,8 +7,8 @@
  * never disagree about it.
  *
  * Two audible marks: one beep when the display reaches 60 and two beeps at 90
- * — the edges of the deduction-free window. Stopped short of 60 or past 90,
- * the same table deducts either way (copRules getTimeDeductionForTime).
+ * — the edges of the 60–90 s window. Only time past 90 is deducted (copRules
+ * getTimeDeductionForTime); short of 60 costs nothing.
  *
  * Elapsed time is measured against the clock, not by counting ticks, so a tab
  * that is throttled or briefly frozen still reads the right time when it wakes.
@@ -16,7 +16,7 @@
  * @module pages/judge/timeKeeper
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { getTimeDeductionForTime, TIME_MINIMUM_SECONDS, TIME_LIMIT_SECONDS } from '@/utils/scoring/copRules';
+import { getTimeDeductionForTime, TIME_LIMIT_SECONDS } from '@/utils/scoring/copRules';
 
 /** Audible marks: at `at` seconds, `count` beeps. */
 export const BEEP_MARKS = Object.freeze([
@@ -25,8 +25,8 @@ export const BEEP_MARKS = Object.freeze([
 ]);
 
 /**
- * What a stopped time costs, in words — '' inside the 60–90 s window.
- * e.g. "Deduction 0.30 · 5 s short", "Deduction 0.20 · 2 s over".
+ * What a stopped time costs, in words — '' up to 90 s.
+ * e.g. "Deduction 0.20 · 2 s over".
  *
  * @param {number} seconds
  * @returns {string}
@@ -34,10 +34,7 @@ export const BEEP_MARKS = Object.freeze([
 export function deductionNote(seconds) {
   const deduction = getTimeDeductionForTime(seconds);
   if (!deduction) return '';
-  const gap = seconds < TIME_MINIMUM_SECONDS
-    ? `${TIME_MINIMUM_SECONDS - seconds} s short`
-    : `${seconds - TIME_LIMIT_SECONDS} s over`;
-  return `Deduction ${deduction.toFixed(2)} · ${gap}`;
+  return `Deduction ${deduction.toFixed(2)} · ${seconds - TIME_LIMIT_SECONDS} s over`;
 }
 
 /** Whole seconds shown for an elapsed time in milliseconds. */
@@ -88,7 +85,10 @@ export function playBeeps(ctx, count) {
  * @param {{ onMark?: (mark:{at:number,count:number}) => void, tickMs?: number }} [options]
  * @returns {{ seconds:number, status:'idle'|'running'|'paused'|'stopped',
  *   start:Function, pause:Function, resume:Function, stop:() => number, reset:Function,
- *   elapsedMs:() => number }} `elapsedMs` reads the exact elapsed time without a
+ *   elapsedMs:() => number, pauseInfo:() => {pauses:number, pausedSeconds:number} }}
+ *   `pauseInfo` says how often and how long the clock was held this run — the
+ *   Scorer sees it in amber next to the time (user rule 2026-12-14).
+ *   `elapsedMs` reads the exact elapsed time without a
  *   re-render — the dial's hand is driven from it every animation frame.
  */
 export function useStopwatch({ onMark, tickMs = 100 } = {}) {
@@ -98,6 +98,9 @@ export function useStopwatch({ onMark, tickMs = 100 } = {}) {
   const bankedRef = useRef(0);
   const runStartRef = useRef(null);
   const lastSecondsRef = useRef(0);
+  const pausesRef = useRef(0);
+  const pausedMsRef = useRef(0);
+  const pausedAtRef = useRef(null);
   const onMarkRef = useRef(onMark);
   onMarkRef.current = onMark;
 
@@ -126,24 +129,42 @@ export function useStopwatch({ onMark, tickMs = 100 } = {}) {
   const start = useCallback(() => {
     bankedRef.current = 0;
     lastSecondsRef.current = 0;
+    pausesRef.current = 0;
+    pausedMsRef.current = 0;
+    pausedAtRef.current = null;
     runStartRef.current = Date.now();
     setSeconds(0);
     setStatus('running');
+  }, []);
+
+  /** Bank the pause that is open now, if any. */
+  const closePause = useCallback(() => {
+    if (pausedAtRef.current === null) return;
+    pausedMsRef.current += Date.now() - pausedAtRef.current;
+    pausedAtRef.current = null;
+  }, []);
+
+  const pauseInfo = useCallback(() => {
+    const open = pausedAtRef.current === null ? 0 : Date.now() - pausedAtRef.current;
+    return { pauses: pausesRef.current, pausedSeconds: Math.round((pausedMsRef.current + open) / 1000) };
   }, []);
 
   const pause = useCallback(() => {
     if (runStartRef.current === null) return;
     bankedRef.current += Date.now() - runStartRef.current;
     runStartRef.current = null;
+    pausesRef.current += 1;
+    pausedAtRef.current = Date.now();
     update();
     setStatus('paused');
   }, [update]);
 
   const resume = useCallback(() => {
     if (runStartRef.current !== null) return;
+    closePause();
     runStartRef.current = Date.now();
     setStatus('running');
-  }, []);
+  }, [closePause]);
 
   /** Stop and return the final time — exactly the seconds on the display. */
   const stop = useCallback(() => {
@@ -151,20 +172,24 @@ export function useStopwatch({ onMark, tickMs = 100 } = {}) {
       bankedRef.current += Date.now() - runStartRef.current;
       runStartRef.current = null;
     }
+    closePause();
     const final = update();
     setStatus('stopped');
     return final;
-  }, [update]);
+  }, [update, closePause]);
 
   const reset = useCallback(() => {
     bankedRef.current = 0;
     runStartRef.current = null;
     lastSecondsRef.current = 0;
+    pausesRef.current = 0;
+    pausedMsRef.current = 0;
+    pausedAtRef.current = null;
     setSeconds(0);
     setStatus('idle');
   }, []);
 
-  return { seconds, status, start, pause, resume, stop, reset, elapsedMs };
+  return { seconds, status, start, pause, resume, stop, reset, elapsedMs, pauseInfo };
 }
 
 /**

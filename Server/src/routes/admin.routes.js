@@ -586,6 +586,19 @@ function createAdminRoutes(container) {
   // confirms they are on the panel they are reordering.
 
   /**
+   * @route   GET /api/admin/lots/export
+   * @desc    ZIP of the admin's meet: one Excel per category (Team Lot | Team)
+   * @access  Admin, SuperAdmin
+   */
+  router.get(
+    '/lots/export',
+    authMiddleware,
+    authorize,
+    validateCompetitionContext,
+    performanceOrderController.exportLots
+  );
+
+  /**
    * @route   GET /api/admin/lots
    * @desc    Teams + athletes for a category in running order
    * @access  Admin, SuperAdmin
@@ -751,6 +764,23 @@ function createAdminRoutes(container) {
     adminController.getAgeGroupStatus
   );
 
+  // ==================== Invited coaches (user rule 2026-12-14) ====================
+  // State / National / International meets are invite-only; the meet's admin
+  // keeps the list. The super admin has the same pair on /api/superadmin.
+
+  router.get('/invited-coaches', authMiddleware, authorize, validateCompetitionContext, adminController.getInvitedCoaches);
+  router.put(
+    '/invited-coaches',
+    authMiddleware,
+    authorize,
+    validateCompetitionContext,
+    requireUnlockedCompetition(),
+    body('coachIds').isArray({ max: 5000 }).withMessage('coachIds must be a list'),
+    body('coachIds.*').isMongoId().withMessage('Each coach id must be valid'),
+    handleValidationErrors,
+    adminController.setInvitedCoaches
+  );
+
   // ==================== Transaction Management ====================
 
   /**
@@ -795,6 +825,18 @@ function createAdminRoutes(container) {
     handleValidationErrors,
     adminController.getTransactionDetails
   );
+
+  // ==================== Password Help Desk ====================
+  // Reset codes, new codes, temporary passwords and email fixes for the
+  // players, coaches and judges of the meets this admin runs (never an admin).
+  // No competition context: the scope is every meet in Admin.competitions,
+  // checked by PasswordHelpdeskService on each call.
+  require('./password-helpdesk.routes')(router, container, [authMiddleware, authorize]);
+
+  // ==================== Participation certificates ====================
+  // The meets this admin runs (scope checked by CertificateService per call):
+  // settings (read), board, downloads, QR/poster and the Email coaches desk.
+  require('./certificates.routes').mountCertificateAdminRoutes(router, container, [authMiddleware, authorize]);
 
   return router;
 }
