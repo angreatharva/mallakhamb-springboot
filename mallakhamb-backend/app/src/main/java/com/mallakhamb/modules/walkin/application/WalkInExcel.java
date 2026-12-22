@@ -27,7 +27,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.CellType;
@@ -51,6 +50,10 @@ import org.springframework.stereotype.Component;
 public class WalkInExcel {
 
     static final String TEMPLATE_VERSION = "MKXL1";
+    /** excel-layout.util.js {@code FLAT_VERSION}: the current template, one flat sheet, one player per row. */
+    private static final String FLAT_VERSION = "MKXL2";
+
+    private static final int MAX_TEAMS = 20;
     private static final int MAX_ROWS = 200;
     private static final int TEMPLATE_ROWS = 60;
     private static final int MAX_BYTES = 1024 * 1024;
@@ -77,6 +80,107 @@ public class WalkInExcel {
     /** One Players column: key, header, width, and the apparatus it ticks (or null). */
     record Column(
             String key, String header, int width, @Nullable String apparatus) {}
+
+    /** One MKXL2 column: key, header, width, whether a file must have it, and the headings it is read under. */
+    record FlatColumn(String key, String header, int width, boolean required, List<String> aliases) {}
+
+    private static FlatColumn flat(String key, String header, int width, boolean required, String... aliases) {
+        return new FlatColumn(key, header, width, required, List.of(aliases));
+    }
+
+    /** {@code FLAT_COLUMNS}: the MKXL2 sheet's columns (the reader finds them by header, not position). */
+    private static final List<FlatColumn> FLAT_COLUMNS = List.of(
+            flat("number", "#", 6, false, "#", "no", "srno", "sno", "sr", "serialno", "rowno"),
+            flat("teamName", "Team Name", 22, true, "team", "teamname"),
+            flat("coachName", "Coach Name", 22, true, "coach", "coachname"),
+            flat("coachEmail", "Coach Email", 30, true, "coachemail", "email", "emailid", "coachemailid"),
+            flat(
+                    "coachPhone",
+                    "Coach Phone",
+                    16,
+                    true,
+                    "coachphone",
+                    "phone",
+                    "mobile",
+                    "coachmobile",
+                    "phoneno",
+                    "mobileno"),
+            flat("coachPassword", "Coach Password", 18, false, "coachpassword", "password"),
+            flat(
+                    "playerPassword",
+                    "Player Password",
+                    18,
+                    false,
+                    "playerpassword",
+                    "playerdefaultpassword",
+                    "defaultplayerpassword"),
+            flat("playerName", "Player Name", 26, true, "playername", "player", "name", "athletename", "athlete"),
+            flat("dateOfBirth", "Date of Birth (DD/MM/YYYY)", 24, true, "dateofbirth", "dob", "birthdate"),
+            flat("gender", "Gender", 12, true, "gender", "sex", "boygirl"),
+            flat("ageGroup", "Age Group (optional)", 20, false, "agegroup", "group"),
+            flat("apparatus", "Apparatus", 22, true, "apparatus"));
+
+    /** {@code headerKey(text)}: "Date of Birth (DD/MM/YYYY)" is "dateofbirth"; "#" stays "#". */
+    private static String headerKey(@Nullable Object text) {
+        String t = (text instanceof Date || text == null ? "" : text.toString())
+                .replaceAll("\\([^)]*\\)", "")
+                .strip()
+                .toLowerCase(Locale.ROOT);
+        return t.equals("#") ? "#" : t.replaceAll("[^a-z0-9]", "");
+    }
+
+    /**
+     * {@code _parseFlat(wb)}'s heading search over the first 10 rows of each sheet ({@code rows} = each sheet's rows
+     * as cell texts): a sheet with Player Name and Date of Birth headings is the flat sheet.
+     *
+     * <p>shortcut: only the heading checks and their errors are ported; reading the rows of a flat (MKXL2) sheet
+     * (the desk v2 "Fill from Excel" on a new-template file, and the bulk import) is not, so a sheet that passes them
+     * is refused. Port {@code _parseFlat} when the bulk import is.
+     */
+    private static ApiException flatHeadingsError(List<List<List<Object>>> sheets, Rulebook r) {
+        for (List<List<Object>> rows : sheets) {
+            for (int i = 0; i < Math.min(10, rows.size()); i++) {
+                Set<String> found = new LinkedHashSet<>();
+                boolean apparatusColumns = false;
+                for (Object text : rows.get(i)) {
+                    String key = headerKey(text);
+                    FlatColumn col = FLAT_COLUMNS.stream()
+                            .filter(x -> x.aliases().contains(key))
+                            .findFirst()
+                            .orElse(null);
+                    if (col != null) {
+                        found.add(col.key());
+                    }
+                    apparatusColumns |= r.apparatus().all().stream()
+                            .anyMatch(a -> key.equals(
+                                    a.wire().replaceAll(" Mallakhamb$", "").toLowerCase(Locale.ROOT)));
+                }
+                if (found.contains("playerName") && found.contains("dateOfBirth")) {
+                    boolean withApparatusColumns = apparatusColumns;
+                    List<String> missing = FLAT_COLUMNS.stream()
+                            .filter(c -> c.required()
+                                    && !found.contains(c.key())
+                                    && !(c.key().equals("apparatus") && withApparatusColumns))
+                            .map(FlatColumn::header)
+                            .toList();
+                    if (!missing.isEmpty()) {
+                        return invalid("These columns are missing: " + String.join(", ", missing)
+                                + ". Use the Excel template from the desk.");
+                    }
+                    return invalid("Reading a one-sheet (MKXL2) Excel file is not supported by this server yet. Use the"
+                            + " desk's Players form.");
+                }
+            }
+        }
+        return invalid("Could not find the column headings. The sheet needs: "
+                + String.join(
+                        ", ",
+                        FLAT_COLUMNS.stream()
+                                .filter(FlatColumn::required)
+                                .map(FlatColumn::header)
+                                .toList())
+                + ".");
+    }
 
     /** {@code PLAYER_COLUMNS}: the five fixed columns, then one per apparatus ("Pole (Yes / No)"). */
     static List<Column> columns(Rulebook r) {
@@ -116,79 +220,65 @@ public class WalkInExcel {
             CellStyle boldStyle = wb.createCellStyle();
             boldStyle.setFont(bold);
 
-            // the Coach sheet comes first in the tab bar: fill it first
-            Sheet coach = wb.createSheet("Coach");
             Sheet players = wb.createSheet("Players");
             Sheet help = wb.createSheet("Read me");
 
-            List<Column> cols = columns(r);
             players.createFreezePane(0, 1);
             Row head = players.createRow(0);
-            for (int i = 0; i < cols.size(); i++) {
-                players.setColumnWidth(i, cols.get(i).width() * 256);
+            for (int i = 0; i < FLAT_COLUMNS.size(); i++) {
+                players.setColumnWidth(i, FLAT_COLUMNS.get(i).width() * 256);
                 Cell c = head.createCell(i);
-                c.setCellValue(cols.get(i).header());
+                c.setCellValue(FLAT_COLUMNS.get(i).header());
                 c.setCellStyle(boldStyle);
             }
             Cell version = head.createCell(VERSION_COL);
-            version.setCellValue(TEMPLATE_VERSION);
+            version.setCellValue(FLAT_VERSION);
             version.setCellStyle(boldStyle);
             players.setColumnHidden(VERSION_COL, true);
-            CellStyle dateStyle = wb.createCellStyle();
-            dateStyle.setDataFormat(wb.createDataFormat().getFormat("dd-mm-yyyy"));
+            // text, so Excel cannot turn 08/09/2002 into a date in the wrong order
+            CellStyle textStyle = wb.createCellStyle();
+            textStyle.setDataFormat(wb.createDataFormat().getFormat("@"));
             List<String> groups = new ArrayList<>();
             ageGroupChoices(r).forEach(g -> groups.add(Eligibility.ageGroupLabel(g, null)));
             DataValidationHelper dv = players.getDataValidationHelper();
-            for (int i = 0; i < cols.size(); i++) {
-                Column col = cols.get(i);
-                String[] list = col.key().equals("gender")
+            for (int i = 0; i < FLAT_COLUMNS.size(); i++) {
+                String key = FLAT_COLUMNS.get(i).key();
+                String[] list = key.equals("gender")
                         ? new String[] {"Male", "Female"}
-                        : col.key().equals("ageGroup")
-                                ? groups.toArray(String[]::new)
-                                : col.apparatus() != null ? new String[] {"Yes", "No"} : null;
+                        : key.equals("ageGroup") ? groups.toArray(String[]::new) : null;
                 if (list != null) {
-                    var v = dv.createValidation(
-                            dv.createExplicitListConstraint(list), new CellRangeAddressList(1, TEMPLATE_ROWS, i, i));
-                    v.setEmptyCellAllowed(true);
-                    v.setShowErrorBox(false);
-                    players.addValidationData(v);
+                    var v = dv.createExplicitListConstraint(list);
+                    var validation = dv.createValidation(v, new CellRangeAddressList(1, TEMPLATE_ROWS, i, i));
+                    validation.setEmptyCellAllowed(true);
+                    validation.setShowErrorBox(false);
+                    players.addValidationData(validation);
                 }
-                if (col.key().equals("dateOfBirth")) {
+                if (key.equals("dateOfBirth") || key.equals("coachPhone")) {
                     for (int row = 1; row <= TEMPLATE_ROWS; row++) {
                         Row rr = players.getRow(row) == null ? players.createRow(row) : players.getRow(row);
-                        rr.createCell(i).setCellStyle(dateStyle);
+                        rr.createCell(i).setCellStyle(textStyle);
                     }
                 }
             }
-
-            coach.setColumnWidth(0, 22 * 256);
-            coach.setColumnWidth(1, 40 * 256);
-            CellStyle line = wb.createCellStyle();
-            line.setBorderBottom(BorderStyle.THIN);
-            for (int i = 0; i < COACH_FIELDS.length; i++) {
-                Row row = coach.createRow(i);
-                Cell label = row.createCell(0);
-                label.setCellValue(COACH_FIELDS[i][1]);
-                label.setCellStyle(boldStyle);
-                row.createCell(1).setCellStyle(line);
-            }
-            coach.getRow(0).createCell(VERSION_COL).setCellValue(TEMPLATE_VERSION);
-            coach.setColumnHidden(VERSION_COL, true);
 
             help.setColumnWidth(0, 110 * 256);
             String[] lines = {
                 "Mallakhamb walk-in registration - Excel template",
                 "",
-                "One coach per file. Fill the Coach sheet, then one player per row on the Players sheet.",
-                "Names in English letters (A-Z). Capitals are fine; the desk tidies them.",
-                "Date of birth as DD-MM-YYYY (for example 05-08-2014).",
-                "Gender: Male or Female. Age group may be left empty - the desk picks the youngest group the player"
-                        + " fits.",
+                "One player per row. Several teams may share the file: every row carries its team and coach.",
+                "Rows with the same Coach Email are one team. Use the same Team Name, phone and passwords on all of"
+                        + " them.",
+                "Names in English letters (A-Z). Player Name: first name, then surname (\"Atharva Angre\").",
+                "Date of Birth as DD/MM/YYYY (for example 08/09/2002), with the year in full.",
+                "Gender: Male or Female. Apparatus: Pole, Rope, Hanging - several separated by commas.",
+                "Age Group may be left empty - the desk picks the youngest group the player fits.",
                 "Age is counted on 31 December of the competition year (COP 1.8.3.2). A player may play up, never down.",
-                "Apparatus: Yes for each one the player enters.",
-                "Do NOT write any password in this file. The coach types passwords at the desk.",
-                "Players get no email: each gets a Player ID and starts with the coach's default player password.",
-                "At most " + MAX_ROWS + " players per file."
+                "Coach Password and Player Password are needed only for a coach who has no account yet:",
+                "  8 or more characters, with an upper-case letter, a lower-case letter and a number.",
+                "  An existing coach's passwords are never changed by this file.",
+                "THIS FILE CONTAINS PASSWORDS. Send it only to the competition office and delete it after the import.",
+                "Players get no email: each gets a Player ID and starts with the coach's Player Password.",
+                "At most " + MAX_ROWS + " players and " + MAX_TEAMS + " teams per file."
             };
             for (int i = 0; i < lines.length; i++) {
                 help.createRow(i).createCell(0).setCellValue(lines[i]);
@@ -352,17 +442,42 @@ public class WalkInExcel {
         if (buffer.length > MAX_BYTES) {
             throw invalid("The Excel file is larger than 1 MB");
         }
-        // .xlsx is a zip ("PK"); an old .xls, a CSV or a password-protected workbook is not
-        if (buffer[0] != 0x50 || buffer.length < 2 || buffer[1] != 0x4b) {
-            throw invalid("This is not an .xlsx file. Use the Excel template from the desk, and do not protect it with"
-                    + " a password.");
-        }
         Rulebook r = rulebooks.current();
+        // .xlsx is a zip ("PK"); anything else may be a CSV, but never binary (an old .xls, a protected workbook)
+        if (buffer[0] != 0x50 || buffer.length < 2 || buffer[1] != 0x4b) {
+            for (byte b : buffer) {
+                if (b == 0) {
+                    throw invalid("This is not an .xlsx or .csv file. Save it as .xlsx, and do not protect it with a"
+                            + " password.");
+                }
+            }
+            // shortcut: CSV rows are split on commas, quotes unread; enough to look for the headings
+            List<List<Object>> csv = new ArrayList<>();
+            for (String line : new String(buffer, java.nio.charset.StandardCharsets.UTF_8).split("\r?\n|\r", -1)) {
+                csv.add(new ArrayList<>(List.of((Object[]) line.split(",", -1))));
+            }
+            throw flatHeadingsError(List.of(csv), r);
+        }
         try (Workbook wb = open(buffer)) {
             Sheet coachSheet = sheet(wb, "Coach");
             Sheet players = sheet(wb, "Players");
             if (players == null || coachSheet == null) {
-                throw invalid("This is not the walk-in template: the Coach and Players sheets are missing.");
+                List<List<List<Object>>> sheets = new ArrayList<>();
+                for (Sheet ws : wb) {
+                    List<List<Object>> rows = new ArrayList<>();
+                    for (int i = 0; i <= Math.min(9, ws.getLastRowNum()); i++) {
+                        List<Object> cells = new ArrayList<>();
+                        Row row = ws.getRow(i);
+                        if (row != null) {
+                            for (Cell c : row) {
+                                cells.add(cellText(c));
+                            }
+                        }
+                        rows.add(cells);
+                    }
+                    sheets.add(rows);
+                }
+                throw flatHeadingsError(sheets, r);
             }
             if (!TEMPLATE_VERSION.equals(cellText(cell(players, 0, VERSION_COL)))) {
                 throw invalid("This is an older or different template. Download the current Excel template and copy the"

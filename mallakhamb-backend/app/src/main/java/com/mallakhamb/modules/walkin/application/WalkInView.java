@@ -950,11 +950,11 @@ public class WalkInView {
         return paid(actor, draftId, "razorpay", out);
     }
 
-    /** {@code resubmitPaid(actor, draftId)}: a reopened team with nobody new to pay for, locked again at no charge. */
+    /** {@code resubmitPaid(actor, draftId)}: a reopened team with nobody new to pay for, or any team at a free meet, submitted at no charge. */
     public Map<String, Object> resubmitPaid(Principal actor, Object draftId) {
         Payable p = payable(actor, draftId);
         Map<String, Object> out = payments.resubmit(p.coachId(), p.competitionId());
-        return paid(actor, draftId, "already-paid", out);
+        return paid(actor, draftId, Boolean.TRUE.equals(out.get("freeEntry")) ? "free" : "already-paid", out);
     }
 
     /** {@code quoteDiscount(actor, draftId, code)}. */
@@ -1368,7 +1368,7 @@ public class WalkInView {
         }
         Object teamId = Objects.requireNonNull(team.get("_id"));
         if (registration == null) {
-            entries.coachRegisterTeam(teamId, competitionId, coachRef);
+            entries.coachRegisterTeam(teamId, competitionId, coachRef, !WalkInForms.isCoach(actor));
         }
         Map<String, Object> q = new LinkedHashMap<>();
         q.put("competition", competitionId);

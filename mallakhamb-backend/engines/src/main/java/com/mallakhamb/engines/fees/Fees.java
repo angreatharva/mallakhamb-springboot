@@ -1,6 +1,7 @@
 package com.mallakhamb.engines.fees;
 
 import com.mallakhamb.engines.js.Js;
+import com.mallakhamb.engines.js.JsSort;
 import com.mallakhamb.engines.js.JsTypeError;
 import com.mallakhamb.engines.js.JsValidationError;
 import java.nio.charset.StandardCharsets;
@@ -222,6 +223,45 @@ public final class Fees {
                 out.add(id);
             }
         }
+        return out;
+    }
+
+    /**
+     * {@code ageGenderBreakdown(registeredTeams)}: entries per age group and gender with how many are paid (a team
+     * completed before {@code paidEntries} existed counts all its players paid), sorted by {@code localeCompare}.
+     */
+    public static List<Object> ageGenderBreakdown(
+            @Nullable Object registeredTeams, JsSort.Comparator<String> localeCompare) {
+        Map<String, Map<String, Object>> rows = new LinkedHashMap<>();
+        for (Object team : list(registeredTeams)) {
+            Set<String> paid = paidPlayerIds(Js.get(team, "paidEntries"));
+            boolean legacyPaid = "completed".equals(Js.get(team, "paymentStatus")) && paid.isEmpty();
+            for (Object entry : list(Js.get(team, "players"))) {
+                String key = Js.string(Js.get(entry, "ageGroup")) + "|" + Js.string(Js.get(entry, "gender"));
+                Map<String, Object> row = rows.get(key);
+                if (row == null) {
+                    row = new LinkedHashMap<>();
+                    for (String k : List.of("ageGroup", "gender")) {
+                        Object v = Js.get(entry, k);
+                        if (!Js.isUndefined(v)) { // JSON.stringify drops undefined
+                            row.put(k, v);
+                        }
+                    }
+                    row.put("total", 0.0);
+                    row.put("paid", 0.0);
+                    rows.put(key, row);
+                }
+                row.put("total", Js.toNumber(row.get("total")) + 1);
+                if (legacyPaid || paid.contains(entryPlayerId(entry))) {
+                    row.put("paid", Js.toNumber(row.get("paid")) + 1);
+                }
+            }
+        }
+        List<Object> out = new ArrayList<>(rows.values());
+        JsSort.sort(out, (a, b) -> {
+            double c = localeCompare.compare(Js.string(Js.get(a, "ageGroup")), Js.string(Js.get(b, "ageGroup")));
+            return c != 0 ? c : localeCompare.compare(Js.string(Js.get(a, "gender")), Js.string(Js.get(b, "gender")));
+        });
         return out;
     }
 

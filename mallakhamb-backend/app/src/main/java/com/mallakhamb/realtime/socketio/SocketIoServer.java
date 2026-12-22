@@ -565,6 +565,19 @@ public class SocketIoServer implements SmartLifecycle, com.mallakhamb.realtime.a
                 || seconds > 3600) {
             throw new Refusal("Time must be a whole number of seconds");
         }
+        // how often and how long the stopwatch was held; older Time Keeper screens send neither
+        double pauses = Js.toNumber(data.get("pauses") == null ? 0.0 : data.get("pauses"));
+        double pausedSeconds = Js.toNumber(data.get("pausedSeconds") == null ? 0.0 : data.get("pausedSeconds"));
+        if (pauses != Math.rint(pauses)
+                || Double.isInfinite(pauses)
+                || pauses < 0
+                || pauses > 1000
+                || pausedSeconds != Math.rint(pausedSeconds)
+                || Double.isInfinite(pausedSeconds)
+                || pausedSeconds < 0
+                || pausedSeconds > 3600) {
+            throw new Refusal("Pauses must be whole numbers");
+        }
         String room = JsValues.string(roomId);
         Set<Object> types = cache(client).judgeTypesByRoom().get(room);
         if (!judgeAuthorized(client, room) || types == null || !types.contains("Time Keeper")) {
@@ -576,6 +589,8 @@ public class SocketIoServer implements SmartLifecycle, com.mallakhamb.realtime.a
         payload.put("teamId", JsValues.truthy(data.get("teamId")) ? data.get("teamId") : null);
         payload.put("apparatus", JsValues.truthy(data.get("apparatus")) ? data.get("apparatus") : null);
         payload.put("seconds", seconds);
+        payload.put("pauses", pauses);
+        payload.put("pausedSeconds", pausedSeconds);
         payload.put("timeKeeperName", JsValues.truthy(name) ? name : null);
         payload.put("recordedBy", userId(client));
         payload.put("timestamp", now());

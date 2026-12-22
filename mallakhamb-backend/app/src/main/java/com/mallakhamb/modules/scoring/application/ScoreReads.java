@@ -298,6 +298,7 @@ public class ScoreReads {
             if (ps instanceof Map<?, ?> m
                     && Boolean.TRUE.equals(m.get("isFinalized"))
                     && (wholeSheet
+                            || Boolean.TRUE.equals(m.get("scorerLocked")) // Competition II / III per-athlete lock
                             || locked.contains(
                                     com.mallakhamb.engines.ranking.Ranking.apparatusKey(m.get("apparatus"))))) {
                 rows.add(ps);

@@ -1735,7 +1735,7 @@
    "method": "POST",
    "path": "/api/players/team/join",
    "userType": "player",
-   "body": "{\"success\":false,\"error\":{\"message\":\"Validation error\",\"code\":\"VALIDATION_ERROR\",\"correlationId\":\"<correlation>\",\"details\":{\"level\":\"Level must be district, zonal, state, national, international, university, or dso\"}}}",
+   "body": "{\"success\":false,\"error\":{\"message\":\"Validation error\",\"code\":\"VALIDATION_ERROR\",\"correlationId\":\"<correlation>\",\"details\":{\"level\":\"Level must be district, zonal, state, national, international, university, dso, or schools\"}}}",
    "request": "{\"teamId\":\"64f0000000000000000000f1\",\"level\":\"galaxy\"}",
    "status": 400,
    "setCookie": [],

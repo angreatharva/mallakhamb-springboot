@@ -2186,7 +2186,7 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "body": "{\"success\":false,\"error\":{\"message\":\"Validation error\",\"code\":\"VALIDATION_ERROR\",\"correlationId\":\"<correlation>\",\"details\":{\"level\":\"Level must be district, zonal, state, national, international, university, or dso\"}}}",
+   "body": "{\"success\":false,\"error\":{\"message\":\"Validation error\",\"code\":\"VALIDATION_ERROR\",\"correlationId\":\"<correlation>\",\"details\":{\"level\":\"Level must be district, zonal, state, national, international, university, dso, or schools\"}}}",
    "db": {},
    "frames": {}
   },
@@ -2202,7 +2202,7 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "body": "{\"success\":false,\"error\":{\"message\":\"Validation error\",\"code\":\"VALIDATION_ERROR\",\"correlationId\":\"<correlation>\",\"details\":{\"level\":\"Level must be district, zonal, state, national, international, university, or dso\"}}}",
+   "body": "{\"success\":false,\"error\":{\"message\":\"Validation error\",\"code\":\"VALIDATION_ERROR\",\"correlationId\":\"<correlation>\",\"details\":{\"level\":\"Level must be district, zonal, state, national, international, university, dso, or schools\"}}}",
    "db": {},
    "frames": {}
   },

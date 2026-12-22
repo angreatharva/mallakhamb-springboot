@@ -289,6 +289,10 @@
     "jssort/sortWithNaN": {
       "cases": 300,
       "sha256": "65046a755bfd0a19f42d50a1a62a84d7a40dc5567edec29b92ecbbb9e6fb1a80"
+    },
+    "fees/ageGenderBreakdown": {
+      "cases": 2000,
+      "sha256": "202787e39c482886d6b3a84a5d031e7eec5dd7f474f7339f26a2bbe8f8ad70b0"
     }
   },
   "full": {

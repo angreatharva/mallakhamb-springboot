@@ -1,8 +1,10 @@
 package com.mallakhamb.modules.runningorder.application;
 
 import com.mallakhamb.engines.eligibility.Eligibility;
+import com.mallakhamb.engines.js.JsSort;
 import com.mallakhamb.engines.js.JsValidationError;
 import com.mallakhamb.engines.runningorder.RunningOrder;
+import com.mallakhamb.kernel.number.JsNumber;
 import com.mallakhamb.modules.team.application.SubmittedTeams;
 import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
@@ -256,19 +258,34 @@ public class RunningOrders {
                 row.put("position", stored == null ? null : stored.get("position"));
                 players.add(row);
             }
+            // A final's lots run across every team, so only Competition I numbers inside a team
+            if (!playerWise) {
+                fillLateLots(players, (a, b) -> nameOrder(a, b));
+            }
             Object coach = team.get("coach");
             Map<String, Object> row = new LinkedHashMap<>();
             putDefined(row, "_id", team.get("_id"));
             putDefined(row, "name", team.get("name"));
+            // when the team entered: submitted, or paid by webhook alone
+            Object entered =
+                    JsValues.truthy(team.get("submittedAt")) ? team.get("submittedAt") : team.get("paymentVerifiedAt");
+            row.put("submittedAt", JsValues.truthy(entered) ? entered : null);
             Object coachName = JsValues.get(coach, "name");
             row.put("coachName", JsValues.truthy(coachName) ? coachName : fullName(coach));
             row.put("lotNo", teamLots.get(teamId));
             row.put("position", teamPositions.containsKey(teamId) ? teamPositions.get(teamId) : null);
-            row.put("players", sort(players, p -> JsValues.get(p, "name")));
+            row.put("players", sort(players, RunningOrders::byLot));
             row.put("playerCount", players.size());
             teams.add(row);
         }
-        List<Object> sortedTeams = sort(teams, t -> JsValues.get(t, "name"));
+        // Competition I: a team entered after the draw runs after the drawn ones, in arrival order
+        if (!playerWise) {
+            fillLateLots(teams, (a, b) -> {
+                double d = timeOf(JsValues.get(a, "submittedAt")) - timeOf(JsValues.get(b, "submittedAt"));
+                return d != 0 && !Double.isNaN(d) ? d : nameOrder(a, b);
+            });
+        }
+        List<Object> sortedTeams = sort(teams, RunningOrders::byLot);
         List<Object> athletes = new ArrayList<>();
         if (playerWise) {
             List<Object> flat = new ArrayList<>();
@@ -279,10 +296,15 @@ public class RunningOrders {
                 for (Object p : list(JsValues.get(t, "players"))) {
                     Map<String, Object> a = new LinkedHashMap<>(asMap(p));
                     a.put("team", ref);
+                    a.put("arrivedAt", JsValues.get(t, "submittedAt"));
                     flat.add(a);
                 }
             }
-            athletes = sort(flat, p -> JsValues.get(p, "name"));
+            fillLateLots(flat, (a, b) -> {
+                double d = timeOf(JsValues.get(a, "arrivedAt")) - timeOf(JsValues.get(b, "arrivedAt"));
+                return d != 0 && !Double.isNaN(d) ? d : nameOrder(a, b);
+            });
+            athletes = sort(flat, RunningOrders::byLot);
         }
         Map<String, Object> out = new LinkedHashMap<>(identity);
         out.put("playerWise", playerWise);
@@ -562,6 +584,50 @@ public class RunningOrders {
             Collections.swap(out, i, RandomInts.randomInt(0, i + 1));
         }
         return out;
+    }
+
+    /** {@code byLot(r)}: rows with no stored position follow by lot, then name. */
+    private static String byLot(@Nullable Object r) {
+        Object lot = JsValues.get(r, "lotNo");
+        String n = lot instanceof Number x ? JsNumber.toString(x.doubleValue()) : "1000000000";
+        return "0".repeat(Math.max(0, 10 - n.length())) + n + JsValues.string(JsValues.get(r, "name"));
+    }
+
+    private static double nameOrder(@Nullable Object a, @Nullable Object b) {
+        return LocaleCompare.compare(
+                JsValues.string(JsValues.get(a, "name")), JsValues.string(JsValues.get(b, "name")));
+    }
+
+    /** {@code timeOf(d)}: epoch millis of a date, Infinity when there is none. */
+    private static double timeOf(@Nullable Object d) {
+        return d instanceof Date date && date.getTime() != 0 ? date.getTime() : Double.POSITIVE_INFINITY;
+    }
+
+    /**
+     * {@code fillLateLots(rows, arrival)}: once lots are drawn, a row with no lot (entered later) takes the next
+     * numbers after the highest drawn lot, in arrival order; mutates {@code rows}.
+     */
+    private static void fillLateLots(List<?> rows, JsSort.Comparator<Object> arrival) {
+        double next = Double.NEGATIVE_INFINITY;
+        List<Map<String, Object>> late = new ArrayList<>();
+        for (Object r : rows) {
+            @SuppressWarnings("unchecked")
+            Map<String, Object> row = (Map<String, Object>) r;
+            if (row.get("lotNo") instanceof Number n) {
+                next = Math.max(next, n.doubleValue());
+            } else {
+                late.add(row);
+            }
+        }
+        if (next == Double.NEGATIVE_INFINITY) {
+            return;
+        }
+        JsSort.sort(late, (a, b) -> arrival.compare(a, b));
+        for (Map<String, Object> row : late) {
+            next += 1;
+            row.put("lotNo", (int) next);
+            row.put("lateLot", true);
+        }
     }
 
     private static List<Object> sort(List<Object> rows, Function<@Nullable Object, @Nullable Object> fallback) {

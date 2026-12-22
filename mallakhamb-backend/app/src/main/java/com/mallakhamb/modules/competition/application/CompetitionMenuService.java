@@ -1,5 +1,6 @@
 package com.mallakhamb.modules.competition.application;
 
+import com.mallakhamb.modules.registration.api.CoachInvites;
 import com.mallakhamb.platform.access.CompetitionScope;
 import com.mallakhamb.platform.cache.NodeCache;
 import com.mallakhamb.platform.json.JsValues;
@@ -10,6 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import org.bson.Document;
+import org.jspecify.annotations.Nullable;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 
@@ -125,11 +127,16 @@ public class CompetitionMenuService {
     }
 
     /** coach.service.js getOpenCompetitions(): upcoming, soonest first (not cached, no admins). */
-    public List<Document> coachOpen() {
+    public List<Document> coachOpen(@Nullable Object coachId) {
         Map<String, Object> q = new LinkedHashMap<>();
         q.put("status", "upcoming");
         q.put("isDeleted", false);
-        return compat.find(mongo.getDb(), MODEL, compat.notDeleted(MODEL, q), null, new Document("startDate", 1));
+        List<Document> open =
+                compat.find(mongo.getDb(), MODEL, compat.notDeleted(MODEL, q), null, new Document("startDate", 1));
+        // State / National / International: only invited or already-entered coaches see the meet
+        return JsValues.truthy(coachId)
+                ? open.stream().filter(c -> CoachInvites.mayEnter(c, coachId)).toList()
+                : open;
     }
 
     /** competition.service.js getOpenCompetitions(): upcoming and running, soonest first, admins' cards, cached. */

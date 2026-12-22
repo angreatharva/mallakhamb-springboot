@@ -102,7 +102,8 @@ class WalkInFormsController {
     private static final int EXCEL_LIMIT = 2 * 1024 * 1024;
 
     private static byte @Nullable [] excelBody(HttpServletRequest request) throws IOException {
-        return RawBody.read(request, EXCEL_LIMIT, XLSX, "application/octet-stream");
+        return RawBody.read(
+                request, EXCEL_LIMIT, XLSX, "application/octet-stream", "text/csv", "application/vnd.ms-excel");
     }
 
     @GetMapping(ApiRoutes.DESK_EXCEL_TEMPLATE)

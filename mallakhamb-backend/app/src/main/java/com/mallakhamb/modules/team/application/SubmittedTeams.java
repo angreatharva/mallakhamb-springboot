@@ -349,7 +349,7 @@ public class SubmittedTeams {
             if (projected != null) {
                 row.put("coach", projected);
             }
-            for (String k : List.of("isSubmitted", "submittedAt", "paymentStatus")) {
+            for (String k : List.of("isSubmitted", "submittedAt", "paymentVerifiedAt", "paymentStatus")) {
                 if (reg.containsKey(k)) {
                     row.put(k, reg.get(k));
                 }

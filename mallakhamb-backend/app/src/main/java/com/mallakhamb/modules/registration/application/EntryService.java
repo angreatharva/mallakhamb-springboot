@@ -4,6 +4,7 @@ import com.mallakhamb.engines.eligibility.Eligibility;
 import com.mallakhamb.engines.rulebook.RulebookRegistry;
 import com.mallakhamb.engines.team.TeamChampionship;
 import com.mallakhamb.kernel.vocabulary.CompetitionStatus;
+import com.mallakhamb.modules.registration.api.CoachInvites;
 import com.mallakhamb.platform.access.CompetitionScope;
 import com.mallakhamb.platform.cache.NodeCache;
 import com.mallakhamb.platform.error.ApiException;
@@ -132,6 +133,9 @@ public class EntryService {
         }
         if (entryOf(competition, teamId) != null) {
             throw ApiException.of(ErrorCode.CONFLICT, "Team is already registered for this competition", Map.of());
+        }
+        if (!CoachInvites.mayEnter(competition, coachId)) {
+            throw forbidden(CoachInvites.INVITE_ONLY_MESSAGE);
         }
         Map<String, Object> entry = new LinkedHashMap<>();
         entry.put("team", teamId);
@@ -613,9 +617,10 @@ public class EntryService {
 
     /**
      * registerTeamForCompetition(teamId, competitionId, coachId): the coach's own team; an entered team answered as
-     * it stands, else the entry pushed and answered as read back.
+     * it stands, else (invited coaches only, unless entered at the walk-in desk) the entry pushed and answered as read back.
      */
-    public Map<String, Object> coachRegisterTeam(Object teamId, @Nullable Object competitionId, Object coachId) {
+    public Map<String, Object> coachRegisterTeam(
+            Object teamId, @Nullable Object competitionId, Object coachId, boolean byDesk) {
         Document team = compat.findById(mongo.getDb(), "Team", teamId, null);
         if (team == null) {
             throw notFound("Team", null);
@@ -639,6 +644,9 @@ public class EntryService {
             out.put("status", "already_registered");
             out.put("registeredTeam", existing);
             return out;
+        }
+        if (!byDesk && !CoachInvites.mayEnter(competition, coachId)) {
+            throw forbidden(CoachInvites.INVITE_ONLY_MESSAGE);
         }
         Map<String, Object> entry = new LinkedHashMap<>();
         entry.put("team", teamId);

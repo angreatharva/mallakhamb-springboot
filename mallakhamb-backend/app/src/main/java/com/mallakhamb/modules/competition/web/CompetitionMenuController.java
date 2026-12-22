@@ -46,8 +46,8 @@ class CompetitionMenuController {
 
     @GetMapping(ApiRoutes.COACH_OPEN_COMPETITIONS)
     @Requires(Capability.COACH)
-    ApiEnvelope<?> coachOpen() {
-        return ApiEnvelope.ok(menus.coachOpen());
+    ApiEnvelope<?> coachOpen(HttpServletRequest request) {
+        return ApiEnvelope.ok(menus.coachOpen(TeamCoach.of(request, principal(request))));
     }
 
     @GetMapping(ApiRoutes.PLAYER_OPEN_COMPETITIONS)

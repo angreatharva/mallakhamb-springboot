@@ -102,27 +102,35 @@ public class TeamPayments {
             out.put("amountPaid", 0);
             return out;
         }
-        if (list(reg.get("paidEntries")).isEmpty()) {
-            throw invalid("This team has not paid yet — use Pay Fees to submit it.");
-        }
         List<?> players = list(reg.get("players"));
         if (players.isEmpty()) {
             throw invalid("Add at least one player before submitting the team.");
         }
         Date now = new Date(clock.millis());
-        double amount = amount(l, new Js.JsDateValue(now.getTime()));
+        Js.JsDateValue at = new Js.JsDateValue(now.getTime());
+        // Never paid: only a free meet gets here, and it needs the registration window open.
+        boolean freeEntry = list(reg.get("paidEntries")).isEmpty();
+        if (freeEntry) {
+            js(() -> Fees.assertPaymentWindowOpen(l.competition(), at, clock.millis()));
+        }
+        double amount = amount(l, at);
         if (amount != 0) {
-            throw invalid("₹" + Js.string(amount)
-                    + " is still due for the players added since the team was paid — use Pay Fees.");
+            throw invalid(
+                    freeEntry
+                            ? "This team has not paid yet — use Pay Fees to submit it."
+                            : "₹" + Js.string(amount)
+                                    + " is still due for the players added since the team was paid — use Pay Fees.");
         }
         Map<String, Object> fields = new LinkedHashMap<>();
         fields.put("isSubmitted", true);
         fields.put("submittedAt", now);
         fields.put("paymentStatus", "completed");
+        fields.put("paidEntries", paidEntries(l, at)); // replacements move into the paid places they replaced
         updateRegistration(l, fields);
         Document team = team(reg.get("team"));
         Map<String, Object> metadata = new LinkedHashMap<>();
-        metadata.put("resubmitted", true);
+        metadata.put("resubmitted", !freeEntry);
+        metadata.put("freeEntry", freeEntry);
         metadata.put("playerCount", players.size());
         metadata.put("submittedAt", now);
         Object name = team == null ? null : team.get("name");
@@ -131,9 +139,12 @@ public class TeamPayments {
                 coachId,
                 null,
                 "Team " + (JsValues.truthy(name) ? JsValues.string(name) : "(unnamed)")
-                        + " submitted again after a reopen — every player already paid",
+                        + (freeEntry
+                                ? " submitted — the meet charges no fee"
+                                : " submitted again after a reopen — every player already paid"),
                 metadata);
         out.put("amountPaid", 0);
+        out.put("freeEntry", freeEntry);
         return out;
     }
 

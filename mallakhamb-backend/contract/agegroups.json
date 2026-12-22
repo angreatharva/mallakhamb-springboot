@@ -1371,7 +1371,7 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "body": "{\"success\":true,\"data\":{\"totalTeams\":2,\"totalParticipants\":4,\"boysTeams\":1,\"girlsTeams\":2,\"totalBoys\":1,\"totalGirls\":2,\"submittedTeams\":1,\"totalJudges\":1,\"competition\":{\"name\":\"Pune Open\",\"startDate\":\"2026-12-31T09:30:00.000Z\",\"endDate\":\"2027-01-01T09:30:00.000Z\",\"status\":\"upcoming\"}}}",
+   "body": "{\"success\":true,\"data\":{\"totalTeams\":2,\"totalParticipants\":4,\"boysTeams\":1,\"girlsTeams\":2,\"totalBoys\":1,\"totalGirls\":2,\"submittedTeams\":1,\"totalJudges\":1,\"ageGenderBreakdown\":[{\"total\":1,\"paid\":0},{\"ageGroup\":\"Under12\",\"gender\":\"Female\",\"total\":2,\"paid\":0},{\"ageGroup\":\"Under14\",\"gender\":\"Male\",\"total\":1,\"paid\":0}],\"competition\":{\"name\":\"Pune Open\",\"startDate\":\"2026-12-31T09:30:00.000Z\",\"endDate\":\"2027-01-01T09:30:00.000Z\",\"status\":\"upcoming\"}}}",
    "db": {},
    "frames": {}
   },
@@ -1387,7 +1387,7 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "body": "{\"success\":true,\"data\":{\"totalTeams\":2,\"totalParticipants\":4,\"boysTeams\":1,\"girlsTeams\":2,\"totalBoys\":1,\"totalGirls\":2,\"submittedTeams\":1,\"totalJudges\":1,\"competition\":{\"name\":\"Pune Open\",\"startDate\":\"2026-12-31T09:30:00.000Z\",\"endDate\":\"2027-01-01T09:30:00.000Z\",\"status\":\"upcoming\"}}}",
+   "body": "{\"success\":true,\"data\":{\"totalTeams\":2,\"totalParticipants\":4,\"boysTeams\":1,\"girlsTeams\":2,\"totalBoys\":1,\"totalGirls\":2,\"submittedTeams\":1,\"totalJudges\":1,\"ageGenderBreakdown\":[{\"total\":1,\"paid\":0},{\"ageGroup\":\"Under12\",\"gender\":\"Female\",\"total\":2,\"paid\":0},{\"ageGroup\":\"Under14\",\"gender\":\"Male\",\"total\":1,\"paid\":0}],\"competition\":{\"name\":\"Pune Open\",\"startDate\":\"2026-12-31T09:30:00.000Z\",\"endDate\":\"2027-01-01T09:30:00.000Z\",\"status\":\"upcoming\"}}}",
    "db": {},
    "frames": {}
   },
@@ -1451,7 +1451,7 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "body": "{\"success\":true,\"data\":{\"totalTeams\":0,\"totalParticipants\":0,\"boysTeams\":0,\"girlsTeams\":0,\"totalBoys\":0,\"totalGirls\":0,\"submittedTeams\":0,\"totalJudges\":0,\"competition\":{\"name\":\"Not Hers\",\"startDate\":\"2026-12-31T09:30:00.000Z\",\"endDate\":\"2027-01-01T09:30:00.000Z\",\"status\":\"upcoming\"}}}",
+   "body": "{\"success\":true,\"data\":{\"totalTeams\":0,\"totalParticipants\":0,\"boysTeams\":0,\"girlsTeams\":0,\"totalBoys\":0,\"totalGirls\":0,\"submittedTeams\":0,\"totalJudges\":0,\"ageGenderBreakdown\":[],\"competition\":{\"name\":\"Not Hers\",\"startDate\":\"2026-12-31T09:30:00.000Z\",\"endDate\":\"2027-01-01T09:30:00.000Z\",\"status\":\"upcoming\"}}}",
    "db": {},
    "frames": {}
   },
@@ -1983,7 +1983,7 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "body": "{\"success\":true,\"data\":{\"competitionId\":\"64e0000000000000000000e5\",\"stats\":{\"admins\":5,\"coaches\":1,\"teams\":0,\"competitions\":4},\"competitionStats\":{\"totalTeams\":2,\"totalParticipants\":3,\"boysTeams\":2,\"girlsTeams\":1,\"totalBoys\":2,\"totalGirls\":1}}}",
+   "body": "{\"success\":true,\"data\":{\"competitionId\":\"64e0000000000000000000e5\",\"stats\":{\"admins\":5,\"coaches\":1,\"teams\":0,\"competitions\":4},\"competitionStats\":{\"totalTeams\":2,\"totalParticipants\":3,\"boysTeams\":2,\"girlsTeams\":1,\"totalBoys\":2,\"totalGirls\":1,\"ageGenderBreakdown\":[{\"gender\":\"Female\",\"total\":1,\"paid\":0},{\"gender\":\"Male\",\"total\":1,\"paid\":0},{\"total\":1,\"paid\":0}]}}}",
    "db": {},
    "frames": {}
   },

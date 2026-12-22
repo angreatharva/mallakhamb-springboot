@@ -68,6 +68,15 @@ const paidEntries = fc.array(
   fc.record({ player: fc.oneof(fc.constantFrom(...PLAYER_IDS.slice(0, 10)), fc.constantFrom(...PLAYER_IDS.slice(0, 10)).map((id) => ({ _id: id }))), amount: fc.constantFrom(100, 250, 0), paidAt: fc.constant(new Date(BASE - 5 * DAY)) }, { requiredKeys: ['player'] }),
   { maxLength: 5 },
 );
+const AGE_GROUPS = ['Under10', 'Under12', 'Under14', 'Under18', 'Above18', 'above 18'];
+const team = fc.record(
+  {
+    paymentStatus: fc.constantFrom('completed', 'pending', 'failed', undefined),
+    paidEntries,
+    players: fc.array(fc.record({ player: fc.constantFrom(...PLAYER_IDS.slice(0, 10)), ageGroup: fc.constantFrom(...AGE_GROUPS), gender: fc.constantFrom('Male', 'Female', 'male') }), { maxLength: 6 }),
+  },
+  { requiredKeys: ['players'] },
+);
 const discount = fc.oneof(
   { weight: 4, arbitrary: fc.record({ enabled: fc.constantFrom(true, false, 'true', undefined), code: fc.constantFrom('E2EFULL', 'e2efull', '', 'ÉTÉ', undefined) }, { requiredKeys: [] }) },
   { weight: 1, arbitrary: fc.constantFrom(null, undefined) },
@@ -79,6 +88,7 @@ const operations = {
   calculatePlayerFee: { run: (p, c) => fees.calculatePlayerFee(p, c), args: fc.tuple(player, competition) },
   calculateTeamPaymentAmount: { run: (ps, c, t, paid) => fees.calculateTeamPaymentAmount(ps, c, t, paid), args: fc.tuple(players, competition, at, paidEntries) },
   paidEntriesAfterPayment: { run: (ps, paid, c, t) => fees.paidEntriesAfterPayment(ps, paid, c, t), args: fc.tuple(players, paidEntries, competition, at) },
+  ageGenderBreakdown: { run: (teams) => fees.ageGenderBreakdown(teams), args: fc.tuple(fc.array(team, { maxLength: 4 })) },
   calculatePlayerAdditionAmount: { run: (p, c, t) => fees.calculatePlayerAdditionAmount(p, c, t), args: fc.tuple(player, competition, at) },
   applyDiscountCode: { run: (amount, code, cfg) => fees.applyDiscountCode(amount, code, cfg), args: fc.tuple(fc.oneof(feeAmount, fc.integer({ min: 0, max: 5000 })), submittedCode, discount) },
   assertPaymentWindowOpen: { run: (c, t) => fees.assertPaymentWindowOpen(c, t), args: fc.tuple(competition, at) },

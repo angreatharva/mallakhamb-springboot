@@ -87,6 +87,19 @@ public class WalkInImports {
         Document competition = forms.meetFor(actor, Objects.requireNonNull(draft.get("competition")), false);
         WalkInForms.refuseIfSquadSubmitted(actor, draft, competition);
         Map<String, Object> parsed = excel.parse(buffer);
+        if (WalkInForms.list(parsed.get("rows")).isEmpty()) {
+            Map<String, Object> none = new LinkedHashMap<>();
+            none.put("excelRow", null);
+            none.put("field", null);
+            none.put("message", "The sheet has no players");
+            Map<String, Object> empty = new LinkedHashMap<>();
+            empty.put("draft", view.view(actor, draftId));
+            empty.put("added", 0);
+            empty.put("skipped", 0);
+            empty.put("errors", List.of(none));
+            return empty;
+        }
+        Set<String> mapped = alreadyEntered(parsed.get("rows"), competition, draft.get("coach"));
         List<?> current = WalkInForms.list(draft.get("rows"));
         Set<String> have = new HashSet<>();
         current.forEach(row -> have.add(key(row)));
@@ -95,6 +108,9 @@ public class WalkInImports {
         int skipped = 0;
         for (Object item : WalkInForms.list(parsed.get("rows"))) {
             Map<?, ?> row = (Map<?, ?>) item;
+            if (mapped.contains(JsValues.string(row.get("excelRow")))) {
+                continue; // an athlete the coach already has in the squad
+            }
             if (!have.add(key(row))) {
                 skipped++;
                 continue;
@@ -161,8 +177,42 @@ public class WalkInImports {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("draft", view.view(actor, draftId));
         result.put("added", fresh.size());
-        result.put("skipped", skipped);
+        result.put("skipped", skipped + mapped.size());
         result.put("errors", parsed.get("errors"));
+        result.put("otherTeams", 0);
         return result;
+    }
+
+    /** {@code _mappedRows(rows, competition, coachId)}: the sheet rows that are exactly an athlete of the coach's squad. */
+    private Set<String> alreadyEntered(@Nullable Object rows, Document competition, @Nullable Object coachId) {
+        Set<String> found = new HashSet<>();
+        Map<?, ?> registration = coachId == null ? null : WalkInForms.registrationOf(competition, coachId);
+        List<Object> ids = new ArrayList<>();
+        for (Object e : WalkInForms.list(registration == null ? null : registration.get("players"))) {
+            Object player = JsValues.get(e, "player");
+            if (JsValues.truthy(player)) {
+                ids.add(WalkInForms.idOf(player));
+            }
+        }
+        if (ids.isEmpty()) {
+            return found;
+        }
+        List<Document> people = compat.find(
+                mongo.getDb(),
+                "Player",
+                Map.of("_id", Map.of("$in", ids)),
+                "firstName lastName dateOfBirth loginId gender");
+        for (Object item : WalkInForms.list(rows)) {
+            Map<?, ?> row = (Map<?, ?>) item;
+            if (!JsValues.truthy(row.get("firstName"))
+                    || !JsValues.truthy(row.get("lastName"))
+                    || !JsValues.truthy(row.get("dateOfBirth"))) {
+                continue;
+            }
+            if (people.stream().anyMatch(p -> "exact".equals(PlayerMatch.matchKind(row, p)))) {
+                found.add(JsValues.string(row.get("excelRow")));
+            }
+        }
+        return found;
     }
 }

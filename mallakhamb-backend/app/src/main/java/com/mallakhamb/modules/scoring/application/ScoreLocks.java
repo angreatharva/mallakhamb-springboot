@@ -111,6 +111,8 @@ public class ScoreLocks {
                 .append("lockedApparatus", new ArrayList<>())
                 // an athlete marked absent stays final: only the per-athlete unlock clears that
                 .append("playerScores.$[open].isFinalized", false)
+                // the Competition II / III per-athlete locks, absent rows included
+                .append("playerScores.$[].scorerLocked", false)
                 .append("unlockedBy", adminId)
                 .append("unlockedAt", Date.from(clock.instant()));
         mongo.getDb()
@@ -142,7 +144,7 @@ public class ScoreLocks {
         Map<String, Object> row = hydratedRow(hydrated, i);
         String rowApparatus = Ranking.apparatusKey(row.get("apparatus"));
         String at = "playerScores." + i + ".";
-        Document set = new Document(at + "isFinalized", false);
+        Document set = new Document(at + "isFinalized", false).append(at + "scorerLocked", false);
         if (JsValues.truthy(row.get("isAbsent"))) {
             // reopening an athlete marked absent un-marks them
             set.append(at + "isAbsent", false).append(at + "time", "");
@@ -253,7 +255,10 @@ public class ScoreLocks {
         String rowApparatus = Ranking.apparatusKey(row.get("apparatus"));
         boolean apparatusLocked = doc.get("lockedApparatus") instanceof List<?> l
                 && l.stream().anyMatch(a -> Ranking.apparatusKey(a).equals(rowApparatus));
-        if (JsValues.truthy(row.get("isFinalized")) || JsValues.truthy(doc.get("isLocked")) || apparatusLocked) {
+        if (JsValues.truthy(row.get("isFinalized"))
+                || JsValues.truthy(doc.get("isLocked"))
+                || JsValues.truthy(row.get("scorerLocked"))
+                || apparatusLocked) {
             throw ApiException.of(
                     ErrorCode.CONFLICT, "This athlete's scores are already submitted and locked", Map.of());
         }
