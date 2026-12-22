@@ -33,4 +33,12 @@ class TeamChampionshipGoldenTest {
     void rankTeamChampionship() {
         check("team", "rankTeamChampionship", c -> TeamChampionship.rankTeamChampionship(COP, c.arg(0)));
     }
+
+    @Test
+    void rankOverallTeamChampionship() {
+        check(
+                "team",
+                "rankOverallTeamChampionship",
+                c -> TeamChampionship.rankOverallTeamChampionship(COP, c.arg(0), c.arg(1)));
+    }
 }

@@ -5,10 +5,13 @@ import static com.mallakhamb.platform.web.validation.BodyChain.body;
 import com.mallakhamb.kernel.vocabulary.AgeGroup;
 import com.mallakhamb.kernel.vocabulary.Gender;
 import com.mallakhamb.kernel.wire.UnknownWireValueException;
+import com.mallakhamb.modules.runningorder.application.EntriesLotsExport;
 import com.mallakhamb.modules.runningorder.application.RunningOrders;
 import com.mallakhamb.platform.access.Capability;
 import com.mallakhamb.platform.access.CompetitionScope;
 import com.mallakhamb.platform.access.Requires;
+import com.mallakhamb.platform.error.ApiException;
+import com.mallakhamb.platform.error.ErrorCode;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.security.auth.Principal;
 import com.mallakhamb.platform.web.ApiController;
@@ -28,6 +31,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import org.jspecify.annotations.Nullable;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -48,9 +52,46 @@ class RunningOrderController {
     private static final Set<String> BOOLEANS = Set.of("true", "false", "1", "0");
 
     private final RunningOrders orders;
+    private final EntriesLotsExport exports;
 
-    RunningOrderController(RunningOrders orders) {
+    RunningOrderController(RunningOrders orders, EntriesLotsExport exports) {
         this.orders = orders;
+        this.exports = exports;
+    }
+
+    /** performance-order.controller.js {@code exportMeet}: the admin's meet, or the Super Admin's {@code ?competitionId}. */
+    private static Object exportMeet(HttpServletRequest request) {
+        Object id = CompetitionScope.fromRequest(request);
+        if (!JsValues.truthy(id) || !CommonRules.isMongoId(JsValues.string(id))) {
+            throw ApiException.of(ErrorCode.VALIDATION_ERROR, "competitionId is required", Map.of());
+        }
+        return JsValues.string(id);
+    }
+
+    private static ResponseEntity<byte[]> file(EntriesLotsExport.Download d) {
+        return ResponseEntity.ok()
+                .header("Content-Type", d.contentType())
+                .header("Content-Disposition", EntriesLotsExport.disposition(d.fileName()))
+                .header("Cache-Control", "private, no-store")
+                .body(d.bytes());
+    }
+
+    @GetMapping(ApiRoutes.ADMIN_EXPORT_LOTS)
+    @Requires(Capability.ADMIN)
+    ResponseEntity<byte[]> adminExportLots(HttpServletRequest request) {
+        return file(exports.lots(exportMeet(request)));
+    }
+
+    @GetMapping(ApiRoutes.SUPER_ADMIN_EXPORT_LOTS)
+    @Requires(Capability.SUPERADMIN)
+    ResponseEntity<byte[]> superAdminExportLots(HttpServletRequest request) {
+        return file(exports.lots(exportMeet(request)));
+    }
+
+    @GetMapping(ApiRoutes.SUPER_ADMIN_EXPORT_ENTRIES)
+    @Requires(Capability.SUPERADMIN)
+    ResponseEntity<byte[]> superAdminExportEntries(HttpServletRequest request) {
+        return file(exports.entries(exportMeet(request)));
     }
 
     // ---- the validator

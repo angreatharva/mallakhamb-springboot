@@ -79,9 +79,9 @@ function rawBytes(raw) {
 }
 
 /** Runs the steps and writes (or --check's) `out`; `label` names the file in messages. */
-/** `"key":<number>` as `"key":"<n>"` for each key named (the replay does the same). */
+/** `"key":<number>` (or a 32-hex digest, `"fingerprint"`) as `"key":"<n>"` for each key named (the replay does the same). */
 function maskNumbers(text, keys) {
-  return keys.reduce((t, k) => t.replace(new RegExp(`"${k}":-?[0-9.e+]+`, 'g'), `"${k}":"<n>"`), text);
+  return keys.reduce((t, k) => t.replace(new RegExp(`"${k}":(?:-?[0-9.e+]+|"[0-9a-f]{32}")`, 'g'), `"${k}":"<n>"`), text);
 }
 
 /**
@@ -175,6 +175,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         return code;
       });
       const recorded = [];
+      const repliesByName = new Map(); // step name -> its reply's parsed body (see <body:...> in a path)
       const usesSockets = steps.some((s) => s.socket);
       const frames = () => {
         const out = {};
@@ -188,7 +189,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         const a = step.auth || {};
         return a.token === '<token>' ? { ...a, token: tokens.get(step.actor) } : a;
       };
-      for (const step of steps) {
+      for (let step of steps) {
         if (step.socket) {
           const jar = jarOf(step.actor);
           let result = null;
@@ -219,6 +220,15 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
           const { auth, ...rest } = step;
           recorded.push({ ...rest, ...(auth ? { auth } : {}), result, frames: JSON.parse(got), db: masker.exchange({ setCookie: [], db: changed, body: '' }).db });
           continue;
+        }
+        // a path may carry <body:STEP NAME|data.some.path>: a value from an earlier step's reply (a preview's fingerprint);
+        // the recording keeps the path as it was sent, so the replay needs no such lookup
+        if (/<body:/.test(step.path)) {
+          step = { ...step, path: step.path.replace(/<body:([^|>]+)\|([^>]+)>/g, (m, name, keys) => {
+            const reply = repliesByName.get(name);
+            if (reply === undefined) throw new Error(`${m}: no such step yet`);
+            return String(keys.split('.').reduce((o, k) => o?.[k], reply));
+          }) };
         }
         const jar = jarOf(step.actor);
         if (step.prep?.copy) {
@@ -263,6 +273,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
           if (parsed.data && typeof parsed.data === 'object') parsed.data = settleFields(parsed.data, step.settleData);
           body = JSON.stringify(parsed);
         }
+        try { repliesByName.set(step.name, JSON.parse(body)); } catch { /* not JSON */ }
         const exchange = masker.exchange({ ...step, request: step.method === 'GET' ? null : step.raw ? null : JSON.stringify(step.body || {}), status: res.status, setCookie, headers: kept, body, db: changed });
         recorded.push(usesSockets ? { ...exchange, frames: JSON.parse(frames()) } : exchange);
       }

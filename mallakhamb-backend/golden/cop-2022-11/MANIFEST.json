@@ -293,6 +293,10 @@
     "fees/ageGenderBreakdown": {
       "cases": 2000,
       "sha256": "202787e39c482886d6b3a84a5d031e7eec5dd7f474f7339f26a2bbe8f8ad70b0"
+    },
+    "team/rankOverallTeamChampionship": {
+      "cases": 604,
+      "sha256": "fcfd0197f7fcfb0a30db4b3266131d3d57f67ef69c25cda77150482c47e9b09f"
     }
   },
   "full": {

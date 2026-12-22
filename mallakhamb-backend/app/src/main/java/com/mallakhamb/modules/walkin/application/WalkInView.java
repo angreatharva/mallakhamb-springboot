@@ -199,6 +199,11 @@ public class WalkInView {
                 rulebooks.current(), competition, types, configured, Eligibility.customAgeGroupsOf(competition));
     }
 
+    /** {@code _offeredGroups(competition, gender)}: the age groups the meet runs for a gender, youngest first. */
+    List<Object> offeredGroups(Document competition, String gender) {
+        return offer(competition).groups(gender);
+    }
+
     /** {@code buildFormLayout().pages}: each printed page's number and its sections, boys first, youngest first. */
     private List<Map<String, Object>> formPages(Rulebook r) {
         List<String> keys = new ArrayList<>();
@@ -252,8 +257,10 @@ public class WalkInView {
         Integer cap = TeamChampionship.isValidTeamSize(r, competition.get("maxTeamSize"))
                 ? (int) Js.toNumber(competition.get("maxTeamSize"))
                 : null;
-        List<Document> teamPlayers =
-                compat.find(mongo.getDb(), "Player", rosterFilter(WalkInForms.idOf(draft.get("team"))), MATCH_FIELDS);
+        // a team the import has not created yet has nobody on it
+        List<Document> teamPlayers = JsValues.truthy(draft.get("team"))
+                ? compat.find(mongo.getDb(), "Player", rosterFilter(WalkInForms.idOf(draft.get("team"))), MATCH_FIELDS)
+                : List.of();
         Map<String, Integer> duplicateKeys = new HashMap<>();
         Set<String> linkedIds = new HashSet<>();
         Map<String, Integer> squadCount = new HashMap<>();

@@ -303,7 +303,8 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                 if (step.has("maskNumbers")) {
                     for (JsonNode k : step.get("maskNumbers")) {
                         String key = java.util.regex.Pattern.quote(k.asString());
-                        text = text.replaceAll("\"" + key + "\":-?[0-9.e+]+", "\"" + k.asString() + "\":\"<n>\"");
+                        text = text.replaceAll(
+                                "\"" + key + "\":(?:-?[0-9.e+]+|\"[0-9a-f]{32}\")", "\"" + k.asString() + "\":\"<n>\"");
                     }
                 }
                 if (step.has("settleData")) {

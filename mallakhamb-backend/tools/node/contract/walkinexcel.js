@@ -41,6 +41,9 @@ const ad = step('ada', 'admin');
 const cy = step('cy', 'coach');
 const signIn = (actor, p, email, password) => ({ name: `${actor}: signs in`, actor, method: 'POST', path: p, body: { email, password } });
 const PARSE = '/api/desk/excel/parse';
+const csv = (text, type = 'text/csv') => ({ raw: { type, base64: Buffer.from(text, 'utf8').toString('base64') } });
+const HEAD = '#,Team Name,Coach Name,Coach Email,Coach Phone,Player Name,Date of Birth,Gender,Apparatus';
+const TIGERS = 'Tigers,Cy Coach,coach@x.test,9000000001';
 const imp = (n, q = '') => `/api/desk/drafts/${W(n)}/excel${q}`;
 
 const STEPS = [
@@ -74,6 +77,28 @@ const STEPS = [
   ad('import: a refused file', 'POST', imp(1), file('old-version.xlsx')),
   ad('import: a meet that has ended', 'POST', imp(6), file('again.xlsx')),
   ad('import: another meet', 'POST', imp(5), file('again.xlsx')),
+  // ---- MKXL2: one flat sheet, many teams (the desk's own template), and CSV
+  ad('parse flat: every kind of cell', 'POST', PARSE, file('flat-good.xlsx')),
+  ad('parse flat: Yes/No columns, aliases, the headings on row 3', 'POST', PARSE, file('flat-yesno.xlsx')),
+  ad('parse flat: a column missing', 'POST', PARSE, file('flat-missing-phone.xlsx')),
+  ad('parse flat: headings only', 'POST', PARSE, file('flat-empty.xlsx')),
+  ad('parse flat: the headings on the second sheet', 'POST', PARSE, file('flat-second-sheet.xlsx')),
+  ad('parse csv: quotes, commas and doubled quotes', 'POST', PARSE, csv(`${HEAD}\r\n1,"Tigers, Pune",Cy Coach,coach@x.test,9000000001,"Zed ""Z"" One",03/03/2015,Male,"Pole, Rope"\r\n2,,,,,Zoe Two,2015-03-04,f,Rope\r\n`)),
+  ad('parse csv: a BOM, a blank line, a line break inside quotes, short and long rows', 'POST', PARSE, csv(`\uFEFF${HEAD}\n\n1,${TIGERS},Zan Three,2015-03-05,m,Pole\n2,${TIGERS},"Zia\nFour",2015-03-06,Female,Rope,extra,cells\n3,${TIGERS},Zed\n`, 'application/octet-stream')),
+  ad('parse csv: values as typed (no numbers, no dates)', 'POST', PARSE, csv(`${HEAD}\n007,${TIGERS},  Zed Seven ,2015-03-07,Male,Pole\n`)),
+  ad('parse csv: a quote that never closes', 'POST', PARSE, csv(`${HEAD}\n1,${TIGERS},"Zed One,2015-03-03,Male,Pole\n`)),
+  ad('parse csv: text after a closing quote', 'POST', PARSE, csv(`${HEAD}\n1,${TIGERS},"Zed"One,2015-03-03,Male,Pole\n`)),
+  ad('parse csv: a quote in the middle of a value', 'POST', PARSE, csv(`${HEAD}\n1,${TIGERS},Zed "Z" One,2015-03-03,Male,Pole\n`)),
+  ad('parse csv: semicolons are not commas', 'POST', PARSE, csv(HEAD.replace(/,/g, ';'))),
+  ad('parse csv: headings only', 'POST', PARSE, csv(`${HEAD}\n`)),
+  ad('parse csv: the Players sheet name does not matter', 'POST', PARSE, csv(`Title\n\n${HEAD}\n1,${TIGERS},Zed One,2015-03-03,Male,Pole`)),
+  ad('import flat: the coach\'s rows, the others counted', 'POST', imp(1, '?fileName=flat.xlsx'), file('flat-good.xlsx')),
+  ad('import flat: the same file again', 'POST', imp(1), file('flat-good.xlsx')),
+  ad('import flat: Yes/No columns', 'POST', imp(1), file('flat-yesno.xlsx')),
+  ad('import flat: nothing for this coach', 'POST', imp(1), file('bulk-again.xlsx')),
+  ad('import flat: headings only', 'POST', imp(1), file('flat-empty.xlsx')),
+  ad('import flat: a column missing', 'POST', imp(1), file('flat-missing-phone.xlsx')),
+  ad('import csv: rows', 'POST', imp(1), csv(`${HEAD}\n1,${TIGERS},"Gus, Jr Gray",2015-03-07,Male,Pole\n2,${TIGERS},Gia Gray,2015-03-08,Female,Rope\n`)),
   ad('import: no such form', 'POST', imp('f'), file('again.xlsx')),
   ad('import: not an id', 'POST', '/api/desk/drafts/nope/excel', file('again.xlsx')),
 ];

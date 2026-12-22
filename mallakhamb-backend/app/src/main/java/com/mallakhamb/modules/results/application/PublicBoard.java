@@ -1,17 +1,24 @@
 package com.mallakhamb.modules.results.application;
 
+import com.mallakhamb.engines.eligibility.Eligibility;
+import com.mallakhamb.engines.js.Js;
+import com.mallakhamb.engines.ranking.Ranking;
 import com.mallakhamb.engines.rulebook.Rulebook;
 import com.mallakhamb.engines.rulebook.RulebookRegistry;
 import com.mallakhamb.engines.team.TeamChampionship;
 import com.mallakhamb.kernel.vocabulary.CompetitionType;
+import com.mallakhamb.modules.registration.application.SquadApparatus;
 import com.mallakhamb.modules.scoring.application.ScoreReads;
 import com.mallakhamb.modules.team.application.TeamService;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.mongo.MongooseCompat;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 import org.bson.Document;
 import org.jspecify.annotations.Nullable;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -227,6 +234,101 @@ public class PublicBoard {
             t.remove("performances");
             out.add(t);
         }
+        return out;
+    }
+
+    /**
+     * {@code getPublicOverallTeamChampionship(competitionId, { gender })}: one gender across every age group the meet
+     * runs for it x every Competition I apparatus; complete teams first. {@code provisional} while a submitted entry
+     * still has no published row on one of its apparatus.
+     */
+    public Map<String, Object> overallTeamChampionship(Object competitionId, @Nullable Object gender) {
+        Rulebook r = rulebooks.current();
+        // competitionRepository.findById: the live meet only
+        Document found = compat.findOne(
+                mongo.getDb(), "Competition", compat.notDeleted("Competition", Map.of("_id", competitionId)), null);
+        Map<String, Object> competition = found == null ? Map.of() : found;
+        List<Object> groups = new ArrayList<>();
+        for (Object g : competition.get("ageGroups") instanceof List<?> l ? l : List.<Object>of()) {
+            if (Js.strictEquals(JsValues.get(g, "gender"), gender)) {
+                groups.add(JsValues.get(g, "ageGroup"));
+            }
+        }
+        List<Object> ageGroups = Eligibility.sortAgeGroups(r, groups, Eligibility.customAgeGroupsOf(competition));
+        List<String> apparatus =
+                SquadApparatus.offered(r, competition, CompetitionType.COMPETITION_1.wire(), JsValues.string(gender));
+
+        List<Map<String, Object>> docs =
+                scores.publicScores(competitionId, null, gender, null, CompetitionType.COMPETITION_1.wire(), null);
+        Map<String, Map<String, Object>> teams = new LinkedHashMap<>();
+        Set<String> published = new HashSet<>();
+        for (Map<String, Object> doc : docs) {
+            Object id = JsValues.or(
+                    JsValues.get(doc.get("team"), "_id"), JsValues.get(doc.get("teamId"), "_id"), doc.get("teamId"));
+            String teamId = JsValues.truthy(id) ? JsValues.string(id) : "";
+            if (teamId.isEmpty()) {
+                continue;
+            }
+            Map<String, Object> team = teams.computeIfAbsent(teamId, k -> {
+                Map<String, Object> t = new LinkedHashMap<>();
+                t.put("teamId", k);
+                t.put("teamName", doc.get("teamName"));
+                t.put("maxTeamSize", competition.get("maxTeamSize"));
+                t.put("performances", new ArrayList<Object>());
+                return t;
+            });
+            @SuppressWarnings("unchecked")
+            List<Object> performances = (List<Object>) Objects.requireNonNull(team.get("performances"));
+            for (Object o : doc.get("playerScores") instanceof List<?> l ? l : List.of()) {
+                Map<?, ?> ps = (Map<?, ?>) o;
+                published.add(JsValues.string(ps.get("playerId")) + "|" + Ranking.apparatusKey(ps.get("apparatus")));
+                Map<String, Object> p = new LinkedHashMap<>();
+                p.put("playerId", ps.get("playerId"));
+                p.put("playerName", ps.get("playerName"));
+                p.put("ageGroup", doc.get("ageGroup"));
+                p.put("apparatus", ps.get("apparatus"));
+                p.put("finalScore", JsValues.truthy(ps.get("finalScore")) ? ps.get("finalScore") : 0.0);
+                p.put("isAbsent", Boolean.TRUE.equals(ps.get("isAbsent")));
+                performances.add(p);
+            }
+        }
+
+        List<String> offeredKeys = apparatus.stream().map(Ranking::apparatusKey).toList();
+        boolean provisional = false;
+        for (Object o : competition.get("registeredTeams") instanceof List<?> l ? l : List.of()) {
+            Map<?, ?> reg = (Map<?, ?>) o;
+            if (!submitted(reg)) {
+                continue;
+            }
+            for (Object e : reg.get("players") instanceof List<?> pl ? pl : List.of()) {
+                Map<?, ?> entry = (Map<?, ?>) e;
+                if (!Js.strictEquals(entry.get("gender"), gender)) {
+                    continue;
+                }
+                List<String> own =
+                        Eligibility.apparatusList(entry.get("apparatus"), CompetitionType.COMPETITION_1.wire()).stream()
+                                .map(Ranking::apparatusKey)
+                                .filter(offeredKeys::contains)
+                                .toList();
+                Object player = entry.get("player");
+                Object pid = JsValues.get(player, "_id");
+                Object ref = JsValues.truthy(pid) ? pid : player;
+                String playerId = JsValues.truthy(ref) ? JsValues.string(ref) : "";
+                for (String k : own.isEmpty() ? offeredKeys : own) {
+                    if (!published.contains(playerId + "|" + k)) {
+                        provisional = true;
+                    }
+                }
+            }
+        }
+        Map<String, Object> slots = new LinkedHashMap<>();
+        slots.put("ageGroups", ageGroups);
+        slots.put("apparatus", apparatus);
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("provisional", provisional);
+        out.put("ageGroups", ageGroups);
+        out.put("apparatus", apparatus);
+        out.put("teams", TeamChampionship.rankOverallTeamChampionship(r, new ArrayList<>(teams.values()), slots));
         return out;
     }
 }
