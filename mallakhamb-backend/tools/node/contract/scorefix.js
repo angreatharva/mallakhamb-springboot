@@ -13,7 +13,7 @@
  */
 const path = require('node:path');
 const L = require('./login');
-const { recordSteps } = require('./browser-steps');
+const { recordSteps, watcher } = require('./browser-steps');
 
 const OUT = path.join(__dirname, '..', '..', '..', 'contract', 'scorefix.json');
 const COMP = '64c000000000000000000009';
@@ -84,6 +84,8 @@ const why = 'Typed in wrong';
 const STEPS = [
   { name: 'super admin: signs in', actor: 'super', method: 'POST', path: L.P.superadmin, body: { email: 'super@x.test', password: 'Super-Pass-1' } },
   { name: 'admin: signs in', actor: 'admin', method: 'POST', path: L.P.admin, body: { email: 'admin@x.test', password: 'Admin-Pass-1' } },
+  // a super admin's socket that watches the broadcasts (Stage 5)
+  ...watcher('super', 'watch', [['Male', 'Under14', 'competition_1'], ['Female', 'Under12', 'competition_2']], [COMP]),
   // ---- the list
   get('list: no meet', ''),
   get('list: a bad team', `?competitionId=${COMP}&teamId=nope`),

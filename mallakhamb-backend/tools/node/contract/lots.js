@@ -10,7 +10,7 @@
  */
 const path = require('node:path');
 const L = require('./login');
-const { recordSteps } = require('./browser-steps');
+const { recordSteps, watcher } = require('./browser-steps');
 
 const OUT = path.join(__dirname, '..', '..', '..', 'contract', 'lots.json');
 const DAY = 864e5;
@@ -107,6 +107,8 @@ const signIn = (actor, p, email, password) => ({ name: `${actor}: signs in`, act
 const STEPS = [
   signIn('admin', L.P.admin, 'admin@x.test', 'Admin-Pass-1'),
   signIn('sam', L.P.superadmin, 'super@x.test', 'Super-Pass-1'),
+  // a super admin's socket that watches the running-order broadcasts (Stage 5)
+  ...watcher('sam', 'watch', [['Male', 'Under12', 'competition_1'], ['Male', 'Under12', 'competition_2'], ['Male', 'Under12', 'competition_3'], ['Male', 'Under14', 'competition_1'], ['Male', 'Under14', 'competition_2'], ['Male', 'Under14', 'competition_3'], ['Female', 'Under12', 'competition_1'], ['Female', 'Under12', 'competition_2'], ['Female', 'Under12', 'competition_3'], ['Female', 'Under14', 'competition_1'], ['Female', 'Under14', 'competition_2'], ['Female', 'Under14', 'competition_3']]),
   signIn('jo', L.P.judge, 'judge@x.test', 'Judge-Pass-1'),
   signIn('nia', L.P.judge, 'nopanel@x.test', 'Judge-Pass-2'),
   signIn('del', L.P.judge, 'deleted@x.test', 'Judge-Pass-5'),

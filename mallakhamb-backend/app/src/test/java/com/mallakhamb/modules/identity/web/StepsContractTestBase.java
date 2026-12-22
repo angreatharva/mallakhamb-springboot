@@ -401,9 +401,24 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
     }
 
     /** A {@code binary} step's body (base64 in the recording): byte for byte unless a test knows better. */
-    /** The Socket.IO server's URI for socket steps (contract/browser-steps.js), when the test runs one. */
+    @org.springframework.beans.factory.annotation.Value("${SOCKET_PORT:0}")
+    private int socketPort;
+
+    /** A free local port for a test's {@code SOCKET_PORT}, when its oracle has socket steps. */
+    public static int freePort() {
+        try (java.net.ServerSocket probe = new java.net.ServerSocket(0)) {
+            return probe.getLocalPort();
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
+    }
+
+    /** The Socket.IO server's URI for socket steps (contract/browser-steps.js): the test sets {@code SOCKET_PORT}. */
     protected String socketUri() {
-        throw new IllegalStateException("this oracle has socket steps: override socketUri()");
+        if (socketPort <= 0) {
+            throw new IllegalStateException("this oracle has socket steps: register SOCKET_PORT (freePort())");
+        }
+        return "http://127.0.0.1:" + socketPort;
     }
 
     /** One socket of a socket step, and what it has received in arrival order: [event, data as JSON]. */
@@ -436,8 +451,18 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
         String kind = step.get("socket").asString();
         String as = step.get("as").asString();
         if (kind.equals("emit")) {
-            Object data = new org.json.JSONTokener(step.get("data").toString()).nextValue();
-            sockets.get(as).socket.emit(step.get("event").asString(), data);
+            if (step.has("emits")) {
+                for (JsonNode e : step.get("emits")) {
+                    sockets.get(as)
+                            .socket
+                            .emit(
+                                    e.get(0).asString(),
+                                    new org.json.JSONTokener(e.get(1).toString()).nextValue());
+                }
+            } else {
+                Object data = new org.json.JSONTokener(step.get("data").toString()).nextValue();
+                sockets.get(as).socket.emit(step.get("event").asString(), data);
+            }
             return null;
         }
         if (kind.equals("disconnect")) {

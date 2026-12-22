@@ -17,5 +17,6 @@ Owns: Socket.IO. Design and the event matrix: `docs/springboot-migration/03-REAL
 - Work Node does on `connection` (session registry, judge auto-join, seat cache) starts on authentication success, never in a connect listener: that fires before the token check (finding F10). It is queued on the Netty loop behind the CONNECT reply (an event sent before that reply is dropped by the client), then runs on a virtual thread.
 - The server runs on its own port, `SOCKET_PORT` (Caddy sends `/socket.io/*` there); with no port set it does not start (tests and tools that don't need it).
 - Websocket compression stays off (Node's `perMessageDeflate: false`); with it on, the 1 MB message limit doesn't hold (finding F11). Limits: 1 MB frame and HTTP body.
-- Handlers never block the Netty event loop: they hand off to virtual threads behind a semaphore.
+- Handlers never block the Netty event loop: they hand off to a virtual thread per socket, behind a semaphore. A socket's events are handled in the order they came (one queue per socket), as Node starts them; different sockets run in parallel.
+- Business modules publish through `RealtimePublisher` (`toRoom`, `toRooms` once per socket, `toUser` by the token's string id, `toAll`) after their write; a publish never throws into the write.
 - Single instance, in-memory state (ADR-006). No Redis or broker without a decision.

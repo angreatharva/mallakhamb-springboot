@@ -1112,7 +1112,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "admin: signs in",
@@ -1129,6 +1130,99 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
+   "db": {},
+   "frames": {}
+  },
+  {
+   "name": "super: a socket that watches",
+   "socket": "connect",
+   "as": "watch",
+   "actor": "super",
+   "auth": {
+    "token": "<token>"
+   },
+   "result": {
+    "connected": true
+   },
+   "frames": {},
+   "db": {}
+  },
+  {
+   "name": "super: joins the rooms it watches",
+   "socket": "emit",
+   "as": "watch",
+   "emits": [
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under14_competition_1"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under14_Competition I"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Female_Under12_competition_2"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Female_Under12_Competition II"
+     }
+    ],
+    [
+     "join_competition_room",
+     {
+      "competitionId": "64c000000000000000000009"
+     }
+    ]
+   ],
+   "result": null,
+   "frames": {
+    "watch": [
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under14_competition_1",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under14_Competition I",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Female_Under12_competition_2",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Female_Under12_Competition II",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "competition_64c000000000000000000009",
+       "message": "Joined competition room"
+      }
+     }
+    ]
+   },
    "db": {}
   },
   {
@@ -1144,7 +1238,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Choose a competition\",\"code\":\"VALIDATION_ERROR\",\"correlationId\":\"<correlation>\"}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "list: a bad team",
@@ -1159,7 +1254,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Invalid team\",\"code\":\"VALIDATION_ERROR\",\"correlationId\":\"<correlation>\"}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "list: the whole meet",
@@ -1174,7 +1270,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":[{\"scoreId\":\"64d000000000000000000002\",\"rowId\":\"64d000000000000000010021\",\"playerId\":\"64a00000000000000000dd03\",\"playerName\":\"P(3) Zed\",\"team\":{\"_id\":\"64f0000000000000000000f2\",\"name\":\"Hawks\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"Competition II\",\"apparatus\":\"Pole Mallakhamb\",\"panelSize\":3,\"isLocked\":false,\"isFinalized\":false,\"judgeScores\":{\"seniorJudge\":9,\"judge1\":9,\"judge2\":9,\"judge3\":0,\"judge4\":0},\"slips\":[],\"time\":null,\"deduction\":0,\"otherDeduction\":0,\"averageMarks\":9,\"baseScoreApplied\":false,\"finalScore\":9,\"executionAverage\":null,\"toleranceUsed\":null},{\"scoreId\":\"64d000000000000000000003\",\"rowId\":\"64d000000000000000010031\",\"playerId\":\"64a00000000000000000dd04\",\"playerName\":\"P4\",\"team\":null,\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"apparatus\":\"Pole Mallakhamb\",\"panelSize\":null,\"isLocked\":false,\"isFinalized\":false,\"judgeScores\":{\"seniorJudge\":9.5,\"judge1\":0,\"judge2\":0,\"judge3\":0,\"judge4\":0},\"slips\":[],\"time\":null,\"deduction\":0,\"otherDeduction\":0,\"averageMarks\":null,\"baseScoreApplied\":false,\"finalScore\":9.5,\"executionAverage\":null,\"toleranceUsed\":null},{\"scoreId\":\"64d000000000000000000001\",\"rowId\":\"64d000000000000000010011\",\"playerId\":\"64a00000000000000000dd01\",\"playerName\":\"P1\",\"team\":{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\"},\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"apparatus\":\"Pole Mallakhamb\",\"panelSize\":4,\"isLocked\":false,\"isFinalized\":true,\"judgeScores\":{\"seniorJudge\":8,\"judge1\":7.5,\"judge2\":8,\"judge3\":7.75,\"judge4\":0},\"slips\":[{\"role\":\"SR_JUDGE\",\"d\":3,\"c\":1.5,\"e\":3.5,\"b\":0,\"total\":8},{\"role\":\"J1\",\"d\":2.5,\"c\":1.5,\"e\":3.5,\"b\":0,\"total\":7.5}],\"time\":\"1:20\",\"deduction\":0,\"otherDeduction\":0,\"averageMarks\":7.875,\"baseScoreApplied\":false,\"finalScore\":7.875,\"executionAverage\":null,\"toleranceUsed\":null},{\"scoreId\":\"64d000000000000000000001\",\"rowId\":\"64d000000000000000010012\",\"playerId\":\"64a00000000000000000dd02\",\"playerName\":\"P2\",\"team\":{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\"},\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"apparatus\":\"Rope Mallakhamb\",\"panelSize\":3,\"isLocked\":false,\"isFinalized\":false,\"judgeScores\":{\"seniorJudge\":7,\"judge1\":7,\"judge2\":7,\"judge3\":0,\"judge4\":0},\"slips\":[],\"time\":null,\"deduction\":0,\"otherDeduction\":0,\"averageMarks\":7,\"baseScoreApplied\":false,\"finalScore\":7,\"executionAverage\":null,\"toleranceUsed\":null}]}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "list: one category",
@@ -1189,7 +1286,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":[{\"scoreId\":\"64d000000000000000000003\",\"rowId\":\"64d000000000000000010031\",\"playerId\":\"64a00000000000000000dd04\",\"playerName\":\"P4\",\"team\":null,\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"apparatus\":\"Pole Mallakhamb\",\"panelSize\":null,\"isLocked\":false,\"isFinalized\":false,\"judgeScores\":{\"seniorJudge\":9.5,\"judge1\":0,\"judge2\":0,\"judge3\":0,\"judge4\":0},\"slips\":[],\"time\":null,\"deduction\":0,\"otherDeduction\":0,\"averageMarks\":null,\"baseScoreApplied\":false,\"finalScore\":9.5,\"executionAverage\":null,\"toleranceUsed\":null},{\"scoreId\":\"64d000000000000000000001\",\"rowId\":\"64d000000000000000010011\",\"playerId\":\"64a00000000000000000dd01\",\"playerName\":\"P1\",\"team\":{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\"},\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"apparatus\":\"Pole Mallakhamb\",\"panelSize\":4,\"isLocked\":false,\"isFinalized\":true,\"judgeScores\":{\"seniorJudge\":8,\"judge1\":7.5,\"judge2\":8,\"judge3\":7.75,\"judge4\":0},\"slips\":[{\"role\":\"SR_JUDGE\",\"d\":3,\"c\":1.5,\"e\":3.5,\"b\":0,\"total\":8},{\"role\":\"J1\",\"d\":2.5,\"c\":1.5,\"e\":3.5,\"b\":0,\"total\":7.5}],\"time\":\"1:20\",\"deduction\":0,\"otherDeduction\":0,\"averageMarks\":7.875,\"baseScoreApplied\":false,\"finalScore\":7.875,\"executionAverage\":null,\"toleranceUsed\":null},{\"scoreId\":\"64d000000000000000000001\",\"rowId\":\"64d000000000000000010012\",\"playerId\":\"64a00000000000000000dd02\",\"playerName\":\"P2\",\"team\":{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\"},\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"apparatus\":\"Rope Mallakhamb\",\"panelSize\":3,\"isLocked\":false,\"isFinalized\":false,\"judgeScores\":{\"seniorJudge\":7,\"judge1\":7,\"judge2\":7,\"judge3\":0,\"judge4\":0},\"slips\":[],\"time\":null,\"deduction\":0,\"otherDeduction\":0,\"averageMarks\":7,\"baseScoreApplied\":false,\"finalScore\":7,\"executionAverage\":null,\"toleranceUsed\":null}]}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "list: one team",
@@ -1204,7 +1302,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":[{\"scoreId\":\"64d000000000000000000002\",\"rowId\":\"64d000000000000000010021\",\"playerId\":\"64a00000000000000000dd03\",\"playerName\":\"P(3) Zed\",\"team\":{\"_id\":\"64f0000000000000000000f2\",\"name\":\"Hawks\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"Competition II\",\"apparatus\":\"Pole Mallakhamb\",\"panelSize\":3,\"isLocked\":false,\"isFinalized\":false,\"judgeScores\":{\"seniorJudge\":9,\"judge1\":9,\"judge2\":9,\"judge3\":0,\"judge4\":0},\"slips\":[],\"time\":null,\"deduction\":0,\"otherDeduction\":0,\"averageMarks\":9,\"baseScoreApplied\":false,\"finalScore\":9,\"executionAverage\":null,\"toleranceUsed\":null}]}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "list: a name with regex characters",
@@ -1219,7 +1318,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":[{\"scoreId\":\"64d000000000000000000002\",\"rowId\":\"64d000000000000000010021\",\"playerId\":\"64a00000000000000000dd03\",\"playerName\":\"P(3) Zed\",\"team\":{\"_id\":\"64f0000000000000000000f2\",\"name\":\"Hawks\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"Competition II\",\"apparatus\":\"Pole Mallakhamb\",\"panelSize\":3,\"isLocked\":false,\"isFinalized\":false,\"judgeScores\":{\"seniorJudge\":9,\"judge1\":9,\"judge2\":9,\"judge3\":0,\"judge4\":0},\"slips\":[],\"time\":null,\"deduction\":0,\"otherDeduction\":0,\"averageMarks\":9,\"baseScoreApplied\":false,\"finalScore\":9,\"executionAverage\":null,\"toleranceUsed\":null}]}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "admin: refused",
@@ -1234,7 +1334,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Access denied. Super Admin privileges required.\",\"code\":\"SUPER_ADMIN_REQUIRED\"}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "correct: a bad row id",
@@ -1253,7 +1354,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "correct: no reason",
@@ -1272,7 +1374,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "correct: no such sheet",
@@ -1291,7 +1394,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "correct: no such row",
@@ -1310,7 +1414,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "correct: no such slip",
@@ -1329,7 +1434,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "correct: a section over its ceiling",
@@ -1348,7 +1454,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "correct: execution off the 0.05 step",
@@ -1367,7 +1474,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "correct: a bonus that is not 0 or 0.20",
@@ -1386,7 +1494,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "correct: a total that has a slip",
@@ -1405,7 +1514,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "correct: a time over 600",
@@ -1424,7 +1534,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "correct: nothing to change",
@@ -1443,7 +1554,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "correct: a slip (Competition I: the finals already started)",
@@ -1471,6 +1583,38 @@
     ],
     "auditlogs": [
      "{\"_id\":{\"$oid\":\"<oid#1>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a2\"},\"adminType\":\"superadmin\",\"action\":\"SCORE_CORRECTED\",\"resource\":\"score\",\"resourceId\":\"64a00000000000000000dd01\",\"details\":{\"correction\":true,\"entity\":\"score\",\"label\":\"P1 — Pole Mallakhamb (Competition I)\",\"reason\":\"Typed in wrong\",\"changes\":[{\"field\":\"judgeScores\",\"from\":{\"seniorJudge\":{\"$numberInt\":\"8\"},\"judge1\":{\"$numberDouble\":\"7.5\"},\"judge2\":{\"$numberInt\":\"8\"},\"judge3\":{\"$numberDouble\":\"7.75\"},\"judge4\":{\"$numberInt\":\"0\"}},\"to\":{\"seniorJudge\":{\"$numberInt\":\"8\"},\"judge1\":{\"$numberDouble\":\"7.8\"},\"judge2\":{\"$numberInt\":\"8\"},\"judge3\":{\"$numberDouble\":\"7.75\"},\"judge4\":{\"$numberInt\":\"0\"}}},{\"field\":\"slips\",\"from\":[{\"role\":\"SR_JUDGE\",\"d\":{\"$numberInt\":\"3\"},\"c\":{\"$numberDouble\":\"1.5\"},\"e\":{\"$numberDouble\":\"3.5\"},\"b\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}},{\"role\":\"J1\",\"d\":{\"$numberDouble\":\"2.5\"},\"c\":{\"$numberDouble\":\"1.5\"},\"e\":{\"$numberDouble\":\"3.5\"},\"b\":{\"$numberInt\":\"0\"},\"total\":{\"$numberDouble\":\"7.5\"}}],\"to\":[{\"role\":\"SR_JUDGE\",\"d\":{\"$numberInt\":\"3\"},\"c\":{\"$numberDouble\":\"1.5\"},\"e\":{\"$numberDouble\":\"3.5\"},\"b\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}},{\"role\":\"J1\",\"d\":{\"$numberDouble\":\"2.5\"},\"c\":{\"$numberDouble\":\"1.5\"},\"e\":{\"$numberDouble\":\"3.6\"},\"b\":{\"$numberDouble\":\"0.2\"},\"total\":{\"$numberDouble\":\"7.8\"}}]},{\"field\":\"averageMarks\",\"from\":{\"$numberDouble\":\"7.875\"},\"to\":{\"$numberDouble\":\"7.9\"}},{\"field\":\"finalScore\",\"from\":{\"$numberDouble\":\"7.875\"},\"to\":{\"$numberDouble\":\"7.9\"}}],\"undo\":null,\"competition\":\"64c000000000000000000009\",\"actorName\":\"Sam Super\",\"scoreId\":\"64d000000000000000000001\",\"rowId\":\"64d000000000000000010011\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+    ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd01",
+       "playerName": "P1",
+       "teamId": "64f0000000000000000000f1",
+       "finalScore": 7.9,
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": true,
+       "isLocked": false,
+       "corrected": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd01",
+       "playerName": "P1",
+       "teamId": "64f0000000000000000000f1",
+       "finalScore": 7.9,
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": true,
+       "isLocked": false,
+       "corrected": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
     ]
    }
   },
@@ -1502,6 +1646,38 @@
      "{\"_id\":{\"$oid\":\"<oid#1>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a2\"},\"adminType\":\"superadmin\",\"action\":\"SCORE_CORRECTED\",\"resource\":\"score\",\"resourceId\":\"64a00000000000000000dd01\",\"details\":{\"correction\":true,\"entity\":\"score\",\"label\":\"P1 — Pole Mallakhamb (Competition I)\",\"reason\":\"Typed in wrong\",\"changes\":[{\"field\":\"judgeScores\",\"from\":{\"seniorJudge\":{\"$numberInt\":\"8\"},\"judge1\":{\"$numberDouble\":\"7.5\"},\"judge2\":{\"$numberInt\":\"8\"},\"judge3\":{\"$numberDouble\":\"7.75\"},\"judge4\":{\"$numberInt\":\"0\"}},\"to\":{\"seniorJudge\":{\"$numberInt\":\"8\"},\"judge1\":{\"$numberDouble\":\"7.8\"},\"judge2\":{\"$numberInt\":\"8\"},\"judge3\":{\"$numberDouble\":\"7.75\"},\"judge4\":{\"$numberInt\":\"0\"}}},{\"field\":\"slips\",\"from\":[{\"role\":\"SR_JUDGE\",\"d\":{\"$numberInt\":\"3\"},\"c\":{\"$numberDouble\":\"1.5\"},\"e\":{\"$numberDouble\":\"3.5\"},\"b\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}},{\"role\":\"J1\",\"d\":{\"$numberDouble\":\"2.5\"},\"c\":{\"$numberDouble\":\"1.5\"},\"e\":{\"$numberDouble\":\"3.5\"},\"b\":{\"$numberInt\":\"0\"},\"total\":{\"$numberDouble\":\"7.5\"}}],\"to\":[{\"role\":\"SR_JUDGE\",\"d\":{\"$numberInt\":\"3\"},\"c\":{\"$numberDouble\":\"1.5\"},\"e\":{\"$numberDouble\":\"3.5\"},\"b\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}},{\"role\":\"J1\",\"d\":{\"$numberDouble\":\"2.5\"},\"c\":{\"$numberDouble\":\"1.5\"},\"e\":{\"$numberDouble\":\"3.6\"},\"b\":{\"$numberDouble\":\"0.2\"},\"total\":{\"$numberDouble\":\"7.8\"}}]},{\"field\":\"averageMarks\",\"from\":{\"$numberDouble\":\"7.875\"},\"to\":{\"$numberDouble\":\"7.9\"}},{\"field\":\"finalScore\",\"from\":{\"$numberDouble\":\"7.875\"},\"to\":{\"$numberDouble\":\"7.9\"}}],\"undo\":null,\"competition\":\"64c000000000000000000009\",\"actorName\":\"Sam Super\",\"scoreId\":\"64d000000000000000000001\",\"rowId\":\"64d000000000000000010011\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a2\"},\"adminType\":\"superadmin\",\"action\":\"SCORE_CORRECTED\",\"resource\":\"score\",\"resourceId\":\"64a00000000000000000dd02\",\"details\":{\"correction\":true,\"entity\":\"score\",\"label\":\"P2 — Rope Mallakhamb (Competition I)\",\"reason\":\"Typed in wrong\",\"changes\":[{\"field\":\"judgeScores\",\"from\":{\"seniorJudge\":{\"$numberInt\":\"7\"},\"judge1\":{\"$numberInt\":\"7\"},\"judge2\":{\"$numberInt\":\"7\"},\"judge3\":{\"$numberInt\":\"0\"},\"judge4\":{\"$numberInt\":\"0\"}},\"to\":{\"seniorJudge\":{\"$numberInt\":\"7\"},\"judge1\":{\"$numberInt\":\"7\"},\"judge2\":{\"$numberDouble\":\"7.55\"},\"judge3\":{\"$numberInt\":\"0\"},\"judge4\":{\"$numberInt\":\"6\"}}},{\"field\":\"time\",\"from\":\"\",\"to\":\"95\"},{\"field\":\"deduction\",\"from\":{\"$numberInt\":\"0\"},\"to\":{\"$numberDouble\":\"0.12\"}},{\"field\":\"otherDeduction\",\"from\":{\"$numberInt\":\"0\"},\"to\":{\"$numberDouble\":\"0.5\"}},{\"field\":\"averageMarks\",\"from\":{\"$numberInt\":\"7\"},\"to\":{\"$numberDouble\":\"6.888\"}},{\"field\":\"finalScore\",\"from\":{\"$numberInt\":\"7\"},\"to\":{\"$numberDouble\":\"6.268\"}}],\"undo\":null,\"competition\":\"64c000000000000000000009\",\"actorName\":\"Sam Super\",\"scoreId\":\"64d000000000000000000001\",\"rowId\":\"64d000000000000000010012\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd02",
+       "playerName": "P2",
+       "teamId": "64f0000000000000000000f1",
+       "finalScore": 6.268,
+       "apparatus": "Rope Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "corrected": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd02",
+       "playerName": "P2",
+       "teamId": "64f0000000000000000000f1",
+       "finalScore": 6.268,
+       "apparatus": "Rope Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "corrected": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
+    ]
    }
   },
   {
@@ -1532,6 +1708,38 @@
      "{\"_id\":{\"$oid\":\"<oid#1>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a2\"},\"adminType\":\"superadmin\",\"action\":\"SCORE_CORRECTED\",\"resource\":\"score\",\"resourceId\":\"64a00000000000000000dd01\",\"details\":{\"correction\":true,\"entity\":\"score\",\"label\":\"P1 — Pole Mallakhamb (Competition I)\",\"reason\":\"Typed in wrong\",\"changes\":[{\"field\":\"judgeScores\",\"from\":{\"seniorJudge\":{\"$numberInt\":\"8\"},\"judge1\":{\"$numberDouble\":\"7.5\"},\"judge2\":{\"$numberInt\":\"8\"},\"judge3\":{\"$numberDouble\":\"7.75\"},\"judge4\":{\"$numberInt\":\"0\"}},\"to\":{\"seniorJudge\":{\"$numberInt\":\"8\"},\"judge1\":{\"$numberDouble\":\"7.8\"},\"judge2\":{\"$numberInt\":\"8\"},\"judge3\":{\"$numberDouble\":\"7.75\"},\"judge4\":{\"$numberInt\":\"0\"}}},{\"field\":\"slips\",\"from\":[{\"role\":\"SR_JUDGE\",\"d\":{\"$numberInt\":\"3\"},\"c\":{\"$numberDouble\":\"1.5\"},\"e\":{\"$numberDouble\":\"3.5\"},\"b\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}},{\"role\":\"J1\",\"d\":{\"$numberDouble\":\"2.5\"},\"c\":{\"$numberDouble\":\"1.5\"},\"e\":{\"$numberDouble\":\"3.5\"},\"b\":{\"$numberInt\":\"0\"},\"total\":{\"$numberDouble\":\"7.5\"}}],\"to\":[{\"role\":\"SR_JUDGE\",\"d\":{\"$numberInt\":\"3\"},\"c\":{\"$numberDouble\":\"1.5\"},\"e\":{\"$numberDouble\":\"3.5\"},\"b\":{\"$numberInt\":\"0\"},\"total\":{\"$numberInt\":\"8\"}},{\"role\":\"J1\",\"d\":{\"$numberDouble\":\"2.5\"},\"c\":{\"$numberDouble\":\"1.5\"},\"e\":{\"$numberDouble\":\"3.6\"},\"b\":{\"$numberDouble\":\"0.2\"},\"total\":{\"$numberDouble\":\"7.8\"}}]},{\"field\":\"averageMarks\",\"from\":{\"$numberDouble\":\"7.875\"},\"to\":{\"$numberDouble\":\"7.9\"}},{\"field\":\"finalScore\",\"from\":{\"$numberDouble\":\"7.875\"},\"to\":{\"$numberDouble\":\"7.9\"}}],\"undo\":null,\"competition\":\"64c000000000000000000009\",\"actorName\":\"Sam Super\",\"scoreId\":\"64d000000000000000000001\",\"rowId\":\"64d000000000000000010011\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a2\"},\"adminType\":\"superadmin\",\"action\":\"SCORE_CORRECTED\",\"resource\":\"score\",\"resourceId\":\"64a00000000000000000dd02\",\"details\":{\"correction\":true,\"entity\":\"score\",\"label\":\"P2 — Rope Mallakhamb (Competition I)\",\"reason\":\"Typed in wrong\",\"changes\":[{\"field\":\"judgeScores\",\"from\":{\"seniorJudge\":{\"$numberInt\":\"7\"},\"judge1\":{\"$numberInt\":\"7\"},\"judge2\":{\"$numberInt\":\"7\"},\"judge3\":{\"$numberInt\":\"0\"},\"judge4\":{\"$numberInt\":\"0\"}},\"to\":{\"seniorJudge\":{\"$numberInt\":\"7\"},\"judge1\":{\"$numberInt\":\"7\"},\"judge2\":{\"$numberDouble\":\"7.55\"},\"judge3\":{\"$numberInt\":\"0\"},\"judge4\":{\"$numberInt\":\"6\"}}},{\"field\":\"time\",\"from\":\"\",\"to\":\"95\"},{\"field\":\"deduction\",\"from\":{\"$numberInt\":\"0\"},\"to\":{\"$numberDouble\":\"0.12\"}},{\"field\":\"otherDeduction\",\"from\":{\"$numberInt\":\"0\"},\"to\":{\"$numberDouble\":\"0.5\"}},{\"field\":\"averageMarks\",\"from\":{\"$numberInt\":\"7\"},\"to\":{\"$numberDouble\":\"6.888\"}},{\"field\":\"finalScore\",\"from\":{\"$numberInt\":\"7\"},\"to\":{\"$numberDouble\":\"6.268\"}}],\"undo\":null,\"competition\":\"64c000000000000000000009\",\"actorName\":\"Sam Super\",\"scoreId\":\"64d000000000000000000001\",\"rowId\":\"64d000000000000000010012\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#3>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a2\"},\"adminType\":\"superadmin\",\"action\":\"SCORE_CORRECTED\",\"resource\":\"score\",\"resourceId\":\"64a00000000000000000dd02\",\"details\":{\"correction\":true,\"entity\":\"score\",\"label\":\"P2 — Rope Mallakhamb (Competition I)\",\"reason\":\"Typed in wrong\",\"changes\":[{\"field\":\"time\",\"from\":\"95\",\"to\":null}],\"undo\":null,\"competition\":\"64c000000000000000000009\",\"actorName\":\"Sam Super\",\"scoreId\":\"64d000000000000000000001\",\"rowId\":\"64d000000000000000010012\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+    ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd02",
+       "playerName": "P2",
+       "teamId": "64f0000000000000000000f1",
+       "finalScore": 6.268,
+       "apparatus": "Rope Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "corrected": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd02",
+       "playerName": "P2",
+       "teamId": "64f0000000000000000000f1",
+       "finalScore": 6.268,
+       "apparatus": "Rope Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "corrected": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
     ]
    }
   },
@@ -1565,6 +1773,38 @@
      "{\"_id\":{\"$oid\":\"<oid#3>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a2\"},\"adminType\":\"superadmin\",\"action\":\"SCORE_CORRECTED\",\"resource\":\"score\",\"resourceId\":\"64a00000000000000000dd02\",\"details\":{\"correction\":true,\"entity\":\"score\",\"label\":\"P2 — Rope Mallakhamb (Competition I)\",\"reason\":\"Typed in wrong\",\"changes\":[{\"field\":\"time\",\"from\":\"95\",\"to\":null}],\"undo\":null,\"competition\":\"64c000000000000000000009\",\"actorName\":\"Sam Super\",\"scoreId\":\"64d000000000000000000001\",\"rowId\":\"64d000000000000000010012\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#4>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a2\"},\"adminType\":\"superadmin\",\"action\":\"SCORE_CORRECTED\",\"resource\":\"score\",\"resourceId\":\"64a00000000000000000dd03\",\"details\":{\"correction\":true,\"entity\":\"score\",\"label\":\"P(3) Zed — Pole Mallakhamb (Competition II)\",\"reason\":\"Typed in wrong\",\"changes\":[{\"field\":\"deduction\",\"from\":{\"$numberInt\":\"0\"},\"to\":{\"$numberInt\":\"1\"}},{\"field\":\"finalScore\",\"from\":{\"$numberInt\":\"9\"},\"to\":{\"$numberInt\":\"8\"}}],\"undo\":null,\"competition\":\"64c000000000000000000009\",\"actorName\":\"Sam Super\",\"scoreId\":\"64d000000000000000000002\",\"rowId\":\"64d000000000000000010021\",\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"Competition II\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd03",
+       "playerName": "P(3) Zed",
+       "teamId": "64f0000000000000000000f2",
+       "finalScore": 8,
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "corrected": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd03",
+       "playerName": "P(3) Zed",
+       "teamId": "64f0000000000000000000f2",
+       "finalScore": 8,
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "corrected": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
+    ]
    }
   },
   {
@@ -1580,7 +1820,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":[{\"scoreId\":\"64d000000000000000000003\",\"rowId\":\"64d000000000000000010031\",\"playerId\":\"64a00000000000000000dd04\",\"playerName\":\"P4\",\"team\":null,\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"apparatus\":\"Pole Mallakhamb\",\"panelSize\":null,\"isLocked\":false,\"isFinalized\":false,\"judgeScores\":{\"seniorJudge\":9.5,\"judge1\":0,\"judge2\":0,\"judge3\":0,\"judge4\":0},\"slips\":[],\"time\":null,\"deduction\":0,\"otherDeduction\":0,\"averageMarks\":null,\"baseScoreApplied\":false,\"finalScore\":9.5,\"executionAverage\":null,\"toleranceUsed\":null},{\"scoreId\":\"64d000000000000000000001\",\"rowId\":\"64d000000000000000010011\",\"playerId\":\"64a00000000000000000dd01\",\"playerName\":\"P1\",\"team\":{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\"},\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"apparatus\":\"Pole Mallakhamb\",\"panelSize\":4,\"isLocked\":false,\"isFinalized\":true,\"judgeScores\":{\"seniorJudge\":8,\"judge1\":7.8,\"judge2\":8,\"judge3\":7.75,\"judge4\":0},\"slips\":[{\"role\":\"SR_JUDGE\",\"d\":3,\"c\":1.5,\"e\":3.5,\"b\":0,\"total\":8},{\"role\":\"J1\",\"d\":2.5,\"c\":1.5,\"e\":3.6,\"b\":0.2,\"total\":7.8}],\"time\":\"1:20\",\"deduction\":0,\"otherDeduction\":0,\"averageMarks\":7.9,\"baseScoreApplied\":false,\"finalScore\":7.9,\"executionAverage\":7.9,\"toleranceUsed\":0.3},{\"scoreId\":\"64d000000000000000000001\",\"rowId\":\"64d000000000000000010012\",\"playerId\":\"64a00000000000000000dd02\",\"playerName\":\"P2\",\"team\":{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\"},\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\",\"apparatus\":\"Rope Mallakhamb\",\"panelSize\":3,\"isLocked\":false,\"isFinalized\":false,\"judgeScores\":{\"seniorJudge\":7,\"judge1\":7,\"judge2\":7.55,\"judge3\":0,\"judge4\":6},\"slips\":[],\"time\":null,\"deduction\":0.12,\"otherDeduction\":0.5,\"averageMarks\":6.888,\"baseScoreApplied\":false,\"finalScore\":6.268,\"executionAverage\":6.888,\"toleranceUsed\":0}]}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "unlock: no reason",
@@ -1599,7 +1840,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "unlock: a bad player id",
@@ -1618,7 +1860,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "unlock: no such sheet",
@@ -1637,7 +1880,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "unlock: the athlete on another apparatus",
@@ -1656,7 +1900,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "unlock: the athlete",
@@ -1688,6 +1933,36 @@
      "{\"_id\":{\"$oid\":\"<oid#3>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a2\"},\"adminType\":\"superadmin\",\"action\":\"SCORE_CORRECTED\",\"resource\":\"score\",\"resourceId\":\"64a00000000000000000dd02\",\"details\":{\"correction\":true,\"entity\":\"score\",\"label\":\"P2 — Rope Mallakhamb (Competition I)\",\"reason\":\"Typed in wrong\",\"changes\":[{\"field\":\"time\",\"from\":\"95\",\"to\":null}],\"undo\":null,\"competition\":\"64c000000000000000000009\",\"actorName\":\"Sam Super\",\"scoreId\":\"64d000000000000000000001\",\"rowId\":\"64d000000000000000010012\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#4>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a2\"},\"adminType\":\"superadmin\",\"action\":\"SCORE_CORRECTED\",\"resource\":\"score\",\"resourceId\":\"64a00000000000000000dd03\",\"details\":{\"correction\":true,\"entity\":\"score\",\"label\":\"P(3) Zed — Pole Mallakhamb (Competition II)\",\"reason\":\"Typed in wrong\",\"changes\":[{\"field\":\"deduction\",\"from\":{\"$numberInt\":\"0\"},\"to\":{\"$numberInt\":\"1\"}},{\"field\":\"finalScore\",\"from\":{\"$numberInt\":\"9\"},\"to\":{\"$numberInt\":\"8\"}}],\"undo\":null,\"competition\":\"64c000000000000000000009\",\"actorName\":\"Sam Super\",\"scoreId\":\"64d000000000000000000002\",\"rowId\":\"64d000000000000000010021\",\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"Competition II\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#5>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a2\"},\"adminType\":\"superadmin\",\"action\":\"SCORE_UNLOCKED\",\"resource\":\"score\",\"resourceId\":\"64a00000000000000000dd01\",\"details\":{\"correction\":true,\"entity\":\"score\",\"label\":\"P1 — Pole Mallakhamb (Competition I)\",\"reason\":\"Typed in wrong\",\"changes\":[],\"undo\":null,\"competition\":\"64c000000000000000000009\",\"actorName\":\"Sam Super\",\"scoreId\":\"64d000000000000000000001\",\"apparatus\":\"Pole Mallakhamb\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+    ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd01",
+       "playerName": "P1",
+       "teamId": "64f0000000000000000000f1",
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd01",
+       "playerName": "P1",
+       "teamId": "64f0000000000000000000f1",
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
     ]
    }
   },
@@ -1722,6 +1997,36 @@
      "{\"_id\":{\"$oid\":\"<oid#4>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a2\"},\"adminType\":\"superadmin\",\"action\":\"SCORE_CORRECTED\",\"resource\":\"score\",\"resourceId\":\"64a00000000000000000dd03\",\"details\":{\"correction\":true,\"entity\":\"score\",\"label\":\"P(3) Zed — Pole Mallakhamb (Competition II)\",\"reason\":\"Typed in wrong\",\"changes\":[{\"field\":\"deduction\",\"from\":{\"$numberInt\":\"0\"},\"to\":{\"$numberInt\":\"1\"}},{\"field\":\"finalScore\",\"from\":{\"$numberInt\":\"9\"},\"to\":{\"$numberInt\":\"8\"}}],\"undo\":null,\"competition\":\"64c000000000000000000009\",\"actorName\":\"Sam Super\",\"scoreId\":\"64d000000000000000000002\",\"rowId\":\"64d000000000000000010021\",\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"Competition II\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#5>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a2\"},\"adminType\":\"superadmin\",\"action\":\"SCORE_UNLOCKED\",\"resource\":\"score\",\"resourceId\":\"64a00000000000000000dd01\",\"details\":{\"correction\":true,\"entity\":\"score\",\"label\":\"P1 — Pole Mallakhamb (Competition I)\",\"reason\":\"Typed in wrong\",\"changes\":[],\"undo\":null,\"competition\":\"64c000000000000000000009\",\"actorName\":\"Sam Super\",\"scoreId\":\"64d000000000000000000001\",\"apparatus\":\"Pole Mallakhamb\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"Competition I\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#6>\"},\"adminId\":{\"$oid\":\"64a0000000000000000000a2\"},\"adminType\":\"superadmin\",\"action\":\"SCORE_UNLOCKED\",\"resource\":\"score\",\"resourceId\":\"64a00000000000000000dd03\",\"details\":{\"correction\":true,\"entity\":\"score\",\"label\":\"P(3) Zed — Pole Mallakhamb (Competition II)\",\"reason\":\"Typed in wrong\",\"changes\":[],\"undo\":null,\"competition\":\"64c000000000000000000009\",\"actorName\":\"Sam Super\",\"scoreId\":\"64d000000000000000000002\",\"apparatus\":\"Pole Mallakhamb\",\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"Competition II\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+    ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd03",
+       "playerName": "P(3) Zed",
+       "teamId": "64f0000000000000000000f2",
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     },
+     {
+      "event": "scores_saved_notification",
+      "data": {
+       "playerId": "64a00000000000000000dd03",
+       "playerName": "P(3) Zed",
+       "teamId": "64f0000000000000000000f2",
+       "apparatus": "Pole Mallakhamb",
+       "isFinalized": false,
+       "isLocked": false,
+       "unlocked": true,
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
     ]
    }
   }

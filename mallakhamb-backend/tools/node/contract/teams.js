@@ -14,7 +14,7 @@
  */
 const path = require('node:path');
 const L = require('./login');
-const { recordSteps } = require('./browser-steps');
+const { recordSteps, watcher } = require('./browser-steps');
 
 const OUT = path.join(__dirname, '..', '..', '..', 'contract', 'teams.json');
 const cid = (n) => `64a0000000000000000000c${n}`;
@@ -59,6 +59,9 @@ const STEPS = [
   signIn('coach: signs in', 'coach', 'coach@x.test', 'Coach-Pass-1'),
   signIn('co-coach: signs in', 'co', 'co@x.io', 'Coach-Pass-2'),
   signIn('other coach: signs in', 'other', 'other@x.io', 'Coach-Pass-3'),
+  // the coaches' sockets (Stage 5): team events go to the coach the team answers to
+  { name: 'coach: a socket', socket: 'connect', as: 'coach', actor: 'coach', auth: { token: '<token>' } },
+  { name: 'co-coach: a socket', socket: 'connect', as: 'co', actor: 'co', auth: { token: '<token>' } },
   { name: 'admin: signs in', actor: 'admin', method: 'POST', path: L.P.admin, body: { email: 'admin@x.test', password: 'Admin-Pass-1' } },
   { name: 'player: signs in', actor: 'player', method: 'POST', path: L.P.player, body: { identifier: 'kid@x.test', password: 'Player-Pass-1' } },
   // ---- reads

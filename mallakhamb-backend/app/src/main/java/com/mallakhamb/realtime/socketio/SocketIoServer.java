@@ -43,7 +43,7 @@ import org.springframework.stereotype.Component;
  * the 1 MB limit holds (S13).
  */
 @Component
-public class SocketIoServer implements SmartLifecycle {
+public class SocketIoServer implements SmartLifecycle, com.mallakhamb.realtime.api.RealtimePublisher {
 
     private static final Logger log = LoggerFactory.getLogger(SocketIoServer.class);
     private static final int ONE_MB = 1_000_000;
@@ -71,10 +71,11 @@ public class SocketIoServer implements SmartLifecycle {
     private final MongooseCompat compat;
     private final Clock clock;
     private final JudgeSeats seats;
-    private final ExecutorService handlers = Executors.newVirtualThreadPerTaskExecutor();
     private final Semaphore permits = new Semaphore(64);
     private final Map<String, Set<UUID>> sessionsByUser = new ConcurrentHashMap<>();
     private final Map<UUID, JudgeSeats.Cache> judgeCaches = new ConcurrentHashMap<>();
+    // one queue per socket: its events are handled in the order they came, as Node starts them
+    private final Map<UUID, ExecutorService> queues = new ConcurrentHashMap<>();
     private volatile com.socketio4j.socketio.@Nullable SocketIOServer server;
 
     public SocketIoServer(
@@ -180,7 +181,7 @@ public class SocketIoServer implements SmartLifecycle {
      */
     private void afterConnect(SocketIOClient client) {
         io.netty.util.concurrent.EventExecutor loop = io.netty.util.internal.ThreadExecutorMap.currentExecutor();
-        Runnable work = () -> handlers.execute(() -> {
+        Runnable work = () -> queue(client).execute(() -> {
             try {
                 onConnected(client);
             } catch (RuntimeException e) {
@@ -209,8 +210,18 @@ public class SocketIoServer implements SmartLifecycle {
         }
     }
 
+    private ExecutorService queue(SocketIOClient client) {
+        return queues.computeIfAbsent(
+                client.getSessionId(),
+                k -> Executors.newSingleThreadExecutor(Thread.ofVirtual().factory()));
+    }
+
     private void onDisconnected(SocketIOClient client) {
         judgeCaches.remove(client.getSessionId());
+        ExecutorService q = queues.remove(client.getSessionId());
+        if (q != null) {
+            q.shutdown();
+        }
         String user = String.valueOf(userId(client));
         Set<UUID> ids = sessionsByUser.get(user);
         if (ids != null) {
@@ -266,7 +277,7 @@ public class SocketIoServer implements SmartLifecycle {
         s.addEventListener(
                 event,
                 Object.class,
-                (client, data, ack) -> handlers.execute(() -> {
+                (client, data, ack) -> queue(client).execute(() -> {
                     try {
                         permits.acquire();
                         try {
@@ -407,45 +418,58 @@ public class SocketIoServer implements SmartLifecycle {
         }
     }
 
-    /** {@code io.to(room).emit}: everyone in the room. */
-    void toRoom(String room, String event, Object payload) {
+    /** A publish failure is logged and dropped: it never fails the write that caused it. */
+    private void safely(String event, Runnable send) {
+        try {
+            send.run();
+        } catch (RuntimeException e) {
+            log.atError().setCause(e).addKeyValue("eventName", event).log("Socket emit failed");
+        }
+    }
+
+    @Override
+    public void toRoom(String room, String event, Map<String, ?> payload) {
         var s = server;
         if (s != null) {
-            s.getRoomOperations(room).sendEvent(event, payload);
+            safely(event, () -> s.getRoomOperations(room).sendEvent(event, payload));
         }
     }
 
-    /** {@code emitToRooms}: once per socket across the rooms (S7). */
-    void toRooms(Collection<String> rooms, String event, Object payload) {
+    @Override
+    public void toRooms(Collection<String> rooms, String event, Map<String, ?> payload) {
         var s = server;
         if (s == null) {
             return;
         }
-        Set<SocketIOClient> targets = new LinkedHashSet<>();
-        new LinkedHashSet<>(rooms)
-                .forEach(room -> targets.addAll(s.getRoomOperations(room).getClients()));
-        targets.forEach(t -> t.sendEvent(event, payload));
+        safely(event, () -> {
+            Set<SocketIOClient> targets = new LinkedHashSet<>();
+            new LinkedHashSet<>(rooms)
+                    .forEach(room -> targets.addAll(s.getRoomOperations(room).getClients()));
+            targets.forEach(t -> t.sendEvent(event, payload));
+        });
     }
 
-    /** {@code emitToUser}: every session of the user. */
-    void toUser(String user, String event, Object payload) {
+    @Override
+    public void toUser(String user, String event, Map<String, ?> payload) {
         var s = server;
         if (s == null) {
             return;
         }
-        for (UUID id : sessionsByUser.getOrDefault(user, Set.of())) {
-            SocketIOClient c = s.getClient(id);
-            if (c != null) {
-                c.sendEvent(event, payload);
+        safely(event, () -> {
+            for (UUID id : sessionsByUser.getOrDefault(user, Set.of())) {
+                SocketIOClient c = s.getClient(id);
+                if (c != null) {
+                    c.sendEvent(event, payload);
+                }
             }
-        }
+        });
     }
 
-    /** {@code io.emit}: everyone connected. */
-    void toAll(String event, Object payload) {
+    @Override
+    public void toAll(String event, Map<String, ?> payload) {
         var s = server;
         if (s != null) {
-            s.getBroadcastOperations().sendEvent(event, payload);
+            safely(event, () -> s.getBroadcastOperations().sendEvent(event, payload));
         }
     }
 

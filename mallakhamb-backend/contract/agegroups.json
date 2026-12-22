@@ -1228,7 +1228,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "admin: signs in",
@@ -1245,7 +1246,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "coach: signs in",
@@ -1262,6 +1264,99 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
+   "db": {},
+   "frames": {}
+  },
+  {
+   "name": "super: a socket that watches",
+   "socket": "connect",
+   "as": "watch",
+   "actor": "super",
+   "auth": {
+    "token": "<token>"
+   },
+   "result": {
+    "connected": true
+   },
+   "frames": {},
+   "db": {}
+  },
+  {
+   "name": "super: joins the rooms it watches",
+   "socket": "emit",
+   "as": "watch",
+   "emits": [
+    [
+     "join_competition_room",
+     {
+      "competitionId": "64e0000000000000000000e1"
+     }
+    ],
+    [
+     "join_competition_room",
+     {
+      "competitionId": "64e0000000000000000000e2"
+     }
+    ],
+    [
+     "join_competition_room",
+     {
+      "competitionId": "64e0000000000000000000e3"
+     }
+    ],
+    [
+     "join_competition_room",
+     {
+      "competitionId": "64e0000000000000000000e4"
+     }
+    ],
+    [
+     "join_competition_room",
+     {
+      "competitionId": "64e0000000000000000000e5"
+     }
+    ]
+   ],
+   "result": null,
+   "frames": {
+    "watch": [
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "competition_64e0000000000000000000e1",
+       "message": "Joined competition room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "competition_64e0000000000000000000e2",
+       "message": "Joined competition room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "competition_64e0000000000000000000e3",
+       "message": "Joined competition room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "competition_64e0000000000000000000e4",
+       "message": "Joined competition room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "competition_64e0000000000000000000e5",
+       "message": "Joined competition room"
+      }
+     }
+    ]
+   },
    "db": {}
   },
   {
@@ -1277,7 +1372,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"totalTeams\":2,\"totalParticipants\":4,\"boysTeams\":1,\"girlsTeams\":2,\"totalBoys\":1,\"totalGirls\":2,\"submittedTeams\":1,\"totalJudges\":1,\"competition\":{\"name\":\"Pune Open\",\"startDate\":\"2026-12-31T09:30:00.000Z\",\"endDate\":\"2027-01-01T09:30:00.000Z\",\"status\":\"upcoming\"}}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "dashboard: stats",
@@ -1292,7 +1388,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"totalTeams\":2,\"totalParticipants\":4,\"boysTeams\":1,\"girlsTeams\":2,\"totalBoys\":1,\"totalGirls\":2,\"submittedTeams\":1,\"totalJudges\":1,\"competition\":{\"name\":\"Pune Open\",\"startDate\":\"2026-12-31T09:30:00.000Z\",\"endDate\":\"2027-01-01T09:30:00.000Z\",\"status\":\"upcoming\"}}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "dashboard: no competition",
@@ -1307,7 +1404,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Competition context is required. Please set a competition first.\",\"code\":\"COMPETITION_CONTEXT_REQUIRED\"}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "dashboard: a meet not hers",
@@ -1322,7 +1420,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"You are not assigned to this competition.\",\"code\":\"COMPETITION_ACCESS_DENIED\"}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "dashboard: a deleted meet",
@@ -1337,7 +1436,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Competition not found\",\"code\":\"NOT_FOUND\",\"correlationId\":\"<correlation>\"}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "dashboard: the super admin, any meet",
@@ -1352,7 +1452,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"totalTeams\":0,\"totalParticipants\":0,\"boysTeams\":0,\"girlsTeams\":0,\"totalBoys\":0,\"totalGirls\":0,\"submittedTeams\":0,\"totalJudges\":0,\"competition\":{\"name\":\"Not Hers\",\"startDate\":\"2026-12-31T09:30:00.000Z\",\"endDate\":\"2027-01-01T09:30:00.000Z\",\"status\":\"upcoming\"}}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "coach: dashboard refused",
@@ -1367,7 +1468,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Access denied. Insufficient permissions.\",\"code\":\"INSUFFICIENT_PERMISSIONS\",\"requiredRoles\":[\"admin\",\"superadmin\"]}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "system health",
@@ -1387,7 +1489,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"database\":\"healthy\",\"cache\":\"healthy\",\"email\":\"healthy\",\"uptime\":\"<n>\",\"memory\":{\"used\":\"<n>\",\"total\":\"<n>\"}}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "age groups: status",
@@ -1402,7 +1505,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":[{\"gender\":\"Male\",\"ageGroup\":\"Under14\"},{\"gender\":\"Female\",\"ageGroup\":\"Under12\"},{\"gender\":\"Male\",\"ageGroup\":\"CustomVeterans\"}]}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "age groups: status, a deleted meet",
@@ -1417,7 +1521,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Competition not found\",\"code\":\"NOT_FOUND\",\"correlationId\":\"<correlation>\"}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "start: nothing",
@@ -1432,7 +1537,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "start: bad values",
@@ -1447,7 +1553,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "start: a group the meet does not run",
@@ -1462,7 +1569,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "start: All ages outside Competition II",
@@ -1477,7 +1585,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "start: All ages where the meet has no all-ages finals",
@@ -1499,6 +1608,18 @@
      "{\"_id\":{\"$oid\":\"64e0000000000000000000e3\"},\"name\":\"Old Meet\",\"level\":\"district\",\"place\":\"Pune\",\"year\":{\"$numberInt\":\"2026\"},\"startDate\":{\"$date\":{\"$numberLong\":\"1797586200000\"}},\"endDate\":{\"$date\":{\"$numberLong\":\"1797672600000\"}},\"status\":\"upcoming\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"admins\":[{\"$oid\":\"64a0000000000000000000a1\"}],\"ageGroups\":[{\"gender\":\"Male\",\"ageGroup\":\"Under14\"}],\"customAgeGroups\":[],\"startedAgeGroups\":[],\"registeredTeams\":[],\"playerFee\":{\"$numberInt\":\"500\"},\"isDeleted\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450197000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450197000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"64e0000000000000000000e4\"},\"name\":\"Not Hers\",\"level\":\"district\",\"place\":\"Pune\",\"year\":{\"$numberInt\":\"2026\"},\"startDate\":{\"$date\":{\"$numberLong\":\"1798709400000\"}},\"endDate\":{\"$date\":{\"$numberLong\":\"1798795800000\"}},\"status\":\"upcoming\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"admins\":[{\"$oid\":\"64a0000000000000000000a1\"}],\"ageGroups\":[],\"customAgeGroups\":[],\"startedAgeGroups\":[],\"registeredTeams\":[],\"playerFee\":{\"$numberInt\":\"500\"},\"isDeleted\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450196000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450196000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"64e0000000000000000000e5\"},\"name\":\"Legacy Meet\",\"level\":\"district\",\"place\":\"Pune\",\"year\":{\"$numberInt\":\"2026\"},\"startDate\":{\"$date\":{\"$numberLong\":\"1798882200000\"}},\"endDate\":{\"$date\":{\"$numberLong\":\"1798968600000\"}},\"status\":\"upcoming\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"admins\":[{\"$oid\":\"64a0000000000000000000a1\"}],\"ageGroups\":[{\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"name\":\"Under14\"}],\"customAgeGroups\":[],\"startedAgeGroups\":[],\"registeredTeams\":[{\"team\":{\"$oid\":\"64f0000000000000000000f1\"},\"coach\":{\"$oid\":\"64a0000000000000000000c1\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000dd01\"}}],\"isSubmitted\":false,\"isActive\":true},{\"team\":{\"$oid\":\"64f0000000000000000000f4\"},\"coach\":{\"$oid\":\"64a0000000000000000000c1\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000dd06\"},\"gender\":\"Female\"},{\"player\":{\"$oid\":\"64a00000000000000000dd09\"},\"gender\":\"Male\"}],\"isSubmitted\":false,\"isActive\":true}],\"playerFee\":{\"$numberInt\":\"500\"},\"isDeleted\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450195000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450195000\"}},\"__v\":{\"$numberInt\":\"0\"},\"allAgesFinals\":true}"
+    ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "age_group_started",
+      "data": {
+       "gender": "Male",
+       "ageGroup": "AllAges",
+       "competitionType": "competition_2"
+      }
+     }
     ]
    }
   },
@@ -1523,6 +1644,18 @@
      "{\"_id\":{\"$oid\":\"64e0000000000000000000e4\"},\"name\":\"Not Hers\",\"level\":\"district\",\"place\":\"Pune\",\"year\":{\"$numberInt\":\"2026\"},\"startDate\":{\"$date\":{\"$numberLong\":\"1798709400000\"}},\"endDate\":{\"$date\":{\"$numberLong\":\"1798795800000\"}},\"status\":\"upcoming\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"admins\":[{\"$oid\":\"64a0000000000000000000a1\"}],\"ageGroups\":[],\"customAgeGroups\":[],\"startedAgeGroups\":[],\"registeredTeams\":[],\"playerFee\":{\"$numberInt\":\"500\"},\"isDeleted\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450196000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450196000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"64e0000000000000000000e5\"},\"name\":\"Legacy Meet\",\"level\":\"district\",\"place\":\"Pune\",\"year\":{\"$numberInt\":\"2026\"},\"startDate\":{\"$date\":{\"$numberLong\":\"1798882200000\"}},\"endDate\":{\"$date\":{\"$numberLong\":\"1798968600000\"}},\"status\":\"upcoming\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"admins\":[{\"$oid\":\"64a0000000000000000000a1\"}],\"ageGroups\":[{\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"name\":\"Under14\"}],\"customAgeGroups\":[],\"startedAgeGroups\":[],\"registeredTeams\":[{\"team\":{\"$oid\":\"64f0000000000000000000f1\"},\"coach\":{\"$oid\":\"64a0000000000000000000c1\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000dd01\"}}],\"isSubmitted\":false,\"isActive\":true},{\"team\":{\"$oid\":\"64f0000000000000000000f4\"},\"coach\":{\"$oid\":\"64a0000000000000000000c1\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000dd06\"},\"gender\":\"Female\"},{\"player\":{\"$oid\":\"64a00000000000000000dd09\"},\"gender\":\"Male\"}],\"isSubmitted\":false,\"isActive\":true}],\"playerFee\":{\"$numberInt\":\"500\"},\"isDeleted\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450195000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450195000\"}},\"__v\":{\"$numberInt\":\"0\"},\"allAgesFinals\":true}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "age_group_started",
+      "data": {
+       "gender": "Male",
+       "ageGroup": "Under14",
+       "competitionType": "competition_1"
+      }
+     }
+    ]
    }
   },
   {
@@ -1538,7 +1671,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "start: another type",
@@ -1560,6 +1694,18 @@
      "{\"_id\":{\"$oid\":\"64e0000000000000000000e3\"},\"name\":\"Old Meet\",\"level\":\"district\",\"place\":\"Pune\",\"year\":{\"$numberInt\":\"2026\"},\"startDate\":{\"$date\":{\"$numberLong\":\"1797586200000\"}},\"endDate\":{\"$date\":{\"$numberLong\":\"1797672600000\"}},\"status\":\"upcoming\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"admins\":[{\"$oid\":\"64a0000000000000000000a1\"}],\"ageGroups\":[{\"gender\":\"Male\",\"ageGroup\":\"Under14\"}],\"customAgeGroups\":[],\"startedAgeGroups\":[],\"registeredTeams\":[],\"playerFee\":{\"$numberInt\":\"500\"},\"isDeleted\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450197000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450197000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"64e0000000000000000000e4\"},\"name\":\"Not Hers\",\"level\":\"district\",\"place\":\"Pune\",\"year\":{\"$numberInt\":\"2026\"},\"startDate\":{\"$date\":{\"$numberLong\":\"1798709400000\"}},\"endDate\":{\"$date\":{\"$numberLong\":\"1798795800000\"}},\"status\":\"upcoming\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"admins\":[{\"$oid\":\"64a0000000000000000000a1\"}],\"ageGroups\":[],\"customAgeGroups\":[],\"startedAgeGroups\":[],\"registeredTeams\":[],\"playerFee\":{\"$numberInt\":\"500\"},\"isDeleted\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450196000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450196000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"64e0000000000000000000e5\"},\"name\":\"Legacy Meet\",\"level\":\"district\",\"place\":\"Pune\",\"year\":{\"$numberInt\":\"2026\"},\"startDate\":{\"$date\":{\"$numberLong\":\"1798882200000\"}},\"endDate\":{\"$date\":{\"$numberLong\":\"1798968600000\"}},\"status\":\"upcoming\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"admins\":[{\"$oid\":\"64a0000000000000000000a1\"}],\"ageGroups\":[{\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"name\":\"Under14\"}],\"customAgeGroups\":[],\"startedAgeGroups\":[],\"registeredTeams\":[{\"team\":{\"$oid\":\"64f0000000000000000000f1\"},\"coach\":{\"$oid\":\"64a0000000000000000000c1\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000dd01\"}}],\"isSubmitted\":false,\"isActive\":true},{\"team\":{\"$oid\":\"64f0000000000000000000f4\"},\"coach\":{\"$oid\":\"64a0000000000000000000c1\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000dd06\"},\"gender\":\"Female\"},{\"player\":{\"$oid\":\"64a00000000000000000dd09\"},\"gender\":\"Male\"}],\"isSubmitted\":false,\"isActive\":true}],\"playerFee\":{\"$numberInt\":\"500\"},\"isDeleted\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450195000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450195000\"}},\"__v\":{\"$numberInt\":\"0\"},\"allAgesFinals\":true}"
+    ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "age_group_started",
+      "data": {
+       "gender": "Male",
+       "ageGroup": "Under14",
+       "competitionType": "competition_2"
+      }
+     }
     ]
    }
   },
@@ -1584,6 +1730,18 @@
      "{\"_id\":{\"$oid\":\"64e0000000000000000000e4\"},\"name\":\"Not Hers\",\"level\":\"district\",\"place\":\"Pune\",\"year\":{\"$numberInt\":\"2026\"},\"startDate\":{\"$date\":{\"$numberLong\":\"1798709400000\"}},\"endDate\":{\"$date\":{\"$numberLong\":\"1798795800000\"}},\"status\":\"upcoming\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"admins\":[{\"$oid\":\"64a0000000000000000000a1\"}],\"ageGroups\":[],\"customAgeGroups\":[],\"startedAgeGroups\":[],\"registeredTeams\":[],\"playerFee\":{\"$numberInt\":\"500\"},\"isDeleted\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450196000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450196000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"64e0000000000000000000e5\"},\"name\":\"Legacy Meet\",\"level\":\"district\",\"place\":\"Pune\",\"year\":{\"$numberInt\":\"2026\"},\"startDate\":{\"$date\":{\"$numberLong\":\"1798882200000\"}},\"endDate\":{\"$date\":{\"$numberLong\":\"1798968600000\"}},\"status\":\"upcoming\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"admins\":[{\"$oid\":\"64a0000000000000000000a1\"}],\"ageGroups\":[{\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"name\":\"Under14\"}],\"customAgeGroups\":[],\"startedAgeGroups\":[],\"registeredTeams\":[{\"team\":{\"$oid\":\"64f0000000000000000000f1\"},\"coach\":{\"$oid\":\"64a0000000000000000000c1\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000dd01\"}}],\"isSubmitted\":false,\"isActive\":true},{\"team\":{\"$oid\":\"64f0000000000000000000f4\"},\"coach\":{\"$oid\":\"64a0000000000000000000c1\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000dd06\"},\"gender\":\"Female\"},{\"player\":{\"$oid\":\"64a00000000000000000dd09\"},\"gender\":\"Male\"}],\"isSubmitted\":false,\"isActive\":true}],\"playerFee\":{\"$numberInt\":\"500\"},\"isDeleted\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450195000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450195000\"}},\"__v\":{\"$numberInt\":\"0\"},\"allAgesFinals\":true}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "age_group_started",
+      "data": {
+       "gender": "Male",
+       "ageGroup": "CustomVeterans",
+       "competitionType": "competition_1"
+      }
+     }
+    ]
    }
   },
   {
@@ -1607,6 +1765,18 @@
      "{\"_id\":{\"$oid\":\"64e0000000000000000000e4\"},\"name\":\"Not Hers\",\"level\":\"district\",\"place\":\"Pune\",\"year\":{\"$numberInt\":\"2026\"},\"startDate\":{\"$date\":{\"$numberLong\":\"1798709400000\"}},\"endDate\":{\"$date\":{\"$numberLong\":\"1798795800000\"}},\"status\":\"upcoming\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"admins\":[{\"$oid\":\"64a0000000000000000000a1\"}],\"ageGroups\":[],\"customAgeGroups\":[],\"startedAgeGroups\":[],\"registeredTeams\":[],\"playerFee\":{\"$numberInt\":\"500\"},\"isDeleted\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450196000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450196000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"64e0000000000000000000e5\"},\"name\":\"Legacy Meet\",\"level\":\"district\",\"place\":\"Pune\",\"year\":{\"$numberInt\":\"2026\"},\"startDate\":{\"$date\":{\"$numberLong\":\"1798882200000\"}},\"endDate\":{\"$date\":{\"$numberLong\":\"1798968600000\"}},\"status\":\"upcoming\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"admins\":[{\"$oid\":\"64a0000000000000000000a1\"}],\"ageGroups\":[{\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"name\":\"Under14\"}],\"customAgeGroups\":[],\"startedAgeGroups\":[{\"gender\":\"Female\",\"ageGroup\":\"AllAges\",\"competitionType\":\"competition_2\",\"startedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"_id\":{\"$oid\":\"<oid#5>\"}}],\"registeredTeams\":[{\"team\":{\"$oid\":\"64f0000000000000000000f1\"},\"coach\":{\"$oid\":\"64a0000000000000000000c1\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000dd01\"}}],\"isSubmitted\":false,\"isActive\":true},{\"team\":{\"$oid\":\"64f0000000000000000000f4\"},\"coach\":{\"$oid\":\"64a0000000000000000000c1\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000dd06\"},\"gender\":\"Female\"},{\"player\":{\"$oid\":\"64a00000000000000000dd09\"},\"gender\":\"Male\"}],\"isSubmitted\":false,\"isActive\":true}],\"playerFee\":{\"$numberInt\":\"500\"},\"isDeleted\":false,\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450195000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"},\"allAgesFinals\":true}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "age_group_started",
+      "data": {
+       "gender": "Female",
+       "ageGroup": "AllAges",
+       "competitionType": "competition_2"
+      }
+     }
+    ]
    }
   },
   {
@@ -1622,7 +1792,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "start: a deleted meet",
@@ -1637,7 +1808,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "end: not an age group",
@@ -1652,7 +1824,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "end: a real one (no name on the row: 404)",
@@ -1667,7 +1840,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "end: a deleted meet",
@@ -1682,7 +1856,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "start: the super admin (no competition: the first live meet)",
@@ -1697,7 +1872,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "start: the alias, again",
@@ -1712,7 +1888,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "start: the super admin, no validator",
@@ -1727,7 +1904,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "coach: start refused",
@@ -1742,7 +1920,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "age groups: status after",
@@ -1757,7 +1936,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":[{\"gender\":\"Male\",\"ageGroup\":\"Under14\"},{\"gender\":\"Female\",\"ageGroup\":\"Under12\"},{\"gender\":\"Male\",\"ageGroup\":\"CustomVeterans\"}]}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "stats",
@@ -1772,7 +1952,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"admins\":5,\"coaches\":1,\"teams\":0,\"competitions\":4}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "super dashboard: every meet",
@@ -1787,7 +1968,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"competitionId\":null,\"stats\":{\"admins\":5,\"coaches\":1,\"teams\":0,\"competitions\":4},\"competitionStats\":{\"totalTeams\":2,\"totalParticipants\":4,\"boysTeams\":2,\"girlsTeams\":2,\"totalBoys\":2,\"totalGirls\":2,\"totalCompetitions\":4,\"activeCompetitions\":0}}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "super dashboard: one meet",
@@ -1802,7 +1984,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"competitionId\":\"64e0000000000000000000e5\",\"stats\":{\"admins\":5,\"coaches\":1,\"teams\":0,\"competitions\":4},\"competitionStats\":{\"totalTeams\":2,\"totalParticipants\":3,\"boysTeams\":2,\"girlsTeams\":1,\"totalBoys\":2,\"totalGirls\":1}}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "super dashboard: an empty competitionId is every meet",
@@ -1817,7 +2000,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"competitionId\":null,\"stats\":{\"admins\":5,\"coaches\":1,\"teams\":0,\"competitions\":4},\"competitionStats\":{\"totalTeams\":2,\"totalParticipants\":4,\"boysTeams\":2,\"girlsTeams\":2,\"totalBoys\":2,\"totalGirls\":2,\"totalCompetitions\":4,\"activeCompetitions\":0}}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "super dashboard: a deleted meet",
@@ -1832,7 +2016,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Competition not found\",\"code\":\"NOT_FOUND\",\"correlationId\":\"<correlation>\"}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "super dashboard: no such meet",
@@ -1847,7 +2032,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Competition not found\",\"code\":\"NOT_FOUND\",\"correlationId\":\"<correlation>\"}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "super dashboard: not an id",
@@ -1862,7 +2048,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Invalid _id: nope\",\"code\":\"INVALID_INPUT\",\"correlationId\":\"<correlation>\"}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "admin: stats refused",
@@ -1877,7 +2064,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Access denied. Super Admin privileges required.\",\"code\":\"SUPER_ADMIN_REQUIRED\"}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   }
  ]
 }

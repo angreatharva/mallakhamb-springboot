@@ -36,9 +36,31 @@ class TeamAdminController {
     private final TeamAdminService teams;
     private final java.time.Clock clock;
 
-    TeamAdminController(TeamAdminService teams, java.time.Clock clock) {
+    private final com.mallakhamb.realtime.api.RealtimePublisher publisher;
+
+    TeamAdminController(
+            TeamAdminService teams, java.time.Clock clock, com.mallakhamb.realtime.api.RealtimePublisher publisher) {
         this.teams = teams;
         this.clock = clock;
+        this.publisher = publisher;
+    }
+
+    /**
+     * admin.service.js's {@code TEAM_APPROVED} / {@code TEAM_REJECTED} to {@code competition_<team.competition>}: a
+     * team has no {@code competition} path, so Node's room is {@code competition_undefined}, kept.
+     */
+    private void reviewed(
+            org.bson.Document team, String teamId, String event, @org.jspecify.annotations.Nullable Object reason) {
+        Map<String, Object> p = new LinkedHashMap<>();
+        p.put("teamId", teamId);
+        if (team.containsKey("name")) {
+            p.put("teamName", team.get("name"));
+        }
+        if (reason != null) {
+            p.put("reason", reason);
+        }
+        Object competition = team.get("competition");
+        publisher.toRoom("competition_" + (competition == null ? "undefined" : JsValues.string(competition)), event, p);
     }
 
     /** {@code actorOf(req)}: the super admin's id and name. */
@@ -259,7 +281,9 @@ class TeamAdminController {
         set.put("status", "approved");
         set.put("approvedBy", reviewer(request));
         set.put("approvedAt", new java.util.Date(clock.millis()));
-        return ApiEnvelope.ok(teams.review(teamId, set), "Team approved successfully");
+        org.bson.Document reviewed = teams.review(teamId, set);
+        reviewed(reviewed, teamId, "team_approved", null);
+        return ApiEnvelope.ok(reviewed, "Team approved successfully");
     }
 
     @PutMapping(ApiRoutes.ADMIN_REJECT_TEAM)
@@ -283,6 +307,8 @@ class TeamAdminController {
         set.put("rejectionReason", b.get("reason"));
         set.put("rejectedBy", reviewer(request));
         set.put("rejectedAt", new java.util.Date(clock.millis()));
-        return ApiEnvelope.ok(teams.review(teamId, set), "Team rejected");
+        org.bson.Document reviewed = teams.review(teamId, set);
+        reviewed(reviewed, teamId, "team_rejected", b.get("reason"));
+        return ApiEnvelope.ok(reviewed, "Team rejected");
     }
 }

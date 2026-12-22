@@ -205,7 +205,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
             if (result.connected) sockets.set(step.as, entry);
             else socket.close();
           } else if (step.socket === 'emit') {
-            sockets.get(step.as).socket.emit(step.event, step.data);
+            for (const [event, data] of step.emits || [[step.event, step.data]]) sockets.get(step.as).socket.emit(event, data);
           } else if (step.socket === 'disconnect') {
             sockets.get(step.as).socket.disconnect();
           }
@@ -296,4 +296,20 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
   }
 }
 
-module.exports = { recordSteps, Jar };
+const DISPLAY = { competition_1: 'Competition I', competition_2: 'Competition II', competition_3: 'Competition III' };
+
+/**
+ * A socket that watches broadcasts (Stage 5): `actor`'s socket (an admin or the super admin), joined to both forms of
+ * each category's scoring room ([gender, ageGroup, slug]) and to each competition's room, in one emit step.
+ */
+function watcher(actor, as, categories = [], competitions = []) {
+  const emits = [];
+  for (const [g, a, t] of categories) for (const form of [t, DISPLAY[t]]) emits.push(['join_scoring_room', { roomId: `scoring_${g}_${a}_${form}` }]);
+  for (const c of competitions) emits.push(['join_competition_room', { competitionId: c }]);
+  return [
+    { name: `${actor}: a socket that watches`, socket: 'connect', as, actor, auth: { token: '<token>' } },
+    { name: `${actor}: joins the rooms it watches`, socket: 'emit', as, emits },
+  ];
+}
+
+module.exports = { recordSteps, Jar, watcher };

@@ -38,13 +38,25 @@ public class CompetitionService {
     private final Clock clock;
     private final RulebookRegistry rulebooks;
 
+    private final com.mallakhamb.realtime.api.RealtimePublisher publisher;
+
     public CompetitionService(
-            MongoTemplate mongo, MongooseCompat compat, NodeCache cache, Clock clock, RulebookRegistry rulebooks) {
+            MongoTemplate mongo,
+            MongooseCompat compat,
+            NodeCache cache,
+            Clock clock,
+            RulebookRegistry rulebooks,
+            com.mallakhamb.realtime.api.RealtimePublisher publisher) {
         this.mongo = mongo;
         this.compat = compat;
         this.cache = cache;
         this.clock = clock;
         this.rulebooks = rulebooks;
+        this.publisher = publisher;
+    }
+
+    private Date nowDate() {
+        return new Date(clock.millis());
     }
 
     /** {@code cacheService.delete('competition:<id>')}, then {@code deletePattern('competitions:*')}. */
@@ -154,7 +166,15 @@ public class CompetitionService {
         input.put("isDeleted", false);
         Document doc = compat.insertDocument(mongo.getDb(), MODEL, compat.document(MODEL, input));
         forget(null);
-        // Socket.IO COMPETITION_CREATED broadcast: Stage 5 (RealtimePublisher)
+        Map<String, Object> created = new LinkedHashMap<>();
+        created.put("competitionId", doc.get("_id"));
+        for (String k : List.of("name", "status", "startDate", "endDate")) {
+            if (doc.containsKey(k)) {
+                created.put(k, doc.get(k));
+            }
+        }
+        created.put("timestamp", nowDate());
+        publisher.toAll("competition_created", created);
         return compat.toObject(MODEL, doc);
     }
 
@@ -181,7 +201,11 @@ public class CompetitionService {
         List.of("_id", "createdBy", "registeredTeams", "isDeleted").forEach(allowed::remove);
         Document updated = updateById(id, allowed);
         forget(id);
-        // Socket.IO COMPETITION_UPDATED to competition_<id>: Stage 5
+        Map<String, Object> notice = new LinkedHashMap<>();
+        notice.put("competitionId", id);
+        notice.put("updates", allowed);
+        notice.put("timestamp", nowDate());
+        publisher.toRoom("competition_" + id, "competition_updated", notice);
         return updated;
     }
 
@@ -277,7 +301,12 @@ public class CompetitionService {
         set.put("status", status);
         Document updated = updateById(id, set);
         forget(id);
-        // Socket.IO COMPETITION_STATUS_UPDATED to competition_<id>: Stage 5
+        Map<String, Object> notice = new LinkedHashMap<>();
+        notice.put("competitionId", id);
+        notice.put("oldStatus", competition.get("status"));
+        notice.put("newStatus", status);
+        notice.put("timestamp", nowDate());
+        publisher.toRoom("competition_" + id, "competition_status_updated", notice);
         return updated;
     }
 

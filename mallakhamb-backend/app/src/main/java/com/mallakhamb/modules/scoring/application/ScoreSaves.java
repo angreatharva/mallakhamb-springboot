@@ -45,13 +45,21 @@ public class ScoreSaves {
     private final RulebookRegistry rulebooks;
     private final Clock clock;
 
+    private final ScoreBroadcasts broadcasts;
+
     public ScoreSaves(
-            MongoTemplate mongo, MongooseCompat compat, ScoreChanges changes, RulebookRegistry rulebooks, Clock clock) {
+            MongoTemplate mongo,
+            MongooseCompat compat,
+            ScoreChanges changes,
+            RulebookRegistry rulebooks,
+            Clock clock,
+            ScoreBroadcasts broadcasts) {
         this.mongo = mongo;
         this.compat = compat;
         this.changes = changes;
         this.rulebooks = rulebooks;
         this.clock = clock;
+        this.broadcasts = broadcasts;
     }
 
     /** {@code Number(v) || 0}. */
@@ -408,6 +416,7 @@ public class ScoreSaves {
                     Map.of());
         }
 
+        broadcasts.saved(scoreData, processed);
         Map<String, Object> hook = new LinkedHashMap<>();
         hook.put("competition", scoreData.get("competition"));
         hook.put("competitionType", scoreData.get("competitionType"));

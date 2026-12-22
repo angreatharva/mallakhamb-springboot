@@ -13,7 +13,7 @@
  */
 const path = require('node:path');
 const L = require('./login');
-const { recordSteps } = require('./browser-steps');
+const { recordSteps, watcher } = require('./browser-steps');
 
 const OUT = path.join(__dirname, '..', '..', '..', 'contract', 'competitionwrites.json');
 const mid = (n) => `64e0000000000000000000e${n}`;
@@ -59,6 +59,8 @@ const STEPS = [
   { name: 'super admin: signs in', actor: 'super', method: 'POST', path: L.P.superadmin, body: { email: 'super@x.test', password: 'Super-Pass-1' } },
   { name: 'admin: signs in', actor: 'admin', method: 'POST', path: L.P.admin, body: { email: 'admin@x.test', password: 'Admin-Pass-1' } },
   { name: 'coach: signs in', actor: 'coach', method: 'POST', path: L.P.coach, body: { email: 'coach@x.test', password: 'Coach-Pass-1' } },
+  // a super admin's socket that watches the competition broadcasts (Stage 5)
+  ...watcher('super', 'watch', [], [1, 2, 3, 4, 5].map(mid)),
   st('list: before', 'GET', `${C}?limit=3`),
   // ---- create: the validator
   st('create: nothing', 'POST', C, {}),
@@ -138,6 +140,7 @@ const STEPS = [
   st('status: completed before the end', 'PATCH', `${C}/${mid(5)}/status`, { status: ' completed ' }),
   st('status: upcoming', 'PATCH', `${C}/${mid(5)}/status`, { status: 'upcoming' }),
   st('status: a running meet completed', 'PATCH', `${C}/${mid(2)}/status`, { status: 'completed' }),
+  st('status: a running meet back to upcoming', 'PATCH', `${C}/${mid(2)}/status`, { status: 'upcoming' }),
   st('status: a running meet ongoing', 'PATCH', `${C}/${mid(2)}/status`, { status: 'ongoing' }),
   st('status: a finished meet completed', 'PATCH', `${C}/${mid(3)}/status`, { status: 'completed' }),
   st('status: completed at the very end', 'PATCH', `${C}/${mid(6)}/status`, { status: 'completed' }),

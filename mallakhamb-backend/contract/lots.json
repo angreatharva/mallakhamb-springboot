@@ -1438,7 +1438,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "sam: signs in",
@@ -1454,6 +1455,346 @@
    ],
    "headers": {
     "content-type": "application/json; charset=utf-8"
+   },
+   "db": {},
+   "frames": {}
+  },
+  {
+   "name": "sam: a socket that watches",
+   "socket": "connect",
+   "as": "watch",
+   "actor": "sam",
+   "auth": {
+    "token": "<token>"
+   },
+   "result": {
+    "connected": true
+   },
+   "frames": {},
+   "db": {}
+  },
+  {
+   "name": "sam: joins the rooms it watches",
+   "socket": "emit",
+   "as": "watch",
+   "emits": [
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under12_competition_1"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under12_Competition I"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under12_competition_2"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under12_Competition II"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under12_competition_3"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under12_Competition III"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under14_competition_1"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under14_Competition I"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under14_competition_2"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under14_Competition II"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under14_competition_3"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Male_Under14_Competition III"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Female_Under12_competition_1"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Female_Under12_Competition I"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Female_Under12_competition_2"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Female_Under12_Competition II"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Female_Under12_competition_3"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Female_Under12_Competition III"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Female_Under14_competition_1"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Female_Under14_Competition I"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Female_Under14_competition_2"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Female_Under14_Competition II"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Female_Under14_competition_3"
+     }
+    ],
+    [
+     "join_scoring_room",
+     {
+      "roomId": "scoring_Female_Under14_Competition III"
+     }
+    ]
+   ],
+   "result": null,
+   "frames": {
+    "watch": [
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under12_competition_1",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under12_Competition I",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under12_competition_2",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under12_Competition II",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under12_competition_3",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under12_Competition III",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under14_competition_1",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under14_Competition I",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under14_competition_2",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under14_Competition II",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under14_competition_3",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under14_Competition III",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Female_Under12_competition_1",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Female_Under12_Competition I",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Female_Under12_competition_2",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Female_Under12_Competition II",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Female_Under12_competition_3",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Female_Under12_Competition III",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Female_Under14_competition_1",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Female_Under14_Competition I",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Female_Under14_competition_2",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Female_Under14_Competition II",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Female_Under14_competition_3",
+       "message": "Successfully joined scoring room"
+      }
+     },
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Female_Under14_Competition III",
+       "message": "Successfully joined scoring room"
+      }
+     }
+    ]
    },
    "db": {}
   },
@@ -1472,7 +1813,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "nia: signs in",
@@ -1489,7 +1831,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "del: signs in",
@@ -1506,7 +1849,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "read: no category",
@@ -1521,7 +1865,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Validation error\",\"code\":\"VALIDATION_ERROR\",\"correlationId\":\"<correlation>\",\"details\":{\"gender\":\"gender must be Male or Female\",\"ageGroup\":\"Invalid age group\",\"competitionType\":\"Invalid competition type\"}}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "read: bad values",
@@ -1536,7 +1881,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Validation error\",\"code\":\"VALIDATION_ERROR\",\"correlationId\":\"<correlation>\",\"details\":{\"gender\":\"gender must be Male or Female\",\"ageGroup\":\"Invalid age group\",\"competitionType\":\"Invalid competition type\"}}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "read: the stored order merged, an unsequenced athlete last",
@@ -1551,7 +1897,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"competition\":\"64c000000000000000000009\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"competition_1\",\"playerWise\":false,\"athletes\":[],\"lotsDrawnAt\":\"2026-12-27T09:30:00.000Z\",\"lotsDrawnByName\":\"Ada Admin\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"updatedByName\":\"\",\"updatedByRole\":\"\",\"hasOrder\":true,\"teams\":[{\"_id\":\"64f0000000000000000000f2\",\"name\":\"Hawks\",\"coachName\":\"Dee Coach\",\"lotNo\":1,\"position\":0,\"players\":[{\"_id\":\"64a000000000000000000015\",\"name\":\"Eko Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":null,\"position\":null}],\"playerCount\":1},{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\",\"coachName\":\"Cy Coach\",\"lotNo\":2,\"position\":1,\"players\":[{\"_id\":\"64a000000000000000000012\",\"name\":\"Bala Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":1,\"position\":0},{\"_id\":\"64a000000000000000000011\",\"name\":\"Arun Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{},\"isFinalized\":false,\"lotNo\":2,\"position\":1},{\"_id\":\"64a000000000000000000014\",\"name\":\"Dev Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":null,\"position\":null}],\"playerCount\":3}]}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "read: a final by its display name, one flat order",
@@ -1566,7 +1913,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"competition\":\"64c000000000000000000009\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"competition_2\",\"playerWise\":true,\"athletes\":[{\"_id\":\"64a000000000000000000015\",\"name\":\"Eko Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":1,\"position\":0,\"team\":{\"_id\":\"64f0000000000000000000f2\",\"name\":\"Hawks\"}},{\"_id\":\"64a000000000000000000014\",\"name\":\"Dev Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":null,\"position\":null,\"team\":{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\"}}],\"lotsDrawnAt\":null,\"lotsDrawnByName\":\"\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"updatedByName\":\"\",\"updatedByRole\":\"\",\"hasOrder\":true,\"teams\":[{\"_id\":\"64f0000000000000000000f2\",\"name\":\"Hawks\",\"coachName\":\"Dee Coach\",\"lotNo\":null,\"position\":null,\"players\":[{\"_id\":\"64a000000000000000000015\",\"name\":\"Eko Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":1,\"position\":0}],\"playerCount\":1},{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\",\"coachName\":\"Cy Coach\",\"lotNo\":null,\"position\":null,\"players\":[{\"_id\":\"64a000000000000000000014\",\"name\":\"Dev Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":null,\"position\":null}],\"playerCount\":1}]}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "read: no order yet, values trimmed",
@@ -1581,7 +1929,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"competition\":\"64c000000000000000000009\",\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_1\",\"playerWise\":false,\"athletes\":[],\"lotsDrawnAt\":null,\"lotsDrawnByName\":\"\",\"updatedAt\":null,\"updatedByName\":\"\",\"updatedByRole\":\"\",\"hasOrder\":false,\"teams\":[{\"_id\":\"64f0000000000000000000f3\",\"name\":\"Lions\",\"coachName\":\"Cy Coach\",\"lotNo\":null,\"position\":null,\"players\":[{\"_id\":\"64a000000000000000000016\",\"name\":\"Fia Rao\",\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":null,\"position\":null}],\"playerCount\":1}]}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "read: no team in the category",
@@ -1596,7 +1945,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"competition\":\"64c000000000000000000009\",\"gender\":\"Male\",\"ageGroup\":\"Under10\",\"competitionType\":\"competition_1\",\"playerWise\":false,\"athletes\":[],\"lotsDrawnAt\":null,\"lotsDrawnByName\":\"\",\"updatedAt\":null,\"updatedByName\":\"\",\"updatedByRole\":\"\",\"hasOrder\":false,\"teams\":[]}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "read: Super Admin, no meet",
@@ -1611,7 +1961,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Competition is required\",\"code\":\"VALIDATION_ERROR\",\"correlationId\":\"<correlation>\"}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "read: Super Admin",
@@ -1626,7 +1977,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"competition\":\"64c000000000000000000009\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"competition_1\",\"playerWise\":false,\"athletes\":[],\"lotsDrawnAt\":\"2026-12-27T09:30:00.000Z\",\"lotsDrawnByName\":\"Ada Admin\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"updatedByName\":\"\",\"updatedByRole\":\"\",\"hasOrder\":true,\"teams\":[{\"_id\":\"64f0000000000000000000f2\",\"name\":\"Hawks\",\"coachName\":\"Dee Coach\",\"lotNo\":1,\"position\":0,\"players\":[{\"_id\":\"64a000000000000000000015\",\"name\":\"Eko Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":null,\"position\":null}],\"playerCount\":1},{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\",\"coachName\":\"Cy Coach\",\"lotNo\":2,\"position\":1,\"players\":[{\"_id\":\"64a000000000000000000012\",\"name\":\"Bala Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":1,\"position\":0},{\"_id\":\"64a000000000000000000011\",\"name\":\"Arun Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{},\"isFinalized\":false,\"lotNo\":2,\"position\":1},{\"_id\":\"64a000000000000000000014\",\"name\":\"Dev Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":null,\"position\":null}],\"playerCount\":3}]}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "read: a judge",
@@ -1641,7 +1993,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"competition\":\"64c000000000000000000009\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"competition_1\",\"playerWise\":false,\"athletes\":[],\"lotsDrawnAt\":\"2026-12-27T09:30:00.000Z\",\"lotsDrawnByName\":\"Ada Admin\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"updatedByName\":\"\",\"updatedByRole\":\"\",\"hasOrder\":true,\"teams\":[{\"_id\":\"64f0000000000000000000f2\",\"name\":\"Hawks\",\"coachName\":\"Dee Coach\",\"lotNo\":1,\"position\":0,\"players\":[{\"_id\":\"64a000000000000000000015\",\"name\":\"Eko Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":null,\"position\":null}],\"playerCount\":1},{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\",\"coachName\":\"Cy Coach\",\"lotNo\":2,\"position\":1,\"players\":[{\"_id\":\"64a000000000000000000012\",\"name\":\"Bala Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":1,\"position\":0},{\"_id\":\"64a000000000000000000011\",\"name\":\"Arun Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{},\"isFinalized\":false,\"lotNo\":2,\"position\":1},{\"_id\":\"64a000000000000000000014\",\"name\":\"Dev Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":null,\"position\":null}],\"playerCount\":3}]}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "read: an evaluation judge may read",
@@ -1656,7 +2009,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"competition\":\"64c000000000000000000009\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionType\":\"competition_2\",\"playerWise\":true,\"athletes\":[{\"_id\":\"64a000000000000000000015\",\"name\":\"Eko Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":1,\"position\":0,\"team\":{\"_id\":\"64f0000000000000000000f2\",\"name\":\"Hawks\"}},{\"_id\":\"64a000000000000000000014\",\"name\":\"Dev Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":null,\"position\":null,\"team\":{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\"}}],\"lotsDrawnAt\":null,\"lotsDrawnByName\":\"\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"updatedByName\":\"\",\"updatedByRole\":\"\",\"hasOrder\":true,\"teams\":[{\"_id\":\"64f0000000000000000000f2\",\"name\":\"Hawks\",\"coachName\":\"Dee Coach\",\"lotNo\":null,\"position\":null,\"players\":[{\"_id\":\"64a000000000000000000015\",\"name\":\"Eko Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":1,\"position\":0}],\"playerCount\":1},{\"_id\":\"64f0000000000000000000f1\",\"name\":\"Tigers\",\"coachName\":\"Cy Coach\",\"lotNo\":null,\"position\":null,\"players\":[{\"_id\":\"64a000000000000000000014\",\"name\":\"Dev Rao\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]},\"isFinalized\":false,\"lotNo\":null,\"position\":null}],\"playerCount\":1}]}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "draw: includePlayers not a boolean",
@@ -1671,7 +2025,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "draw: no submitted team",
@@ -1686,7 +2041,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "draw: a final whose one entry has no athlete",
@@ -1708,7 +2064,8 @@
      "{\"_id\":{\"$oid\":\"64e00000000000000000ab03\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_2\",\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"playerOrders\":[],\"athleteOrder\":[],\"lotsDrawnAt\":null,\"lotsDrawnBy\":null,\"lotsDrawnByName\":\"\",\"updatedBy\":null,\"updatedByRole\":\"\",\"updatedByName\":\"\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#1>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"competitionType\":\"competition_2\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[{\"player\":{\"$oid\":\"64a00000000000000000ee01\"},\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"playerOrders\":[],\"teamOrder\":[],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}"
     ]
-   }
+   },
+   "frames": {}
   },
   {
    "name": "draw: one team, one athlete (a new order)",
@@ -1731,6 +2088,39 @@
      "{\"_id\":{\"$oid\":\"<oid#1>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"competitionType\":\"competition_2\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[{\"player\":{\"$oid\":\"64a00000000000000000ee01\"},\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"playerOrders\":[],\"teamOrder\":[],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}",
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a000000000000000000016\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "performance_order_updated",
+      "data": {
+       "reason": "lots_drawn",
+       "competition": "64c000000000000000000009",
+       "gender": "Female",
+       "ageGroup": "Under12",
+       "competitionType": "competition_1",
+       "teams": [
+        {
+         "_id": "64f0000000000000000000f3",
+         "lotNo": 1,
+         "position": 0,
+         "players": [
+          {
+           "_id": "64a000000000000000000016",
+           "lotNo": 1,
+           "position": 0
+          }
+         ]
+        }
+       ],
+       "playerWise": false,
+       "athletes": [],
+       "updatedByName": "Ada Admin",
+       "updatedByRole": "admin",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
+    ]
    }
   },
   {
@@ -1746,7 +2136,40 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {
+    "watch": [
+     {
+      "event": "performance_order_updated",
+      "data": {
+       "reason": "lots_drawn",
+       "competition": "64c000000000000000000009",
+       "gender": "Female",
+       "ageGroup": "Under12",
+       "competitionType": "competition_1",
+       "teams": [
+        {
+         "_id": "64f0000000000000000000f3",
+         "lotNo": 1,
+         "position": 0,
+         "players": [
+          {
+           "_id": "64a000000000000000000016",
+           "lotNo": 1,
+           "position": 0
+          }
+         ]
+        }
+       ],
+       "playerWise": false,
+       "athletes": [],
+       "updatedByName": "Ada Admin",
+       "updatedByRole": "admin",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
+    ]
+   }
   },
   {
    "name": "draw: a final, its one finalist",
@@ -1768,6 +2191,46 @@
      "{\"_id\":{\"$oid\":\"64e00000000000000000ab03\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_2\",\"teamOrder\":[],\"playerOrders\":[],\"athleteOrder\":[{\"player\":{\"$oid\":\"64a000000000000000000016\"},\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByRole\":\"admin\",\"updatedByName\":\"Ada Admin\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#1>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"competitionType\":\"competition_2\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[{\"player\":{\"$oid\":\"64a00000000000000000ee01\"},\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"playerOrders\":[],\"teamOrder\":[],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}",
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a000000000000000000016\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}"
+    ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "performance_order_updated",
+      "data": {
+       "reason": "lots_drawn",
+       "competition": "64c000000000000000000009",
+       "gender": "Female",
+       "ageGroup": "Under12",
+       "competitionType": "competition_2",
+       "teams": [
+        {
+         "_id": "64f0000000000000000000f3",
+         "lotNo": null,
+         "position": null,
+         "players": [
+          {
+           "_id": "64a000000000000000000016",
+           "lotNo": 1,
+           "position": 0
+          }
+         ]
+        }
+       ],
+       "playerWise": true,
+       "athletes": [
+        {
+         "_id": "64a000000000000000000016",
+         "team": "64f0000000000000000000f3",
+         "lotNo": 1,
+         "position": 0
+        }
+       ],
+       "updatedByName": "Ada Admin",
+       "updatedByRole": "admin",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
     ]
    }
   },
@@ -1792,6 +2255,39 @@
      "{\"_id\":{\"$oid\":\"<oid#1>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"competitionType\":\"competition_2\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[{\"player\":{\"$oid\":\"64a00000000000000000ee01\"},\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"playerOrders\":[],\"teamOrder\":[],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}",
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"lotsDrawnByName\":\"Sam Super\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a000000000000000000016\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"updatedByName\":\"Sam Super\",\"updatedByRole\":\"superadmin\"}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "performance_order_updated",
+      "data": {
+       "reason": "lots_drawn",
+       "competition": "64c000000000000000000009",
+       "gender": "Female",
+       "ageGroup": "Under12",
+       "competitionType": "competition_1",
+       "teams": [
+        {
+         "_id": "64f0000000000000000000f3",
+         "lotNo": 1,
+         "position": 0,
+         "players": [
+          {
+           "_id": "64a000000000000000000016",
+           "lotNo": 1,
+           "position": 0
+          }
+         ]
+        }
+       ],
+       "playerWise": false,
+       "athletes": [],
+       "updatedByName": "Sam Super",
+       "updatedByRole": "superadmin",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
+    ]
    }
   },
   {
@@ -1807,7 +2303,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "teams: an empty list",
@@ -1822,7 +2319,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "teams: a bad id",
@@ -1837,7 +2335,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "teams: a final has no team order",
@@ -1852,7 +2351,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "teams: a team not in the category",
@@ -1867,7 +2367,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "teams: a team twice",
@@ -1882,7 +2383,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "teams: Tigers first, the rest after, lots kept",
@@ -1904,6 +2406,61 @@
      "{\"_id\":{\"$oid\":\"64e00000000000000000ab03\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_2\",\"teamOrder\":[],\"playerOrders\":[],\"athleteOrder\":[{\"player\":{\"$oid\":\"64a000000000000000000016\"},\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByRole\":\"admin\",\"updatedByName\":\"Ada Admin\",\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
      "{\"_id\":{\"$oid\":\"<oid#1>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"competitionType\":\"competition_2\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[{\"player\":{\"$oid\":\"64a00000000000000000ee01\"},\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"playerOrders\":[],\"teamOrder\":[],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}",
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"lotsDrawnByName\":\"Sam Super\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a000000000000000000016\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"updatedByName\":\"Sam Super\",\"updatedByRole\":\"superadmin\"}"
+    ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "performance_order_updated",
+      "data": {
+       "reason": "team_order",
+       "competition": "64c000000000000000000009",
+       "gender": "Male",
+       "ageGroup": "Under14",
+       "competitionType": "competition_1",
+       "teams": [
+        {
+         "_id": "64f0000000000000000000f1",
+         "lotNo": 2,
+         "position": 0,
+         "players": [
+          {
+           "_id": "64a000000000000000000012",
+           "lotNo": 1,
+           "position": 0
+          },
+          {
+           "_id": "64a000000000000000000011",
+           "lotNo": 2,
+           "position": 1
+          },
+          {
+           "_id": "64a000000000000000000014",
+           "lotNo": null,
+           "position": null
+          }
+         ]
+        },
+        {
+         "_id": "64f0000000000000000000f2",
+         "lotNo": 1,
+         "position": 1,
+         "players": [
+          {
+           "_id": "64a000000000000000000015",
+           "lotNo": null,
+           "position": null
+          }
+         ]
+        }
+       ],
+       "playerWise": false,
+       "athletes": [],
+       "updatedByName": "Ada Admin",
+       "updatedByRole": "admin",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
     ]
    }
   },
@@ -1929,7 +2486,8 @@
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"lotsDrawnByName\":\"Sam Super\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a000000000000000000016\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"updatedByName\":\"Sam Super\",\"updatedByRole\":\"superadmin\"}",
      "{\"_id\":{\"$oid\":\"<oid#3>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":null,\"lotsDrawnBy\":null,\"lotsDrawnByName\":\"\",\"playerOrders\":[],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":null,\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}"
     ]
-   }
+   },
+   "frames": {}
   },
   {
    "name": "players: a hand-set athlete order, no lot",
@@ -1953,7 +2511,8 @@
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"lotsDrawnByName\":\"Sam Super\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a000000000000000000016\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"updatedByName\":\"Sam Super\",\"updatedByRole\":\"superadmin\"}",
      "{\"_id\":{\"$oid\":\"<oid#3>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":null,\"lotsDrawnBy\":null,\"lotsDrawnByName\":\"\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000ee01\"},\"lotNo\":null,\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":null,\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}"
     ]
-   }
+   },
+   "frames": {}
   },
   {
    "name": "draw: teams only, the hand-set athlete order kept",
@@ -1977,7 +2536,8 @@
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"lotsDrawnByName\":\"Sam Super\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a000000000000000000016\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"updatedByName\":\"Sam Super\",\"updatedByRole\":\"superadmin\"}",
      "{\"_id\":{\"$oid\":\"<oid#3>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000ee01\"},\"lotNo\":null,\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}"
     ]
-   }
+   },
+   "frames": {}
   },
   {
    "name": "draw: includePlayers \"false\" (a string) draws the athletes too",
@@ -2001,7 +2561,8 @@
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"lotsDrawnByName\":\"Sam Super\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a000000000000000000016\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"updatedByName\":\"Sam Super\",\"updatedByRole\":\"superadmin\"}",
      "{\"_id\":{\"$oid\":\"<oid#3>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000ee01\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}"
     ]
-   }
+   },
+   "frames": {}
   },
   {
    "name": "players: no team",
@@ -2016,7 +2577,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "players: a bad team id",
@@ -2031,7 +2593,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "players: a team not in the category",
@@ -2046,7 +2609,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "players: an athlete not on the team",
@@ -2061,7 +2625,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "players: an athlete twice",
@@ -2076,7 +2641,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "players: Dev first, lots kept",
@@ -2099,6 +2665,62 @@
      "{\"_id\":{\"$oid\":\"<oid#1>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"competitionType\":\"competition_2\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[{\"player\":{\"$oid\":\"64a00000000000000000ee01\"},\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"playerOrders\":[],\"teamOrder\":[],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}",
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"lotsDrawnByName\":\"Sam Super\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a000000000000000000016\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"updatedByName\":\"Sam Super\",\"updatedByRole\":\"superadmin\"}",
      "{\"_id\":{\"$oid\":\"<oid#3>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000ee01\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}"
+    ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "performance_order_updated",
+      "data": {
+       "teamId": "64f0000000000000000000f1",
+       "reason": "player_order",
+       "competition": "64c000000000000000000009",
+       "gender": "Male",
+       "ageGroup": "Under14",
+       "competitionType": "competition_1",
+       "teams": [
+        {
+         "_id": "64f0000000000000000000f1",
+         "lotNo": 2,
+         "position": 0,
+         "players": [
+          {
+           "_id": "64a000000000000000000014",
+           "lotNo": null,
+           "position": 0
+          },
+          {
+           "_id": "64a000000000000000000012",
+           "lotNo": 1,
+           "position": 1
+          },
+          {
+           "_id": "64a000000000000000000011",
+           "lotNo": 2,
+           "position": 2
+          }
+         ]
+        },
+        {
+         "_id": "64f0000000000000000000f2",
+         "lotNo": 1,
+         "position": 1,
+         "players": [
+          {
+           "_id": "64a000000000000000000015",
+           "lotNo": null,
+           "position": null
+          }
+         ]
+        }
+       ],
+       "playerWise": false,
+       "athletes": [],
+       "updatedByName": "Ada Admin",
+       "updatedByRole": "admin",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
     ]
    }
   },
@@ -2124,6 +2746,62 @@
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"lotsDrawnByName\":\"Sam Super\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a000000000000000000016\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"updatedByName\":\"Sam Super\",\"updatedByRole\":\"superadmin\"}",
      "{\"_id\":{\"$oid\":\"<oid#3>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000ee01\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "performance_order_updated",
+      "data": {
+       "teamId": "64f0000000000000000000f2",
+       "reason": "player_order",
+       "competition": "64c000000000000000000009",
+       "gender": "Male",
+       "ageGroup": "Under14",
+       "competitionType": "competition_1",
+       "teams": [
+        {
+         "_id": "64f0000000000000000000f1",
+         "lotNo": 2,
+         "position": 0,
+         "players": [
+          {
+           "_id": "64a000000000000000000014",
+           "lotNo": null,
+           "position": 0
+          },
+          {
+           "_id": "64a000000000000000000012",
+           "lotNo": 1,
+           "position": 1
+          },
+          {
+           "_id": "64a000000000000000000011",
+           "lotNo": 2,
+           "position": 2
+          }
+         ]
+        },
+        {
+         "_id": "64f0000000000000000000f2",
+         "lotNo": 1,
+         "position": 1,
+         "players": [
+          {
+           "_id": "64a000000000000000000015",
+           "lotNo": null,
+           "position": 0
+          }
+         ]
+        }
+       ],
+       "playerWise": false,
+       "athletes": [],
+       "updatedByName": "Ada Admin",
+       "updatedByRole": "admin",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
+    ]
    }
   },
   {
@@ -2148,6 +2826,64 @@
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"lotsDrawnByName\":\"Sam Super\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a000000000000000000016\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"updatedByName\":\"Sam Super\",\"updatedByRole\":\"superadmin\"}",
      "{\"_id\":{\"$oid\":\"<oid#3>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000ee01\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "performance_order_updated",
+      "data": {
+       "reason": "player_order",
+       "competition": "64c000000000000000000009",
+       "gender": "Male",
+       "ageGroup": "Under14",
+       "competitionType": "competition_2",
+       "teams": [
+        {
+         "_id": "64f0000000000000000000f2",
+         "lotNo": null,
+         "position": null,
+         "players": [
+          {
+           "_id": "64a000000000000000000015",
+           "lotNo": 1,
+           "position": 1
+          }
+         ]
+        },
+        {
+         "_id": "64f0000000000000000000f1",
+         "lotNo": null,
+         "position": null,
+         "players": [
+          {
+           "_id": "64a000000000000000000014",
+           "lotNo": null,
+           "position": 0
+          }
+         ]
+        }
+       ],
+       "playerWise": true,
+       "athletes": [
+        {
+         "_id": "64a000000000000000000014",
+         "team": "64f0000000000000000000f1",
+         "lotNo": null,
+         "position": 0
+        },
+        {
+         "_id": "64a000000000000000000015",
+         "team": "64f0000000000000000000f2",
+         "lotNo": 1,
+         "position": 1
+        }
+       ],
+       "updatedByName": "Ada Admin",
+       "updatedByRole": "admin",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
+    ]
    }
   },
   {
@@ -2163,7 +2899,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "judge: no sequencing seat in the token's meet",
@@ -2178,7 +2915,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "judge: switches to the meet",
@@ -2195,7 +2933,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NGEwMDAwMDAwMDAwMDAwMDAwMDAwYjIiLCJ1c2VyVHlwZSI6Imp1ZGdlIiwiY29tcGV0aXRpb25JZCI6IjY0YzAwMDAwMDAwMDAwMDAwMDAwMDAwOSIsImF1dGhfdGltZSI6MTc5ODQ1MDIwMCwiaWF0IjoxNzk4NDUwMjAwLCJleHAiOjE3OTg1MzY2MDB9.pf6GADBlOwqr0iE7Brs6GaoIiG4OWYPo4p-5H8dkOaY\",\"competition\":{\"_id\":\"64c000000000000000000009\",\"name\":\"Admin Meet\",\"level\":\"district\",\"place\":\"Pune\",\"year\":2026,\"status\":\"upcoming\",\"startDate\":\"2027-01-02T09:30:00.000Z\",\"endDate\":\"2027-01-03T09:30:00.000Z\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"admins\":[],\"ageGroups\":[],\"customAgeGroups\":[],\"isDeleted\":false,\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0,\"registeredTeams\":[{\"team\":\"64f0000000000000000000f1\",\"coach\":\"64a0000000000000000000c1\",\"isSubmitted\":true,\"isActive\":true,\"players\":[{\"player\":\"64a000000000000000000011\",\"gender\":\"Male\",\"ageGroup\":\"Under14\"},{\"player\":\"64a000000000000000000012\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"]}},{\"player\":\"64a000000000000000000014\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]}},{\"player\":null,\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"]}}]},{\"team\":\"64f0000000000000000000f2\",\"coach\":\"64a0000000000000000000c2\",\"isSubmitted\":true,\"isActive\":true,\"players\":[{\"player\":\"64a000000000000000000015\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]}}]},{\"team\":\"64f0000000000000000000f3\",\"coach\":\"64a0000000000000000000c1\",\"isSubmitted\":true,\"isActive\":true,\"players\":[{\"player\":\"64a000000000000000000016\",\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]}},{\"player\":\"64a00000000000000000ee01\",\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]}}]},{\"team\":\"64f0000000000000000000f4\",\"coach\":\"64a0000000000000000000c2\",\"isSubmitted\":false,\"isActive\":true,\"players\":[{\"player\":\"64a000000000000000000017\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"]}}]}]},\"assignments\":[{\"_id\":\"64e00000000000000000ac02\",\"competition\":\"64c000000000000000000009\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionTypes\":[\"competition_1\"],\"judgeType\":\"Judge 1\",\"judgeNo\":2},{\"_id\":\"64e00000000000000000ac05\",\"competition\":\"64c000000000000000000009\",\"gender\":\"Female\",\"ageGroup\":\"Under14\",\"competitionTypes\":[\"competition_1\"],\"judgeType\":\"Scorer\",\"judgeNo\":5}]},\"message\":\"Competition context set successfully\"}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "judge: an evaluation judge of this panel (a Scorer elsewhere) may not reorder",
@@ -2210,7 +2949,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "judge: a Senior Judge of another meet",
@@ -2225,7 +2965,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "judge: switches to the meet",
@@ -2242,7 +2983,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NGEwMDAwMDAwMDAwMDAwMDAwMDAwYjEiLCJ1c2VyVHlwZSI6Imp1ZGdlIiwiY29tcGV0aXRpb25JZCI6IjY0YzAwMDAwMDAwMDAwMDAwMDAwMDAwOSIsImF1dGhfdGltZSI6MTc5ODQ1MDIwMCwiaWF0IjoxNzk4NDUwMjAwLCJleHAiOjE3OTg1MzY2MDB9.nG7K0n29ncq51WWX2FE3PnPIXSu4o1zk2O49G9PqVrk\",\"competition\":{\"_id\":\"64c000000000000000000009\",\"name\":\"Admin Meet\",\"level\":\"district\",\"place\":\"Pune\",\"year\":2026,\"status\":\"upcoming\",\"startDate\":\"2027-01-02T09:30:00.000Z\",\"endDate\":\"2027-01-03T09:30:00.000Z\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"admins\":[],\"ageGroups\":[],\"customAgeGroups\":[],\"isDeleted\":false,\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0,\"registeredTeams\":[{\"team\":\"64f0000000000000000000f1\",\"coach\":\"64a0000000000000000000c1\",\"isSubmitted\":true,\"isActive\":true,\"players\":[{\"player\":\"64a000000000000000000011\",\"gender\":\"Male\",\"ageGroup\":\"Under14\"},{\"player\":\"64a000000000000000000012\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"]}},{\"player\":\"64a000000000000000000014\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]}},{\"player\":null,\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"]}}]},{\"team\":\"64f0000000000000000000f2\",\"coach\":\"64a0000000000000000000c2\",\"isSubmitted\":true,\"isActive\":true,\"players\":[{\"player\":\"64a000000000000000000015\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]}}]},{\"team\":\"64f0000000000000000000f3\",\"coach\":\"64a0000000000000000000c1\",\"isSubmitted\":true,\"isActive\":true,\"players\":[{\"player\":\"64a000000000000000000016\",\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]}},{\"player\":\"64a00000000000000000ee01\",\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]}}]},{\"team\":\"64f0000000000000000000f4\",\"coach\":\"64a0000000000000000000c2\",\"isSubmitted\":false,\"isActive\":true,\"players\":[{\"player\":\"64a000000000000000000017\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"]}}]}]},\"assignments\":[{\"_id\":\"64e00000000000000000ac01\",\"competition\":\"64c000000000000000000009\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionTypes\":[\"competition_1\"],\"judgeType\":\"Senior Judge\",\"judgeNo\":1}]},\"message\":\"Competition context set successfully\"}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "judge: a Senior Judge of another category",
@@ -2257,7 +2999,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "judge: a Senior Judge of the other gender",
@@ -2272,7 +3015,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "judge: a Senior Judge of another age group",
@@ -2287,7 +3031,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "judge: a seat for another competition",
@@ -2302,7 +3047,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "judge: the Senior Judge reorders the teams, the meet from the token",
@@ -2325,6 +3071,61 @@
      "{\"_id\":{\"$oid\":\"<oid#1>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"competitionType\":\"competition_2\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[{\"player\":{\"$oid\":\"64a00000000000000000ee01\"},\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"playerOrders\":[],\"teamOrder\":[],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}",
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"lotsDrawnByName\":\"Sam Super\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a000000000000000000016\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"updatedByName\":\"Sam Super\",\"updatedByRole\":\"superadmin\"}",
      "{\"_id\":{\"$oid\":\"<oid#3>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000ee01\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}"
+    ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "performance_order_updated",
+      "data": {
+       "reason": "team_order",
+       "competition": "64c000000000000000000009",
+       "gender": "Male",
+       "ageGroup": "Under14",
+       "competitionType": "competition_1",
+       "teams": [
+        {
+         "_id": "64f0000000000000000000f2",
+         "lotNo": 1,
+         "position": 0,
+         "players": [
+          {
+           "_id": "64a000000000000000000015",
+           "lotNo": null,
+           "position": 0
+          }
+         ]
+        },
+        {
+         "_id": "64f0000000000000000000f1",
+         "lotNo": 2,
+         "position": 1,
+         "players": [
+          {
+           "_id": "64a000000000000000000014",
+           "lotNo": null,
+           "position": 0
+          },
+          {
+           "_id": "64a000000000000000000012",
+           "lotNo": 1,
+           "position": 1
+          },
+          {
+           "_id": "64a000000000000000000011",
+           "lotNo": 2,
+           "position": 2
+          }
+         ]
+        }
+       ],
+       "playerWise": false,
+       "athletes": [],
+       "updatedByName": "Jo Judge",
+       "updatedByRole": "judge",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
     ]
    }
   },
@@ -2350,6 +3151,62 @@
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"lotsDrawnByName\":\"Sam Super\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a000000000000000000016\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"updatedByName\":\"Sam Super\",\"updatedByRole\":\"superadmin\"}",
      "{\"_id\":{\"$oid\":\"<oid#3>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000ee01\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "performance_order_updated",
+      "data": {
+       "teamId": "64f0000000000000000000f1",
+       "reason": "player_order",
+       "competition": "64c000000000000000000009",
+       "gender": "Male",
+       "ageGroup": "Under14",
+       "competitionType": "competition_1",
+       "teams": [
+        {
+         "_id": "64f0000000000000000000f2",
+         "lotNo": 1,
+         "position": 0,
+         "players": [
+          {
+           "_id": "64a000000000000000000015",
+           "lotNo": null,
+           "position": 0
+          }
+         ]
+        },
+        {
+         "_id": "64f0000000000000000000f1",
+         "lotNo": 2,
+         "position": 1,
+         "players": [
+          {
+           "_id": "64a000000000000000000011",
+           "lotNo": 2,
+           "position": 0
+          },
+          {
+           "_id": "64a000000000000000000014",
+           "lotNo": null,
+           "position": 1
+          },
+          {
+           "_id": "64a000000000000000000012",
+           "lotNo": 1,
+           "position": 2
+          }
+         ]
+        }
+       ],
+       "playerWise": false,
+       "athletes": [],
+       "updatedByName": "Jo Judge",
+       "updatedByRole": "judge",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
+    ]
    }
   },
   {
@@ -2367,7 +3224,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NGEwMDAwMDAwMDAwMDAwMDAwMDAwYjUiLCJ1c2VyVHlwZSI6Imp1ZGdlIiwiY29tcGV0aXRpb25JZCI6IjY0YzAwMDAwMDAwMDAwMDAwMDAwMDAwOSIsImF1dGhfdGltZSI6MTc5ODQ1MDIwMCwiaWF0IjoxNzk4NDUwMjAwLCJleHAiOjE3OTg1MzY2MDB9.ClywGLt8nNKHW1CFTcuILyNBTImYlKK-H6poqcJ_joc\",\"competition\":{\"_id\":\"64c000000000000000000009\",\"name\":\"Admin Meet\",\"level\":\"district\",\"place\":\"Pune\",\"year\":2026,\"status\":\"upcoming\",\"startDate\":\"2027-01-02T09:30:00.000Z\",\"endDate\":\"2027-01-03T09:30:00.000Z\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"admins\":[],\"ageGroups\":[],\"customAgeGroups\":[],\"isDeleted\":false,\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0,\"registeredTeams\":[{\"team\":\"64f0000000000000000000f1\",\"coach\":\"64a0000000000000000000c1\",\"isSubmitted\":true,\"isActive\":true,\"players\":[{\"player\":\"64a000000000000000000011\",\"gender\":\"Male\",\"ageGroup\":\"Under14\"},{\"player\":\"64a000000000000000000012\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"]}},{\"player\":\"64a000000000000000000014\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]}},{\"player\":null,\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"]}}]},{\"team\":\"64f0000000000000000000f2\",\"coach\":\"64a0000000000000000000c2\",\"isSubmitted\":true,\"isActive\":true,\"players\":[{\"player\":\"64a000000000000000000015\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]}}]},{\"team\":\"64f0000000000000000000f3\",\"coach\":\"64a0000000000000000000c1\",\"isSubmitted\":true,\"isActive\":true,\"players\":[{\"player\":\"64a000000000000000000016\",\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]}},{\"player\":\"64a00000000000000000ee01\",\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"],\"competition_2\":[\"Pole Mallakhamb\"]}}]},{\"team\":\"64f0000000000000000000f4\",\"coach\":\"64a0000000000000000000c2\",\"isSubmitted\":false,\"isActive\":true,\"players\":[{\"player\":\"64a000000000000000000017\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"]}}]}]},\"assignments\":[{\"_id\":\"64e00000000000000000ac03\",\"competition\":\"64c000000000000000000009\",\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionTypes\":[],\"judgeType\":\"Scorer\",\"judgeNo\":3}]},\"message\":\"Competition context set successfully\"}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "judge: a Scorer with no types covers a final",
@@ -2391,6 +3249,46 @@
      "{\"_id\":{\"$oid\":\"<oid#2>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"lotsDrawnByName\":\"Sam Super\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a000000000000000000016\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a2\"},\"updatedByName\":\"Sam Super\",\"updatedByRole\":\"superadmin\"}",
      "{\"_id\":{\"$oid\":\"<oid#3>\"},\"competition\":{\"$oid\":\"64c000000000000000000009\"},\"gender\":\"Male\",\"ageGroup\":\"Under16\",\"competitionType\":\"competition_1\",\"__v\":{\"$numberInt\":\"0\"},\"athleteOrder\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"lotsDrawnBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"lotsDrawnByName\":\"Ada Admin\",\"playerOrders\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"players\":[{\"player\":{\"$oid\":\"64a00000000000000000ee01\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}]}],\"teamOrder\":[{\"team\":{\"$oid\":\"64f0000000000000000000f3\"},\"lotNo\":{\"$numberInt\":\"1\"},\"position\":{\"$numberInt\":\"0\"}}],\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"updatedBy\":{\"$oid\":\"64a0000000000000000000a1\"},\"updatedByName\":\"Ada Admin\",\"updatedByRole\":\"admin\"}"
     ]
+   },
+   "frames": {
+    "watch": [
+     {
+      "event": "performance_order_updated",
+      "data": {
+       "reason": "player_order",
+       "competition": "64c000000000000000000009",
+       "gender": "Female",
+       "ageGroup": "Under12",
+       "competitionType": "competition_2",
+       "teams": [
+        {
+         "_id": "64f0000000000000000000f3",
+         "lotNo": null,
+         "position": null,
+         "players": [
+          {
+           "_id": "64a000000000000000000016",
+           "lotNo": 1,
+           "position": 0
+          }
+         ]
+        }
+       ],
+       "playerWise": true,
+       "athletes": [
+        {
+         "_id": "64a000000000000000000016",
+         "team": "64f0000000000000000000f3",
+         "lotNo": 1,
+         "position": 0
+        }
+       ],
+       "updatedByName": "Del Eted",
+       "updatedByRole": "judge",
+       "timestamp": "2026-12-28T09:30:00.000Z"
+      }
+     }
+    ]
    }
   },
   {
@@ -2408,7 +3306,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":true,\"data\":{\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NGEwMDAwMDAwMDAwMDAwMDAwMDAwYjUiLCJ1c2VyVHlwZSI6Imp1ZGdlIiwiY29tcGV0aXRpb25JZCI6IjY0YzAwMDAwMDAwMDAwMDAwMDAwMDBlZSIsImF1dGhfdGltZSI6MTc5ODQ1MDIwMCwiaWF0IjoxNzk4NDUwMjAwLCJleHAiOjE3OTg1MzY2MDB9.eTclK367bz-kxYqCAiOAeZSzImjfKHDPPqRmj-6P3sY\",\"competition\":{\"_id\":\"64c0000000000000000000ee\",\"name\":\"Closed Meet\",\"level\":\"district\",\"place\":\"Pune\",\"year\":2026,\"status\":\"completed\",\"startDate\":\"2026-11-18T09:30:00.000Z\",\"endDate\":\"2026-11-19T09:30:00.000Z\",\"competitionTypes\":[\"competition_1\",\"competition_2\"],\"admins\":[],\"ageGroups\":[],\"customAgeGroups\":[],\"isDeleted\":false,\"createdAt\":\"2026-12-27T09:30:00.000Z\",\"updatedAt\":\"2026-12-27T09:30:00.000Z\",\"__v\":0,\"registeredTeams\":[{\"team\":\"64f0000000000000000000f3\",\"coach\":\"64a0000000000000000000c1\",\"isSubmitted\":true,\"isActive\":true,\"players\":[{\"player\":\"64a000000000000000000016\",\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"apparatus\":{\"competition_1\":[\"Pole Mallakhamb\"]}}]}]},\"assignments\":[{\"_id\":\"64e00000000000000000ac04\",\"competition\":\"64c0000000000000000000ee\",\"gender\":\"Female\",\"ageGroup\":\"Under12\",\"competitionTypes\":[],\"judgeType\":\"Scorer\",\"judgeNo\":4}]},\"message\":\"Competition context set successfully\"}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "judge: a closed meet",
@@ -2423,7 +3322,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "admin: another meet",
@@ -2438,7 +3338,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"You are not assigned to this competition.\",\"code\":\"COMPETITION_ACCESS_DENIED\"}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "coach: signs in",
@@ -2455,7 +3356,8 @@
    "headers": {
     "content-type": "application/json; charset=utf-8"
    },
-   "db": {}
+   "db": {},
+   "frames": {}
   },
   {
    "name": "coach: refused",
@@ -2470,7 +3372,8 @@
     "content-type": "application/json; charset=utf-8"
    },
    "body": "{\"success\":false,\"error\":{\"message\":\"Access denied. Insufficient permissions.\",\"code\":\"INSUFFICIENT_PERMISSIONS\",\"requiredRoles\":[\"admin\",\"superadmin\"]}}",
-   "db": {}
+   "db": {},
+   "frames": {}
   }
  ]
 }

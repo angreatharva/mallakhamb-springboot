@@ -36,19 +36,6 @@ class RealtimeContractHttpTest extends StepsContractTestBase {
     private static PrivateMongod mongod;
     private static final int SOCKET_PORT = freePort();
 
-    private static int freePort() {
-        try (java.net.ServerSocket probe = new java.net.ServerSocket(0)) {
-            return probe.getLocalPort();
-        } catch (java.io.IOException e) {
-            throw new java.io.UncheckedIOException(e);
-        }
-    }
-
-    @Override
-    protected String socketUri() {
-        return "http://127.0.0.1:" + SOCKET_PORT;
-    }
-
     @DynamicPropertySource
     static void mongo(DynamicPropertyRegistry registry) throws Exception {
         if (PrivateMongod.binary() != null && mongod == null) {

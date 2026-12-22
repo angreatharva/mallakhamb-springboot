@@ -34,6 +34,7 @@ class TeamsContractHttpTest extends StepsContractTestBase {
     private static final int PORT = 27149;
     private static final List<String> COLLECTIONS = List.of("teams", "players", "coaches", "auditlogs");
     private static PrivateMongod mongod;
+    private static final int SOCKET_PORT = freePort();
 
     @DynamicPropertySource
     static void mongo(DynamicPropertyRegistry registry) throws Exception {
@@ -41,6 +42,7 @@ class TeamsContractHttpTest extends StepsContractTestBase {
             mongod = PrivateMongod.start(PORT);
         }
         registry.add("MONGODB_URI", () -> mongod == null ? "mongodb://127.0.0.1:1/" + DB : mongod.uri(DB));
+        registry.add("SOCKET_PORT", () -> SOCKET_PORT);
     }
 
     @Override

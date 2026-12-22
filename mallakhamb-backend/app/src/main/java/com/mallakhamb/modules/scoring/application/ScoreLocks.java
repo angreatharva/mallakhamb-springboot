@@ -49,14 +49,21 @@ public class ScoreLocks {
     private final ScoreChanges changes;
     private final RulebookRegistry rulebooks;
     private final Clock clock;
+    private final ScoreBroadcasts broadcasts;
 
     public ScoreLocks(
-            MongoTemplate mongo, MongooseCompat compat, ScoreChanges changes, RulebookRegistry rulebooks, Clock clock) {
+            MongoTemplate mongo,
+            MongooseCompat compat,
+            ScoreChanges changes,
+            RulebookRegistry rulebooks,
+            Clock clock,
+            ScoreBroadcasts broadcasts) {
         this.mongo = mongo;
         this.compat = compat;
         this.changes = changes;
         this.rulebooks = rulebooks;
         this.clock = clock;
+        this.broadcasts = broadcasts;
     }
 
     /** A sheet by id (a value that is not an id is Mongoose's CastError), or 404 when gone or of another meet. */
@@ -113,6 +120,7 @@ public class ScoreLocks {
                         new Document("$set", set),
                         new UpdateOptions()
                                 .arrayFilters(List.of(new Document("open.isAbsent", new Document("$ne", true)))));
+        broadcasts.reopened(doc, doc.get("playerScores") instanceof List<?> rows ? rows : List.of());
         changes.after(compat.hydrated(MODEL, doc));
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("message", "Score unlocked successfully");
@@ -156,6 +164,11 @@ public class ScoreLocks {
                 .append("unlockedAt", now)
                 .append("updatedAt", now); // the schema's pre-save hook
         compat.saveTracked(mongo.getDb(), MODEL, doc, set, List.of(at + "finalizedAt"));
+        if (JsValues.truthy(row.get("isAbsent"))) {
+            row.put("isAbsent", false); // the row as Node broadcasts it, after its own changes
+            row.put("time", "");
+        }
+        broadcasts.reopened(hydrated, List.of(row));
         changes.after(hydrated);
 
         Map<String, Object> out = new LinkedHashMap<>();
@@ -201,6 +214,7 @@ public class ScoreLocks {
         Document set = new Document("playerScores", hydrated.get("playerScores"))
                 .append("updatedAt", Date.from(clock.instant()));
         compat.saveTracked(mongo.getDb(), MODEL, doc, set, List.of());
+        broadcasts.editsRestored(hydrated, row, judgeType);
 
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("scoreId", JsValues.string(doc.get("_id")));
@@ -289,6 +303,7 @@ public class ScoreLocks {
         hook.put("gender", null);
         hook.put("ageGroup", ageGroup);
         changes.after(hook);
+        broadcasts.category(competitionId, "scores_locked", ageGroup);
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("success", true);
         out.put("message", "Scores locked successfully");

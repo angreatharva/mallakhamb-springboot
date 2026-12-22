@@ -254,6 +254,7 @@ public class TeamMembership {
         }
         setTeam(playerId, teamId);
         dropCaches(teamId, coachId);
+        teams.notifyCoach(coachId, "team_player_added", roster(teamId, playerId));
         return teams.getTeamById(teamId);
     }
 
@@ -281,6 +282,14 @@ public class TeamMembership {
             setTeam(playerId, null);
         }
         dropCaches(teamId, coachId);
+        teams.notifyCoach(coachId, "team_player_removed", roster(teamId, playerId));
         return teams.getTeamById(teamId);
+    }
+
+    private static Map<String, Object> roster(String teamId, String playerId) {
+        Map<String, Object> p = new java.util.LinkedHashMap<>();
+        p.put("teamId", teamId);
+        p.put("playerId", playerId);
+        return p;
     }
 }

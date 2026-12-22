@@ -54,14 +54,21 @@ public class ScoreCorrections {
             Corrections corrections,
             ScoreLocks locks,
             RulebookRegistry rulebooks,
-            Clock clock) {
+            Clock clock,
+            ScoreBroadcasts broadcasts,
+            com.mallakhamb.modules.qualification.application.QualificationRecompute qualification) {
         this.mongo = mongo;
         this.compat = compat;
         this.corrections = corrections;
         this.locks = locks;
         this.rulebooks = rulebooks;
         this.clock = clock;
+        this.broadcasts = broadcasts;
+        this.qualification = qualification;
     }
+
+    private final ScoreBroadcasts broadcasts;
+    private final com.mallakhamb.modules.qualification.application.QualificationRecompute qualification;
 
     /** {@code Number((Number(n) || 0).toFixed(2))}. */
     private static double r2(@Nullable Object n) {
@@ -391,6 +398,7 @@ public class ScoreCorrections {
         out.putAll(after);
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("row", out);
+        broadcasts.corrected(sheet, row);
         result.put("finals", finals(sheet));
         return result;
     }
@@ -411,8 +419,7 @@ public class ScoreCorrections {
             out.put("held", List.of());
             return out;
         }
-        // shortcut: onCompetitionOneChange (the finals' recompute) is not ported; a no-op for a legacy-finals meet,
-        // wave 4d
+        qualification.onCompetitionOneChange(sheet.get("competition"), sheet.get("gender"), sheet.get("ageGroup"));
         List<Map<String, Object>> held = new ArrayList<>();
         try {
             Map<String, Object> filter = new LinkedHashMap<>();
