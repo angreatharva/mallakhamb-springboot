@@ -2,6 +2,7 @@ package com.mallakhamb.modules.scoring.application;
 
 import com.mallakhamb.engines.ranking.Ranking;
 import com.mallakhamb.engines.runningorder.RunningOrder;
+import com.mallakhamb.modules.certificates.application.CertificateIssuing;
 import com.mallakhamb.modules.qualification.application.QualificationRecompute;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.mongo.MongooseCompat;
@@ -22,7 +23,8 @@ import org.springframework.stereotype.Service;
 /**
  * scoring.service.js {@code _afterScoreChange(doc)}: after a score sheet changes, a Competition I change recomputes
  * the finals it feeds and a Competition II or III change marks its finals started (qualification.service.js
- * {@code markStarted}). Never throws: the score write stands regardless.
+ * {@code markStarted}); first, it nudges the participation certificates. Never throws: the score write stands
+ * regardless.
  */
 @Service
 public class ScoreChanges {
@@ -33,16 +35,31 @@ public class ScoreChanges {
     private final MongooseCompat compat;
     private final Clock clock;
     private final QualificationRecompute qualification;
+    private final CertificateIssuing certificates;
 
-    public ScoreChanges(MongoTemplate mongo, MongooseCompat compat, Clock clock, QualificationRecompute qualification) {
+    public ScoreChanges(
+            MongoTemplate mongo,
+            MongooseCompat compat,
+            Clock clock,
+            QualificationRecompute qualification,
+            CertificateIssuing certificates) {
         this.mongo = mongo;
         this.compat = compat;
         this.clock = clock;
         this.qualification = qualification;
+        this.certificates = certificates;
     }
 
     /** {@code _afterScoreChange(doc)}, {@code doc} hydrated (a row's apparatus defaulted). */
     public void after(Map<String, Object> doc) {
+        // Participation certificates: a published score may earn one. Debounced, never allowed to fail a score save.
+        try {
+            Object meet = JsValues.get(doc, "competition");
+            Object meetId = JsValues.get(meet, "_id");
+            certificates.nudge(JsValues.truthy(meetId) ? meetId : meet);
+        } catch (RuntimeException e) {
+            log.error("Certificate nudge failed");
+        }
         try {
             String type = RunningOrder.toCompetitionTypeSlug(doc.get("competitionType"));
             Object competition = doc.get("competition");

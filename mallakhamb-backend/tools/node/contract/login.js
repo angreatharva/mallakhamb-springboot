@@ -274,6 +274,8 @@ function makeMasker() {
     .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/g, (u) => name(uuids, u, 'uuid'))
     .replace(/\{"\$oid":"([0-9a-f]{24})"\}/g, (m, id) => (id.startsWith('64') ? m : `{"$oid":"${name(oids, id, 'oid')}"}`))
     .replace(/"([0-9a-f]{24})"/g, (m, id) => (id.startsWith('64') || !oids.has(id) ? m : `"${oids.get(id)}"`))
+    // an id a reply made, inside a message: "Certificate with id '<id>' not found"
+    .replace(/'([0-9a-f]{24})'/g, (m, id) => (id.startsWith('64') || !oids.has(id) ? m : `'${oids.get(id)}'`))
     // a token for an account the run created: its userId is a generated id, so its claims are shown, id masked
     .replace(/eyJ[\w-]+\.(eyJ[\w-]+)\.[\w-]+/g, (t, payload) => {
       const claims = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));

@@ -335,6 +335,10 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                     body = withCodes(step.get("request").asString(), otps).getBytes(StandardCharsets.UTF_8);
                 }
                 Reply reply = send(method, path, headers, body);
+                if (step.has("settleMs")) {
+                    // browser-steps.js settleMs: a reply that starts background work (a nudged reconcile): wait for it
+                    Thread.sleep(step.get("settleMs").asLong());
+                }
                 List<String> setCookie = reply.all("Set-Cookie");
                 jar.take(setCookie);
                 if (path.endsWith("/login")) {

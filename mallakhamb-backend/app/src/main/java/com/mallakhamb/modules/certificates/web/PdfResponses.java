@@ -31,6 +31,15 @@ public final class PdfResponses {
                 .body(bytes);
     }
 
+    /** {@code streamZip}'s headers: a ZIP to download, never cached (it sets no X-Robots-Tag of its own). */
+    public static ResponseEntity<byte[]> zip(byte[] bytes, String fileName) {
+        return ResponseEntity.ok()
+                .header("Content-Type", "application/zip")
+                .header("Content-Disposition", contentDisposition("attachment", fileName))
+                .header("Cache-Control", "private, no-store")
+                .body(bytes);
+    }
+
     // shortcut: a copy of NodeCookies.encodeUriComponent (package-private in platform.security); make that public and
     // delete this one when the lead next touches platform
     /** {@code encodeURIComponent}. */

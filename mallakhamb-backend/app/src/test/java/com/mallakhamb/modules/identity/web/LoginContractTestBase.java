@@ -206,6 +206,13 @@ public abstract class LoginContractTestBase {
                     m -> m.group(1).startsWith("64") || !oids.containsKey(m.group(1))
                             ? m.group()
                             : "\"" + oids.get(m.group(1)) + "\"");
+            // an id a reply made, inside a message: "Certificate with id '<id>' not found"
+            s = replace(
+                    s,
+                    Pattern.compile("'([0-9a-f]{24})'"),
+                    m -> m.group(1).startsWith("64") || !oids.containsKey(m.group(1))
+                            ? m.group()
+                            : "'" + oids.get(m.group(1)) + "'");
             s = replace(s, Pattern.compile("eyJ[\\w-]+\\.(eyJ[\\w-]+)\\.[\\w-]+"), m -> {
                 try {
                     JsonNode claims = JSON.readTree(
