@@ -61,12 +61,12 @@ class EmailServiceQuotaTest {
         verify(ledger)
                 .markQuotaExhausted(
                         new Date(Instant.parse("2026-12-28T12:00:00Z").toEpochMilli()));
-        verify(ledger).record("password_reset", EmailSendLogOutcome.REFUSED_QUOTA, null);
+        verify(ledger).record("password_reset", EmailSendLogOutcome.REFUSED_QUOTA, null, null);
 
         assertThatThrownBy(() -> email.send("b@x.io", MAIL, "other", null))
                 .isInstanceOf(EmailService.QuotaExhaustedException.class);
         assertThat(calls).hasValue(1); // the provider was not called again
-        verify(ledger).record("other", EmailSendLogOutcome.REFUSED_QUOTA, null);
+        verify(ledger).record("other", EmailSendLogOutcome.REFUSED_QUOTA, null, null);
         assertThat(email.quotaHeldUntil()).isNotNull();
     }
 
@@ -91,8 +91,8 @@ class EmailServiceQuotaTest {
         assertThatThrownBy(() -> email.send("a@x.io", MAIL, "other", null))
                 .isInstanceOf(EmailService.ProviderRefusedException.class);
         assertThat(calls).hasValue(3);
-        verify(ledger).record("other", EmailSendLogOutcome.FAILED, null);
+        verify(ledger).record("other", EmailSendLogOutcome.FAILED, null, null);
         verify(ledger, never()).markQuotaExhausted(any());
-        verify(ledger, never()).record(eq("other"), eq(EmailSendLogOutcome.SENT), any());
+        verify(ledger, never()).record(eq("other"), eq(EmailSendLogOutcome.SENT), any(), any());
     }
 }

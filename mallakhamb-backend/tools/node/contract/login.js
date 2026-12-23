@@ -252,6 +252,7 @@ function makeMasker() {
   const hashes = new Map();
   const uuids = new Map();
   const oids = new Map();
+  const batches = new Map();
   const codes = new Map(); // a recovered six-digit code -> its label, for a reply that shows it once
   const name = (map, key, label) => {
     if (!map.has(key)) map.set(key, `<${label}#${map.size + 1}>`);
@@ -266,6 +267,8 @@ function makeMasker() {
     .replace(/"temporaryPassword":"[A-Za-z0-9]{10}"/g, '"temporaryPassword":"<temp>"')
     // data-encryption.util.js's v1:iv:tag:body (a fresh IV each time)
     .replace(/v1:[A-Za-z0-9+/]+=*:[A-Za-z0-9+/]+=*:[A-Za-z0-9+/]*=*/g, '<enc v1>')
+    // certificate-mail.service.js's batch id: six random bytes in hex
+    .replace(/"batch":"([0-9a-f]{12})"/g, (m, b) => `"batch":"${name(batches, b, 'batch')}"`)
     .replace(/"code":"(\d{6})"/g, (m, c) => (codes.has(c) ? `"code":"<${codes.get(c)}>"` : m))
     // a recovered code in an email's text (the e2e outbox)
     .replace(/\b(\d{6})\b/g, (m, c) => (codes.has(c) ? `<${codes.get(c)}>` : m))

@@ -135,8 +135,8 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 - [x] The 25 moved oracles re-recorded and Java Diff-green again (K152).
 - [x] New operations, batch 1 (K153): invited coaches, exports, overall team championship, desk bulk Excel import + flat MKXL2 reader.
 - [x] New operations, batch 2 (K154): Password Help Desk + email ledger + reset log.
-- [~] New operations, batch 3: participation certificates (52).
-- [ ] Season re-record on `decb4c0` and replay on Java.
+- [x] New operations, batch 3 (K155–K157): participation certificates (52).
+- [~] Season re-record on `decb4c0` (done, 25,379 exchanges) and replay on Java.
 
 ## Log
 
@@ -239,6 +239,7 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 | 2026-12-23 | New operations batch 2 (K154) | Password Help Desk (11 ops), email ledger with quota and kinds, reset log; 5 new oracles, 7 extended. |
 | 2026-12-23 | Certificates 3a templates (K155) | 11 SA template operations, PDFBox renderer and detector, fonts generator; oracle certtemplates 144 steps. |
 | 2026-12-23 | Certificates 3b issuing and delivery (K156) | 22 routes (admin, SA, public, coach), issuing with nudge and heartbeat, QR, poster, ZIP; 5 oracles. |
+| 2026-12-23 | Certificates 3c email desk (K157) | 10 routes, ledger reserve/release, 4 oracles; heartbeat off by default like production Node. |
 | 2026-11-29 | I5b, S3-1..S3-4 | Twin-run against Java (`--side=java`): identity 0 diffs through `judges`; the rest are knock-ons of modules not ported (K79). Rulebook runtime (K80). Eligibility, scoring and fee engines: every committed and full vector, 21 mutations caught (K81). Gradle 235+ tests. |
 | 2026-11-29 | Identity I6g-2 | `AccountsAdminService` (search, view, edits through save, temporary password, sign-out, active), `AccountsAdminController` (six routes), `MongooseCompat.setAndSave`. New oracle `contract:accounts` (36 steps); Java matches all; seven mutations caught with the new `build/mutate.py` (K78). Players with squad entries refused until the eligibility engine. Gradle 215 tests + smoke. |
 | 2026-11-28 | Identity I6g-1 | `SuperAdminService` (admins CRUD, coaches list and status), `SuperAdminController` (six routes), `Corrections` with the diff and undo, `MongooseCompat.hydrated`. New oracle `contract:superadmins` (26 steps); Java matches all; six mutations caught, one equivalent (K77). Gradle 214 tests + smoke. |

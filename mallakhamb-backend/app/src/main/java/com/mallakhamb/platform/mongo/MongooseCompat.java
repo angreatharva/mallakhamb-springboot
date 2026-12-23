@@ -1416,6 +1416,17 @@ public final class MongooseCompat {
     /** {@link #findOneAndUpdate(MongoDatabase, String, Map, Map)} with {@code { projection }} given as a select string. */
     public @Nullable Document findOneAndUpdate(
             MongoDatabase db, String modelName, Map<String, ?> filter, Map<String, ?> update, @Nullable String select) {
+        return findOneAndUpdate(db, modelName, filter, update, select, null);
+    }
+
+    /** {@code findOneAndUpdate(filter, update, { new: true, sort })}: the first document in {@code sort} order is the one updated. */
+    public @Nullable Document findOneAndUpdate(
+            MongoDatabase db,
+            String modelName,
+            Map<String, ?> filter,
+            Map<String, ?> update,
+            @Nullable String select,
+            @Nullable Document sort) {
         Model model = model(modelName);
         Document cast = castUpdate(model, update, false);
         if (cast.get("$set") instanceof Document set) {
@@ -1457,6 +1468,9 @@ public final class MongooseCompat {
                 new com.mongodb.client.model.FindOneAndUpdateOptions()
                         .returnDocument(com.mongodb.client.model.ReturnDocument.AFTER)
                         .projection(projection(model, select));
+        if (sort != null) {
+            options.sort(sort);
+        }
         return db.getCollection(model.collection()).findOneAndUpdate(castFilter(model, filter), cast, options);
     }
 

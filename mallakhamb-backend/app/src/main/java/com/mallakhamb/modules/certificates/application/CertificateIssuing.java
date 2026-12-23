@@ -110,7 +110,7 @@ public class CertificateIssuing {
             @Value("${mallakhamb.certificates.nudge-ms:" + NUDGE_DEBOUNCE_MS + "}") long nudgeMs,
             @Value("${mallakhamb.certificates.heartbeat-ms:" + HEARTBEAT_MS + "}") long heartbeatMs,
             @Value("${mallakhamb.certificates.heartbeat-first-ms:" + HEARTBEAT_FIRST_MS + "}") long heartbeatFirstMs,
-            @Value("${mallakhamb.certificates.heartbeat:true}") boolean heartbeatOn) {
+            @Value("${mallakhamb.certificates.heartbeat:false}") boolean heartbeatOn) {
         this(
                 mongo,
                 compat,

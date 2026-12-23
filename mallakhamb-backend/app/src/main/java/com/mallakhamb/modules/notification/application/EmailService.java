@@ -124,27 +124,47 @@ public class EmailService {
         if (!ADDRESS.matcher(to).matches()) {
             throw new IllegalArgumentException("Invalid email address");
         }
+        attempts(to, email, kind, competition, null);
+    }
+
+    /**
+     * {@code sendEmail({ to, subject, text, html, kind, competition, reservationId })} for the certificates desk: the
+     * same send, its ledger row taking over the reserved slot; the provider's message id. A bad address is refused
+     * before any attempt (and so before any ledger row), with the address in the message as Node has it.
+     */
+    public String sendReserved(
+            String to, Email email, String kind, @Nullable Object competition, @Nullable String reservationId)
+            throws Exception {
+        if (!ADDRESS.matcher(to).matches()) {
+            throw new IllegalArgumentException("Invalid email address: " + to);
+        }
+        return attempts(to, email, kind, competition, reservationId);
+    }
+
+    private String attempts(
+            String to, Email email, String kind, @Nullable Object competition, @Nullable String reservationId)
+            throws Exception {
         for (int attempt = 1; ; attempt++) {
             Date held = quotaHeldUntil();
             if (held != null) {
-                ledger.record(kind, EmailSendLogOutcome.REFUSED_QUOTA, competition);
+                ledger.record(kind, EmailSendLogOutcome.REFUSED_QUOTA, competition, reservationId);
                 throw new QuotaExhaustedException(held);
             }
             try {
-                provider.send(to, email);
-                ledger.record(kind, EmailSendLogOutcome.SENT, competition);
-                return;
+                String messageId = provider.send(to, email);
+                ledger.record(kind, EmailSendLogOutcome.SENT, competition, reservationId);
+                return messageId;
             } catch (Exception e) {
                 if (isQuotaRefusal(e)) {
                     Date until = retryTimeOf(e, clock.millis());
                     localHeldUntil = until;
                     ledger.markQuotaExhausted(until);
                     log.atError().log("Email provider refused: daily sending limit reached");
-                    ledger.record(kind, EmailSendLogOutcome.REFUSED_QUOTA, competition);
+                    ledger.record(kind, EmailSendLogOutcome.REFUSED_QUOTA, competition, reservationId);
                     throw new QuotaExhaustedException(until);
                 }
                 if (attempt >= MAX_ATTEMPTS) {
-                    ledger.record(kind, EmailSendLogOutcome.FAILED, competition);
+                    ledger.record(kind, EmailSendLogOutcome.FAILED, competition, reservationId);
                     throw e;
                 }
                 log.atWarn().addKeyValue("attempt", attempt).log("Email send failed, retrying");

@@ -26,6 +26,8 @@ const CASES = [
   ['notification', { userName: 'Cy', title: 'Confirm your new email address', message: 'Your confirmation code is 123456.\n\nEnter it within 15 minutes.' }],
   ['notification', { userName: 'there', title: 'Your Player IDs', message: 'Someone asked:\n\nPia One: pia.one.010110\nPat Two: pat.two.020210\n\nSign in.' }],
   ['notification', { userName: '', title: 'A & B <c>', message: 'Line "one"\nLine \'two\' & <three>' }],
+  // certificate-mail.service.js: the Email coaches desk's notice, with its button
+  ['notification', { userName: 'Dee <Dancer>', title: 'Participation certificates: A & B', message: '2 participation certificates for DSOM-A are ready.', actionUrl: 'https://app.test/certificates?c=x&team=64f000000000000000000002', actionText: 'View certificates' }],
 ];
 
 const render = { otp: generateOTPEmail, 'password-reset': generatePasswordResetEmail, notification: generateNotificationEmail };

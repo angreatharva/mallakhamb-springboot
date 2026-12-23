@@ -156,6 +156,11 @@ public class CertificateListing {
                 + java.net.URLEncoder.encode(JsValues.string(code), java.nio.charset.StandardCharsets.UTF_8);
     }
 
+    /** {@code publicLink(code, { team })}: the same page, opened on one team. */
+    public String publicLink(@Nullable Object code, String team) {
+        return publicLink(code) + "&team=" + java.net.URLEncoder.encode(team, java.nio.charset.StandardCharsets.UTF_8);
+    }
+
     // ---- the competition ----------------------------------------------------------------------------------------
 
     /** {@code _meet(competitionId)}: the meet's own fields; a meet that is gone is a 404. */

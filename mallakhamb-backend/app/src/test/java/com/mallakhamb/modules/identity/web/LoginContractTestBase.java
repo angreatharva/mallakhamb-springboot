@@ -144,6 +144,7 @@ public abstract class LoginContractTestBase {
         private final Map<String, String> hashes = new LinkedHashMap<>();
         private final Map<String, String> uuids = new LinkedHashMap<>();
         private final Map<String, String> oids = new LinkedHashMap<>();
+        private final Map<String, String> batches = new LinkedHashMap<>();
         /** A recovered six-digit code -> its label, for a reply that shows it once. */
         private final Map<String, String> codes = new LinkedHashMap<>();
 
@@ -179,6 +180,11 @@ public abstract class LoginContractTestBase {
             s = s.replaceAll("\"correlationId\":\"[^\"]*\"", "\"correlationId\":\"<correlation>\"");
             s = s.replaceAll("\"temporaryPassword\":\"[A-Za-z0-9]{10}\"", "\"temporaryPassword\":\"<temp>\"");
             s = s.replaceAll("v1:[A-Za-z0-9+/]+=*:[A-Za-z0-9+/]+=*:[A-Za-z0-9+/]*=*", "<enc v1>");
+            // certificate-mail.service.js's batch id: six random bytes in hex
+            s = replace(
+                    s,
+                    Pattern.compile("\"batch\":\"([0-9a-f]{12})\""),
+                    m -> "\"batch\":\"" + name(batches, m.group(1), "batch") + "\"");
             s = replace(
                     s,
                     Pattern.compile("\"code\":\"(\\d{6})\""),

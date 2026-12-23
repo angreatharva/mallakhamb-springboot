@@ -17,6 +17,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import org.bson.Document;
+import org.bson.types.ObjectId;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,8 +27,8 @@ import org.springframework.stereotype.Component;
 /**
  * email-ledger.js: the durable side of {@link EmailService}, the shared rolling 24 h count ({@code emailsendlogs}), the
  * shared "daily limit reached" flag and the limit and reserve ({@code emailsettings}, document {@code main}). A database
- * problem never stops an email: every call here answers "don't know" (defaults, null) instead of throwing. The
- * certificates desk's {@code reserve}/{@code release} come with that module.
+ * problem never stops an email: every call here answers "don't know" (defaults, null) instead of throwing, except
+ * {@link #reserve}, the certificates desk's bulk slots, which grants nothing when it cannot count.
  */
 @Component
 public class EmailLedger {
@@ -65,7 +66,28 @@ public class EmailLedger {
 
     /** {@code record({ kind, outcome, competition })}: one attempt; a failure to write it is logged, never thrown. */
     public void record(@Nullable String kind, EmailSendLogOutcome outcome, @Nullable Object competition) {
+        record(kind, outcome, competition, null);
+    }
+
+    /** {@code record({ kind, outcome, competition, reservationId })}: with a reservation, that row takes the outcome. */
+    public void record(
+            @Nullable String kind,
+            EmailSendLogOutcome outcome,
+            @Nullable Object competition,
+            @Nullable String reservationId) {
         try {
+            if (reservationId != null && !reservationId.isEmpty()) {
+                Map<String, Object> set = new LinkedHashMap<>();
+                set.put(EmailSendLogFields.OUTCOME, outcome.wire());
+                set.put(EmailSendLogFields.AT, new Date(clock.millis()));
+                compat.updateOne(
+                        mongo.getDb(),
+                        "EmailSendLog",
+                        Map.of("_id", new ObjectId(reservationId)),
+                        Map.of("$set", set),
+                        false);
+                return;
+            }
             String known = Arrays.stream(EmailSendLogKind.values())
                     .map(EmailSendLogKind::wire)
                     .filter(w -> w.equals(kind))
@@ -131,7 +153,11 @@ public class EmailLedger {
                     mongo.getDb(),
                     "EmailSettings",
                     Map.of(EmailSettingsFields.ID, ACCOUNT),
-                    Map.of("$max", Map.of(EmailSettingsFields.QUOTA_EXHAUSTED_UNTIL, until)),
+                    Map.of(
+                            "$max",
+                            Map.of(EmailSettingsFields.QUOTA_EXHAUSTED_UNTIL, until),
+                            "$setOnInsert",
+                            defaults(EmailSettingsFields.QUOTA_EXHAUSTED_UNTIL)),
                     true);
         } catch (RuntimeException e) {
             log.atWarn()
@@ -252,5 +278,168 @@ public class EmailLedger {
             out.put("degraded", true);
         }
         return out;
+    }
+
+    // ---- reservation (the certificates desk)
+    // ---------------------------------------------------------------------------------------
+
+    /** What {@link #reserve} granted: the slots' ids (the {@code reserved} rows), none when it could not. */
+    public record Reservation(int granted, List<String> ids) {}
+
+    private static final int LEASE_MS = 5000;
+    private static final long LEASE_WAIT_MS = 5000;
+
+    private long used(Date now) {
+        return mongo.getDb()
+                .getCollection(EmailSendLogFields.COLLECTION)
+                .countDocuments(Filters.and(
+                        Filters.eq(EmailSendLogFields.ACCOUNT, ACCOUNT),
+                        Filters.in(
+                                EmailSendLogFields.OUTCOME,
+                                EmailSendLogOutcome.SENT.wire(),
+                                EmailSendLogOutcome.RESERVED.wire()),
+                        Filters.gt(EmailSendLogFields.AT, new Date(now.getTime() - DAY_MS))));
+    }
+
+    /**
+     * {@code reserve({ n, kind, competition })}: up to {@code n} sends within {@code dailyLimit - reserve}, atomically
+     * against every other reservation on any process: a short lease on the settings document serialises reservers; under
+     * it the {@code reserved} rows are counted, inserted, counted again, and anything over the limit given back.
+     * Nothing is granted when the count fails, the shared flag is up, or the lease stays busy.
+     */
+    public Reservation reserve(int n, String kind, @Nullable Object competition) {
+        Reservation none = new Reservation(0, List.of());
+        int want = Math.max(n, 0);
+        if (want == 0) {
+            return none;
+        }
+        Settings settings = settings(true);
+        if (settings.quotaExhaustedUntil() != null
+                && settings.quotaExhaustedUntil().getTime() > clock.millis()) {
+            return none;
+        }
+        int limit = Math.max(settings.dailyLimit() - settings.reserve(), 0);
+        String lease = acquireLease();
+        if (lease == null) {
+            return none;
+        }
+        try {
+            long room = Math.max(limit - used(new Date(clock.millis())), 0);
+            int take = (int) Math.min(want, room);
+            if (take == 0) {
+                return none;
+            }
+            List<ObjectId> ids = new ArrayList<>();
+            for (int i = 0; i < take; i++) {
+                Map<String, Object> row = new LinkedHashMap<>();
+                row.put(EmailSendLogFields.AT, new Date(clock.millis()));
+                row.put(EmailSendLogFields.KIND, kind);
+                row.put(EmailSendLogFields.ACCOUNT, ACCOUNT);
+                row.put(EmailSendLogFields.COMPETITION, competition);
+                row.put(EmailSendLogFields.OUTCOME, EmailSendLogOutcome.RESERVED.wire());
+                ids.add(compat.insertOne(mongo.getDb(), "EmailSendLog", row).getObjectId("_id"));
+            }
+            long over = Math.max(used(new Date(clock.millis())) - limit, 0);
+            if (over > 0) {
+                List<ObjectId> back =
+                        new ArrayList<>(ids.subList(ids.size() - (int) Math.min(over, ids.size()), ids.size()));
+                mongo.getDb().getCollection(EmailSendLogFields.COLLECTION).deleteMany(Filters.in("_id", back));
+                ids.removeAll(back);
+            }
+            return new Reservation(
+                    ids.size(), ids.stream().map(ObjectId::toHexString).toList());
+        } catch (RuntimeException e) {
+            log.atWarn().addKeyValue("error", e.getMessage()).log("Email reservation failed; nothing reserved");
+            return none;
+        } finally {
+            releaseLease(lease);
+        }
+    }
+
+    /** {@code release(ids)}: gives back reserved slots that will not be used. */
+    public void release(List<String> ids) {
+        if (ids.isEmpty()) {
+            return;
+        }
+        mongo.getDb()
+                .getCollection(EmailSendLogFields.COLLECTION)
+                .deleteMany(Filters.and(
+                        Filters.in("_id", ids.stream().map(ObjectId::new).toList()),
+                        Filters.eq(EmailSendLogFields.OUTCOME, EmailSendLogOutcome.RESERVED.wire())));
+    }
+
+    private @Nullable String acquireLease() {
+        String token = new ObjectId().toHexString();
+        long deadline = System.currentTimeMillis() + LEASE_WAIT_MS;
+        try {
+            compat.updateOne(
+                    mongo.getDb(),
+                    "EmailSettings",
+                    Map.of(EmailSettingsFields.ID, ACCOUNT),
+                    Map.of("$setOnInsert", defaults()),
+                    true);
+        } catch (RuntimeException ignored) {
+            // Node: .catch(() => {})
+        }
+        while (System.currentTimeMillis() < deadline) {
+            Date now = new Date(clock.millis());
+            Document got = mongo.getDb()
+                    .getCollection(EmailSettingsFields.COLLECTION)
+                    .findOneAndUpdate(
+                            Filters.and(
+                                    Filters.eq(EmailSettingsFields.ID, ACCOUNT),
+                                    Filters.or(
+                                            Filters.eq(EmailSettingsFields.RESERVING_UNTIL, null),
+                                            Filters.lte(EmailSettingsFields.RESERVING_UNTIL, now))),
+                            com.mongodb.client.model.Updates.combine(
+                                    com.mongodb.client.model.Updates.set(
+                                            EmailSettingsFields.RESERVING_UNTIL, new Date(now.getTime() + LEASE_MS)),
+                                    com.mongodb.client.model.Updates.set(EmailSettingsFields.RESERVING_BY, token)));
+            if (got != null) {
+                return token;
+            }
+            try {
+                Thread.sleep(20 + (long) (Math.random() * 40));
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return null;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * What a Mongoose upsert on the settings document inserts besides what the update names (setDefaultsOnInsert):
+     * every other path's default.
+     */
+    private static Map<String, Object> defaults(String... named) {
+        Map<String, Object> d = new LinkedHashMap<>();
+        d.put(EmailSettingsFields.DAILY_LIMIT, DEFAULT_DAILY_LIMIT);
+        d.put(EmailSettingsFields.RESERVE, DEFAULT_RESERVE);
+        d.put(EmailSettingsFields.QUOTA_EXHAUSTED_UNTIL, null);
+        d.put(EmailSettingsFields.RESERVING_UNTIL, null);
+        d.put(EmailSettingsFields.RESERVING_BY, null);
+        d.put(EmailSettingsFields.UPDATED_AT, null);
+        d.put(EmailSettingsFields.UPDATED_BY, null);
+        for (String n : named) {
+            d.remove(n);
+        }
+        return d;
+    }
+
+    private void releaseLease(String token) {
+        try {
+            mongo.getDb()
+                    .getCollection(EmailSettingsFields.COLLECTION)
+                    .updateOne(
+                            Filters.and(
+                                    Filters.eq(EmailSettingsFields.ID, ACCOUNT),
+                                    Filters.eq(EmailSettingsFields.RESERVING_BY, token)),
+                            com.mongodb.client.model.Updates.combine(
+                                    com.mongodb.client.model.Updates.set(EmailSettingsFields.RESERVING_UNTIL, null),
+                                    com.mongodb.client.model.Updates.set(EmailSettingsFields.RESERVING_BY, null)));
+        } catch (RuntimeException ignored) {
+            // Node: .catch(() => {})
+        }
     }
 }
