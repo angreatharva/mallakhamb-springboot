@@ -11,6 +11,7 @@ import com.mallakhamb.kernel.number.JsNumber;
 import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
 import com.mallakhamb.platform.json.JsValues;
+import com.mallakhamb.platform.metrics.Metrics;
 import com.mallakhamb.platform.mongo.MongooseCompat;
 import com.mongodb.MongoWriteException;
 import com.mongodb.client.result.UpdateResult;
@@ -46,6 +47,7 @@ public class ScoreSaves {
     private final Clock clock;
 
     private final ScoreBroadcasts broadcasts;
+    private final Metrics metrics;
 
     public ScoreSaves(
             MongoTemplate mongo,
@@ -53,7 +55,9 @@ public class ScoreSaves {
             ScoreChanges changes,
             RulebookRegistry rulebooks,
             Clock clock,
-            ScoreBroadcasts broadcasts) {
+            ScoreBroadcasts broadcasts,
+            Metrics metrics) {
+        this.metrics = metrics;
         this.mongo = mongo;
         this.compat = compat;
         this.changes = changes;
@@ -239,6 +243,17 @@ public class ScoreSaves {
 
     /** {@code saveScores(scoreData)}; {@code scoreData} carries the controller's flags and {@code competitionId}. */
     public Map<String, Object> save(Map<String, Object> scoreData) {
+        boolean accepted = false;
+        try {
+            Map<String, Object> saved = write(scoreData);
+            accepted = true;
+            return saved;
+        } finally {
+            metrics.scoreSubmitted(accepted);
+        }
+    }
+
+    private Map<String, Object> write(Map<String, Object> scoreData) {
         List<String> missing = new ArrayList<>();
         for (String f : List.of("teamId", "gender", "ageGroup", "playerScores")) {
             if (!JsValues.truthy(scoreData.get(f))) {

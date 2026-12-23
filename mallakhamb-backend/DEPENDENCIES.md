@@ -20,6 +20,7 @@ Known-vulnerability scan: `osv-scanner` over the lockfiles (CI job `dependencies
 | zxing core | 3.5.4 | QR codes on the paper form and certificates |
 | poi-ooxml | 6.0.1 | walk-in Excel template and reader (W7c) |
 | angus-mail | BOM | the smtp (nodemailer) email provider (K149) |
+| prometheus-metrics-core, -instrumentation-jvm, -exposition-textformats (io.prometheus) | 1.10.0 | `GET /metrics` with Node's metric names, labels and buckets; `process_*` and `jvm_*`. Not Micrometer: its instrumentation adds labels |
 | `:kernel`, `:engines` | this repo | value types and the domain engines (JDK only) |
 
 ## Build and test only

@@ -29,6 +29,9 @@ import org.springframework.web.servlet.HandlerMapping;
  */
 public class AccessInterceptor implements HandlerInterceptor {
 
+    /** Request attribute: the index of the chain step that answered in place of the route (platform.metrics). */
+    public static final String REFUSED_STEP = AccessInterceptor.class.getName() + ".refusedStep";
+
     private final Authenticator authenticator;
     private final RouteChains chains;
     private final CompetitionLock lock;
@@ -69,8 +72,9 @@ public class AccessInterceptor implements HandlerInterceptor {
                     + ") but Node's route is " + route.capability());
         }
         ServletRouteContext ctx = new ServletRouteContext(request);
-        for (RouteChains.Step step : route.steps()) {
-            if (!run(step, ctx, request, response)) {
+        for (int i = 0; i < route.steps().size(); i++) {
+            if (!run(route.steps().get(i), ctx, request, response)) {
+                request.setAttribute(REFUSED_STEP, i);
                 return false;
             }
         }

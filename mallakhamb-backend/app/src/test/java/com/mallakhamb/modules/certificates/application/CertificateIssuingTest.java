@@ -53,6 +53,7 @@ class CertificateIssuingTest {
                 mock(MongooseCompat.class),
                 Clock.fixed(Instant.parse("2026-12-28T09:30:00Z"), ZoneOffset.UTC),
                 properties,
+                mock(com.mallakhamb.platform.metrics.Metrics.class),
                 timer,
                 20_000,
                 300_000,

@@ -18,6 +18,9 @@ dependencies {
     implementation libs.zxing.core // its QR codes
     implementation libs.poi.ooxml // the walk-in Excel template and reader (W7c)
     implementation libs.netty.socketio.core // Socket.IO v4 server (Stage 5, ADR-003)
+    implementation libs.prometheus.core // GET /metrics, Node's metric names (platform.metrics)
+    implementation libs.prometheus.jvm // process_* and jvm_*
+    implementation libs.prometheus.textformats // the runtime series' exposition
     implementation libs.angus.mail // the smtp (nodemailer) email provider (K149)
     providedRuntime libs.spring.boot.starter.tomcat.runtime
 

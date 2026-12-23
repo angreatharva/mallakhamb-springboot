@@ -5,7 +5,8 @@
  * own cookie jars (cookie paths honoured, cleared cookies dropped). A step is { name, actor, method, path, sortKeys (key names whose object value is put in alphabetical key order), userType
  * (X-User-Type), sendHeaders (more request headers), body, bearer (the actor's last login token as Authorization), keepHeaders (more reply headers to
  * record, lower-case), settleData (fields of the reply's `data` an upsert orders as mongod pleases: put in this order, as
- * settleFields does for a dump), prep }. A socket step is { name, socket: 'connect' | 'emit' | 'disconnect', as (the
+ * settleFields does for a dump), metrics (a /metrics scrape: compared as
+ * lib/metrics-text.js normalises it), prep }. A socket step is { name, socket: 'connect' | 'emit' | 'disconnect', as (the
  * socket's label), actor (whose login token or cookies it uses), auth ({ token: '<token>' } for the actor's token, a raw
  * token, or { userType } for the cookie), cookie (send the actor's cookies), origin, event, data }; from the first one on,
  * every step also records `frames`: what each socket received, by label, in arrival order. prep copies another actor's jar
@@ -35,6 +36,7 @@ const { MongoClient, BSON } = require('mongodb');
 const { startMongo } = require('../lib/mongo');
 const { startNodeServer, DEFAULT_SEED } = require('../twinrun/node-server');
 const L = require('./login');
+const { normalizeMetrics } = require('../lib/metrics-text');
 const { io } = require('socket.io-client');
 
 const SOCKET_SETTLE_MS = 250;
@@ -291,6 +293,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         const changed = {};
         for (const c of collections) if (JSON.stringify(after[c]) !== JSON.stringify(before[c])) changed[c] = after[c];
         before = after;
+        if (step.metrics) body = normalizeMetrics(body);
         // a value that is the process's own (uptime, heap) is compared by its place only
         if (step.maskNumbers) body = maskNumbers(body, step.maskNumbers);
         // an object mongod builds in an order it does not fix (a $group's keys): its keys in alphabetical order

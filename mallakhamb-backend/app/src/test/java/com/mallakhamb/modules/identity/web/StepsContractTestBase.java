@@ -59,6 +59,46 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
         return -1;
     }
 
+    private static final java.util.regex.Pattern COMMENT = java.util.regex.Pattern.compile("^# (?:HELP|TYPE) (\\S+).*");
+    private static final java.util.regex.Pattern SAMPLE =
+            java.util.regex.Pattern.compile("^([a-zA-Z_:][a-zA-Z0-9_:]*)(?:\\{(.*)\\})? (\\S+)$");
+
+    /** tools/node/lib/metrics-text.js normalizeMetrics, step for step. */
+    static String metricsText(String body) {
+        List<String> out = new ArrayList<>();
+        for (String line : body.split("\n", -1)) {
+            var comment = COMMENT.matcher(line);
+            var sample = SAMPLE.matcher(line);
+            boolean isComment = comment.matches();
+            if (!isComment && !sample.matches()) {
+                continue;
+            }
+            String name = isComment ? comment.group(1) : sample.group(1);
+            if (name.startsWith("process_") || name.startsWith("nodejs_") || name.startsWith("jvm_")) {
+                continue;
+            }
+            if (isComment) {
+                out.add(line);
+                continue;
+            }
+            List<String> labels = new ArrayList<>(
+                    sample.group(2) == null
+                            ? List.of()
+                            : List.of(sample.group(2).split(",(?=[a-z_]+=\")", -1)));
+            java.util.Collections.sort(labels);
+            if (name.equals("app_info")) {
+                labels.replaceAll(l -> l.replaceFirst("^(version|node)=\".*\"$", "$1=\"<v>\""));
+            }
+            boolean timed = name.endsWith("_sum")
+                    || name.startsWith("mongodb_driver_pool_")
+                    || (name.endsWith("_bucket") && !labels.contains("le=\"+Inf\""));
+            out.add(name + (labels.isEmpty() ? "" : "{" + String.join(",", labels) + "}") + " "
+                    + (timed ? "<n>" : sample.group(3)));
+        }
+        java.util.Collections.sort(out);
+        return String.join("\n", out);
+    }
+
     /** session.js's Jar: name -> value and path; a cleared cookie is dropped; paths honoured when sending. */
     static final class Jar {
         final Map<String, String[]> cookies = new LinkedHashMap<>();
@@ -310,10 +350,11 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                             new String[] {"X-User-Type", step.get("userType").asString()});
                 }
                 if (step.has("sendHeaders")) {
-                    step.get("sendHeaders")
-                            .properties()
-                            .forEach(h -> headers.add(
-                                    new String[] {h.getKey(), h.getValue().asString()}));
+                    step.get("sendHeaders").properties().forEach(h -> {
+                        // as fetch: a header given by the step replaces the default
+                        headers.removeIf(x -> x[0].equalsIgnoreCase(h.getKey()));
+                        headers.add(new String[] {h.getKey(), h.getValue().asString()});
+                    });
                 }
                 if (step.has("bearer")) {
                     headers.add(new String[] {
@@ -361,6 +402,9 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                 before = after;
                 List<String> cookies = setCookie.stream().map(masker::text).toList();
                 String text = masker.text(reply.body());
+                if (step.path("metrics").asBoolean(false)) {
+                    text = metricsText(text);
+                }
                 if (step.has("maskNumbers")) {
                     for (JsonNode k : step.get("maskNumbers")) {
                         String key = java.util.regex.Pattern.quote(k.asString());

@@ -33,7 +33,8 @@ class EmailServiceQuotaTest {
 
     private EmailService service(EmailService.Provider provider) {
         when(ledger.settings(false)).thenReturn(new EmailLedger.Settings(500, 100, null));
-        return new EmailService(provider, "gmail-api", ledger, CLOCK);
+        return new EmailService(
+                provider, "gmail-api", ledger, CLOCK, mock(com.mallakhamb.platform.metrics.Metrics.class));
     }
 
     private EmailService.Provider refusing(int status, String message) {

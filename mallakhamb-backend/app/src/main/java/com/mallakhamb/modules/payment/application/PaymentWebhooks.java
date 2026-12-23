@@ -6,6 +6,7 @@ import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
 import com.mallakhamb.platform.json.JsStrings;
 import com.mallakhamb.platform.json.JsValues;
+import com.mallakhamb.platform.metrics.Metrics;
 import com.mallakhamb.platform.mongo.MongooseCompat;
 import com.mongodb.client.model.FindOneAndUpdateOptions;
 import com.mongodb.client.model.ReturnDocument;
@@ -41,9 +42,12 @@ public class PaymentWebhooks {
     private final MongooseCompat compat;
     private final AppProperties properties;
     private final Clock clock;
+    private final Metrics metrics;
     private volatile boolean warnedKeySecretFallback;
 
-    PaymentWebhooks(MongoTemplate mongo, MongooseCompat compat, AppProperties properties, Clock clock) {
+    PaymentWebhooks(
+            MongoTemplate mongo, MongooseCompat compat, AppProperties properties, Clock clock, Metrics metrics) {
+        this.metrics = metrics;
         this.mongo = mongo;
         this.compat = compat;
         this.properties = properties;
@@ -83,6 +87,21 @@ public class PaymentWebhooks {
 
     /** {@code applyWebhook(rawBody, signature, payload)}: the message for the reply, or null once applied. */
     public @Nullable String apply(@Nullable String rawBody, @Nullable String signature, Map<String, Object> payload) {
+        String outcome = "error";
+        try {
+            String message = reconcile(rawBody, signature, payload);
+            outcome = message == null ? "processed" : "ignored";
+            return message;
+        } catch (ApiException e) {
+            outcome = e.code() == ErrorCode.AUTHENTICATION_ERROR ? "rejected_signature" : "error";
+            throw e;
+        } finally {
+            metrics.paymentWebhook(payload.get("event"), outcome);
+        }
+    }
+
+    private @Nullable String reconcile(
+            @Nullable String rawBody, @Nullable String signature, Map<String, Object> payload) {
         if (!signatureValid(rawBody, signature)) {
             throw ApiException.of(ErrorCode.AUTHENTICATION_ERROR, "Invalid Razorpay webhook signature", Map.of());
         }

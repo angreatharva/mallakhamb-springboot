@@ -4,6 +4,7 @@ import com.mallakhamb.platform.json.JsJson;
 import com.mallakhamb.platform.json.JsJsonHttpMessageConverter;
 import com.mallakhamb.platform.web.CorrelationIdFilter;
 import com.mallakhamb.platform.web.ErrorBody;
+import com.mallakhamb.platform.web.FilterOrder;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ReadListener;
 import jakarta.servlet.ServletException;
@@ -60,6 +61,7 @@ public class BodyParserFilter extends OncePerRequestFilter {
                 chain.doFilter(new Consumed(request, p.rawBody()), response);
             }
             case NodeBodyParser.Failed f -> {
+                request.setAttribute(FilterOrder.ERROR_BEFORE_ROUTING, true);
                 // the parser's message quotes the body, and bodies are never logged (security-conventions): status and
                 // code only
                 String code = f.code() == null ? "INTERNAL_SERVER_ERROR" : f.code();

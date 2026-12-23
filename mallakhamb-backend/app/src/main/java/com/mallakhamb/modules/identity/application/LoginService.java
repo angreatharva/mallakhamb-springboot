@@ -9,6 +9,7 @@ import com.mallakhamb.platform.error.AuthenticationException;
 import com.mallakhamb.platform.error.MessageKey;
 import com.mallakhamb.platform.json.JsStrings;
 import com.mallakhamb.platform.json.JsValues;
+import com.mallakhamb.platform.metrics.Metrics;
 import com.mallakhamb.platform.security.AuthCookies;
 import com.mallakhamb.platform.security.NodeCookies;
 import com.mallakhamb.platform.security.auth.AccessTokens;
@@ -57,13 +58,16 @@ public class LoginService {
     private final boolean lockoutEnabled;
     private final Lockout.Policy policy;
     private final boolean productionLike;
+    private final Metrics metrics;
 
     public LoginService(
             UserAccounts accounts,
             RefreshTokens refreshTokens,
             TokenService tokens,
             Clock clock,
-            AppProperties properties) {
+            AppProperties properties,
+            Metrics metrics) {
+        this.metrics = metrics;
         this.accounts = accounts;
         this.refreshTokens = refreshTokens;
         this.tokens = tokens;
@@ -80,6 +84,7 @@ public class LoginService {
 
     /** {@code authenticationService.login(email, password, userType)}. */
     public LoginResult login(@Nullable Object email, @Nullable Object password, String userType) {
+        String outcome = "failure";
         try {
             Object sanitizedEmail =
                     email instanceof String s ? JsStrings.trim(s).toLowerCase(Locale.ROOT) : email;
@@ -119,12 +124,19 @@ public class LoginService {
             }
             String token = tokens.generate(String.valueOf(id), userType, null, null, null);
             log.info("Login successful (userId={}, userType={})", id, userType);
-            return new LoginResult(stripSensitiveFields(user), token);
-        } catch (AuthenticationException | LoginRefused e) {
+            LoginResult result = new LoginResult(stripSensitiveFields(user), token);
+            outcome = "success";
+            return result;
+        } catch (LoginRefused e) {
+            outcome = "locked"; // the only refusal this method raises
+            throw e;
+        } catch (AuthenticationException e) {
             throw e;
         } catch (RuntimeException e) {
             log.error("Login error (userType={}): {}", userType, e.getMessage());
             throw new AuthenticationException(MessageKey.LOGIN_FAILED);
+        } finally {
+            metrics.login(userType, outcome);
         }
     }
 

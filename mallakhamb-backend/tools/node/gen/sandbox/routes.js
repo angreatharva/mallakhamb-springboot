@@ -165,21 +165,22 @@ function walk(stack, prefix, inherited, out, inheritedSteps = []) {
  * dispatches it: every layer whose path matches (a router recursed into with the matched prefix removed, a route only
  * if it handles the method, each of its functions in order). The last one is the route's handler.
  */
-function dispatch(stack, method, url, out) {
+function dispatch(stack, method, url, out, base = '') {
   for (const layer of stack) {
     if (!layer.match(url)) continue;
     if (layer.route) {
       if (!layer.route._handles_method(method)) continue;
       const fns = layer.route.stack.filter((s) => !s.method || s.method === method.toLowerCase()).map((s) => s.handle);
-      for (const fn of fns) out.push(step(fn));
+      for (const fn of fns) out.push({ ...step(fn), route: true });
       // A route that ends in a handler answers the request; one that only rate-limits (accounts.post(path, limiter))
       // calls next() and dispatch goes on to the real route.
       if (fns.length && !fns[fns.length - 1].__limiter) return true;
     } else if (layer.handle && layer.handle.stack) {
       const rest = url.slice(layer.path.length) || '/';
-      if (dispatch(layer.handle.stack, method, rest.startsWith('/') ? rest : `/${rest}`, out)) return true;
+      if (dispatch(layer.handle.stack, method, rest.startsWith('/') ? rest : `/${rest}`, out, base + layer.path)) return true;
     } else if (layer.handle) {
-      out.push(step(layer.handle));
+      // the base Express assigns while this runs (gen/metrics-routes.js)
+      out.push({ ...step(layer.handle), base: base + layer.path });
     }
   }
   return false;
@@ -195,13 +196,26 @@ for (const r of found) {
   if (!r.path.startsWith('/api/') || r.path.startsWith('/api/v1/') || !apiLayer) continue;
   const url = r.path.replace(/:[A-Za-z0-9_]+/g, 'p1').replace(/^\/api/, '') || '/';
   const chain = [];
-  dispatch(apiLayer.handle.stack, r.method, url, chain);
+  dispatch(apiLayer.handle.stack, r.method, url, chain, '/api');
   r.chain = chain;
 }
+// Every prefix a router or a router.use middleware is mounted on: a request that ends inside one, with no route, is
+// labelled `<prefix>/**` (infrastructure/prometheus/route-label.js).
+const mounts = new Set();
+function collectMounts(stack, prefix) {
+  for (const layer of stack) {
+    if (layer.route) continue;
+    const at = prefix + mountPathOf(layer.regexp);
+    if (at) mounts.add(at);
+    if (layer.handle?.stack) collectMounts(layer.handle.stack, at);
+  }
+}
+collectMounts(app._router.stack, '');
 const seen = new Set();
-global.sandboxEmit(found.filter((r) => {
+const routes = found.filter((r) => {
   const key = `${r.method} ${r.path}`;
   if (seen.has(key)) return false;
   seen.add(key);
   return true;
-}));
+});
+global.sandboxEmit(process.env.SANDBOX_MOUNTS ? { routes, mounts: [...mounts] } : routes);

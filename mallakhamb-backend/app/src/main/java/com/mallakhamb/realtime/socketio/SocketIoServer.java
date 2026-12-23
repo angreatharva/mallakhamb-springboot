@@ -5,6 +5,7 @@ import com.mallakhamb.platform.access.CompetitionLock;
 import com.mallakhamb.platform.config.AppProperties;
 import com.mallakhamb.platform.json.JsJson;
 import com.mallakhamb.platform.json.JsValues;
+import com.mallakhamb.platform.metrics.Metrics;
 import com.mallakhamb.platform.mongo.MongooseCompat;
 import com.mallakhamb.platform.security.auth.SessionRevocations;
 import com.mallakhamb.platform.security.auth.TokenService;
@@ -73,6 +74,7 @@ public class SocketIoServer implements SmartLifecycle, com.mallakhamb.realtime.a
     private final MongooseCompat compat;
     private final Clock clock;
     private final JudgeSeats seats;
+    private final Metrics metrics;
     private final Semaphore permits = new Semaphore(64);
     private final Map<String, Set<UUID>> sessionsByUser = new ConcurrentHashMap<>();
     private final Map<UUID, JudgeSeats.Cache> judgeCaches = new ConcurrentHashMap<>();
@@ -88,7 +90,9 @@ public class SocketIoServer implements SmartLifecycle, com.mallakhamb.realtime.a
             UserDirectory users,
             MongoTemplate mongo,
             MongooseCompat compat,
-            Clock clock) {
+            Clock clock,
+            Metrics metrics) {
+        this.metrics = metrics;
         this.port = port;
         this.properties = properties;
         this.tokens = tokens;
@@ -150,7 +154,21 @@ public class SocketIoServer implements SmartLifecycle, com.mallakhamb.realtime.a
         on(s, "leave_competition_room", this::leaveCompetitionRoom);
         s.start();
         server = s;
+        metrics.socketRooms(() -> roomCount(s));
         log.atInfo().addKeyValue("port", port).log("Socket.IO server initialized");
+    }
+
+    /** Rooms in use, without the namespace's own room and each socket's own (socket.manager.js setRoomsSource). */
+    private static int roomCount(com.socketio4j.socketio.SocketIOServer s) {
+        Set<String> rooms = new java.util.HashSet<>();
+        Set<String> own = new java.util.HashSet<>();
+        for (SocketIOClient c : s.getAllClients()) {
+            own.add(c.getSessionId().toString());
+            rooms.addAll(c.getAllRooms());
+        }
+        rooms.removeAll(own);
+        rooms.remove(Namespace.DEFAULT_NAME);
+        return rooms.size();
     }
 
     @Override
@@ -206,6 +224,7 @@ public class SocketIoServer implements SmartLifecycle, com.mallakhamb.realtime.a
 
     /** {@code handleConnection}: the user's sessions, a judge's seats joined, the token's competition joined. */
     private void onConnected(SocketIOClient client) {
+        metrics.socketConnected();
         String user = userId(client);
         sessionsByUser
                 .computeIfAbsent(String.valueOf(user), k -> ConcurrentHashMap.newKeySet())
@@ -226,6 +245,7 @@ public class SocketIoServer implements SmartLifecycle, com.mallakhamb.realtime.a
     }
 
     private void onDisconnected(SocketIOClient client) {
+        metrics.socketDisconnected();
         judgeCaches.remove(client.getSessionId());
         ExecutorService q = queues.remove(client.getSessionId());
         if (q != null) {
@@ -287,6 +307,8 @@ public class SocketIoServer implements SmartLifecycle, com.mallakhamb.realtime.a
                 event,
                 Object.class,
                 (client, data, ack) -> queue(client).execute(() -> {
+                    var done = metrics.socketEvent(event);
+                    boolean failed = false;
                     try {
                         permits.acquire();
                         try {
@@ -297,6 +319,7 @@ public class SocketIoServer implements SmartLifecycle, com.mallakhamb.realtime.a
                     } catch (InterruptedException e) {
                         Thread.currentThread().interrupt();
                     } catch (RuntimeException e) {
+                        failed = true;
                         if (!(e instanceof Refusal)) {
                             log.atError()
                                     .setCause(e)
@@ -309,6 +332,8 @@ public class SocketIoServer implements SmartLifecycle, com.mallakhamb.realtime.a
                                 e.getMessage() == null ? "An error occurred processing your request" : e.getMessage());
                         error.put("eventName", event);
                         client.sendEvent("error", error);
+                    } finally {
+                        done.accept(failed);
                     }
                 }));
     }

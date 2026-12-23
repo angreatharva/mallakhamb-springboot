@@ -178,15 +178,17 @@ import java.util.List;
  * listed; the JVM's replace them.
  */
 public enum MetricNames {
-${metricList.map((m) => `    /** ${m.help.replace(/\*\//g, '* /')} */\n    ${constName(m.name)}(${JSON.stringify(m.name)}, ${JSON.stringify(m.type)}, List.of(${m.labels.map((l) => JSON.stringify(l)).join(', ')}), ${m.buckets ? `List.of(${m.buckets.map((b) => `${b}d`).join(', ')})` : 'List.of()'})`).join(',\n')};
+${metricList.map((m) => `    /** ${m.help.replace(/\*\//g, '* /')} */\n    ${constName(m.name)}(${JSON.stringify(m.name)}, ${JSON.stringify(m.type)}, ${JSON.stringify(m.help)}, List.of(${m.labels.map((l) => JSON.stringify(l)).join(', ')}), ${m.buckets ? `List.of(${m.buckets.map((b) => `${b}d`).join(', ')})` : 'List.of()'})`).join(',\n')};
 
     private final String metric;
     private final String type;
+    private final String help;
     private final List<String> labels;
     private final List<Double> buckets;
 
-    MetricNames(String metric, String type, List<String> labels, List<Double> buckets) {
+    MetricNames(String metric, String type, String help, List<String> labels, List<Double> buckets) {
         this.metric = metric;
+        this.help = help;
         this.type = type;
         this.labels = labels;
         this.buckets = buckets;
@@ -199,6 +201,10 @@ ${metricList.map((m) => `    /** ${m.help.replace(/\*\//g, '* /')} */\n    ${con
     /** {@code counter}, {@code gauge} or {@code histogram}, as prom-client names them. */
     public String type() {
         return type;
+    }
+
+    public String help() {
+        return help;
     }
 
     public List<String> labels() {

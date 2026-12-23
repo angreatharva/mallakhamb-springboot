@@ -18,6 +18,8 @@ pdfbox = "3.0.8"
 zxing = "3.5.4"
 # the walk-in Excel template and reader (W7c; ExcelJS in Node)
 poi = "6.0.1"
+# GET /metrics (platform.metrics): Node's prom-client instruments and the JVM's runtime series
+prometheus = "1.10.0"
 # Socket.IO v4 for the realtime layer (ADR-003, spike M4: the core only, the starter targets Boot 4.0)
 nettySocketio = "4.0.1"
 # the Socket.IO v4 client for the socket contract tests only
@@ -41,6 +43,9 @@ pdfbox = { module = "org.apache.pdfbox:pdfbox", version.ref = "pdfbox" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 poi-ooxml = { module = "org.apache.poi:poi-ooxml", version.ref = "poi" }
 netty-socketio-core = { module = "com.socketio4j:netty-socketio-core", version.ref = "nettySocketio" }
+prometheus-core = { module = "io.prometheus:prometheus-metrics-core", version.ref = "prometheus" }
+prometheus-jvm = { module = "io.prometheus:prometheus-metrics-instrumentation-jvm", version.ref = "prometheus" }
+prometheus-textformats = { module = "io.prometheus:prometheus-metrics-exposition-textformats", version.ref = "prometheus" }
 angus-mail = { module = "org.eclipse.angus:angus-mail" }
 socketio-client = { module = "io.socket:socket.io-client", version.ref = "socketioClient" }
 spotless-gradle-plugin = { module = "com.diffplug.spotless:spotless-plugin-gradle", version.ref = "spotless" }

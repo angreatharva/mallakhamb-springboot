@@ -7,6 +7,7 @@ import com.mallakhamb.modules.scoring.application.ScoreReads;
 import com.mallakhamb.platform.config.AppProperties;
 import com.mallakhamb.platform.json.JsStrings;
 import com.mallakhamb.platform.json.JsValues;
+import com.mallakhamb.platform.metrics.Metrics;
 import com.mallakhamb.platform.mongo.MongooseCompat;
 import com.mallakhamb.platform.mongo.fields.CertificateIssueFields;
 import com.mallakhamb.platform.mongo.fields.CertificateMeetFields;
@@ -93,6 +94,7 @@ public class CertificateIssuing {
     private final long nudgeMs;
     private final long heartbeatMs;
     private final long heartbeatFirstMs;
+    private final Metrics metrics;
     private final Map<String, ScheduledFuture<?>> timers = new ConcurrentHashMap<>();
     private final Map<String, CompletableFuture<Result>> running = new ConcurrentHashMap<>();
     private volatile boolean stopped;
@@ -107,6 +109,7 @@ public class CertificateIssuing {
             MongooseCompat compat,
             Clock clock,
             AppProperties properties,
+            Metrics metrics,
             @Value("${mallakhamb.certificates.nudge-ms:" + NUDGE_DEBOUNCE_MS + "}") long nudgeMs,
             @Value("${mallakhamb.certificates.heartbeat-ms:" + HEARTBEAT_MS + "}") long heartbeatMs,
             @Value("${mallakhamb.certificates.heartbeat-first-ms:" + HEARTBEAT_FIRST_MS + "}") long heartbeatFirstMs,
@@ -116,6 +119,7 @@ public class CertificateIssuing {
                 compat,
                 clock,
                 properties,
+                metrics,
                 Executors.newSingleThreadScheduledExecutor(r -> {
                     Thread t = new Thread(r, "certificate-timer");
                     t.setDaemon(true);
@@ -133,6 +137,7 @@ public class CertificateIssuing {
             MongooseCompat compat,
             Clock clock,
             AppProperties properties,
+            Metrics metrics,
             ScheduledExecutorService timer,
             long nudgeMs,
             long heartbeatMs,
@@ -143,6 +148,7 @@ public class CertificateIssuing {
         this.clock = clock;
         this.properties = properties;
         this.timer = timer;
+        this.metrics = metrics;
         this.nudgeMs = nudgeMs;
         this.heartbeatMs = heartbeatMs;
         this.heartbeatFirstMs = heartbeatFirstMs;
@@ -459,6 +465,7 @@ public class CertificateIssuing {
         reconciled(settings);
         if (issued > 0) {
             log.info("Participation certificates issued");
+            metrics.certificatesIssued(issued);
         }
         return new Result(issued, skipped, null);
     }

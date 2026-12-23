@@ -11,6 +11,7 @@ import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
 import com.mallakhamb.platform.json.JsStrings;
 import com.mallakhamb.platform.json.JsValues;
+import com.mallakhamb.platform.metrics.Metrics;
 import com.mallakhamb.platform.mongo.MongooseCompat;
 import com.mallakhamb.platform.mongo.fields.CertificateIssueFields;
 import com.mallakhamb.platform.mongo.fields.CertificateMeetFields;
@@ -97,6 +98,7 @@ public class CertificateListing {
     private final CertificateRenderer renderer;
     private final RulebookRegistry rulebooks;
     private final AppProperties properties;
+    private final Metrics metrics;
 
     public CertificateListing(
             MongoTemplate mongo,
@@ -105,7 +107,9 @@ public class CertificateListing {
             CertificateTemplates templates,
             CertificateRenderer renderer,
             RulebookRegistry rulebooks,
-            AppProperties properties) {
+            AppProperties properties,
+            Metrics metrics) {
+        this.metrics = metrics;
         this.mongo = mongo;
         this.compat = compat;
         this.clock = clock;
@@ -651,6 +655,7 @@ public class CertificateListing {
                 .bytes();
         if (count) {
             countDownloads(List.of(issue.get("_id")));
+            metrics.certificateDownloaded(false);
         }
         return new Pdf(bytes, fileNameFor(issue));
     }
@@ -723,6 +728,7 @@ public class CertificateListing {
             }
             countDownloads(
                     new ArrayList<>(set.issues().stream().map(i -> i.get("_id")).toList()));
+            metrics.certificateDownloaded(true);
             return bytes.toByteArray();
         } catch (IOException e) {
             throw new UncheckedIOException(e);

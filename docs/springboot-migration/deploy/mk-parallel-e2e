@@ -1,0 +1,161 @@
+#!/usr/bin/env bash
+# mk-parallel-e2e — the full e2e lifecycle (setupApi --yes + verifySeed) against Node AND Java at the same time,
+# on the STANDBY only, each against its own throw-away MongoDB (Stage 6 comparison, K163). Modelled on
+# deploy/server/bin/mallakhamb-e2e; run as root: sudo mk-parallel-e2e [--force]
+#
+#   side   API (loopback only)          throw-away MongoDB
+#   node   127.0.0.1:5011               127.0.0.1:27037  /var/lib/mk-parallel/node-db
+#   java   127.0.0.1:5021 (+5023 io)    127.0.0.1:27047  /var/lib/mk-parallel/java-db
+#
+# Never the live API (5000), the nightly e2e (5001 / 27027) or the replica set (27017). Nothing is ever in Caddy.
+# Alloy scrapes both APIs' /metrics as scrape_job=mallakhamb-e2e-node / -java while they run (alloy snippet
+# installed and removed by this script). Results: /var/log/mk-parallel/<side>.log, coverage + latency JSON.
+set -uo pipefail
+FORCE=""; [ "${1:-}" = --force ] && FORCE=1
+REL=/opt/mallakhamb/current/Server
+WAR_DIR=/opt/mallakhamb/java/current
+JAVA=/usr/lib/jvm/temurin-25-jre-arm64/bin/java
+PRELOAD=/usr/local/lib/mallakhamb/e2e-forwarded-https.cjs
+LOG=/var/log/mk-parallel
+STATE=/var/lib/mk-parallel
+ALLOY_SNIPPET=/etc/alloy/mk-parallel.alloy
+[ "$(id -u)" = 0 ] || { echo "run as root" >&2; exit 1; }
+systemctl is-active --quiet mallakhamb.service && { echo "REFUSED: this VM runs the live API (active). Standby only." >&2; exit 1; }
+[ -x "$JAVA" ] && [ -f "$WAR_DIR/mallakhamb-backend.war" ] || { echo "Java or the war is missing" >&2; exit 1; }
+systemctl is-active --quiet mallakhamb-e2e-api && { echo "REFUSED: the nightly e2e is running now" >&2; exit 1; }
+install -d -m 0750 -o mallakhamb -g mallakhamb "$LOG" /run/mk-parallel
+install -d -m 0755 "$STATE"
+
+as_app() {   # $1 env file, $2 api origin, rest: command — in the Node release, as the app user
+  local envfile=$1 origin=$2; shift 2
+  runuser -u mallakhamb -- env -i PATH=/usr/bin:/bin HOME=/run/mk-parallel \
+    NODE_OPTIONS="--require $PRELOAD" E2E_API_ORIGIN="$origin" \
+    SETUP_LOCK_PATH="/run/mk-parallel/.setup-running-$(basename "$envfile" .env)" \
+    SEED_API_URL="$origin/api" PERF_BASE_URL="$origin" PERF_API_URL="$origin" \
+    bash -c "cd '$REL' && set -a && . '$envfile' && set +a && exec \"\$@\"" _ "$@"
+}
+
+# 1. The same skip checks as the nightly e2e (meet near, desk in use), unless --force.
+if [ -z "$FORCE" ]; then
+  if [ -f /etc/mallakhamb/NO_E2E ] || systemctl is-active --quiet mallakhamb-backup-meet.timer; then
+    echo "SKIPPED: meet day (NO_E2E or the meet backup timer)"; exit 0
+  fi
+  guard=$(as_app /etc/mallakhamb/app.env http://127.0.0.1:5011 env NODE_OPTIONS= node scripts/e2eGuard.js 2>&1); grc=$?
+  echo "$guard" | tail -2
+  [ "$grc" = 10 ] && { echo "SKIPPED by e2eGuard"; exit 0; }
+  [ "$grc" = 0 ] || { echo "e2eGuard could not run (exit $grc)" >&2; exit 11; }
+fi
+
+# 2. One environment per side: app.env + the nightly e2e's overrides, its own port, database, secrets.
+rnd() { openssl rand -hex "$1"; }
+render() {   # $1 side, $2 port, $3 mongo port
+  local side=$1 port=$2 mport=$3 uri="mongodb://127.0.0.1:$3/mallakhamb_e2e"
+  local token; token=$(rnd 24)
+  local over=(
+    "PORT='$port'" "MONGODB_URI='$uri'" "BACKUP_URI='$uri'" "MIGRATE_ON_START='false'" "RATE_LIMIT_ENABLED='false'"
+    "EMAIL_PROVIDER='none'" "EMAIL_CAPTURE='true'"
+    "EMAIL_USER=''" "EMAIL_PASS=''" "GMAIL_CLIENT_ID=''" "GMAIL_CLIENT_SECRET=''" "GMAIL_REFRESH_TOKEN=''"
+    "RAZORPAY_KEY_ID=''" "RAZORPAY_KEY_SECRET=''" "RAZORPAY_WEBHOOK_SECRET=''"
+    "DISCOUNT_CODE_ENABLED='true'" "DISCOUNT_CODE='E2E$(rnd 8 | tr a-f A-F)'" "JWT_SECRET='$(rnd 32)'"
+    "METRICS_TOKEN='$token'"
+    "E2E_COVERAGE_OUT='$LOG/$side-coverage.json'" "E2E_LATENCY_OUT='$LOG/$side-latency.json'"
+    "KEEP_ALIVE='false'" "ENABLE_DEBUG_ROUTES='false'" "LOG_DIR='$LOG/$side-app'" "SOCKET_PORT='$((port + 2))'"
+    "SEED_SEASON_LEAD_DAYS='14'"
+    "SEED_ADMIN_PASSWORD='E2e-$(rnd 12)-Aa1!'" "SEED_SUPERADMIN_PASSWORD='E2e-$(rnd 12)-Aa1!'"
+  )
+  local keys; keys=$(printf '%s\n' "${over[@]}" | cut -d= -f1 | paste -sd'|')
+  local tmp; tmp=$(mktemp)
+  { grep -vE "^(${keys})=" /etc/mallakhamb/app.env; printf '%s\n' "${over[@]}"; } > "$tmp"
+  install -m 640 -o root -g mallakhamb "$tmp" "$STATE/$side.env"; rm -f "$tmp"
+  printf '%s' "$token" > "$STATE/$side.token"; chown root:alloy "$STATE/$side.token"; chmod 0640 "$STATE/$side.token"
+  install -d -m 0750 -o mallakhamb -g mallakhamb "$LOG/$side-app"
+}
+render node 5011 27037
+render java 5021 27047
+
+# 3. Two throw-away MongoDBs (empty data dirs), as transient units like mallakhamb-e2e-mongod.
+mongo_up() {   # $1 side, $2 port
+  systemctl stop "mk-e2e-mongod-$1" 2>/dev/null; systemctl reset-failed "mk-e2e-mongod-$1" 2>/dev/null
+  rm -rf "$STATE/$1-db"; install -d -m 0750 -o mongodb -g mongodb "$STATE/$1-db"
+  systemd-run --quiet --unit "mk-e2e-mongod-$1" -p User=mongodb -p Group=mongodb -p MemoryMax=700M -p MemoryHigh=600M \
+    -p CPUWeight=50 -p Nice=5 -p NoNewPrivileges=true -p PrivateTmp=true \
+    /usr/bin/mongod --port "$2" --bind_ip 127.0.0.1 --dbpath "$STATE/$1-db" --wiredTigerCacheSizeGB 0.25 --nounixsocket --quiet
+}
+mongo_up node 27037
+mongo_up java 27047
+
+# 4. The two APIs as transient units, hardened like mallakhamb-e2e-api.
+api_props=(-p User=mallakhamb -p Group=mallakhamb -p NoNewPrivileges=true -p PrivateTmp=true -p ProtectSystem=full
+  -p ProtectHome=true -p "ReadWritePaths=$LOG" -p Nice=5 -p SuccessExitStatus=143 -p "EnvironmentFile=-/etc/mallakhamb/release.env")
+systemctl stop mk-e2e-api-node mk-e2e-api-java 2>/dev/null; systemctl reset-failed mk-e2e-api-node mk-e2e-api-java 2>/dev/null
+sleep 3
+systemd-run --quiet --unit mk-e2e-api-node "${api_props[@]}" -p "EnvironmentFile=$STATE/node.env" \
+  -p "WorkingDirectory=$REL" /usr/bin/node scripts/startup.js
+systemd-run --quiet --unit mk-e2e-api-java "${api_props[@]}" -p "EnvironmentFile=$STATE/java.env" \
+  -p "WorkingDirectory=$WAR_DIR" -p MemoryMax=900M \
+  -E "JAVA_TOOL_OPTIONS=-Duser.timezone=UTC -Xms256m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:ReservedCodeCacheSize=128m -Xss512k -XX:MaxDirectMemorySize=128m -XX:+UseCompactObjectHeaders" \
+  "$JAVA" -jar mallakhamb-backend.war
+for port in 5011 5021; do
+  for _ in $(seq 1 60); do curl -fsS -H 'X-Forwarded-Proto: https' "http://127.0.0.1:$port/api/health/live" >/dev/null 2>&1 && break; sleep 3; done
+  curl -fsS -H 'X-Forwarded-Proto: https' "http://127.0.0.1:$port/api/health/live" >/dev/null || { echo "API on $port never answered" >&2; FAILED=1; }
+done
+
+# 5. Alloy scrapes both while they run (separate scrape_job labels; the live dashboards never match them).
+cat > "$ALLOY_SNIPPET" <<EOF
+prometheus.scrape "mk_e2e_node" {
+  targets           = [{"__address__" = "127.0.0.1:5011"}]
+  metrics_path      = "/metrics"
+  scrape_interval   = "15s"
+  bearer_token_file = "$STATE/node.token"
+  forward_to        = [prometheus.relabel.mk_e2e_node.receiver]
+}
+prometheus.relabel "mk_e2e_node" {
+  rule {
+    target_label = "scrape_job"
+    replacement  = "mallakhamb-e2e-node"
+  }
+  forward_to = [prometheus.remote_write.grafana.receiver]
+}
+prometheus.scrape "mk_e2e_java" {
+  targets           = [{"__address__" = "127.0.0.1:5021"}]
+  metrics_path      = "/metrics"
+  scrape_interval   = "15s"
+  bearer_token_file = "$STATE/java.token"
+  forward_to        = [prometheus.relabel.mk_e2e_java.receiver]
+}
+prometheus.relabel "mk_e2e_java" {
+  rule {
+    target_label = "scrape_job"
+    replacement  = "mallakhamb-e2e-java"
+  }
+  forward_to = [prometheus.remote_write.grafana.receiver]
+}
+EOF
+alloy_on() { [ -f /etc/alloy/config.alloy.mk-orig ] || cp -p /etc/alloy/config.alloy /etc/alloy/config.alloy.mk-orig
+  cat /etc/alloy/config.alloy.mk-orig "$ALLOY_SNIPPET" > /etc/alloy/config.alloy; systemctl reload alloy || systemctl restart alloy; }
+alloy_off() { [ -f /etc/alloy/config.alloy.mk-orig ] && mv /etc/alloy/config.alloy.mk-orig /etc/alloy/config.alloy
+  rm -f "$ALLOY_SNIPPET"; systemctl reload alloy || systemctl restart alloy; }
+trap 'alloy_off; systemctl stop mk-e2e-api-node mk-e2e-api-java mk-e2e-mongod-node mk-e2e-mongod-java 2>/dev/null; rm -rf "$STATE"/node-db "$STATE"/java-db "$STATE"/*.env "$STATE"/*.token' EXIT
+alloy_on
+
+# 6. The season, both sides at once.
+run_side() {   # $1 side, $2 port
+  local origin="http://127.0.0.1:$2" start; start=$(date +%s)
+  as_app "$STATE/$1.env" "$origin" nice -n 5 node scripts/setupApi.js --yes > "$LOG/$1.log" 2>&1; local rc=$?
+  as_app "$STATE/$1.env" "$origin" node scripts/e2eLatency.js >> "$LOG/$1.log" 2>&1
+  as_app "$STATE/$1.env" "$origin" node scripts/e2eCoverage.js >> "$LOG/$1.log" 2>&1
+  echo "$1 rc=$rc seconds=$(( $(date +%s) - start ))" | tee -a "$LOG/summary.txt"
+}
+: > "$LOG/summary.txt"
+echo "started $(date -u +%FT%TZ): node 5011/27037, java 5021/27047; war $(readlink -f $WAR_DIR | xargs basename); release $(readlink -f /opt/mallakhamb/current | xargs basename | cut -c1-7)" | tee -a "$LOG/summary.txt"
+( while systemctl is-active --quiet mk-e2e-api-java || systemctl is-active --quiet mk-e2e-api-node; do
+    printf '%s node=%s java=%s avail=%s\n' "$(date -u +%T)" \
+      "$(ps -o rss= -p "$(systemctl show -p MainPID --value mk-e2e-api-node)" 2>/dev/null | tr -d ' ')" \
+      "$(ps -o rss= -p "$(systemctl show -p MainPID --value mk-e2e-api-java)" 2>/dev/null | tr -d ' ')" \
+      "$(awk '/MemAvailable/{print $2}' /proc/meminfo)"; sleep 10; done > "$LOG/rss.txt" ) &
+run_side node 5011 & N=$!
+run_side java 5021 & J=$!
+wait $N; wait $J
+sleep 75   # let Alloy take a final scrape of both before the APIs stop
+echo "finished $(date -u +%FT%TZ)" | tee -a "$LOG/summary.txt"
+cat "$LOG/summary.txt"

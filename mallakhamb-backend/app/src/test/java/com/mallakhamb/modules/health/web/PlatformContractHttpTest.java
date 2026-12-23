@@ -62,8 +62,8 @@ class PlatformContractHttpTest extends StepsContractTestBase {
         MemoryCheck steadyMemory() {
             return new MemoryCheck() {
                 @Override
-                public String status() {
-                    return "healthy";
+                public java.util.Map<String, Object> report() {
+                    return java.util.Map.of("status", "healthy");
                 }
             };
         }

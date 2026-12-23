@@ -294,8 +294,11 @@ public abstract class LoginContractTestBase {
         return out;
     }
 
+    /** Parameter whitespace and order aside: Tomcat writes {@code charset} last (drift; /metrics' Express order). */
     static String mediaType(String contentType) {
-        return contentType.replaceAll(";\\s*", ";").toLowerCase(Locale.ROOT);
+        String[] parts = contentType.toLowerCase(Locale.ROOT).split(";\\s*", -1);
+        java.util.Arrays.sort(parts, 1, parts.length);
+        return String.join(";", parts);
     }
 
     void replay() throws Exception {

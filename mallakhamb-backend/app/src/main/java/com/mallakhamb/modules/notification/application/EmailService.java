@@ -8,6 +8,7 @@ import com.mallakhamb.modules.notification.infrastructure.NoneProvider;
 import com.mallakhamb.modules.notification.infrastructure.ResendProvider;
 import com.mallakhamb.modules.notification.infrastructure.SmtpProvider;
 import com.mallakhamb.platform.config.AppProperties;
+import com.mallakhamb.platform.metrics.Metrics;
 import java.time.Clock;
 import java.util.Date;
 import java.util.LinkedHashMap;
@@ -88,18 +89,20 @@ public class EmailService {
 
     private final Provider provider;
     private final String providerName;
+    private final Metrics metrics;
     private final EmailLedger ledger;
     private final Clock clock;
     private volatile @Nullable Date localHeldUntil;
     private final ExecutorService background = Executors.newVirtualThreadPerTaskExecutor();
 
     @org.springframework.beans.factory.annotation.Autowired
-    public EmailService(AppProperties props, MongoTemplate mongo, Clock clock, EmailLedger ledger) {
-        this(providerFor(props, mongo, clock), props.email().provider(), ledger, clock);
+    public EmailService(AppProperties props, MongoTemplate mongo, Clock clock, EmailLedger ledger, Metrics metrics) {
+        this(providerFor(props, mongo, clock), props.email().provider(), ledger, clock, metrics);
         log.atInfo().addKeyValue("provider", providerName).log("Email service initialized");
     }
 
-    EmailService(Provider provider, String providerName, EmailLedger ledger, Clock clock) {
+    EmailService(Provider provider, String providerName, EmailLedger ledger, Clock clock, Metrics metrics) {
+        this.metrics = metrics;
         this.provider = provider;
         this.providerName = providerName;
         this.ledger = ledger;
@@ -147,11 +150,13 @@ public class EmailService {
         for (int attempt = 1; ; attempt++) {
             Date held = quotaHeldUntil();
             if (held != null) {
+                metrics.emailSent(providerName, false);
                 ledger.record(kind, EmailSendLogOutcome.REFUSED_QUOTA, competition, reservationId);
                 throw new QuotaExhaustedException(held);
             }
             try {
                 String messageId = provider.send(to, email);
+                metrics.emailSent(providerName, true);
                 ledger.record(kind, EmailSendLogOutcome.SENT, competition, reservationId);
                 return messageId;
             } catch (Exception e) {
@@ -160,10 +165,12 @@ public class EmailService {
                     localHeldUntil = until;
                     ledger.markQuotaExhausted(until);
                     log.atError().log("Email provider refused: daily sending limit reached");
+                    metrics.emailSent(providerName, false);
                     ledger.record(kind, EmailSendLogOutcome.REFUSED_QUOTA, competition, reservationId);
                     throw new QuotaExhaustedException(until);
                 }
                 if (attempt >= MAX_ATTEMPTS) {
+                    metrics.emailSent(providerName, false);
                     ledger.record(kind, EmailSendLogOutcome.FAILED, competition, reservationId);
                     throw e;
                 }

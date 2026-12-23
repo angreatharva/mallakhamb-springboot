@@ -46,6 +46,7 @@ class FilterChainOrderTest {
                         "CompressionFilter",
                         "ExpressSendFilter",
                         "HttpsBackstopFilter",
+                        "PrometheusFilter",
                         "CorsFilter",
                         "BodyParserFilter",
                         "CorrelationIdFilter",

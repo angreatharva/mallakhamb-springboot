@@ -3,6 +3,7 @@ package com.mallakhamb.platform.web.edge;
 import com.mallakhamb.platform.error.ErrorCode;
 import com.mallakhamb.platform.web.CorrelationIdFilter;
 import com.mallakhamb.platform.web.ErrorBody;
+import com.mallakhamb.platform.web.FilterOrder;
 import com.mallakhamb.platform.web.body.BodyParserFilter;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -51,6 +52,7 @@ public class CorsFilter extends OncePerRequestFilter {
                     .addKeyValue("origin", origin)
                     .addKeyValue("nodeEnv", nodeEnv)
                     .log("CORS blocked request");
+            request.setAttribute(FilterOrder.ERROR_BEFORE_ROUTING, true);
             BodyParserFilter.writeError(
                     response,
                     403,

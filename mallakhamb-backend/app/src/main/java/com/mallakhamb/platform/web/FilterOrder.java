@@ -33,5 +33,11 @@ public final class FilterOrder {
     public static final int CSRF = Ordered.HIGHEST_PRECEDENCE + 130;
     public static final int MONGO_SANITIZE = Ordered.HIGHEST_PRECEDENCE + 140;
 
+    /**
+     * Request attribute: a layer before routing refused with Node's {@code next(err)} (a bad body, a CORS origin), not
+     * with an answer of its own. Express has set the API mount by then, which the metrics {@code uri} label shows.
+     */
+    public static final String ERROR_BEFORE_ROUTING = FilterOrder.class.getName() + ".errorBeforeRouting";
+
     private FilterOrder() {}
 }

@@ -11,49 +11,51 @@ import java.util.List;
  */
 public enum MetricNames {
     /** Build and runtime identity; value is always 1 */
-    APP_INFO("app_info", "gauge", List.of("version", "service", "node"), List.of()),
+    APP_INFO("app_info", "gauge", "Build and runtime identity; value is always 1", List.of("version", "service", "node"), List.of()),
     /** HTTP server request duration by route pattern */
-    HTTP_SERVER_REQUESTS_SECONDS("http_server_requests_seconds", "histogram", List.of("method", "uri", "status", "outcome"), List.of(0.025d, 0.05d, 0.1d, 0.25d, 0.5d, 1d, 2.5d, 5d, 10d)),
+    HTTP_SERVER_REQUESTS_SECONDS("http_server_requests_seconds", "histogram", "HTTP server request duration by route pattern", List.of("method", "uri", "status", "outcome"), List.of(0.025d, 0.05d, 0.1d, 0.25d, 0.5d, 1d, 2.5d, 5d, 10d)),
     /** Login attempts, by role and outcome */
-    MALLAKHAMB_AUTH_LOGINS_TOTAL("mallakhamb_auth_logins_total", "counter", List.of("role", "outcome"), List.of()),
+    MALLAKHAMB_AUTH_LOGINS_TOTAL("mallakhamb_auth_logins_total", "counter", "Login attempts, by role and outcome", List.of("role", "outcome"), List.of()),
     /** Participation certificate downloads, by kind (pdf | zip) */
-    MALLAKHAMB_CERTIFICATE_DOWNLOADS_TOTAL("mallakhamb_certificate_downloads_total", "counter", List.of("kind"), List.of()),
+    MALLAKHAMB_CERTIFICATE_DOWNLOADS_TOTAL("mallakhamb_certificate_downloads_total", "counter", "Participation certificate downloads, by kind (pdf | zip)", List.of("kind"), List.of()),
     /** Participation certificates issued */
-    MALLAKHAMB_CERTIFICATES_ISSUED_TOTAL("mallakhamb_certificates_issued_total", "counter", List.of(), List.of()),
+    MALLAKHAMB_CERTIFICATES_ISSUED_TOTAL("mallakhamb_certificates_issued_total", "counter", "Participation certificates issued", List.of(), List.of()),
     /** Emails sent, by provider and outcome */
-    MALLAKHAMB_EMAILS_SENT_TOTAL("mallakhamb_emails_sent_total", "counter", List.of("provider", "outcome"), List.of()),
+    MALLAKHAMB_EMAILS_SENT_TOTAL("mallakhamb_emails_sent_total", "counter", "Emails sent, by provider and outcome", List.of("provider", "outcome"), List.of()),
     /** Razorpay webhooks received, by event and outcome */
-    MALLAKHAMB_PAYMENT_WEBHOOKS_TOTAL("mallakhamb_payment_webhooks_total", "counter", List.of("event", "outcome"), List.of()),
+    MALLAKHAMB_PAYMENT_WEBHOOKS_TOTAL("mallakhamb_payment_webhooks_total", "counter", "Razorpay webhooks received, by event and outcome", List.of("event", "outcome"), List.of()),
     /** Score sheet writes, by outcome */
-    MALLAKHAMB_SCORES_SUBMITTED_TOTAL("mallakhamb_scores_submitted_total", "counter", List.of("outcome"), List.of()),
+    MALLAKHAMB_SCORES_SUBMITTED_TOTAL("mallakhamb_scores_submitted_total", "counter", "Score sheet writes, by outcome", List.of("outcome"), List.of()),
     /** MongoDB command duration */
-    MONGODB_DRIVER_COMMANDS_SECONDS("mongodb_driver_commands_seconds", "histogram", List.of("command", "collection", "status"), List.of(0.005d, 0.01d, 0.025d, 0.05d, 0.1d, 0.25d, 0.5d, 1d, 2.5d)),
+    MONGODB_DRIVER_COMMANDS_SECONDS("mongodb_driver_commands_seconds", "histogram", "MongoDB command duration", List.of("command", "collection", "status"), List.of(0.005d, 0.01d, 0.025d, 0.05d, 0.1d, 0.25d, 0.5d, 1d, 2.5d)),
     /** MongoDB connections currently checked out */
-    MONGODB_DRIVER_POOL_CHECKEDOUT("mongodb_driver_pool_checkedout", "gauge", List.of(), List.of()),
+    MONGODB_DRIVER_POOL_CHECKEDOUT("mongodb_driver_pool_checkedout", "gauge", "MongoDB connections currently checked out", List.of(), List.of()),
     /** MongoDB connection check-outs that failed */
-    MONGODB_DRIVER_POOL_CHECKOUT_FAILED_TOTAL("mongodb_driver_pool_checkout_failed_total", "counter", List.of("reason"), List.of()),
+    MONGODB_DRIVER_POOL_CHECKOUT_FAILED_TOTAL("mongodb_driver_pool_checkout_failed_total", "counter", "MongoDB connection check-outs that failed", List.of("reason"), List.of()),
     /** Open connections in the MongoDB pool */
-    MONGODB_DRIVER_POOL_SIZE("mongodb_driver_pool_size", "gauge", List.of(), List.of()),
+    MONGODB_DRIVER_POOL_SIZE("mongodb_driver_pool_size", "gauge", "Open connections in the MongoDB pool", List.of(), List.of()),
     /** Operations waiting for a MongoDB connection */
-    MONGODB_DRIVER_POOL_WAITQUEUESIZE("mongodb_driver_pool_waitqueuesize", "gauge", List.of(), List.of()),
+    MONGODB_DRIVER_POOL_WAITQUEUESIZE("mongodb_driver_pool_waitqueuesize", "gauge", "Operations waiting for a MongoDB connection", List.of(), List.of()),
     /** Socket.IO clients currently connected */
-    SOCKETIO_CONNECTED_CLIENTS("socketio_connected_clients", "gauge", List.of(), List.of()),
+    SOCKETIO_CONNECTED_CLIENTS("socketio_connected_clients", "gauge", "Socket.IO clients currently connected", List.of(), List.of()),
     /** Socket.IO event handlers that threw */
-    SOCKETIO_EVENT_ERRORS_TOTAL("socketio_event_errors_total", "counter", List.of("event"), List.of()),
+    SOCKETIO_EVENT_ERRORS_TOTAL("socketio_event_errors_total", "counter", "Socket.IO event handlers that threw", List.of("event"), List.of()),
     /** Socket.IO event handler duration */
-    SOCKETIO_EVENT_HANDLER_SECONDS("socketio_event_handler_seconds", "histogram", List.of("event"), List.of(0.01d, 0.05d, 0.1d, 0.25d, 0.5d, 1d, 2.5d)),
+    SOCKETIO_EVENT_HANDLER_SECONDS("socketio_event_handler_seconds", "histogram", "Socket.IO event handler duration", List.of("event"), List.of(0.01d, 0.05d, 0.1d, 0.25d, 0.5d, 1d, 2.5d)),
     /** Socket.IO events received, by registered event name */
-    SOCKETIO_EVENTS_RECEIVED_TOTAL("socketio_events_received_total", "counter", List.of("event"), List.of()),
+    SOCKETIO_EVENTS_RECEIVED_TOTAL("socketio_events_received_total", "counter", "Socket.IO events received, by registered event name", List.of("event"), List.of()),
     /** Socket.IO rooms in use, excluding each socket's own room */
-    SOCKETIO_ROOMS("socketio_rooms", "gauge", List.of(), List.of());
+    SOCKETIO_ROOMS("socketio_rooms", "gauge", "Socket.IO rooms in use, excluding each socket's own room", List.of(), List.of());
 
     private final String metric;
     private final String type;
+    private final String help;
     private final List<String> labels;
     private final List<Double> buckets;
 
-    MetricNames(String metric, String type, List<String> labels, List<Double> buckets) {
+    MetricNames(String metric, String type, String help, List<String> labels, List<Double> buckets) {
         this.metric = metric;
+        this.help = help;
         this.type = type;
         this.labels = labels;
         this.buckets = buckets;
@@ -66,6 +68,10 @@ public enum MetricNames {
     /** {@code counter}, {@code gauge} or {@code histogram}, as prom-client names them. */
     public String type() {
         return type;
+    }
+
+    public String help() {
+        return help;
     }
 
     public List<String> labels() {

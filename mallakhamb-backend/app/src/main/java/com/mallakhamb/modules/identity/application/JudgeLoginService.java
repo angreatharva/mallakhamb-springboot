@@ -9,6 +9,7 @@ import com.mallakhamb.platform.error.AuthenticationException;
 import com.mallakhamb.platform.error.MessageKey;
 import com.mallakhamb.platform.json.JsStrings;
 import com.mallakhamb.platform.json.JsValues;
+import com.mallakhamb.platform.metrics.Metrics;
 import com.mallakhamb.platform.security.auth.TokenService;
 import java.time.Clock;
 import java.util.ArrayList;
@@ -41,9 +42,16 @@ public class JudgeLoginService {
     private final Clock clock;
     private final boolean lockoutEnabled;
     private final Lockout.Policy policy;
+    private final Metrics metrics;
 
     public JudgeLoginService(
-            UserAccounts accounts, JudgePanels panels, TokenService tokens, Clock clock, AppProperties properties) {
+            UserAccounts accounts,
+            JudgePanels panels,
+            TokenService tokens,
+            Clock clock,
+            AppProperties properties,
+            Metrics metrics) {
+        this.metrics = metrics;
         this.accounts = accounts;
         this.panels = panels;
         this.tokens = tokens;
@@ -55,6 +63,20 @@ public class JudgeLoginService {
 
     /** {@code { judge, token, competition, competitions }}. */
     public Map<String, Object> login(@Nullable Object email, @Nullable Object password) {
+        String outcome = "failure";
+        try {
+            Map<String, Object> data = signIn(email, password);
+            outcome = "success";
+            return data;
+        } catch (LoginRefused e) {
+            outcome = "locked"; // the only refusal signIn raises
+            throw e;
+        } finally {
+            metrics.login("judge", outcome);
+        }
+    }
+
+    private Map<String, Object> signIn(@Nullable Object email, @Nullable Object password) {
         // String(email || '').trim().toLowerCase()
         String normalized = JsStrings.trim(JsValues.truthy(email) ? JsValues.string(email) : "")
                 .toLowerCase(Locale.ROOT);
