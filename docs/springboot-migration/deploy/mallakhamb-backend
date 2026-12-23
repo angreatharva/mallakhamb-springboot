@@ -1,23 +1,34 @@
 #!/usr/bin/env bash
-# mallakhamb-backend node|java|status — choose which runtime mallakhamb.service (and the e2e API) starts (05 §1).
+# mallakhamb-backend node|java|e2e|status — choose which runtime mallakhamb.service and the e2e API start (05 §1).
+#   e2e  = Java for the nightly e2e API only; the live unit and Caddy stay Node (Stage 6 on the standby, K162).
+# The war lives in /opt/mallakhamb/java/<sha>/ (current -> the one in use), outside the Node release dirs
+# that mallakhamb-deploy replaces and prunes.
 # The unit names never change, so mallakhamb-promote/-demote/-role and the backup guards need no edits.
 # Copy to /usr/local/bin with the drop-ins in /usr/local/share/mallakhamb/ (install.sh, Stage 6).
 set -euo pipefail
-MODE="${1:?usage: mallakhamb-backend node|java|status}"
+MODE="${1:?usage: mallakhamb-backend node|java|e2e|status}"
 SHARE=/usr/local/share/mallakhamb
 LIVE_DROPIN=/etc/systemd/system/mallakhamb.service.d/backend.conf
 E2E_DROPIN=/etc/systemd/system/mallakhamb-e2e-api.service.d/backend.conf
 SNIPPET=/etc/caddy/snippets/socket-upstream
 
-current() { if [ -f "$LIVE_DROPIN" ]; then echo java; else echo node; fi; }
+current() { if [ -f "$LIVE_DROPIN" ]; then echo java; elif [ -f "$E2E_DROPIN" ]; then echo "node (e2e: java)"; else echo node; fi; }
 [ "$MODE" = status ] && { echo "backend: $(current)"; exit 0; }
 [ "$(id -u)" = 0 ] || { echo "run as root" >&2; exit 1; }
 
+need_java() {
+  [ -f /opt/mallakhamb/java/current/mallakhamb-backend.war ] || { echo "no /opt/mallakhamb/java/current/mallakhamb-backend.war" >&2; exit 1; }
+  [ -x /usr/lib/jvm/temurin-25-jre-arm64/bin/java ] || { echo "Temurin 25 is not installed (install-java.sh)" >&2; exit 1; }
+}
 case "$MODE" in
+  e2e)
+    need_java
+    install -D -m 0644 "$SHARE/backend-java-e2e.conf" "$E2E_DROPIN"
+    systemctl daemon-reload
+    echo "backend: $(current)"; exit 0
+    ;;
   java)
-    WAR=/opt/mallakhamb/current/backend/mallakhamb-backend.war
-    [ -f "$WAR" ] || { echo "no $WAR in the current release: deploy a release that has the Java build" >&2; exit 1; }
-    [ -x /usr/lib/jvm/temurin-25-jre-arm64/bin/java ] || { echo "Temurin 25 is not installed (install-java.sh)" >&2; exit 1; }
+    need_java
     install -D -m 0644 "$SHARE/backend-java.conf" "$LIVE_DROPIN"
     install -D -m 0644 "$SHARE/backend-java-e2e.conf" "$E2E_DROPIN"
     install -m 0644 "$SHARE/socket-upstream.java" "$SNIPPET.new"
@@ -26,7 +37,7 @@ case "$MODE" in
     rm -f "$LIVE_DROPIN" "$E2E_DROPIN"
     install -m 0644 "$SHARE/socket-upstream.node" "$SNIPPET.new"
     ;;
-  *) echo "usage: mallakhamb-backend node|java|status" >&2; exit 1 ;;
+  *) echo "usage: mallakhamb-backend node|java|e2e|status" >&2; exit 1 ;;
 esac
 
 # Validate as the caddy user: as root, `caddy validate` creates root-owned log files that later stop Caddy.
