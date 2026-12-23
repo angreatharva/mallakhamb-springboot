@@ -302,7 +302,7 @@
   "full": {
     "scoring/calculateIndividualScore": {
       "cases": 200013,
-      "sha256": "949fc771dfae0c39c80ee36c085727a69019a4105765109780db856b514e42c3"
+      "sha256": "5689fb4ac81a87224ad073fd6eb06d1c7bc82b4aca1fdbf844175ce3b98c0b1d"
     },
     "scoring/calculateFinalScore": {
       "cases": 200007,
@@ -310,11 +310,11 @@
     },
     "scoring/calculateTimeDeduction": {
       "cases": 200031,
-      "sha256": "8f53a5b37b30466959184865d42e887b9419b2e57c6671e8df1af0830692746c"
+      "sha256": "556bae5ec4721eb9f763e56e2994d71018676823fc67dc2ce81d169c333c1b85"
     },
     "scoring/calculateCompletePlayerScore": {
       "cases": 200005,
-      "sha256": "13a84ee572f20ea35093bdd02f5a266ce550b816eba89a7f1b12b9f54768ea4f"
+      "sha256": "caafbad263f357402fb5045b0aab21acc76b7062e821c7108d1354f8ba30a2bd"
     },
     "scoring/getTolerance": {
       "cases": 200029,
@@ -390,11 +390,11 @@
     },
     "fees/calculateTeamPaymentAmount": {
       "cases": 200003,
-      "sha256": "d7f7f18f633d1bb0225969798be66090f7ba34ff8f42fed2862589f64682d071"
+      "sha256": "5c692133f2556e8e68ad1b899f0e31c2a9c88c1f98752b6285f93cb9fa949190"
     },
     "fees/paidEntriesAfterPayment": {
       "cases": 200000,
-      "sha256": "0cfe54c33fdbcb0caeaa629764a56bc78e93e47e64e26a71280b20f2297c0c8b"
+      "sha256": "bee2afdca2b991c3fabfc62146977390800623f54271002698faf52e6c7a449d"
     },
     "fees/calculatePlayerAdditionAmount": {
       "cases": 200000,
@@ -410,11 +410,11 @@
     },
     "eligibility/checkAgeGroup": {
       "cases": 200006,
-      "sha256": "ffc8101d6284a62f49703783105174cc548b97a14f5f9822542f0bcd57fe648c"
+      "sha256": "a6002dec0b3cd35e07bad6d11448bb3247cdd9f18ebcfbf251fa205727712efb"
     },
     "eligibility/eligibleAgeGroups": {
       "cases": 200000,
-      "sha256": "9ab46d7ac6c89f5efc08c3e97ff2fa6328be5dc452da5f5f02395183bb40700c"
+      "sha256": "99cc637e4c5dcd3082ab399ab5048fe951337e9a1f42cffb60f89a718e31786a"
     },
     "eligibility/normalizeCustomAgeGroups": {
       "cases": 200005,
@@ -587,6 +587,14 @@
     "jssort/sortWithNaN": {
       "cases": 10000,
       "sha256": "36ff4457e81e390c9f99653d7141ddae9fd93b92a83e96d60bf0e3ba04e871eb"
+    },
+    "team/rankOverallTeamChampionship": {
+      "cases": 50004,
+      "sha256": "209dcb7a474decfebabe91c10ccd945db9f683e8c668b904b9a998067c98076e"
+    },
+    "fees/ageGenderBreakdown": {
+      "cases": 200000,
+      "sha256": "cadb9395436b6df0e49b02ab411f6e485b987b771fe090d8e1a399de3f0aa92c"
     }
   },
   "clock": "2026-11-24T06:30:00.000Z",

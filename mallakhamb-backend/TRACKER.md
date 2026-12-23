@@ -44,7 +44,8 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 - [x] Context-pack builder (07 §2): `npm run context-pack -- <opId>|--all` → `build/context-packs/` (298 packs: 89 traced, 209 static; ≤ 12k tokens per file, K41)
 - [x] `--target` for `testApi.js`: not applicable here (`Server/` is read-only; `twin:replay --url` covers it, K42)
 - [x] `gen-enums`, `gen-catalogues` report mode → `generated/VOCABULARY-DRIFT.md`; every row decided in doc 11
-- [!] Node performance baseline on the OCI VM shape: shared infrastructure, **after 21 Dec**
+- [!] Node performance baseline on the OCI VM shape: shared infrastructure, **after 21 Dec**. VM facts recorded (K160): A1.Flex 1 OCPU / 4 GB aarch64, UTC, Node 24.22. Not run: load on production Node is off-limits; needs a throwaway VM of that shape or an owner window
+- [x] O4 time zone answered on both VMs: UTC; golden vectors re-checked on production's Node 24.22, full-set manifest refreshed (K160)
 
 ## Stage 2 — foundation (outline; details in 06)
 
@@ -142,6 +143,7 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 
 | Date | Task | Note |
 |---|---|---|
+| 2026-12-23 | Stage 0/1 VM checks | Read-only SSH to both VMs: UTC (O4 closed), A1.Flex 1/4 GB, Node 24.22 at `decb4c0`. Vectors hold on Node 24 (jsnumber inputs drift, answers equal; Java full set 199/0). Full-set manifest refreshed. Stage 0 has nothing left (K160). |
 | 2026-11-24 | S0.1 | Doc 10 written. Boot 4.2.0 adopted. Three owner questions raised. The audit is 44 commits stale. |
 | 2026-11-24 | S0.2, S0.7 | Owner approved O1–O3 → D10–D12 in README. 4.1.2 references updated to 4.2.0. Morning queue M0–M6 planned. |
 | 2026-11-24 | M0, M1 | Network fine. `./gradlew build` green (Gradle 9.9.2, JDK 25.0.5); the boot war starts in 2.1 s. The build emits 3 artifacts (plain jar, plain war, boot war), fixed in M3. |

@@ -27,7 +27,7 @@ into `master` only at cutover. Until then `master` stays Node-deployable.
 
 ### Stage 0: before 21 Dec (now)
 - [x] Plan written (this directory).
-- [ ] Owner reviews and approves the plan, or asks for changes.
+- [x] Owner reviews and approves the plan, or asks for changes. (Approved 2026-11-24: O1–O3 → D10–D12.)
 - Nothing else. No code, CI, VM, branch push or Render change (D2).
 
 ### Stage 1: Discovery refresh and recordings (21 → 27 Dec)
