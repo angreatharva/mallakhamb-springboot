@@ -2,6 +2,8 @@ package com.mallakhamb.engines.fees;
 
 import static com.mallakhamb.engines.testing.EngineVectors.check;
 
+import com.ibm.icu.text.Collator;
+import com.ibm.icu.util.ULocale;
 import java.time.Instant;
 import org.junit.jupiter.api.Test;
 
@@ -48,6 +50,12 @@ class FeesGoldenTest {
                 "fees",
                 "paidEntriesAfterPayment",
                 c -> Fees.paidEntriesAfterPayment(c.arg(0), c.arg(1), c.arg(2), c.arg(3), NOW));
+    }
+
+    @Test
+    void ageGenderBreakdown() {
+        Collator icu = Collator.getInstance(ULocale.ROOT);
+        check("fees", "ageGenderBreakdown", c -> Fees.ageGenderBreakdown(c.arg(0), (a, b) -> icu.compare(a, b)));
     }
 
     @Test

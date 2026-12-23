@@ -33,6 +33,7 @@ const { toCanonicalApparatus } = require('../../utils/data/apparatus.util');
 const { offeredApparatus, hasGenderApparatus } = require('../../utils/data/competition-apparatus.util');
 const { hasRoomInSquad } = require('../../utils/scoring/team-championship.util');
 const { idStr } = require('../../utils/data/objectid.util');
+const { coachMayEnter } = require('../../utils/competition/coach-invite.util');
 const { rosterAtLevelFilter } = require('../../utils/data/player-team.util');
 const {
   calculateTeamPaymentAmount,
@@ -181,14 +182,25 @@ class CoachService extends UserService {
     return created;
   }
 
-  async getOpenCompetitions() {
+  /**
+   * Upcoming meets this coach may enter: a State / National / International
+   * meet only if they are invited or already entered (coach-invite.util).
+   *
+   * @param {*} [coachId] - the team's coach; omitted = no invite filter
+   */
+  async getOpenCompetitions(coachId) {
     if (!this.competitionRepository) {
       return [];
     }
-    return this.competitionRepository.find({ status: 'upcoming', isDeleted: false }, { sort: { startDate: 1 } });
+    const open = await this.competitionRepository.find({ status: 'upcoming', isDeleted: false }, { sort: { startDate: 1 } });
+    return coachId ? open.filter((c) => coachMayEnter(c, coachId)) : open;
   }
 
-  async registerTeamForCompetition(teamId, competitionId, coachId) {
+  /**
+   * @param {{byDesk?: boolean}} [options] - `byDesk`: an admin entering the
+   *   coach at the walk-in desk, which is the invitation itself
+   */
+  async registerTeamForCompetition(teamId, competitionId, coachId, { byDesk = false } = {}) {
     // Validate team belongs to coach
     const team = await this.teamRepository.findById(teamId);
     if (!team) {
@@ -214,6 +226,10 @@ class CoachService extends UserService {
       rt => rt.team.toString() === teamId.toString()
     );
     
+    if (!existingRegistration && !byDesk && !coachMayEnter(competition, coachId)) {
+      throw new AuthorizationError('This competition is by invitation only. Ask the competition office to invite you.');
+    }
+
     if (existingRegistration) {
       this.logger?.info?.('Team already registered for competition', { teamId, competitionId });
       return { 
@@ -891,21 +907,26 @@ class CoachService extends UserService {
     if (registeredTeam.isSubmitted) {
       return { coachId, competitionId, submitted: true, alreadySubmitted: true, amountPaid: 0 };
     }
-    if (!(registeredTeam.paidEntries || []).length) {
-      throw new ValidationError('This team has not paid yet — use Pay Fees to submit it.');
-    }
     if (!(registeredTeam.players || []).length) {
       throw new ValidationError('Add at least one player before submitting the team.');
     }
     const now = new Date();
+    // A team that never paid can only come here when the meet is free (₹0
+    // player fee); it gets the registration window a paid entry would.
+    const freeEntry = !(registeredTeam.paidEntries || []).length;
+    if (freeEntry) assertPaymentWindowOpen(competition, now);
     const amount = calculateTeamPaymentAmount(registeredTeam.players, competition, now, registeredTeam.paidEntries);
     if (amount !== 0) {
-      throw new ValidationError(`₹${amount} is still due for the players added since the team was paid — use Pay Fees.`);
+      throw new ValidationError(freeEntry
+        ? 'This team has not paid yet — use Pay Fees to submit it.'
+        : `₹${amount} is still due for the players added since the team was paid — use Pay Fees.`);
     }
     await this.competitionRepository.updateRegistrationFields(competitionId, registeredTeam.team, {
       isSubmitted: true,
       submittedAt: now,
       paymentStatus: 'completed',
+      // replacements move into the paid places of the players they replaced
+      paidEntries: paidEntriesAfterPayment(registeredTeam.players, registeredTeam.paidEntries, competition, now),
     });
     if (this.transactionRepository) {
       const team = await this.teamRepository.findById(registeredTeam.team);
@@ -917,14 +938,16 @@ class CoachService extends UserService {
         team: registeredTeam.team,
         coach: coachId,
         paymentStatus: 'completed',
-        description: `Team ${team?.name || '(unnamed)'} submitted again after a reopen — every player already paid`,
-        metadata: { resubmitted: true, playerCount: registeredTeam.players.length, submittedAt: now },
+        description: freeEntry
+          ? `Team ${team?.name || '(unnamed)'} submitted — the meet charges no fee`
+          : `Team ${team?.name || '(unnamed)'} submitted again after a reopen — every player already paid`,
+        metadata: { resubmitted: !freeEntry, freeEntry, playerCount: registeredTeam.players.length, submittedAt: now },
       }]);
     }
     this.logger?.info?.('Reopened team submitted again, nothing to pay', {
       coachId, competitionId, teamId: registeredTeam.team, playerCount: registeredTeam.players.length,
     });
-    return { coachId, competitionId, submitted: true, amountPaid: 0 };
+    return { coachId, competitionId, submitted: true, amountPaid: 0, freeEntry };
   }
 
   /**

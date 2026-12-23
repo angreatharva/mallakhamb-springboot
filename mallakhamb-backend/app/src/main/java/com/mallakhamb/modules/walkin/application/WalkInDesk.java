@@ -121,7 +121,7 @@ public class WalkInDesk {
     // ---- the coach
     // ---------------------------------------------------------------------------------------------------
 
-    private Map<String, Object> coachCard(Document coach, @Nullable Document team) {
+    Map<String, Object> coachCard(Document coach, @Nullable Document team) {
         Map<String, Object> card = new LinkedHashMap<>();
         card.put("_id", coach.get("_id"));
         for (String key : List.of("firstName", "lastName", "email")) {

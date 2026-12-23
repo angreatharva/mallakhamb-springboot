@@ -1,5 +1,7 @@
 package com.mallakhamb.modules.notification.application;
 
+import com.mallakhamb.kernel.vocabulary.EmailSendLogOutcome;
+import com.mallakhamb.kernel.vocabulary.PasswordResetRequestDelivery;
 import com.mallakhamb.modules.notification.infrastructure.EmailTemplates.Email;
 import com.mallakhamb.modules.notification.infrastructure.GmailApiProvider;
 import com.mallakhamb.modules.notification.infrastructure.NoneProvider;
@@ -7,11 +9,15 @@ import com.mallakhamb.modules.notification.infrastructure.ResendProvider;
 import com.mallakhamb.modules.notification.infrastructure.SmtpProvider;
 import com.mallakhamb.platform.config.AppProperties;
 import java.time.Clock;
+import java.util.Date;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -42,34 +48,123 @@ public class EmailService {
     /** validateEmail: {@code /^[^\s@]+@[^\s@]+\.[^\s@]+$/}. */
     private static final Pattern ADDRESS = Pattern.compile("[^\\s@]+@[^\\s@]+\\.[^\\s@]+");
 
+    /** error.code EMAIL_QUOTA_EXHAUSTED: what every send gets while the daily limit is reached. */
+    public static class QuotaExhaustedException extends Exception {
+        private final Date retryAt;
+
+        QuotaExhaustedException(Date until) {
+            super("Daily email limit reached; sending resumes around "
+                    + com.mallakhamb.platform.json.JsJson.isoString(until.getTime()));
+            this.retryAt = until;
+        }
+
+        public Date retryAt() {
+            return retryAt;
+        }
+    }
+
+    /** A provider's refusal that carries the HTTP status ({@code error.status}: Gmail's 429 is the daily limit). */
+    public static class ProviderRefusedException extends IllegalStateException {
+        private final int status;
+
+        public ProviderRefusedException(int status, String message) {
+            super(message);
+            this.status = status;
+        }
+
+        public int status() {
+            return status;
+        }
+    }
+
     private static final int MAX_ATTEMPTS = 3;
     private static final long RETRY_DELAY_MS = 1000;
 
+    private static final long DAY_MS = 24L * 60 * 60 * 1000;
+    private static final Pattern RETRY_AFTER =
+            Pattern.compile("retry after\\s+([0-9T:.\\-]+Z)", Pattern.CASE_INSENSITIVE);
+    private static final Pattern LIMIT_EXCEEDED =
+            Pattern.compile("limit exceeded|rate limit", Pattern.CASE_INSENSITIVE);
+
     private final Provider provider;
+    private final String providerName;
+    private final EmailLedger ledger;
+    private final Clock clock;
+    private volatile @Nullable Date localHeldUntil;
     private final ExecutorService background = Executors.newVirtualThreadPerTaskExecutor();
 
-    public EmailService(AppProperties props, MongoTemplate mongo, Clock clock) {
-        String name = props.email().provider();
-        this.provider = switch (name) {
+    @org.springframework.beans.factory.annotation.Autowired
+    public EmailService(AppProperties props, MongoTemplate mongo, Clock clock, EmailLedger ledger) {
+        this(providerFor(props, mongo, clock), props.email().provider(), ledger, clock);
+        log.atInfo().addKeyValue("provider", providerName).log("Email service initialized");
+    }
+
+    EmailService(Provider provider, String providerName, EmailLedger ledger, Clock clock) {
+        this.provider = provider;
+        this.providerName = providerName;
+        this.ledger = ledger;
+        this.clock = clock;
+    }
+
+    private static Provider providerFor(AppProperties props, MongoTemplate mongo, Clock clock) {
+        return switch (props.email().provider()) {
             case "none" -> new NoneProvider(props.email().capture(), mongo, clock);
             case "gmail-api" -> new GmailApiProvider(props.email().gmailApi());
             case "resend" -> new ResendProvider(props.email().resend());
             default -> new SmtpProvider(props.email().nodemailer()); // Node: anything else is nodemailer
         };
-        log.atInfo().addKeyValue("provider", name).log("Email service initialized");
     }
 
-    /** sendEmail then sendWithRetry: the address checked, three attempts. Throws the last failure. */
-    void send(String to, Email email) throws Exception {
+    /**
+     * sendEmail then sendWithRetry: the address checked, then up to three attempts. While the daily limit is reached
+     * the provider is not called (a held send, no retries); a provider's 429 raises the shared flag. Every attempt that
+     * ends is a ledger row. Throws the last failure.
+     */
+    void send(String to, Email email, String kind, @Nullable Object competition) throws Exception {
         if (!ADDRESS.matcher(to).matches()) {
             throw new IllegalArgumentException("Invalid email address");
         }
+        attempts(to, email, kind, competition, null);
+    }
+
+    /**
+     * {@code sendEmail({ to, subject, text, html, kind, competition, reservationId })} for the certificates desk: the
+     * same send, its ledger row taking over the reserved slot; the provider's message id. A bad address is refused
+     * before any attempt (and so before any ledger row), with the address in the message as Node has it.
+     */
+    public String sendReserved(
+            String to, Email email, String kind, @Nullable Object competition, @Nullable String reservationId)
+            throws Exception {
+        if (!ADDRESS.matcher(to).matches()) {
+            throw new IllegalArgumentException("Invalid email address: " + to);
+        }
+        return attempts(to, email, kind, competition, reservationId);
+    }
+
+    private String attempts(
+            String to, Email email, String kind, @Nullable Object competition, @Nullable String reservationId)
+            throws Exception {
         for (int attempt = 1; ; attempt++) {
+            Date held = quotaHeldUntil();
+            if (held != null) {
+                ledger.record(kind, EmailSendLogOutcome.REFUSED_QUOTA, competition, reservationId);
+                throw new QuotaExhaustedException(held);
+            }
             try {
-                provider.send(to, email);
-                return;
+                String messageId = provider.send(to, email);
+                ledger.record(kind, EmailSendLogOutcome.SENT, competition, reservationId);
+                return messageId;
             } catch (Exception e) {
+                if (isQuotaRefusal(e)) {
+                    Date until = retryTimeOf(e, clock.millis());
+                    localHeldUntil = until;
+                    ledger.markQuotaExhausted(until);
+                    log.atError().log("Email provider refused: daily sending limit reached");
+                    ledger.record(kind, EmailSendLogOutcome.REFUSED_QUOTA, competition, reservationId);
+                    throw new QuotaExhaustedException(until);
+                }
                 if (attempt >= MAX_ATTEMPTS) {
+                    ledger.record(kind, EmailSendLogOutcome.FAILED, competition, reservationId);
                     throw e;
                 }
                 log.atWarn().addKeyValue("attempt", attempt).log("Email send failed, retrying");
@@ -78,19 +173,97 @@ public class EmailService {
         }
     }
 
+    /** isQuotaRefusal: Gmail answers 429 (and, for some limits, 403 "...Limit Exceeded"). */
+    private static boolean isQuotaRefusal(Exception e) {
+        if (!(e instanceof ProviderRefusedException r)) {
+            return false;
+        }
+        return r.status() == 429
+                || (r.status() == 403
+                        && LIMIT_EXCEEDED
+                                .matcher(String.valueOf(r.getMessage()))
+                                .find());
+    }
+
+    /** retryTimeOf: Gmail's "Retry after <ISO time>" when it is later than now, else a full 24 hours. */
+    private static Date retryTimeOf(Exception e, long now) {
+        java.util.regex.Matcher m = RETRY_AFTER.matcher(String.valueOf(e.getMessage()));
+        if (m.find()) {
+            try {
+                long at = java.time.Instant.parse(m.group(1)).toEpochMilli();
+                if (at > now) {
+                    return new Date(at);
+                }
+            } catch (java.time.format.DateTimeParseException ignored) {
+                // not a time: the full day
+            }
+        }
+        return new Date(now + DAY_MS);
+    }
+
+    /** quotaHeldUntil: the later of this process's own flag and the shared one, or null. */
+    @Nullable Date quotaHeldUntil() {
+        long now = clock.millis();
+        Date until = localHeldUntil != null && localHeldUntil.getTime() > now ? localHeldUntil : null;
+        if (until == null) {
+            localHeldUntil = null;
+        }
+        Date shared = ledger.settings(false).quotaExhaustedUntil();
+        if (shared != null && shared.getTime() > now && (until == null || shared.after(until))) {
+            until = shared;
+        }
+        return until;
+    }
+
+    /** getQuotaStatus(): the shared count and the flag for the Help Desk banner, led by the provider's name. */
+    public Map<String, Object> quotaStatus() {
+        Date now = new Date(clock.millis());
+        Map<String, Object> status = ledger.status(now);
+        Date local = localHeldUntil != null && localHeldUntil.after(now) ? localHeldUntil : null;
+        Object shared = status.get("quotaExhaustedUntil");
+        if (local != null
+                && (shared == null
+                        || local.getTime()
+                                > java.time.Instant.parse(String.valueOf(shared))
+                                        .toEpochMilli())) {
+            status.put("exhausted", true);
+            status.put("quotaExhaustedUntil", com.mallakhamb.platform.json.JsJson.isoString(local.getTime()));
+        }
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("provider", providerName);
+        out.putAll(status);
+        return out;
+    }
+
+    /** The settings the Help Desk edits. */
+    public EmailLedger ledger() {
+        return ledger;
+    }
+
     /**
-     * {@code _sendInBackground(what, ...)}: the send started and left; its failure logged with {@code what}. The
-     * address is never logged.
+     * {@code _attemptSend}: the send started and left (in the background unless the provider is inline); resolves to
+     * how it ended, {@code sent}, {@code failed}, {@code held_quota} or {@code no_email}. The failure is logged with
+     * {@code what}, never the address.
      */
-    public void inBackground(String what, String to, Email email) {
+    public CompletableFuture<String> inBackground(String what, @Nullable String to, Email email, String kind) {
+        if (to == null || to.isEmpty()) {
+            return CompletableFuture.completedFuture(PasswordResetRequestDelivery.NO_EMAIL.wire());
+        }
+        CompletableFuture<String> result = new CompletableFuture<>();
         Runnable task = () -> {
             try {
-                send(to, email);
+                send(to, email, kind, null);
                 log.atInfo().log(what + " email sent");
+                result.complete(PasswordResetRequestDelivery.SENT.wire());
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
+                result.complete(PasswordResetRequestDelivery.FAILED.wire());
+            } catch (QuotaExhaustedException e) {
+                log.atError().log(what + " email held: the daily email limit is reached");
+                result.complete(PasswordResetRequestDelivery.HELD_QUOTA.wire());
             } catch (Exception e) {
                 log.atError().addKeyValue("error", e.getMessage()).log("Failed to send " + what + " email");
+                result.complete(PasswordResetRequestDelivery.FAILED.wire());
             }
         };
         if (provider.inline()) {
@@ -98,6 +271,7 @@ public class EmailService {
         } else {
             background.execute(task);
         }
+        return result;
     }
 
     /**

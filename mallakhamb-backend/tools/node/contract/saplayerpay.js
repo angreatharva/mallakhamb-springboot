@@ -119,7 +119,8 @@ const STEPS = [
       mongoPort: 27199,
       nodePort: 5171,
       db: 'twin_test_saplayerpay_e2e',
-      collections: ['competitions', 'players', 'transactions', 'e2e_razorpay', 'e2e_outbox'],
+      collections: ['competitions', 'players', 'transactions', 'e2e_razorpay', 'e2e_outbox', 'emailsendlogs'],
+      unorderedDocs: ['emailsendlogs'],
       nodeEnv: {
         EMAIL_CAPTURE: 'true',
         RAZORPAY_KEY_ID: KEY_ID,

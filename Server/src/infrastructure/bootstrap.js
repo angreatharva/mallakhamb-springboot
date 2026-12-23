@@ -24,6 +24,7 @@ const CacheWarmer = require('../services/cache/cache-warmer');
 const EmailService = require('../services/email/email.service');
 const TokenService = require('../services/auth/token.service');
 const OTPService = require('../services/auth/otp.service');
+const PasswordResetLog = require('../services/auth/password-reset-log.service');
 const AuthenticationService = require('../services/auth/authentication.service');
 const AccountService = require('../services/auth/account.service');
 const AccountRequestService = require('../services/auth/account-request.service');
@@ -48,6 +49,7 @@ const CompetitionService = require('../services/competition/competition.service'
 const CompetitionStatusService = require('../services/competition/competition-status.service');
 const RegistrationService = require('../services/competition/registration.service');
 const PerformanceOrderService = require('../services/competition/performance-order.service');
+const EntriesLotsExportService = require('../services/export/entries-lots-export.service');
 const TeamService = require('../services/team/team.service');
 const ScoringService = require('../services/scoring/scoring.service');
 const CalculationService = require('../services/scoring/calculation.service');
@@ -87,6 +89,11 @@ const RequestCoalescingMiddleware = require('../middleware/request-coalescing.mi
 // Phase 2A — Redis + token invalidation
 const RedisClient = require('./redis-client');
 const TokenInvalidationService = require('../services/auth/token-invalidation.service');
+// Participation certificates (docs/participation-certificates-plan.md). Required
+// here, not lazily, so their models are registered before index reconciliation.
+const CertificateService = require('../services/certificates/certificate.service');
+const CertificateTemplateService = require('../services/certificates/certificate-template.service');
+const CertificateMailService = require('../services/certificates/certificate-mail.service');
 const { setTokenInvalidationService } = require('../utils/security/token-invalidation.util');
 
 
@@ -115,6 +122,20 @@ function withQualification(c, service) {
   Object.defineProperty(service, 'qualificationService', {
     get: () => c.resolve('qualificationService'), configurable: true,
   });
+  return service;
+}
+
+/**
+ * Every score write and lock nudges the certificate reconciler (debounced).
+ * Resolved lazily, so harnesses that never touch certificates are unchanged.
+ */
+function withCertificates(c, service) {
+  service.certificates = {
+    nudge: (competitionId) => {
+      if (c.has && !c.has('certificateService')) return;
+      c.resolve('certificateService').nudge(competitionId);
+    },
+  };
   return service;
 }
 
@@ -182,16 +203,25 @@ function bootstrap() {
     c.resolve('logger'),
     c.resolve('refreshTokenRepository'),
   ), 'singleton');
-  container.register('otpService', (c) => new OTPService(
-    c.resolve('config'),
-    c.resolve('logger'),
-    c.resolve('playerRepository'),
-    c.resolve('coachRepository'),
-    c.resolve('adminRepository'),
-    c.resolve('emailService'),
-    c.resolve('judgeRepository'),
-    c.resolve('judgeAccountRepository')
-  ), 'singleton');
+  // The Password Help Desk's reset-request log (docs/participation-certificates-plan.md, Part B).
+  container.register('passwordResetLog', (c) => new PasswordResetLog({
+    config: c.resolve('config'),
+    logger: c.resolve('logger'),
+  }), 'singleton');
+  container.register('otpService', (c) => {
+    const service = new OTPService(
+      c.resolve('config'),
+      c.resolve('logger'),
+      c.resolve('playerRepository'),
+      c.resolve('coachRepository'),
+      c.resolve('adminRepository'),
+      c.resolve('emailService'),
+      c.resolve('judgeRepository'),
+      c.resolve('judgeAccountRepository')
+    );
+    service.resetLog = c.resolve('passwordResetLog');
+    return service;
+  }, 'singleton');
   container.register('authenticationService', (c) => new AuthenticationService(
     c.resolve('playerRepository'),
     c.resolve('coachRepository'),
@@ -301,6 +331,7 @@ function bootstrap() {
     teamReopenService: c.resolve('teamReopenService'),
     excelService: c.resolve('walkInExcelService'),
     auditLogRepository: c.resolve('auditLogRepository'),
+    otpService: c.resolve('otpService'),
     ocrClient: c.resolve('ocrClient'),
     config: c.resolve('config'),
     logger: c.resolve('logger'),
@@ -372,6 +403,30 @@ function bootstrap() {
     c.resolve('competitionRepository'),
     c.resolve('logger')
   ), 'singleton');
+  // Participation certificates: issuing + public page + coach/admin lists,
+  // the template library, and the Email coaches desk. The heartbeat is started
+  // from server.js, never here (harnesses build containers without a server).
+  container.register('certificateService', (c) => {
+    const service = new CertificateService({
+      config: c.resolve('config'),
+      logger: c.resolve('logger'),
+      correctionService: c.resolve('correctionService'),
+      metrics: c.resolve('metrics'),
+    });
+    service.mail = new CertificateMailService({
+      config: c.resolve('config'),
+      logger: c.resolve('logger'),
+      emailService: c.resolve('emailService'),
+      certificateService: service,
+      correctionService: c.resolve('correctionService'),
+    });
+    return service;
+  }, 'singleton');
+  container.register('certificateMailService', (c) => c.resolve('certificateService').mail, 'singleton');
+  container.register('certificateTemplateService', (c) => new CertificateTemplateService({
+    logger: c.resolve('logger'),
+    correctionService: c.resolve('correctionService'),
+  }), 'singleton');
   // The owner's correction record + History (docs/archive/superadmin-control-plan.md).
   container.register('correctionService', (c) => new CorrectionService({
     auditLogRepository: c.resolve('auditLogRepository'),
@@ -406,6 +461,20 @@ function bootstrap() {
       c.resolve('correctionService').registerUndo(type, (actor, id, values, reason) => service.undoFields(actor, type, id, values, reason));
     }
     return service;
+  }, 'singleton');
+  // Password Help Desk: Super Admin + Admin read reset codes, issue new ones,
+  // set temporary passwords and fix emails (participation-certificates-plan.md, Part B).
+  container.register('passwordHelpdeskService', (c) => {
+    const PasswordHelpdeskService = require('../services/auth/password-helpdesk.service');
+    return new PasswordHelpdeskService({
+      config: c.resolve('config'),
+      logger: c.resolve('logger'),
+      otpService: c.resolve('otpService'),
+      resetLog: c.resolve('passwordResetLog'),
+      correctionService: c.resolve('correctionService'),
+      accountsAdminService: c.resolve('accountsAdminService'),
+      emailService: c.resolve('emailService'),
+    });
   }, 'singleton');
   // Phase 4: teams, coaches, co-coaches and transfers.
   container.register('teamAdminService', (c) => {
@@ -507,7 +576,7 @@ function bootstrap() {
     otpService: c.resolve('otpService'),
     logger: c.resolve('logger'),
   }), 'singleton');
-  container.register('scoringService', (c) => withQualification(c, new ScoringService(
+  container.register('scoringService', (c) => withCertificates(c, withQualification(c, new ScoringService(
     c.resolve('scoreRepository'),
     c.resolve('competitionRepository'),
     c.resolve('playerRepository'),
@@ -521,7 +590,7 @@ function bootstrap() {
     c.resolve('teamRepository'),
     c.resolve('metrics'),
     c.resolve('tieBreakDrawRepository')
-  )), 'singleton');
+  ))), 'singleton');
   // Validates a draw against the standing scoringService ranks; one-way.
   container.register('tieBreakDrawService', (c) => withQualification(c, new TieBreakDrawService({
     tieBreakDrawRepository: c.resolve('tieBreakDrawRepository'),
@@ -548,6 +617,10 @@ function bootstrap() {
   container.register('authController', (c) => createAuthController(c), 'singleton');
   container.register('accountRequestController', (c) => createAccountRequestController(c), 'singleton');
   container.register('coachPlayerController', (c) => createCoachPlayerController(c), 'singleton');
+  container.register('entriesLotsExportService', (c) => new EntriesLotsExportService({
+    performanceOrderService: c.resolve('performanceOrderService'),
+    logger: c.resolve('logger'),
+  }), 'singleton');
   container.register('playerController', (c) => createPlayerController(c), 'singleton');
   container.register('judgeController', (c) => createJudgeController(c), 'singleton');
   container.register('superAdminController', (c) => createSuperAdminController(c), 'singleton');

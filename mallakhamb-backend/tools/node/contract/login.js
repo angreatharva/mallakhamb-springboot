@@ -252,6 +252,7 @@ function makeMasker() {
   const hashes = new Map();
   const uuids = new Map();
   const oids = new Map();
+  const batches = new Map();
   const codes = new Map(); // a recovered six-digit code -> its label, for a reply that shows it once
   const name = (map, key, label) => {
     if (!map.has(key)) map.set(key, `<${label}#${map.size + 1}>`);
@@ -266,6 +267,8 @@ function makeMasker() {
     .replace(/"temporaryPassword":"[A-Za-z0-9]{10}"/g, '"temporaryPassword":"<temp>"')
     // data-encryption.util.js's v1:iv:tag:body (a fresh IV each time)
     .replace(/v1:[A-Za-z0-9+/]+=*:[A-Za-z0-9+/]+=*:[A-Za-z0-9+/]*=*/g, '<enc v1>')
+    // certificate-mail.service.js's batch id: six random bytes in hex
+    .replace(/"batch":"([0-9a-f]{12})"/g, (m, b) => `"batch":"${name(batches, b, 'batch')}"`)
     .replace(/"code":"(\d{6})"/g, (m, c) => (codes.has(c) ? `"code":"<${codes.get(c)}>"` : m))
     // a recovered code in an email's text (the e2e outbox)
     .replace(/\b(\d{6})\b/g, (m, c) => (codes.has(c) ? `<${codes.get(c)}>` : m))
@@ -274,6 +277,8 @@ function makeMasker() {
     .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/g, (u) => name(uuids, u, 'uuid'))
     .replace(/\{"\$oid":"([0-9a-f]{24})"\}/g, (m, id) => (id.startsWith('64') ? m : `{"$oid":"${name(oids, id, 'oid')}"}`))
     .replace(/"([0-9a-f]{24})"/g, (m, id) => (id.startsWith('64') || !oids.has(id) ? m : `"${oids.get(id)}"`))
+    // an id a reply made, inside a message: "Certificate with id '<id>' not found"
+    .replace(/'([0-9a-f]{24})'/g, (m, id) => (id.startsWith('64') || !oids.has(id) ? m : `'${oids.get(id)}'`))
     // a token for an account the run created: its userId is a generated id, so its claims are shown, id masked
     .replace(/eyJ[\w-]+\.(eyJ[\w-]+)\.[\w-]+/g, (t, payload) => {
       const claims = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
@@ -306,7 +311,9 @@ function makeMasker() {
       for (const docs of Object.values(e.db)) for (const d of docs) for (const m of d.matchAll(/"tokenHash":"([0-9a-f]{64})"/g)) {
         if (!hashes.has(m[1])) throw new Error('a stored tokenHash matches no refresh cookie');
       }
-      return { ...e, setCookie: e.setCookie.map(text), body: text(e.body), db };
+      // a request path that names an id an earlier reply made (a template just uploaded) shows the label it has there
+      const path = typeof e.path === 'string' ? e.path.replace(/[0-9a-f]{24}/g, (id) => (id.startsWith('64') || !oids.has(id) ? id : oids.get(id))) : e.path;
+      return { ...e, ...(path === undefined ? {} : { path }), setCookie: e.setCookie.map(text), body: text(e.body), db };
     },
   };
 }

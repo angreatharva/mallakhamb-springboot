@@ -73,7 +73,12 @@ public final class AppPropertiesReader {
             new AppProperties.Features(
                 env.getBoolean("ENABLE_CACHING", true),
                 env.getBoolean("ENABLE_METRICS", true),
-                env.getBoolean("COACH_PAPER_FORM_ENABLED", false)),
+                env.getBoolean("COACH_PAPER_FORM_ENABLED", false),
+                env.getBoolean("PASSWORD_HELPDESK_ENABLED", true)),
+            new AppProperties.Certificates(
+                env.getString("CERTIFICATES_MODE", "live"),
+                env.getString("CERTIFICATES_DRYRUN_TO", ""),
+                env.getNumber("CERTIFICATES_AUTO_CONTINUE_HOUR_IST", 7)),
             new AppProperties.Redis(
                 env.getString("REDIS_URL", "")),
             new AppProperties.Ocr(

@@ -1,10 +1,12 @@
 package com.mallakhamb.modules.competition.application;
 
+import com.mallakhamb.engines.fees.Fees;
 import com.mallakhamb.platform.cache.NodeCache;
 import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.mongo.MongooseCompat;
+import com.mallakhamb.platform.text.LocaleCompare;
 import java.lang.management.ManagementFactory;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -110,6 +112,7 @@ public class DashboardService {
         out.put("totalGirls", girls);
         out.put("submittedTeams", submitted);
         out.put("totalJudges", (int) compat.count(mongo.getDb(), "Judge", compat.notDeleted("Judge", judges)));
+        out.put("ageGenderBreakdown", Fees.ageGenderBreakdown(active, LocaleCompare.comparator()));
         Map<String, Object> meet = new LinkedHashMap<>();
         for (String k : List.of("name", "startDate", "endDate", "status")) {
             if (competition.get(k) != null) {
@@ -231,6 +234,7 @@ public class DashboardService {
             stats.put("girlsTeams", girlsTeams);
             stats.put("totalBoys", boys);
             stats.put("totalGirls", girls);
+            stats.put("ageGenderBreakdown", Fees.ageGenderBreakdown(entries, LocaleCompare.comparator()));
         } else {
             Map<String, Object> live = new LinkedHashMap<>();
             live.put("isDeleted", false);

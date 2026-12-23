@@ -47,6 +47,10 @@ setting	cache.maxSize	CACHE_MAX_SIZE	number	1000	1000
 setting	features.enableCaching	ENABLE_CACHING	boolean	true	true
 setting	features.enableMetrics	ENABLE_METRICS	boolean	true	true
 setting	features.coachPaperForm	COACH_PAPER_FORM_ENABLED	boolean	false	false
+setting	features.passwordHelpdesk	PASSWORD_HELPDESK_ENABLED	boolean	true	true
+setting	certificates.mode	CERTIFICATES_MODE	string	"live"	"live"
+setting	certificates.dryRunTo	CERTIFICATES_DRYRUN_TO	string	""	""
+setting	certificates.autoContinueHourIst	CERTIFICATES_AUTO_CONTINUE_HOUR_IST	number	7	7
 setting	redis.url	REDIS_URL	string	""	""
 setting	ocr.url	OCR_URL	string	""	""
 setting	ocr.token	OCR_TOKEN	string	""	""

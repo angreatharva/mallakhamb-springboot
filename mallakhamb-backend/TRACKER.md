@@ -131,8 +131,12 @@ Wave 4b: `registration` (38 ops, plus the 5 moved from competition), `panel`.
 
 Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation certificates, Password Help Desk + email ledger, desk bulk Excel import (MKXL2), invite-only State/National/International meets, Schools level, free meets, Overall Team Championship, per-athlete Scorer locks, and engine rule changes (no under-60 s deduction, custom-group play-up, slip total checks, published rule with `scorerLocked`).
 
-- [~] Sync `Server/` and `Web/` to `decb4c0` (`Sync Node reference to decb4c0`), regenerate catalogues and golden vectors, re-check every oracle; list what moved.
-- [ ] Port the changes module by module, each Diff-green, then a season re-record and replay.
+- [x] Sync `Server/` and `Web/` to `decb4c0` (K151): catalogues regenerated, golden vectors and engines moved.
+- [x] The 25 moved oracles re-recorded and Java Diff-green again (K152).
+- [x] New operations, batch 1 (K153): invited coaches, exports, overall team championship, desk bulk Excel import + flat MKXL2 reader.
+- [x] New operations, batch 2 (K154): Password Help Desk + email ledger + reset log.
+- [x] New operations, batch 3 (K155–K157): participation certificates (52).
+- [x] Season re-record on `decb4c0` (25,379 exchanges) and replay on Java: 0 diffs (K159).
 
 ## Log
 
@@ -230,6 +234,13 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 | 2026-12-22 | Stage 5 RT2 (K148) | The broadcasts through `RealtimePublisher`, nine oracles re-recorded with watching sockets, all Diff-green, mutation 27/27. |
 | 2026-12-22 | Stage 5 gate follow-ups (K149) | `stage/5-gate`. Browser check through the gate's front proxy: Java's `io` session cookie (sid reuse, reconnect churn) found and stripped (`NoSessionCookie`, regression test, mutant caught). smtp (Angus Mail) and resend providers with loopback fakes. Token auto-join step in `contract:realtime` (47 steps); `contract:judgelean` (52 comparisons, 7 describe, 10 deviations: the 0.30 edge). Caddy route files in docs/springboot-migration/deploy. |
 | 2026-12-23 | Season replay on Java (K150) | `stage/5-twinrun`. 19,717 diffs → 0: Java's randomInt callers share one source, seeded like Node's random-preload in the twin-run (RandomInts, TWINRUN_SEED); captured mail out of the per-entry comparison (timing); one timestamp per two-room broadcast; cop-rules ETag before Cache-Control; Node's own 404s compared; the dev-stack gzip artefact. |
+| 2026-12-23 | Re-sync to decb4c0 (K151, K152) | `sync/node-decb4c0`. Server/Web synced; 15 concepts, 73 new operations in the catalogues; 2,564 golden cases moved and the engines followed; 25 oracles re-recorded and Java Diff-green (402 tests). |
+| 2026-12-23 | New operations batch 1 (K153) | Invited coaches, exports, overall team championship, desk bulk Excel import + flat reader; 4 new oracles, 407 tests. |
+| 2026-12-23 | New operations batch 2 (K154) | Password Help Desk (11 ops), email ledger with quota and kinds, reset log; 5 new oracles, 7 extended. |
+| 2026-12-23 | Certificates 3a templates (K155) | 11 SA template operations, PDFBox renderer and detector, fonts generator; oracle certtemplates 144 steps. |
+| 2026-12-23 | Certificates 3b issuing and delivery (K156) | 22 routes (admin, SA, public, coach), issuing with nudge and heartbeat, QR, poster, ZIP; 5 oracles. |
+| 2026-12-23 | Certificates 3c email desk (K157) | 10 routes, ledger reserve/release, 4 oracles; heartbeat off by default like production Node. |
+| 2026-12-23 | Season on decb4c0 (K158, K159) | Test-harness mongod leak fixed; season re-recorded and replayed on Java, 0 diffs after a public-scores scorerLocked fix. Merged into master. |
 | 2026-11-29 | I5b, S3-1..S3-4 | Twin-run against Java (`--side=java`): identity 0 diffs through `judges`; the rest are knock-ons of modules not ported (K79). Rulebook runtime (K80). Eligibility, scoring and fee engines: every committed and full vector, 21 mutations caught (K81). Gradle 235+ tests. |
 | 2026-11-29 | Identity I6g-2 | `AccountsAdminService` (search, view, edits through save, temporary password, sign-out, active), `AccountsAdminController` (six routes), `MongooseCompat.setAndSave`. New oracle `contract:accounts` (36 steps); Java matches all; seven mutations caught with the new `build/mutate.py` (K78). Players with squad entries refused until the eligibility engine. Gradle 215 tests + smoke. |
 | 2026-11-28 | Identity I6g-1 | `SuperAdminService` (admins CRUD, coaches list and status), `SuperAdminController` (six routes), `Corrections` with the diff and undo, `MongooseCompat.hydrated`. New oracle `contract:superadmins` (26 steps); Java matches all; six mutations caught, one equivalent (K77). Gradle 214 tests + smoke. |

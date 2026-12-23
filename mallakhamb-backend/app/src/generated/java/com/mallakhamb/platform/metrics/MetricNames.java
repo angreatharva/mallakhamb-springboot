@@ -16,6 +16,10 @@ public enum MetricNames {
     HTTP_SERVER_REQUESTS_SECONDS("http_server_requests_seconds", "histogram", List.of("method", "uri", "status", "outcome"), List.of(0.025d, 0.05d, 0.1d, 0.25d, 0.5d, 1d, 2.5d, 5d, 10d)),
     /** Login attempts, by role and outcome */
     MALLAKHAMB_AUTH_LOGINS_TOTAL("mallakhamb_auth_logins_total", "counter", List.of("role", "outcome"), List.of()),
+    /** Participation certificate downloads, by kind (pdf | zip) */
+    MALLAKHAMB_CERTIFICATE_DOWNLOADS_TOTAL("mallakhamb_certificate_downloads_total", "counter", List.of("kind"), List.of()),
+    /** Participation certificates issued */
+    MALLAKHAMB_CERTIFICATES_ISSUED_TOTAL("mallakhamb_certificates_issued_total", "counter", List.of(), List.of()),
     /** Emails sent, by provider and outcome */
     MALLAKHAMB_EMAILS_SENT_TOTAL("mallakhamb_emails_sent_total", "counter", List.of("provider", "outcome"), List.of()),
     /** Razorpay webhooks received, by event and outcome */

@@ -1337,7 +1337,34 @@
     "background": true
    }
   ],
-  "e2e_outbox": []
+  "e2e_outbox": [],
+  "emailsendlogs": [
+   {
+    "key": {
+     "at": 1
+    },
+    "name": "at_1",
+    "background": true,
+    "expireAfterSeconds": 172800
+   },
+   {
+    "key": {
+     "account": 1,
+     "outcome": 1,
+     "at": 1
+    },
+    "name": "account_1_outcome_1_at_1",
+    "background": true
+   },
+   {
+    "key": {
+     "kind": 1,
+     "at": 1
+    },
+    "name": "kind_1_at_1",
+    "background": true
+   }
+  ]
  },
  "steps": [
   {
@@ -1690,6 +1717,9 @@
     ],
     "e2e_outbox": [
      "{\"_id\":{\"$oid\":\"<oid#1>\"},\"to\":\"coach@x.test\",\"subject\":\"Player ID for Ana Kid - Mallakhamb Competition\",\"text\":\"Hello Cy,\\n\\nPlayer ID for Ana Kid\\n\\nAna Kid has joined your team (Tigers). They have no email address, so their Player ID comes to you:\\n\\nPlayer ID: ana.kid.010110\\n\\nPlease keep it for them. If they forget their password, they can ask for a reset, which you approve from your dashboard.\\n\\n\\n\\nBest regards,\\nMallakhamb Competition Team\",\"at\":{\"$date\":{\"$numberLong\":\"1798450200000\"}}}"
+    ],
+    "emailsendlogs": [
+     "{\"_id\":{\"$oid\":\"<oid#2>\"},\"at\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"kind\":\"player_id\",\"account\":\"main\",\"competition\":null,\"outcome\":\"sent\"}"
     ]
    },
    "frames": {}
@@ -1735,7 +1765,7 @@
    "method": "POST",
    "path": "/api/players/team/join",
    "userType": "player",
-   "body": "{\"success\":false,\"error\":{\"message\":\"Validation error\",\"code\":\"VALIDATION_ERROR\",\"correlationId\":\"<correlation>\",\"details\":{\"level\":\"Level must be district, zonal, state, national, international, university, or dso\"}}}",
+   "body": "{\"success\":false,\"error\":{\"message\":\"Validation error\",\"code\":\"VALIDATION_ERROR\",\"correlationId\":\"<correlation>\",\"details\":{\"level\":\"Level must be district, zonal, state, national, international, university, dso, or schools\"}}}",
    "request": "{\"teamId\":\"64f0000000000000000000f1\",\"level\":\"galaxy\"}",
    "status": 400,
    "setCookie": [],
@@ -1789,7 +1819,7 @@
      "{\"_id\":{\"$oid\":\"64a00000000000000000dd09\"},\"firstName\":\"Ivy\",\"lastName\":\"Kid\",\"loginId\":\"ivy.kid.010110\",\"emailType\":\"self\",\"email\":\"ivy@x.io\",\"gender\":\"Female\",\"dateOfBirth\":{\"$date\":{\"$numberLong\":\"1367798400000\"}},\"password\":\"$2a$04$loginoracleloginoraclevyQ2eeW9LE7LS3fMxEa18eTltmzTUKy\",\"isActive\":true,\"levelTeams\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"__v\":{\"$numberInt\":\"0\"},\"team\":{\"$oid\":\"64f0000000000000000000f1\"}}"
     ],
     "auditlogs": [
-     "{\"_id\":{\"$oid\":\"<oid#2>\"},\"adminId\":{\"$oid\":\"64a00000000000000000dd04\"},\"adminType\":\"player\",\"action\":\"PLAYER_TEAM_SET\",\"resource\":\"player\",\"resourceId\":\"64a00000000000000000dd04\",\"details\":{\"level\":\"state\",\"team\":\"64f0000000000000000000f2\",\"via\":\"join-team\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+     "{\"_id\":{\"$oid\":\"<oid#3>\"},\"adminId\":{\"$oid\":\"64a00000000000000000dd04\"},\"adminType\":\"player\",\"action\":\"PLAYER_TEAM_SET\",\"resource\":\"player\",\"resourceId\":\"64a00000000000000000dd04\",\"details\":{\"level\":\"state\",\"team\":\"64f0000000000000000000f2\",\"via\":\"join-team\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
     ]
    },
    "frames": {}
@@ -1822,8 +1852,8 @@
      "{\"_id\":{\"$oid\":\"64a00000000000000000dd09\"},\"firstName\":\"Ivy\",\"lastName\":\"Kid\",\"loginId\":\"ivy.kid.010110\",\"emailType\":\"self\",\"email\":\"ivy@x.io\",\"gender\":\"Female\",\"dateOfBirth\":{\"$date\":{\"$numberLong\":\"1367798400000\"}},\"password\":\"$2a$04$loginoracleloginoraclevyQ2eeW9LE7LS3fMxEa18eTltmzTUKy\",\"isActive\":true,\"levelTeams\":[],\"createdAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"updatedAt\":{\"$date\":{\"$numberLong\":\"1798363800000\"}},\"__v\":{\"$numberInt\":\"0\"},\"team\":{\"$oid\":\"64f0000000000000000000f1\"}}"
     ],
     "auditlogs": [
-     "{\"_id\":{\"$oid\":\"<oid#2>\"},\"adminId\":{\"$oid\":\"64a00000000000000000dd04\"},\"adminType\":\"player\",\"action\":\"PLAYER_TEAM_SET\",\"resource\":\"player\",\"resourceId\":\"64a00000000000000000dd04\",\"details\":{\"level\":\"state\",\"team\":\"64f0000000000000000000f2\",\"via\":\"join-team\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
-     "{\"_id\":{\"$oid\":\"<oid#3>\"},\"adminId\":{\"$oid\":\"64a00000000000000000dd04\"},\"adminType\":\"player\",\"action\":\"PLAYER_TEAM_SET\",\"resource\":\"player\",\"resourceId\":\"64a00000000000000000dd04\",\"details\":{\"level\":\"district\",\"team\":\"64f0000000000000000000f5\",\"via\":\"join-team\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
+     "{\"_id\":{\"$oid\":\"<oid#3>\"},\"adminId\":{\"$oid\":\"64a00000000000000000dd04\"},\"adminType\":\"player\",\"action\":\"PLAYER_TEAM_SET\",\"resource\":\"player\",\"resourceId\":\"64a00000000000000000dd04\",\"details\":{\"level\":\"state\",\"team\":\"64f0000000000000000000f2\",\"via\":\"join-team\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}",
+     "{\"_id\":{\"$oid\":\"<oid#4>\"},\"adminId\":{\"$oid\":\"64a00000000000000000dd04\"},\"adminType\":\"player\",\"action\":\"PLAYER_TEAM_SET\",\"resource\":\"player\",\"resourceId\":\"64a00000000000000000dd04\",\"details\":{\"level\":\"district\",\"team\":\"64f0000000000000000000f5\",\"via\":\"join-team\"},\"createdAt\":{\"$date\":{\"$numberLong\":\"1798450200000\"}},\"__v\":{\"$numberInt\":\"0\"}}"
     ]
    },
    "frames": {}

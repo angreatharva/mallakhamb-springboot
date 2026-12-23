@@ -99,4 +99,28 @@ public final class EmailTemplates {
                         "title", JsValues.string(title),
                         "message", JsValues.string(message)));
     }
+
+    /**
+     * generateNotificationEmail({ userName, title, message, actionUrl, actionText }) with an action: the skeleton's empty
+     * action line and button slot filled.
+     */
+    public static Email notification(
+            @Nullable Object userName, Object title, Object message, String actionUrl, String actionText) {
+        JsonNode t = SKELETONS.get("notification");
+        String text = t.get("text")
+                .asString()
+                .replace("{{message}}\n\n\n\nBest", "{{message}}\n\n{{actionText}}: {{actionUrl}}\n\nBest");
+        String html = t.get("html")
+                .asString()
+                .replace(
+                        "</div>\n\n    \n    \n    <div class=\"footer\">",
+                        "</div>\n\n    \n    <a href=\"{{actionUrl.html}}\" class=\"button\">{{actionText.html}}</a>\n    \n    \n    <div class=\"footer\">");
+        Map<String, String> values = Map.of(
+                "userName", userName(userName),
+                "title", JsValues.string(title),
+                "message", JsValues.string(message),
+                "actionUrl", actionUrl,
+                "actionText", actionText);
+        return new Email(fill(t.get("subject").asString(), values), fill(text, values), fill(html, values));
+    }
 }

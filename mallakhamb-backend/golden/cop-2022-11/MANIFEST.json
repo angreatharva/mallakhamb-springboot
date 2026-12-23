@@ -4,7 +4,7 @@
   "committed": {
     "scoring/calculateIndividualScore": {
       "cases": 2013,
-      "sha256": "efd567258f90d93e09136530b12ad3e33894808961574d8eec0fe9487246ce34"
+      "sha256": "b3c791adc97215e61e10347b003240361794f7b47fb159425cec420cc6a5b34f"
     },
     "scoring/calculateFinalScore": {
       "cases": 2007,
@@ -12,11 +12,11 @@
     },
     "scoring/calculateTimeDeduction": {
       "cases": 2031,
-      "sha256": "5688d8e66fb98894094c9ee34c5aabd335613859170df0c8f37ef18e091bfa33"
+      "sha256": "206fdc20307b0f3050b11fd231b67f2a60df2e1e6c0582ca08f8b73f1bc9a170"
     },
     "scoring/calculateCompletePlayerScore": {
       "cases": 2005,
-      "sha256": "df86406448cef41b66cffcd05294f2583bf677dc8e764ae6541bc6964d4dfd64"
+      "sha256": "e6dbbec9caf0cd61d3be3180bf6e3eb7b41f5b69f6d0d64f2625ef2864360690"
     },
     "scoring/getTolerance": {
       "cases": 2029,
@@ -92,11 +92,11 @@
     },
     "fees/calculateTeamPaymentAmount": {
       "cases": 1003,
-      "sha256": "b78fb87cbb9f476a1d72dd1bc2d8bd6d2fc304d6db1db1528f81bc0ff51a37e8"
+      "sha256": "45a6e630715b1d6f52cda538360185f90a9922e8b3e96c4300e984b07d3680c3"
     },
     "fees/paidEntriesAfterPayment": {
       "cases": 1000,
-      "sha256": "cf29ce3d8b7475476d5e9af3f7ba5158556302b39b918cafca5afba8047a41ca"
+      "sha256": "c948432a2c79685f79f38dcd70cad3b3106979a6a1fbc81b092d622bcd1605ea"
     },
     "fees/calculatePlayerAdditionAmount": {
       "cases": 1000,
@@ -112,11 +112,11 @@
     },
     "eligibility/checkAgeGroup": {
       "cases": 2006,
-      "sha256": "b44ce545c94a7110c04af2a9ae440fb975242ec4dbb9e9055a6f1ec09c993ce2"
+      "sha256": "1a257966e848fa5db67647e1e51fa933281dd0270fbad01d113edb6974f12d8d"
     },
     "eligibility/eligibleAgeGroups": {
       "cases": 2000,
-      "sha256": "523cc7517516b326da2ee0ca4a5f34a465ddc2f3323868d320c45207326312de"
+      "sha256": "0ca9abb0013e092273f70a928c0a50ed14ca7244fbf013d94af509a0485732c8"
     },
     "eligibility/normalizeCustomAgeGroups": {
       "cases": 2005,
@@ -289,6 +289,14 @@
     "jssort/sortWithNaN": {
       "cases": 300,
       "sha256": "65046a755bfd0a19f42d50a1a62a84d7a40dc5567edec29b92ecbbb9e6fb1a80"
+    },
+    "fees/ageGenderBreakdown": {
+      "cases": 2000,
+      "sha256": "202787e39c482886d6b3a84a5d031e7eec5dd7f474f7339f26a2bbe8f8ad70b0"
+    },
+    "team/rankOverallTeamChampionship": {
+      "cases": 604,
+      "sha256": "fcfd0197f7fcfb0a30db4b3266131d3d57f67ef69c25cda77150482c47e9b09f"
     }
   },
   "full": {

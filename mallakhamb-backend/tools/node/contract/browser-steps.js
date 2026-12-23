@@ -2,7 +2,7 @@
 /**
  * Browsers against Node's real server (contract/session.js, contract/register.js): a private mongod, Node in
  * production with a frozen clock (contract/login.js's settings), seeded collections, then steps by actors with their
- * own cookie jars (cookie paths honoured, cleared cookies dropped). A step is { name, actor, method, path, userType
+ * own cookie jars (cookie paths honoured, cleared cookies dropped). A step is { name, actor, method, path, sortKeys (key names whose object value is put in alphabetical key order), userType
  * (X-User-Type), sendHeaders (more request headers), body, bearer (the actor's last login token as Authorization), keepHeaders (more reply headers to
  * record, lower-case), settleData (fields of the reply's `data` an upsert orders as mongod pleases: put in this order, as
  * settleFields does for a dump), prep }. A socket step is { name, socket: 'connect' | 'emit' | 'disconnect', as (the
@@ -73,15 +73,16 @@ class Jar {
  * recording). The step keeps `raw` as it is; the Java replay builds the same bytes.
  */
 function rawBytes(raw) {
-  if (raw.file !== undefined) return require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', '..', 'contract', raw.file));
+  // `pad`: that many zero bytes after the file (a valid PDF that is over a size limit)
+  if (raw.file !== undefined) return Buffer.concat([require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', '..', 'contract', raw.file)), Buffer.alloc(raw.pad || 0)]);
   if (raw.pkZeros !== undefined) return Buffer.concat([Buffer.from('PK'), Buffer.alloc(raw.pkZeros)]);
   return Buffer.from(raw.base64, 'base64');
 }
 
 /** Runs the steps and writes (or --check's) `out`; `label` names the file in messages. */
-/** `"key":<number>` as `"key":"<n>"` for each key named (the replay does the same). */
+/** `"key":<number>` (or a 32-hex digest, `"fingerprint"`) as `"key":"<n>"` for each key named (the replay does the same). */
 function maskNumbers(text, keys) {
-  return keys.reduce((t, k) => t.replace(new RegExp(`"${k}":-?[0-9.e+]+`, 'g'), `"${k}":"<n>"`), text);
+  return keys.reduce((t, k) => t.replace(new RegExp(`"${k}":(?:-?[0-9.e+]+|"[0-9a-f]{32}")`, 'g'), `"${k}":"<n>"`), text);
 }
 
 /**
@@ -94,9 +95,29 @@ function maskNumbers(text, keys) {
  * same way.
  */
 const LEADING_ID = /^\{"_id":\{"\$oid":"[0-9a-f]{24}"\},/;
+/**
+ * A stored PDF (a template's `pdf`) as `<pdf SHA>` when it is the very bytes that were uploaded (the document's own
+ * `sha256`), else `<generated pdf>`: another library writes a re-built page differently (StepsContractTestBase does the same).
+ */
+function maskPdf(doc) {
+  return doc.replace(/"pdf":\{"\$binary":\{"base64":"([^"]*)","subType":"00"\}\}/, (m, b64) => {
+    const sha = crypto.createHash('sha256').update(Buffer.from(b64, 'base64')).digest('hex');
+    return doc.includes(`"sha256":"${sha}"`) ? `"pdf":"<pdf ${sha.slice(0, 16)}>"` : '"pdf":"<generated pdf>"';
+  });
+}
+
 function settleDocs(docs) {
   const key = (d) => d.replace(LEADING_ID, '');
   return [...docs].sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
+}
+
+function sortKeysUnder(value, names) {
+  if (Array.isArray(value)) return value.map((v) => sortKeysUnder(v, names));
+  if (value === null || typeof value !== 'object') return value;
+  return Object.fromEntries(Object.entries(value).map(([k, v]) => {
+    const inner = sortKeysUnder(v, names);
+    return [k, names.includes(k) && inner && typeof inner === 'object' ? Object.fromEntries(Object.entries(inner).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) : inner];
+  }));
 }
 
 function settleFields(doc, keys) {
@@ -112,7 +133,7 @@ function settleFields(doc, keys) {
   return out;
 }
 
-async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName, collections, seed, seeded = {}, steps, settle = () => 0, recordIndexes = false, nodeEnv = {}, unorderedFields = {}, unorderedDocs = [] }) {
+async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName, collections, seed, seeded = {}, steps, settle = () => 0, recordIndexes = false, nodeEnv = {}, unorderedFields = {}, unorderedDocs = [], maskPdfs = false }) {
   const check = process.argv.includes('--check');
   const mongo = await startMongo({ port: mongoPort, name: label });
   let json;
@@ -144,6 +165,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         const o = {};
         for (const c of collections) o[c] = (await db.collection(c).find({}).sort({ _id: 1 }).toArray()).map((d) => BSON.EJSON.stringify(settleFields(d, unorderedFields[c]), { relaxed: false }));
         for (const c of unorderedDocs) if (o[c]) o[c] = settleDocs(o[c]);
+        if (maskPdfs) for (const c of collections) o[c] = o[c].map(maskPdf);
         return o;
       };
       // a replay that reads without a sort gets Node's order only on Node's indexes, the migrations' included
@@ -175,6 +197,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         return code;
       });
       const recorded = [];
+      const repliesByName = new Map(); // step name -> its reply's parsed body (see <body:...> in a path)
       const usesSockets = steps.some((s) => s.socket);
       const frames = () => {
         const out = {};
@@ -188,7 +211,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         const a = step.auth || {};
         return a.token === '<token>' ? { ...a, token: tokens.get(step.actor) } : a;
       };
-      for (const step of steps) {
+      for (let step of steps) {
         if (step.socket) {
           const jar = jarOf(step.actor);
           let result = null;
@@ -220,6 +243,15 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
           recorded.push({ ...rest, ...(auth ? { auth } : {}), result, frames: JSON.parse(got), db: masker.exchange({ setCookie: [], db: changed, body: '' }).db });
           continue;
         }
+        // a path may carry <body:STEP NAME|data.some.path>: a value from an earlier step's reply (a preview's fingerprint);
+        // the recording keeps the path as it was sent, so the replay needs no such lookup
+        if (/<body:/.test(step.path)) {
+          step = { ...step, path: step.path.replace(/<body:([^|>]+)\|([^>]+)>/g, (m, name, keys) => {
+            const reply = repliesByName.get(name);
+            if (reply === undefined) throw new Error(`${m}: no such step yet`);
+            return String(keys.split('.').reduce((o, k) => o?.[k], reply));
+          }) };
+        }
         const jar = jarOf(step.actor);
         if (step.prep?.copy) {
           for (const [n, c] of jarOf(step.prep.copy).cookies) jar.cookies.set(n, { ...c });
@@ -240,7 +272,10 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         if (step.method !== 'GET') headers['Content-Type'] = step.raw ? step.raw.type : 'application/json';
         const res = await fetch(`${node.url}${step.path}`, { method: step.method, headers, body: step.method === 'GET' ? undefined : step.raw ? rawBytes(step.raw) : withCodes(JSON.stringify(step.body || {})) });
         // a binary answer (a PDF, a workbook) is kept as base64; the replay compares it in its own way
-        let body = step.binary ? Buffer.from(await res.arrayBuffer()).toString('base64') : await res.text();
+        // `digest`: the bytes only as their SHA-256 ("sha256:<hex>"), for a reply that must be the very file that was stored
+        let body;
+        if (step.digest) body = `sha256:${crypto.createHash('sha256').update(Buffer.from(await res.arrayBuffer())).digest('hex')}`;
+        else body = step.binary ? Buffer.from(await res.arrayBuffer()).toString('base64') : await res.text();
         const setCookie = res.headers.getSetCookie();
         jar.take(setCookie);
         try {
@@ -258,11 +293,14 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         before = after;
         // a value that is the process's own (uptime, heap) is compared by its place only
         if (step.maskNumbers) body = maskNumbers(body, step.maskNumbers);
+        // an object mongod builds in an order it does not fix (a $group's keys): its keys in alphabetical order
+        if (step.sortKeys) body = JSON.stringify(sortKeysUnder(JSON.parse(body), step.sortKeys));
         if (step.settleData) {
           const parsed = JSON.parse(body);
           if (parsed.data && typeof parsed.data === 'object') parsed.data = settleFields(parsed.data, step.settleData);
           body = JSON.stringify(parsed);
         }
+        try { repliesByName.set(step.name, JSON.parse(body)); } catch { /* not JSON */ }
         const exchange = masker.exchange({ ...step, request: step.method === 'GET' ? null : step.raw ? null : JSON.stringify(step.body || {}), status: res.status, setCookie, headers: kept, body, db: changed });
         recorded.push(usesSockets ? { ...exchange, frames: JSON.parse(frames()) } : exchange);
       }

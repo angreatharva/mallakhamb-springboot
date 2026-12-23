@@ -105,6 +105,23 @@ public class ScoreSaves {
         double combination = Js.toNumber(nullish(JsValues.get(b.get("combination"), "total"), 0));
         double execution = Js.toNumber(nullish(b.get("execution"), 0));
         double bonus = Js.toNumber(nullish(b.get("bonus"), nullish(b.get("originality"), 0)));
+        // no section of a slip is below 0, and element counts are whole numbers from 0
+        String[] sections = {"Difficulty", "Combination", "Execution"};
+        double[] values = {difficulty, combination, execution};
+        for (int i = 0; i < sections.length; i++) {
+            if (!Double.isFinite(values[i]) || values[i] < -eps) {
+                return sections[i] + " must be a number from 0";
+            }
+        }
+        for (String cls : List.of("aClass", "bClass", "cClass")) {
+            Object n = JsValues.get(b.get("difficulty"), cls);
+            if (n != null && !Js.isUndefined(n)) {
+                double count = Js.toNumber(n);
+                if (!Double.isFinite(count) || count != Math.rint(count) || count < 0) {
+                    return Character.toUpperCase(cls.charAt(0)) + "-class count must be a whole number from 0";
+                }
+            }
+        }
         if (difficulty > c.difficulty() + eps) {
             return "Difficulty " + Js.string(difficulty) + " exceeds ceiling " + Js.string(c.difficulty());
         }
@@ -120,6 +137,30 @@ public class ScoreSaves {
         double total = difficulty + combination + execution + bonus;
         if (total > c.total() + eps) {
             return "Slip total " + JsNumber.toFixed(total, 2) + " exceeds " + Js.string(c.total());
+        }
+        return null;
+    }
+
+    /**
+     * cop-rules.js {@code validateSlipTotal(score, breakdown)}: a judge's own slip total is a number from 0 to the
+     * ceiling and equals the sum of its sections. The error, or null.
+     */
+    public @Nullable String slipTotalError(@Nullable Object score, @Nullable Object breakdown) {
+        double ceiling = rulebooks.current().pointCeilings().total();
+        double total = score instanceof Boolean || score == null || "".equals(score) ? Double.NaN : Js.toNumber(score);
+        if (!Double.isFinite(total) || total < 0 || total > ceiling + 1e-6) {
+            return "A slip total must be a number from 0 to " + JsNumber.toFixed(ceiling, 2);
+        }
+        if (!(breakdown instanceof Map<?, ?> b)) {
+            return null;
+        }
+        double sum = Js.toNumber(nullish(JsValues.get(b.get("difficulty"), "total"), 0))
+                + Js.toNumber(nullish(JsValues.get(b.get("combination"), "total"), 0))
+                + Js.toNumber(nullish(b.get("execution"), 0))
+                + Js.toNumber(nullish(b.get("bonus"), nullish(b.get("originality"), 0)));
+        if (Math.abs(sum - total) > 0.005) {
+            return "The slip total " + JsNumber.toFixed(total, 2) + " does not match its marks ("
+                    + JsNumber.toFixed(sum, 2) + "). Re-open the slip and submit again.";
         }
         return null;
     }
@@ -314,6 +355,24 @@ public class ScoreSaves {
                         "Scores for " + String.join(", ", blocked) + " are locked and cannot be modified",
                         Map.of());
             }
+            // Competition II / III: the athlete the Scorer locked, and only them
+            Set<String> athleteBlocked = new LinkedHashSet<>();
+            List<Object> sheetRows = list(existing == null ? null : existing.get("playerScores"));
+            for (Map<String, Object> ps : processed) {
+                int i = squadPlace(sheetRows, ps);
+                if (i >= 0 && Boolean.TRUE.equals(JsValues.get(sheetRows.get(i), "scorerLocked"))) {
+                    athleteBlocked.add(
+                            JsValues.truthy(ps.get("playerName"))
+                                    ? JsValues.string(ps.get("playerName"))
+                                    : "this athlete");
+                }
+            }
+            if (!athleteBlocked.isEmpty()) {
+                throw ApiException.of(
+                        ErrorCode.VALIDATION_ERROR,
+                        "Scores for " + String.join(", ", athleteBlocked) + " are locked and cannot be modified",
+                        Map.of());
+            }
             if (scorerTimeOnly && wantsLock) {
                 List<Object> stored = list(existing == null ? null : existing.get("playerScores"));
                 List<String> waiting = new ArrayList<>();
@@ -338,7 +397,8 @@ public class ScoreSaves {
                 }
             }
             Set<String> lockedAfter = new LinkedHashSet<>(lockedAlready);
-            if (wantsLock) {
+            boolean perAthleteLock = !"Competition I".equals(typeKey);
+            if (wantsLock && !perAthleteLock) {
                 for (Map<String, Object> ps : processed) {
                     lockedAfter.add(Ranking.apparatusKey(ps.get("apparatus")));
                 }
@@ -346,17 +406,20 @@ public class ScoreSaves {
             data.put("lockedApparatus", new ArrayList<>(lockedAfter));
 
             if (existing != null) {
-                data.put(
-                        "playerScores",
-                        merged(
-                                r,
-                                existing,
-                                processed,
-                                scorerTimeOnly,
-                                countSlipEdit,
-                                isFinalSubmit,
-                                allowFinalizedEdit,
-                                sentPanelSize));
+                List<Object> mergedRows = merged(
+                        r,
+                        existing,
+                        processed,
+                        scorerTimeOnly,
+                        countSlipEdit,
+                        isFinalSubmit,
+                        allowFinalizedEdit,
+                        Boolean.TRUE.equals(scoreData.get("finalSubmitFromStored")),
+                        sentPanelSize);
+                if (perAthleteLock && wantsLock) {
+                    stampAthleteLocks(mergedRows, processed);
+                }
+                data.put("playerScores", mergedRows);
                 data.put("isLocked", existing.get("isLocked"));
                 data.put("timeKeeper", nullish(scoreData.get("timeKeeper"), nullish(existing.get("timeKeeper"), "")));
                 data.put("scorer", nullish(scoreData.get("scorer"), nullish(existing.get("scorer"), "")));
@@ -395,6 +458,9 @@ public class ScoreSaves {
                         rows.add(row);
                     }
                     data.put("playerScores", rows);
+                }
+                if (perAthleteLock && wantsLock) {
+                    stampAthleteLocks(list(data.get("playerScores")), processed);
                 }
                 try {
                     savedObject = compat.toObject(MODEL, compat.insertOne(mongo.getDb(), MODEL, data));
@@ -435,6 +501,38 @@ public class ScoreSaves {
         return response;
     }
 
+    private static Map<String, Object> zeroScoreBreakdown() {
+        Map<String, Object> difficulty = new LinkedHashMap<>();
+        for (String k : List.of("aClass", "bClass", "cClass", "total")) {
+            difficulty.put(k, 0);
+        }
+        Map<String, Object> combination = new LinkedHashMap<>();
+        for (String k : List.of(
+                "fullApparatusUtilization",
+                "rightLeftExecution",
+                "forwardBackwardFlexibility",
+                "minimumElementCount")) {
+            combination.put(k, false);
+        }
+        combination.put("total", 0);
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("difficulty", difficulty);
+        out.put("combination", combination);
+        out.put("execution", 0);
+        out.put("originality", 0);
+        return out;
+    }
+
+    /** {@code stampAthleteLocks(rows)}: Competition II / III, the rows this write sent are locked by the Scorer. */
+    private void stampAthleteLocks(List<Object> rows, List<Map<String, Object>> sent) {
+        for (Map<String, Object> ps : sent) {
+            int i = squadPlace(rows, ps);
+            if (i >= 0) {
+                map(rows.get(i)).put("scorerLocked", true);
+            }
+        }
+    }
+
     /** {@code absentRow(row)}: every value 0, final for the whole panel. */
     private Map<String, Object> absentRow(Map<String, Object> row, @Nullable Object seated) {
         Map<String, Object> out = new LinkedHashMap<>();
@@ -450,6 +548,8 @@ public class ScoreSaves {
         out.put("judgeScores", zeros);
         out.put("judgeSlips", new ArrayList<>());
         out.put("breakdown", null);
+        // not the schema default, whose combination is the full 1.60
+        out.put("scoreBreakdown", zeroScoreBreakdown());
         out.put("executionAverage", 0);
         out.put("baseScore", 0);
         out.put("baseScoreApplied", false);
@@ -473,11 +573,22 @@ public class ScoreSaves {
             boolean countSlipEdit,
             boolean isFinalSubmit,
             boolean allowFinalizedEdit,
+            boolean finalFromStored,
             @Nullable Object sentPanelSize) {
         List<Object> rows = list(existing.get("playerScores"));
         for (Map<String, Object> incoming : processed) {
             int i = squadPlace(rows, incoming);
             if (i < 0) {
+                if (finalFromStored) {
+                    throw ApiException.of(
+                            ErrorCode.VALIDATION_ERROR,
+                            "Cannot Final Submit "
+                                    + (JsValues.truthy(incoming.get("playerName"))
+                                            ? JsValues.string(incoming.get("playerName"))
+                                            : "this athlete")
+                                    + " yet: no judge's slip is stored",
+                            Map.of());
+                }
                 Map<String, Object> fresh = incoming;
                 if (JsValues.truthy(sentPanelSize) && !JsValues.truthy(fresh.get("panelSize"))) {
                     fresh.put("panelSize", sentPanelSize);
@@ -533,6 +644,38 @@ public class ScoreSaves {
                 rows.set(i, row);
                 continue;
             }
+            if (finalFromStored) {
+                // the Senior Judge locks the marks the server holds, never the copy on their phone
+                double size = num(JsValues.or(incoming.get("panelSize"), stored.get("panelSize")));
+                size = Double.isNaN(size) ? 0 : size;
+                List<String> waiting = new ArrayList<>();
+                if (size >= 3) {
+                    for (int k = 0; k < Math.min(size, PANEL_FIELDS.size()); k++) {
+                        if (!(Js.toNumber(JsValues.get(stored.get("judgeScores"), PANEL_FIELDS.get(k))) > 0)) {
+                            waiting.add(PANEL_LABELS.get(k));
+                        }
+                    }
+                } else {
+                    waiting.add("the panel size");
+                }
+                if (!waiting.isEmpty()) {
+                    throw ApiException.of(
+                            ErrorCode.VALIDATION_ERROR,
+                            "Cannot Final Submit " + (name == null ? "this athlete" : name) + " yet: waiting for "
+                                    + String.join(", ", waiting),
+                            Map.of());
+                }
+                Map<String, Object> input = copy(stored);
+                input.put("panelSize", size);
+                Map<String, Object> options = new LinkedHashMap<>();
+                options.put("panelSize", size);
+                Map<String, Object> row = Scoring.calculateCompletePlayerScore(r, input, options);
+                row.put("finalScore", finalOf(row));
+                row.put("isFinalized", true);
+                row.put("finalizedAt", now());
+                rows.set(i, row);
+                continue;
+            }
             List<Object> slips = list(stored.get("judgeSlips"));
             for (Object o : list(incoming.get("judgeSlips"))) {
                 Map<String, Object> slip = map(o);
@@ -546,7 +689,10 @@ public class ScoreSaves {
                 if (idx >= 0) {
                     Map<String, Object> prior = copy(slips.get(idx));
                     double editCount = num(prior.get("editCount"));
-                    if (countSlipEdit && Js.toNumber(prior.get("total")) > 0) {
+                    // the same slip sent again (a retry on a weak link, a double tap) is not an edit
+                    boolean sameSlip = Js.toNumber(prior.get("total")) == Js.toNumber(slip.get("total"))
+                            && Objects.equals(canon(prior.get("breakdown")), canon(slip.get("breakdown")));
+                    if (countSlipEdit && Js.toNumber(prior.get("total")) > 0 && !sameSlip) {
                         if (editCount >= ScoreLocks.SLIP_EDIT_LIMIT) {
                             Map<String, Object> details = new LinkedHashMap<>();
                             details.put("code", "EDIT_LIMIT_REACHED");
@@ -607,6 +753,37 @@ public class ScoreSaves {
             rows.set(i, row);
         }
         return rows;
+    }
+
+    private static final List<String> PANEL_FIELDS = List.of("seniorJudge", "judge1", "judge2", "judge3", "judge4");
+    private static final List<String> PANEL_LABELS =
+            List.of("Senior Judge", "Judge 1", "Judge 2", "Judge 3", "Judge 4");
+
+    /**
+     * scoring.service.js {@code sameMarks} canon: key order and {@code _id}s ignored, empty objects and undefined
+     * fields dropped (Mongo drops them on save), numbers compared in thousandths.
+     */
+    private static @Nullable Object canon(@Nullable Object v) {
+        if (v instanceof List<?> l) {
+            List<Object> out = new ArrayList<>();
+            l.forEach(x -> out.add(canon(x)));
+            return out;
+        }
+        if (v instanceof Map<?, ?> m) {
+            Map<String, Object> out = new java.util.TreeMap<>();
+            for (Map.Entry<?, ?> e : m.entrySet()) {
+                String k = String.valueOf(e.getKey());
+                if (k.equals("_id") || Js.isUndefined(e.getValue())) {
+                    continue;
+                }
+                Object c = canon(e.getValue());
+                if (!(c instanceof Map<?, ?> cm && cm.isEmpty())) {
+                    out.put(k, c);
+                }
+            }
+            return out;
+        }
+        return v instanceof Number n ? (Object) Math.round(n.doubleValue() * 1000) : v;
     }
 
     private static boolean truthy(Map<String, Object> m, String key) {

@@ -250,7 +250,9 @@ public class QualificationRecompute {
         for (Object ps : listOf(doc, "playerScores")) {
             if (ps instanceof Map<?, ?> m
                     && Boolean.TRUE.equals(m.get("isFinalized"))
-                    && (whole || locked.contains(Ranking.apparatusKey(m.get("apparatus"))))) {
+                    && (whole
+                            || Boolean.TRUE.equals(m.get("scorerLocked"))
+                            || locked.contains(Ranking.apparatusKey(m.get("apparatus"))))) {
                 rows.add(ps);
             }
         }

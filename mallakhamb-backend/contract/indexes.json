@@ -2,7 +2,7 @@
  "about": "Node index-manager reconcileAll on an empty database, then again (contract/indexes.js)",
  "report": {
   "fresh": [
-   "  0 already correct, 58 created, 0 conflict(s), 0 undeclared, 0 failed",
+   "  0 already correct, 76 created, 0 conflict(s), 0 undeclared, 0 failed",
    "  Player",
    "    + created {\"team\":1}",
    "    + created {\"levelTeams.team\":1}",
@@ -71,17 +71,41 @@
    "  AccountRequest",
    "    + created {\"user\":1,\"userType\":1,\"kind\":1,\"status\":1}",
    "    + created {\"status\":1,\"createdAt\":-1}",
+   "  EmailSendLog",
+   "    + created {\"at\":1}",
+   "    + created {\"account\":1,\"outcome\":1,\"at\":1}",
+   "    + created {\"kind\":1,\"at\":1}",
+   "  PasswordResetRequest",
+   "    + created {\"expiresAt\":1}",
+   "    + created {\"requestedAt\":-1}",
+   "    + created {\"account\":1,\"accountType\":1,\"kind\":1,\"closedAt\":1}",
+   "    + created {\"revealedBy.admin\":1,\"revealedBy.at\":-1}",
    "  Qualification",
    "    + created {\"competition\":1,\"competitionType\":1,\"gender\":1,\"ageGroup\":1,\"apparatus\":1}",
    "    + created {\"qualifiers.player\":1}",
    "  PlayerTeamConflict",
    "    + created {\"player\":1,\"level\":1}",
    "    + created {\"resolved\":1,\"level\":1}",
+   "  CertificateIssue",
+   "    + created {\"competition\":1,\"player\":1}",
+   "    + created {\"competition\":1,\"status\":1,\"snapshot.teamName\":1,\"snapshot.fullName\":1}",
+   "    + created {\"competition\":1,\"coach\":1,\"status\":1}",
+   "  CertificateMeet",
+   "    + created {\"competition\":1}",
+   "    + created {\"publicCode\":1}",
+   "    + created {\"enabled\":1}",
+   "  CertificateTemplate",
+   "    + created {\"status\":1,\"updatedAt\":-1}",
+   "  CertificateEmail",
+   "    + created {\"competition\":1,\"coach\":1}",
+   "    + created {\"competition\":1,\"status\":1,\"queuedAt\":1}",
+   "    + created {\"status\":1,\"autoContinue\":1,\"queuedAt\":1}",
+   "    + created {\"competition\":1,\"coach\":1,\"sentAt\":-1}",
    "  Migration",
    "    + created {\"name\":1}"
   ],
   "again": [
-   "  58 already correct, 0 created, 0 conflict(s), 0 undeclared, 0 failed"
+   "  76 already correct, 0 created, 0 conflict(s), 0 undeclared, 0 failed"
   ]
  },
  "collections": {
@@ -174,6 +198,151 @@
      "resourceId": 1
     },
     "name": "resourceId_1",
+    "background": true
+   }
+  ],
+  "certificateemails": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "competition": 1,
+     "coach": 1
+    },
+    "name": "one_queued_per_coach",
+    "background": true,
+    "unique": true,
+    "partialFilterExpression": {
+     "status": "queued"
+    }
+   },
+   {
+    "v": 2,
+    "key": {
+     "competition": 1,
+     "status": 1,
+     "queuedAt": 1
+    },
+    "name": "competition_1_status_1_queuedAt_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "status": 1,
+     "autoContinue": 1,
+     "queuedAt": 1
+    },
+    "name": "status_1_autoContinue_1_queuedAt_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "competition": 1,
+     "coach": 1,
+     "sentAt": -1
+    },
+    "name": "competition_1_coach_1_sentAt_-1",
+    "background": true
+   }
+  ],
+  "certificateissues": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "competition": 1,
+     "player": 1
+    },
+    "name": "competition_1_player_1",
+    "background": true,
+    "unique": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "competition": 1,
+     "status": 1,
+     "snapshot.teamName": 1,
+     "snapshot.fullName": 1
+    },
+    "name": "competition_1_status_1_snapshot.teamName_1_snapshot.fullName_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "competition": 1,
+     "coach": 1,
+     "status": 1
+    },
+    "name": "competition_1_coach_1_status_1",
+    "background": true
+   }
+  ],
+  "certificatemeets": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "competition": 1
+    },
+    "name": "competition_1",
+    "background": true,
+    "unique": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "publicCode": 1
+    },
+    "name": "publicCode_1",
+    "background": true,
+    "unique": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "enabled": 1
+    },
+    "name": "enabled_1",
+    "background": true
+   }
+  ],
+  "certificatetemplates": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "status": 1,
+     "updatedAt": -1
+    },
+    "name": "status_1_updatedAt_-1",
     "background": true
    }
   ],
@@ -316,6 +485,52 @@
     "background": true
    }
   ],
+  "emailsendlogs": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "at": 1
+    },
+    "name": "at_1",
+    "background": true,
+    "expireAfterSeconds": 172800
+   },
+   {
+    "v": 2,
+    "key": {
+     "account": 1,
+     "outcome": 1,
+     "at": 1
+    },
+    "name": "account_1_outcome_1_at_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "kind": 1,
+     "at": 1
+    },
+    "name": "kind_1_at_1",
+    "background": true
+   }
+  ],
+  "emailsettings": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   }
+  ],
   "judgeassignments": [
    {
     "v": 2,
@@ -426,6 +641,52 @@
     "name": "name_1",
     "background": true,
     "unique": true
+   }
+  ],
+  "passwordresetrequests": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "expiresAt": 1
+    },
+    "name": "expiresAt_1",
+    "background": true,
+    "expireAfterSeconds": 604800
+   },
+   {
+    "v": 2,
+    "key": {
+     "requestedAt": -1
+    },
+    "name": "requestedAt_-1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "account": 1,
+     "accountType": 1,
+     "kind": 1,
+     "closedAt": 1
+    },
+    "name": "account_1_accountType_1_kind_1_closedAt_1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "revealedBy.admin": 1,
+     "revealedBy.at": -1
+    },
+    "name": "revealedBy.admin_1_revealedBy.at_-1",
+    "background": true
    }
   ],
   "performanceorders": [

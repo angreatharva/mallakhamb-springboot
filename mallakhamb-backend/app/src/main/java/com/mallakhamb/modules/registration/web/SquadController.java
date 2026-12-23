@@ -143,7 +143,7 @@ class SquadController {
     ApiEnvelope<?> register(HttpServletRequest request, @PathVariable String teamId) {
         return ApiEnvelope.ok(
                 entries.coachRegisterTeam(
-                        teamId, BodyParserFilter.bodyOf(request).get("competitionId"), coach(request)),
+                        teamId, BodyParserFilter.bodyOf(request).get("competitionId"), coach(request), false),
                 "Team registered for competition successfully.");
     }
 

@@ -117,7 +117,28 @@ describe('Time Keeper screen', () => {
       teamId: 'team-a',
       apparatus: 'Rope Mallakhamb',
       seconds: 92,
+      pauses: 0,
+      pausedSeconds: 0,
     });
+  });
+
+  it('sends how often and how long the clock was paused', () => {
+    render(<TimeKeeperScoring />);
+    act(() => h.socket.fire('connect'));
+    fireEvent.click(screen.getByRole('button', { name: /Start/ }));
+    act(() => { vi.advanceTimersByTime(30_000); });
+    fireEvent.click(screen.getByRole('button', { name: /Pause/ }));
+    act(() => { vi.advanceTimersByTime(4_000); });
+    fireEvent.click(screen.getByRole('button', { name: /Resume/ }));
+    act(() => { vi.advanceTimersByTime(10_000); });
+    fireEvent.click(screen.getByRole('button', { name: /Pause/ }));
+    act(() => { vi.advanceTimersByTime(3_000); });
+    fireEvent.click(screen.getByRole('button', { name: /Resume/ }));
+    act(() => { vi.advanceTimersByTime(25_000); });
+    fireEvent.click(screen.getByRole('button', { name: /Stop/ }));
+    expect(h.socket.emit).toHaveBeenCalledWith('time_record', expect.objectContaining({
+      seconds: 65, pauses: 2, pausedSeconds: 7,
+    }));
   });
 
   it('shows the stopwatch first, then the athletes', () => {
@@ -167,6 +188,20 @@ describe('Scorer sheet', () => {
     expect(deduction.length).toBeGreaterThan(0);
   });
 
+  it('shows the Time Keeper\'s pauses in amber next to the time', async () => {
+    await loaded();
+    expect(screen.queryByTestId('time-paused')).toBeNull();
+    act(() => h.socket.fire('time_recorded', {
+      playerId: 'p1', teamId: 'team-a', apparatus: 'Rope Mallakhamb', seconds: 70, pauses: 2, pausedSeconds: 7,
+    }));
+    expect(await screen.findByTestId('time-paused')).toHaveTextContent('Paused ×2 · 7 s');
+    // A fresh time with no pause clears the tag.
+    act(() => h.socket.fire('time_recorded', {
+      playerId: 'p1', teamId: 'team-a', apparatus: 'Rope Mallakhamb', seconds: 72, pauses: 0, pausedSeconds: 0,
+    }));
+    await waitFor(() => expect(screen.queryByTestId('time-paused')).toBeNull());
+  });
+
   it('keeps a time that arrives while the sheet is still loading', async () => {
     render(<ScorerScoring />);
     // Fired before the saved scores have loaded — the moment that used to be
@@ -178,14 +213,15 @@ describe('Scorer sheet', () => {
     await waitFor(() => expect(screen.getAllByPlaceholderText('00:00')[1]).toHaveValue('84'));
   });
 
-  it('a time short of 60 s fills its deduction too', async () => {
+  it('a time short of 60 s costs nothing', async () => {
     await loaded();
     act(() => h.socket.fire('time_recorded', {
       playerId: 'p1', teamId: 'team-a', apparatus: 'Rope Mallakhamb', seconds: 55,
     }));
     await waitFor(() => expect(screen.getAllByPlaceholderText('00:00')[0]).toHaveValue('55'));
-    // 5 s short → 0.30, the same band as 5 s over.
-    expect(screen.getAllByDisplayValue('0.30').length).toBeGreaterThan(0);
+    // Short of 60 s is no longer deducted (user rule 2026-12-12).
+    expect(screen.queryAllByDisplayValue('0.30')).toHaveLength(0);
+    expect(screen.queryAllByDisplayValue('0.20')).toHaveLength(0);
   });
 
   it('ignores a time meant for another team', async () => {
@@ -444,5 +480,46 @@ describe('Scorer sheet — tolerance popup', () => {
     // A longer wait: four socket marks re-render the sheet, slow under a full parallel run.
     await waitFor(() => expect(screen.getByLabelText('Riya Mane, Judge 3')).toHaveValue('8.6'), { timeout: 4000 });
     expect(screen.queryByText('Tolerance Limit Exceeded')).not.toBeInTheDocument();
+  });
+});
+
+describe('Scorer sheet — Originality popup (user rule 2026-12-12)', () => {
+  beforeEach(() => {
+    h.state.judge = { name: 'Asha Patil', ...seat('Scorer'), allAssignments: [seat('Scorer')] };
+    h.state.location = { ...SESSION, isScorer: true };
+    // A 4-judge panel: tolerance applies (COP §3.4 is 4- and 5-judge only).
+    h.state.judges = [
+      { _id: 's1', judgeType: 'Senior Judge', name: 'Ravi Gaikwad', apparatus: 'Rope Mallakhamb' },
+      { _id: 's2', judgeType: 'Judge 1', name: 'Yatin Nachre', apparatus: 'Rope Mallakhamb' },
+      { _id: 's3', judgeType: 'Judge 2', name: 'Swapnil Chaugole', apparatus: 'Rope Mallakhamb' },
+      { _id: 's4', judgeType: 'Judge 3', name: 'Laxman Shinde', apparatus: 'Rope Mallakhamb' },
+    ];
+  });
+
+  const mark = (judgeType, score, bonus = 0) => act(() => h.socket.fire('score_updated', {
+    playerId: 'p1', apparatus: 'Rope Mallakhamb', judgeType, score,
+    breakdown: { difficulty: { total: 3.8 }, combination: { total: 1.6 }, execution: 0, bonus },
+  }));
+
+  it('names the athlete and every judge who gave it, before the tolerance popup', async () => {
+    render(<ScorerScoring />);
+    await screen.findByText('Riya Mane');
+    mark('Senior Judge', 9.6, 0.2);
+    expect(await screen.findByText('Originality Awarded')).toBeInTheDocument();
+    expect(screen.getByText('Originality bonus — Riya Mane')).toBeInTheDocument();
+    expect(screen.getByTestId('originality-award-Senior Judge')).toHaveTextContent('SR · Ravi Gaikwad: +0.20');
+
+    // The panel then breaches tolerance: Originality stays first.
+    mark('Judge 1', 8.4);
+    mark('Judge 2', 8.4);
+    mark('Judge 3', 8.4);
+    expect(screen.queryByText('Tolerance Limit Exceeded')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Understood — Dismiss' }));
+    expect(await screen.findByText('Tolerance Limit Exceeded')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Understood — Dismiss' }));
+
+    // Its strip stays above the sheet and re-opens it.
+    fireEvent.click(screen.getByRole('button', { name: /Originality considered — Riya Mane/ }));
+    expect(screen.getByText('Originality Awarded')).toBeInTheDocument();
   });
 });

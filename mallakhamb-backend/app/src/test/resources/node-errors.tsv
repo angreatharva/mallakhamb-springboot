@@ -5,7 +5,7 @@ code	ACCOUNT_LOCKED	401	registry	-
 code	AUTHENTICATION_ERROR	401	registry	-
 code	AUTHORIZATION_ERROR	403	registry	-
 code	AUTH_ERROR	500	inline	middleware/auth.middleware.js:329
-code	AUTH_RATE_LIMIT_EXCEEDED	429	inline	middleware/security.middleware.js:410
+code	AUTH_RATE_LIMIT_EXCEEDED	429	inline	middleware/security.middleware.js:413
 code	AUTH_REQUIRED	401	inline	middleware/auth.middleware.js:353
 code	BAD_HOST	400	inline	infrastructure/createApp.js:50
 code	BUSINESS_RULE_VIOLATION	422	registry	-
@@ -24,14 +24,14 @@ code	INVALID_FORMAT	400	registry	-
 code	INVALID_INPUT	400	registry	middleware/error.middleware.js:169
 code	INVALID_STATE	422	registry	-
 code	MISSING_REQUIRED_FIELD	400	registry	-
-code	NOT_FOUND	404	registry	-
+code	NOT_FOUND	404	registry	routes/password-helpdesk.routes.js:47
 code	NO_REFRESH_TOKEN	401	inline	controllers/auth.controller.js:219
 code	NO_TOKEN	401	inline	middleware/auth.middleware.js:83
 code	OCR_BUSY	503	inline	services/walk-in/ocr.client.js:77
 code	OCR_UNAVAILABLE	503	inline	services/walk-in/ocr.client.js:22
 code	OCR_UNREADABLE	422	inline	services/walk-in/ocr.client.js:121
 code	OPERATION_NOT_ALLOWED	422	registry	-
-code	RATE_LIMIT_EXCEEDED	429	inline	middleware/security.middleware.js:226
+code	RATE_LIMIT_EXCEEDED	429	inline	middleware/security.middleware.js:229
 code	RESOURCE_ALREADY_EXISTS	409	registry	-
 code	RESOURCE_NOT_FOUND	404	registry	-
 code	ROUTE_NOT_FOUND	404	registry	middleware/error.middleware.js:45
@@ -41,19 +41,20 @@ code	TOKEN_EXPIRED	401	registry	middleware/error.middleware.js:189
 code	TOKEN_INVALID	401	registry	middleware/error.middleware.js:184
 code	TOKEN_INVALIDATED_LOGOUT	401	inline	middleware/auth.middleware.js:203
 code	USER_NOT_FOUND	401	inline	middleware/auth.middleware.js:224
-code	USER_RATE_LIMIT_EXCEEDED	429	inline	middleware/security.middleware.js:331
+code	USER_RATE_LIMIT_EXCEEDED	429	inline	middleware/security.middleware.js:334
 code	VALIDATION_ERROR	400	registry	controllers/admin.controller.js:341
 detail	AGE_GROUP_NOT_ALLOWED	reason	services/superadmin/entries-admin.service.js:124
 detail	CUSTOM_AGE_GROUP_IN_USE	reason	utils/data/custom-age-groups.util.js:134
-detail	EDIT_LIMIT_REACHED	code	services/scoring/scoring.service.js:1824
+detail	EDIT_LIMIT_REACHED	code	services/scoring/scoring.service.js:1920
 detail	ENTERED_FOR_OLD_TEAM	reason	services/team/player-team-admin.service.js:183
-detail	GUARDIAN_CONSENT	reason	services/walk-in/walk-in.service.js:1108
+detail	GUARDIAN_CONSENT	reason	services/walk-in/walk-in.service.js:1617
 detail	NOT_ON_TEAM	reason	services/team/player-team.service.js:125
 detail	NOT_READY	reason	services/scoring/qualification.service.js:533
 detail	NOT_SUBMITTED	reason	services/registration/team-reopen.service.js:53
 detail	ON_ANOTHER_TEAM	reason	services/team/player-team.service.js:146
 detail	POSSIBLE_DUPLICATE	reason	services/user/coach-player.service.js:152
-detail	ROWS_INVALID	reason	services/walk-in/walk-in.service.js:1111
+detail	PREVIEW_CHANGED	reason	services/walk-in/walk-in.service.js:876
+detail	ROWS_INVALID	reason	services/walk-in/walk-in.service.js:1620
 detail	SQUAD_FULL	reason	services/superadmin/entries-admin.service.js:143
 detail	TEAM_FINAL_AT_LEVEL	reason	services/team/player-team.service.js:57
-detail	TEAM_SUBMITTED	reason	services/walk-in/walk-in.service.js:521
+detail	TEAM_SUBMITTED	reason	services/walk-in/walk-in.service.js:1018

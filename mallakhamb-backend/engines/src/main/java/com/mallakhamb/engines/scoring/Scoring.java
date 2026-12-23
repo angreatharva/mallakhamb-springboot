@@ -159,7 +159,8 @@ public final class Scoring {
         double difference = Math.abs(avg - Js.toNumber(senior));
         boolean baseScoreApplied = false;
         double averageMarks = avg;
-        if (difference > tolerance) {
+        // in thousandths: on floats 8.4 - 8.2 is 0.2000000000000011, and a gap equal to the tolerance is no breach
+        if (JsNumber.round(difference * 1000) > JsNumber.round(tolerance * 1000)) {
             baseScoreApplied = true;
             averageMarks = Js.toNumber(Js.add(avg, senior)) / 2;
         }
@@ -201,7 +202,10 @@ public final class Scoring {
         return x > 0 ? x : 0;
     }
 
-    /** {@code calculateTimeDeduction(time, maxTime)}: over the limit, or short of the minimum, by tier. */
+    /**
+     * {@code calculateTimeDeduction(time, maxTime)}: over the limit only, by tier. Short of the 60 s minimum costs
+     * nothing (owner rule 2026-12-12; the under-60 deduction of 2026-09-26 is gone; the minimum stays rulebook data).
+     */
     public static double calculateTimeDeduction(Rulebook r, @Nullable Object time, @Nullable Object maxTime) {
         Object limit = Js.isUndefined(maxTime) ? (Object) r.time().limitSeconds() : maxTime;
         double seconds = 0;
@@ -217,11 +221,7 @@ public final class Scoring {
         } else if (Js.isNumber(time)) {
             seconds = Js.num(time);
         }
-        double overtime = Js.sub(seconds, limit);
-        double minimum = r.time().minimumSeconds();
-        return seconds > 0 && seconds < minimum
-                ? getTimeDeduction(r, minimum - seconds)
-                : getTimeDeduction(r, overtime);
+        return getTimeDeduction(r, Js.sub(seconds, limit));
     }
 
     /**

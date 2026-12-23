@@ -903,6 +903,130 @@
    ]
   },
   {
+   "model": "EmailSendLog",
+   "collection": "emailsendlogs",
+   "indexes": [
+    {
+     "key": [
+      [
+       "at",
+       1
+      ]
+     ],
+     "options": {
+      "expireAfterSeconds": 172800,
+      "background": true
+     }
+    },
+    {
+     "key": [
+      [
+       "account",
+       1
+      ],
+      [
+       "outcome",
+       1
+      ],
+      [
+       "at",
+       1
+      ]
+     ],
+     "options": {
+      "background": true
+     }
+    },
+    {
+     "key": [
+      [
+       "kind",
+       1
+      ],
+      [
+       "at",
+       1
+      ]
+     ],
+     "options": {
+      "background": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "EmailSettings",
+   "collection": "emailsettings",
+   "indexes": []
+  },
+  {
+   "model": "PasswordResetRequest",
+   "collection": "passwordresetrequests",
+   "indexes": [
+    {
+     "key": [
+      [
+       "expiresAt",
+       1
+      ]
+     ],
+     "options": {
+      "expireAfterSeconds": 604800,
+      "background": true
+     }
+    },
+    {
+     "key": [
+      [
+       "requestedAt",
+       -1
+      ]
+     ],
+     "options": {
+      "background": true
+     }
+    },
+    {
+     "key": [
+      [
+       "account",
+       1
+      ],
+      [
+       "accountType",
+       1
+      ],
+      [
+       "kind",
+       1
+      ],
+      [
+       "closedAt",
+       1
+      ]
+     ],
+     "options": {
+      "background": true
+     }
+    },
+    {
+     "key": [
+      [
+       "revealedBy.admin",
+       1
+      ],
+      [
+       "revealedBy.at",
+       -1
+      ]
+     ],
+     "options": {
+      "background": true
+     }
+    }
+   ]
+  },
+  {
    "model": "Qualification",
    "collection": "qualifications",
    "indexes": [
@@ -976,6 +1100,215 @@
       [
        "level",
        1
+      ]
+     ],
+     "options": {
+      "background": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "CertificateIssue",
+   "collection": "certificateissues",
+   "indexes": [
+    {
+     "key": [
+      [
+       "competition",
+       1
+      ],
+      [
+       "player",
+       1
+      ]
+     ],
+     "options": {
+      "unique": true,
+      "background": true
+     }
+    },
+    {
+     "key": [
+      [
+       "competition",
+       1
+      ],
+      [
+       "status",
+       1
+      ],
+      [
+       "snapshot.teamName",
+       1
+      ],
+      [
+       "snapshot.fullName",
+       1
+      ]
+     ],
+     "options": {
+      "background": true
+     }
+    },
+    {
+     "key": [
+      [
+       "competition",
+       1
+      ],
+      [
+       "coach",
+       1
+      ],
+      [
+       "status",
+       1
+      ]
+     ],
+     "options": {
+      "background": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "CertificateMeet",
+   "collection": "certificatemeets",
+   "indexes": [
+    {
+     "key": [
+      [
+       "competition",
+       1
+      ]
+     ],
+     "options": {
+      "unique": true,
+      "background": true
+     }
+    },
+    {
+     "key": [
+      [
+       "publicCode",
+       1
+      ]
+     ],
+     "options": {
+      "unique": true,
+      "background": true
+     }
+    },
+    {
+     "key": [
+      [
+       "enabled",
+       1
+      ]
+     ],
+     "options": {
+      "background": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "CertificateTemplate",
+   "collection": "certificatetemplates",
+   "indexes": [
+    {
+     "key": [
+      [
+       "status",
+       1
+      ],
+      [
+       "updatedAt",
+       -1
+      ]
+     ],
+     "options": {
+      "background": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "CertificateEmail",
+   "collection": "certificateemails",
+   "indexes": [
+    {
+     "key": [
+      [
+       "competition",
+       1
+      ],
+      [
+       "coach",
+       1
+      ]
+     ],
+     "options": {
+      "unique": true,
+      "partialFilterExpression": {
+       "status": "queued"
+      },
+      "name": "one_queued_per_coach",
+      "background": true
+     }
+    },
+    {
+     "key": [
+      [
+       "competition",
+       1
+      ],
+      [
+       "status",
+       1
+      ],
+      [
+       "queuedAt",
+       1
+      ]
+     ],
+     "options": {
+      "background": true
+     }
+    },
+    {
+     "key": [
+      [
+       "status",
+       1
+      ],
+      [
+       "autoContinue",
+       1
+      ],
+      [
+       "queuedAt",
+       1
+      ]
+     ],
+     "options": {
+      "background": true
+     }
+    },
+    {
+     "key": [
+      [
+       "competition",
+       1
+      ],
+      [
+       "coach",
+       1
+      ],
+      [
+       "sentAt",
+       -1
       ]
      ],
      "options": {

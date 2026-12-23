@@ -25,7 +25,7 @@ On `GET /api/health/live` from the SPA origin, in the order Node sends them. Eve
 | `Access-Control-Allow-Origin` | `https://app.twinrun.test` |
 | `Vary` | `Origin, Accept-Encoding` |
 | `Access-Control-Allow-Credentials` | `true` |
-| `Access-Control-Expose-Headers` | `X-Correlation-ID,X-Response-Time,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset,X-New-Token` |
+| `Access-Control-Expose-Headers` | `X-Correlation-ID,X-Response-Time,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset,X-New-Token,Content-Disposition,X-Certificate-Warnings` |
 | `X-Correlation-ID` | `<correlation>` |
 | `Content-Type` | `application/json; charset=utf-8` |
 | `ETag` | `W/"<etag>"` |

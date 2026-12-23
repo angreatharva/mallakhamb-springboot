@@ -28,10 +28,17 @@ class EmailTemplatesNodeParityTest {
                 case "password-reset" ->
                     EmailTemplates.passwordReset(d.get("userName").asString());
                 default ->
-                    EmailTemplates.notification(
-                            d.get("userName").asString(),
-                            d.get("title").asString(),
-                            d.get("message").asString());
+                    d.has("actionUrl")
+                            ? EmailTemplates.notification(
+                                    d.get("userName").asString(),
+                                    d.get("title").asString(),
+                                    d.get("message").asString(),
+                                    d.get("actionUrl").asString(),
+                                    d.get("actionText").asString())
+                            : EmailTemplates.notification(
+                                    d.get("userName").asString(),
+                                    d.get("title").asString(),
+                                    d.get("message").asString());
             };
             JsonNode out = c.get("out");
             String what = c.get("template").asString() + " " + d;
@@ -46,6 +53,6 @@ class EmailTemplatesNodeParityTest {
                     .isEqualTo(out.get("html").asString());
             checked++;
         }
-        assertThat(checked).isEqualTo(9);
+        assertThat(checked).isEqualTo(10);
     }
 }

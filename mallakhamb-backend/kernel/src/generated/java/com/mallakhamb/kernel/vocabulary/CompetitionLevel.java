@@ -18,7 +18,8 @@ public enum CompetitionLevel implements WireEnum {
     NATIONAL("national"),
     INTERNATIONAL("international"),
     UNIVERSITY("university"),
-    DSO("dso");
+    DSO("dso"),
+    SCHOOLS("schools");
 
     private static final Map<String, CompetitionLevel> BY_WIRE = WireEnums.index(values());
 

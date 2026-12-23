@@ -30,6 +30,30 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
 
     private static final JsonMapper JSON = JsonMapper.builder().build();
 
+    private static JsonNode sortKeysUnder(JsonNode value, List<String> names) {
+        if (value.isArray()) {
+            tools.jackson.databind.node.ArrayNode out = JSON.createArrayNode();
+            value.forEach(v -> out.add(sortKeysUnder(v, names)));
+            return out;
+        }
+        if (!value.isObject()) {
+            return value;
+        }
+        tools.jackson.databind.node.ObjectNode out = JSON.createObjectNode();
+        for (Map.Entry<String, JsonNode> e : value.properties()) {
+            JsonNode inner = sortKeysUnder(e.getValue(), names);
+            if (names.contains(e.getKey()) && inner.isObject()) {
+                tools.jackson.databind.node.ObjectNode sorted = JSON.createObjectNode();
+                new java.util.TreeMap<String, JsonNode>(inner.properties().stream()
+                                .collect(java.util.stream.Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue)))
+                        .forEach(sorted::set);
+                inner = sorted;
+            }
+            out.set(e.getKey(), inner);
+        }
+        return out;
+    }
+
     @Override
     protected int run() {
         return -1;
@@ -98,8 +122,41 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
     private static final java.util.regex.Pattern LEADING_ID =
             java.util.regex.Pattern.compile("^\\{\"_id\":\\{\"\\$oid\":\"[0-9a-f]{24}\"\\},");
 
+    /** A collection holding stored PDFs (browser-steps.js maskPdfs): shown as <pdf SHA> or <generated pdf>. */
+    protected boolean maskPdfs() {
+        return false;
+    }
+
+    private static final java.util.regex.Pattern PDF_FIELD = java.util.regex.Pattern.compile(
+            "\"pdf\":\\{\"\\$binary\":\\{\"base64\":\"([^\"]*)\",\"subType\":\"00\"\\}\\}");
+
+    static String sha256(byte[] bytes) {
+        try {
+            return java.util.HexFormat.of()
+                    .formatHex(
+                            java.security.MessageDigest.getInstance("SHA-256").digest(bytes));
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    private static String maskPdf(String doc) {
+        java.util.regex.Matcher m = PDF_FIELD.matcher(doc);
+        if (!m.find()) {
+            return doc;
+        }
+        String sha = sha256(java.util.Base64.getDecoder().decode(m.group(1)));
+        String shown =
+                doc.contains("\"sha256\":\"" + sha + "\"") ? "<pdf " + sha.substring(0, 16) + ">" : "<generated pdf>";
+        return doc.substring(0, m.start()) + "\"pdf\":\"" + shown + "\"" + doc.substring(m.end());
+    }
+
     private Map<String, List<String>> settle(Map<String, List<String>> dump) {
         Map<String, List<String>> out = new LinkedHashMap<>(dump);
+        if (maskPdfs()) {
+            out.replaceAll((c, docs) ->
+                    docs.stream().map(StepsContractTestBase::maskPdf).toList());
+        }
         for (String c : unorderedDocs()) {
             List<String> docs = out.get(c);
             if (docs != null) {
@@ -241,7 +298,7 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                     jar.cookies.put(n, new String[] {value, n.startsWith("refresh_token") ? "/api/auth/refresh" : "/"});
                 }
                 String method = step.get("method").asString();
-                String path = step.get("path").asString();
+                String path = masker.unmaskPath(step.get("path").asString());
                 List<String[]> headers = new ArrayList<>(base);
                 headers.add(new String[] {"X-CSRF-Token", csrfHeader});
                 String cookie = jar.header(path);
@@ -278,6 +335,10 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                     body = withCodes(step.get("request").asString(), otps).getBytes(StandardCharsets.UTF_8);
                 }
                 Reply reply = send(method, path, headers, body);
+                if (step.has("settleMs")) {
+                    // browser-steps.js settleMs: a reply that starts background work (a nudged reconcile): wait for it
+                    Thread.sleep(step.get("settleMs").asLong());
+                }
                 List<String> setCookie = reply.all("Set-Cookie");
                 jar.take(setCookie);
                 if (path.endsWith("/login")) {
@@ -303,8 +364,15 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                 if (step.has("maskNumbers")) {
                     for (JsonNode k : step.get("maskNumbers")) {
                         String key = java.util.regex.Pattern.quote(k.asString());
-                        text = text.replaceAll("\"" + key + "\":-?[0-9.e+]+", "\"" + k.asString() + "\":\"<n>\"");
+                        text = text.replaceAll(
+                                "\"" + key + "\":(?:-?[0-9.e+]+|\"[0-9a-f]{32}\")", "\"" + k.asString() + "\":\"<n>\"");
                     }
+                }
+                if (step.has("sortKeys")) {
+                    // browser-steps.js sortKeys: the named objects' keys in alphabetical order
+                    List<String> names = new ArrayList<>();
+                    step.get("sortKeys").forEach(k -> names.add(k.asString()));
+                    text = JSON.writeValueAsString(sortKeysUnder(JSON.readTree(text), names));
                 }
                 if (step.has("settleData")) {
                     // browser-steps.js settleData: an upsert's identity fields in the oracle's order, in the slots they
@@ -364,7 +432,12 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                                     : h.getValue().asString());
                 }
                 assertThat(javaHeaders).as(name + " headers").isEqualTo(nodeHeaders);
-                if (step.path("binary").asBoolean(false)) {
+                if (step.path("digest").asBoolean(false)) {
+                    // browser-steps.js digest: the reply must be the very bytes that were stored
+                    assertThat("sha256:" + sha256(reply.bytes()))
+                            .as(name + " body")
+                            .isEqualTo(step.get("body").asString());
+                } else if (step.path("binary").asBoolean(false)) {
                     compareBinary(
                             name,
                             java.util.Base64.getDecoder()
@@ -388,8 +461,10 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
     /** browser-steps.js's {@code rawBytes}: a file under contract/, base64, or "PK" and {@code pkZeros} zero bytes. */
     private static byte[] rawBytes(JsonNode raw) throws java.io.IOException {
         if (raw.has("file")) {
-            return java.nio.file.Files.readAllBytes(java.nio.file.Path.of(
+            byte[] file = java.nio.file.Files.readAllBytes(java.nio.file.Path.of(
                     System.getProperty("contract.dir"), raw.get("file").asString()));
+            // pad: that many zero bytes after the file (a valid PDF that is over a size limit)
+            return java.util.Arrays.copyOf(file, file.length + raw.path("pad").asInt(0));
         }
         if (raw.has("pkZeros")) {
             byte[] out = new byte[2 + raw.get("pkZeros").asInt()];

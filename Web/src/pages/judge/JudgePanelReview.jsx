@@ -21,6 +21,7 @@ import { FG } from '@/styles/tokens';
 import { useReducedMotion } from '@/hooks/useResponsive';
 import { apparatusKey } from '@/utils/scoring/apparatus';
 import { useCompetitionLock } from '@/hooks/useCompetitionLock';
+import { ConfirmDialog } from '@/components/ui';
 import CompetitionLockBanner from '@/components/competition/CompetitionLockBanner';
 import {
   getCombinationChecklist,
@@ -28,7 +29,7 @@ import {
   calculateAverageMarks,
   panelScoresToJudgeFields,
 } from '@/utils/scoring/copRules';
-import { J, JudgeAmbience, MismatchModal, ToleranceModal, SCORING_PATH, SLIP_EDIT_LIMIT, SHOWN_EDIT_LIMIT, ACTIVE_SESSION_KEY, PANEL_TYPES, playerIdOf, normalizeBreakdown, scoringCacheKey, JudgeHeader, ScoringFor } from './judgeShared';
+import { J, JudgeAmbience, MismatchModal, ToleranceModal, OriginalityModal, originalityAwards, seatLabel, SCORING_PATH, SLIP_EDIT_LIMIT, SHOWN_EDIT_LIMIT, ACTIVE_SESSION_KEY, PANEL_TYPES, playerIdOf, normalizeBreakdown, scoringCacheKey, JudgeHeader, ScoringFor } from './judgeShared';
 import { useJudgeSession, useJudgeInfo, useJudgePanelData } from './useJudgePanelData';
 
 const JudgePanelReview = () => {
@@ -86,15 +87,20 @@ const JudgePanelReview = () => {
   const [mismatchDismissed, setMismatchDismissed] = useState(false);
   const [showToleranceModal, setShowToleranceModal] = useState(false);
   const [toleranceDismissed, setToleranceDismissed] = useState(false);
+  const [showOriginalityModal, setShowOriginalityModal] = useState(false);
+  const [originalityDismissed, setOriginalityDismissed] = useState(false);
   const [unlockingSeat, setUnlockingSeat] = useState(null);
+  // The seat the themed confirm dialog is asking about (null = closed).
+  const [confirmSeat, setConfirmSeat] = useState(null);
 
   /** Seats whose Edit My Score allowance is used up on this athlete. */
   const seatOutOfEdits = (jt) => !!panelScores[jt] && (Number(panelScores[jt].editCount) || 0) >= SLIP_EDIT_LIMIT;
   const canUnlockEdits = isSeniorJudge && !finalized && !competitionLocked && !!scoreId;
 
-  const unlockEdits = async (judgeType) => {
-    const label = judgeType === myJudgeType ? 'your' : `${judgeType}'s`;
-    if (!window.confirm(`Give ${label} ${SLIP_EDIT_LIMIT} edits back for ${selectedPlayer?.name || 'this athlete'}?`)) return;
+  // The buttons only open the dialog; the dialog's Unlock does the work.
+  const unlockEdits = (judgeType) => setConfirmSeat(judgeType);
+
+  const doUnlockEdits = async (judgeType) => {
     setUnlockingSeat(judgeType);
     try {
       await judgeAPI.restoreJudgeEdits(scoreId, playerIdOf(selectedPlayer), {
@@ -147,6 +153,13 @@ const JudgePanelReview = () => {
   const isToleranceJudge = panelMismatch.toleranceOffJudges.includes(myJudgeType);
   const shouldSeeTolerance = panelMismatch.hasToleranceBreach && (isSeniorJudge || isToleranceJudge);
 
+  // Originality (user rule 2026-12-12): the Senior Judge hears about any panel
+  // judge's award, a panel judge about the Senior Judge's. Shown before the
+  // mismatch and tolerance alerts, even with neither; never blocks Final Submit.
+  const awards = originalityAwards(panelScores, isSeniorJudge ? PANEL_TYPES.filter((jt) => jt !== 'Senior Judge') : ['Senior Judge']);
+  const shouldSeeOriginality = awards.length > 0;
+  const originalityKey = awards.map((a) => `${a.judgeType}:${a.value}`).join('|');
+
   /*
    * Fingerprints of what each alert is ABOUT, so the dialogs follow the live
    * panel feed instead of only the first read:
@@ -186,11 +199,23 @@ const JudgePanelReview = () => {
     else setToleranceDismissed(false);
   }, [toleranceKey]);
 
-  // Surface mismatches as soon as the panel data lands
+  useEffect(() => {
+    if (!originalityKey) setShowOriginalityModal(false);
+    else setOriginalityDismissed(false);
+  }, [originalityKey]);
+
+  // First in the queue; an alert already open is not covered over.
+  useEffect(() => {
+    if (originalityDismissed || showMismatchModal || showToleranceModal) return;
+    if (shouldSeeOriginality) setShowOriginalityModal(true);
+  }, [shouldSeeOriginality, originalityDismissed, showMismatchModal, showToleranceModal]);
+
+  // Surface mismatches as soon as the panel data lands — after Originality.
   useEffect(() => {
     if (mismatchDismissed) return;
+    if (shouldSeeOriginality && !originalityDismissed) return;
     if (shouldSeeMismatch) setShowMismatchModal(true);
-  }, [shouldSeeMismatch, mismatchDismissed]);
+  }, [shouldSeeMismatch, mismatchDismissed, shouldSeeOriginality, originalityDismissed]);
 
   // The tolerance alert queues behind the mismatch one: when a panel trips both
   // (which is common — judges who disagree about the routine also disagree
@@ -201,9 +226,10 @@ const JudgePanelReview = () => {
   // not landed yet when this one reads it, and both dialogs would open at once.
   useEffect(() => {
     if (toleranceDismissed) return;
+    if (shouldSeeOriginality && !originalityDismissed) return;
     if (shouldSeeMismatch && !mismatchDismissed) return;
     if (shouldSeeTolerance) setShowToleranceModal(true);
-  }, [shouldSeeTolerance, toleranceDismissed, shouldSeeMismatch, mismatchDismissed]);
+  }, [shouldSeeTolerance, toleranceDismissed, shouldSeeMismatch, mismatchDismissed, shouldSeeOriginality, originalityDismissed]);
 
   // Once the Senior Judge finalizes, every judge on this page — not just the
   // one who clicked Final Submit — should bounce back to the team roster.
@@ -233,7 +259,16 @@ const JudgePanelReview = () => {
     } catch {
       // storage unavailable — the slip still loads the submitted score
     }
-    navigate(SCORING_PATH, { state: { ...activeSessionData, resumeEditing: true } });
+    // The slip on screen goes along: if the edit screen's own read fails on a
+    // weak link it opens on this, never on a blank form (judging e2e loop F1).
+    const mine = panelScores[myJudgeType];
+    navigate(SCORING_PATH, {
+      state: {
+        ...activeSessionData,
+        resumeEditing: true,
+        editFrom: mine?.breakdown ? { score: mine.score, breakdown: mine.breakdown } : null,
+      },
+    });
   };
 
   const goBackToTeam = () => {
@@ -365,6 +400,47 @@ const JudgePanelReview = () => {
 
   if (!judgeInfo || !selectedPlayer) return null;
 
+  // Edit My Score, the edits left and (Senior Judge, at 0) Unlock my edits.
+  // They sit on the judge's own score card (user, 2026-11-23); the header
+  // keeps them only until the judge has a slip, i.e. a card.
+  const myEditControls = (
+    <>
+        {!finalized && !competitionLocked && (
+          <button
+            type="button"
+            onClick={goBackToScoring}
+            disabled={outOfEdits}
+            aria-disabled={outOfEdits}
+            className="disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-bold transition-all duration-200 hover:bg-ink/5 tap-safe"
+            style={{ borderColor: 'rgb(var(--accent) / 0.4)', color: 'rgb(var(--accent-fg))' }}
+          >
+            <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
+            Edit My Score
+          </button>
+        )}
+        {!finalized && !competitionLocked && panelScores[myJudgeType] && (
+          <span
+            data-testid="edits-left"
+            className={`text-xs font-bold px-2.5 py-1.5 rounded-full ${outOfEdits ? 'bg-danger-tint text-danger-fg' : 'bg-surface-sunken text-fg-muted'}`}
+          >
+            {outOfEdits ? (isSeniorJudge ? 'No edits left' : 'No edits left — ask the Senior Judge') : `${shownEditsLeft} of ${SHOWN_EDIT_LIMIT} edits left`}
+          </span>
+        )}
+        {canUnlockEdits && outOfEdits && (
+          <button
+            type="button"
+            onClick={() => unlockEdits(myJudgeType)}
+            disabled={unlockingSeat === myJudgeType}
+            className="disabled:opacity-50 flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-bold transition-all duration-200 hover:bg-ink/5 tap-safe"
+            style={{ borderColor: 'rgb(var(--accent) / 0.4)', color: 'rgb(var(--accent-fg))' }}
+          >
+            <Unlock className="w-3.5 h-3.5" aria-hidden="true" />
+            Unlock my edits
+          </button>
+        )}
+    </>
+  );
+
   return (
     <div className="min-h-dvh relative pb-24 lg:pb-0 bg-bg text-fg">
       <JudgeAmbience />
@@ -396,39 +472,8 @@ const JudgePanelReview = () => {
               </p>
             </div>
             <div className="flex items-center gap-2">
-              {!finalized && !competitionLocked && (
-                <button
-                  type="button"
-                  onClick={goBackToScoring}
-                  disabled={outOfEdits}
-                  aria-disabled={outOfEdits}
-                  className="disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-bold transition-all duration-200 hover:bg-ink/5 tap-safe"
-                  style={{ borderColor: 'rgb(var(--accent) / 0.4)', color: 'rgb(var(--accent-fg))' }}
-                >
-                  <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
-                  Edit My Score
-                </button>
-              )}
-              {!finalized && !competitionLocked && panelScores[myJudgeType] && (
-                <span
-                  data-testid="edits-left"
-                  className={`text-xs font-bold px-2.5 py-1.5 rounded-full ${outOfEdits ? 'bg-danger-tint text-danger-fg' : 'bg-surface-sunken text-fg-muted'}`}
-                >
-                  {outOfEdits ? (isSeniorJudge ? 'No edits left' : 'No edits left — ask the Senior Judge') : `${shownEditsLeft} of ${SHOWN_EDIT_LIMIT} edits left`}
-                </span>
-              )}
-              {canUnlockEdits && outOfEdits && (
-                <button
-                  type="button"
-                  onClick={() => unlockEdits(myJudgeType)}
-                  disabled={unlockingSeat === myJudgeType}
-                  className="disabled:opacity-50 flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-bold transition-all duration-200 hover:bg-ink/5 tap-safe"
-                  style={{ borderColor: 'rgb(var(--accent) / 0.4)', color: 'rgb(var(--accent-fg))' }}
-                >
-                  <Unlock className="w-3.5 h-3.5" aria-hidden="true" />
-                  Unlock my edits
-                </button>
-              )}
+              {/* No slip of mine yet: there is no card to carry the button. */}
+              {!panelScores[myJudgeType] && myEditControls}
               {finalized && (
                 <span className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-success-tint text-success-fg">
                   <Lock className="w-3.5 h-3.5" aria-hidden="true" /> Finalized
@@ -436,6 +481,19 @@ const JudgePanelReview = () => {
               )}
             </div>
           </div>
+
+          {/* Originality — summary strip, first like its popup. Information only. */}
+          {shouldSeeOriginality && (
+            <button type="button" onClick={() => { setOriginalityDismissed(false); setShowOriginalityModal(true); }} className="w-full flex items-center justify-between gap-3 p-3.5 rounded-xl border text-left" style={{ background: 'rgb(var(--danger-fg) / 0.08)', borderColor: 'rgb(var(--danger-fg) / 0.3)' }}>
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 flex-shrink-0 text-danger-fg"/>
+                <span className="text-sm font-bold text-ink">
+                  Originality considered — {awards.map((a) => `${seatLabel(a.judgeType, judgeNameMap)} +${a.value.toFixed(2)}`).join(', ')}
+                </span>
+              </div>
+              <span className="text-xs font-bold px-2 py-1 rounded-lg flex-shrink-0" style={{ background: 'rgb(var(--danger-fg) / 0.15)', color: FG.danger }}>View Details</span>
+            </button>
+          )}
 
           {/* Panel mismatch — inline summary strip (mismatch modal is the primary alert).
               Shown to the same people as the modal: the Senior Judge and the judges
@@ -520,6 +578,11 @@ const JudgePanelReview = () => {
                     </div>
                   </div>
 
+                  {isYou && (
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      {myEditControls}
+                    </div>
+                  )}
                   {canUnlockEdits && !isYou && seatOutOfEdits(judge) && (
                     <button
                       type="button"
@@ -651,6 +714,28 @@ const JudgePanelReview = () => {
       {/* Modals */}
       {/* Also gated on the live condition, so a mismatch resolved over the
           socket never flashes an empty dialog before the effect closes it. */}
+      <ConfirmDialog
+        open={!!confirmSeat}
+        onClose={() => setConfirmSeat(null)}
+        onConfirm={() => doUnlockEdits(confirmSeat)}
+        title={confirmSeat === myJudgeType ? 'Unlock your edits?' : `Unlock ${confirmSeat}'s edits?`}
+        confirmText="Unlock"
+      >
+        {/* SHOWN_EDIT_LIMIT, not SLIP_EDIT_LIMIT: judges are shown one edit
+            fewer than they have (owner, 2026-11-17), so this says 2. */}
+        <p>
+          {confirmSeat === myJudgeType ? 'You get' : `${confirmSeat} gets`} {SHOWN_EDIT_LIMIT} edits back
+          for {selectedPlayer?.name || 'this athlete'}. No marks change.
+        </p>
+      </ConfirmDialog>
+
+      <OriginalityModal
+        isOpen={showOriginalityModal && shouldSeeOriginality}
+        onClose={() => { setShowOriginalityModal(false); setOriginalityDismissed(true); }}
+        awards={awards}
+        isSeniorJudge={isSeniorJudge}
+        judgeNameMap={judgeNameMap}
+      />
       <MismatchModal
         isOpen={showMismatchModal && shouldSeeMismatch}
         onClose={() => { setShowMismatchModal(false); setMismatchDismissed(true); }}

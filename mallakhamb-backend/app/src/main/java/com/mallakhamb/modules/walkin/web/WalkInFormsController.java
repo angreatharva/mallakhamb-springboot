@@ -3,6 +3,7 @@ package com.mallakhamb.modules.walkin.web;
 import static com.mallakhamb.platform.web.validation.BodyChain.body;
 
 import com.mallakhamb.modules.walkin.application.FormPdf;
+import com.mallakhamb.modules.walkin.application.WalkInBulk;
 import com.mallakhamb.modules.walkin.application.WalkInForms;
 import com.mallakhamb.modules.walkin.application.WalkInImports;
 import com.mallakhamb.modules.walkin.application.WalkInScans;
@@ -16,9 +17,11 @@ import com.mallakhamb.platform.web.ApiEnvelope;
 import com.mallakhamb.platform.web.ApiRoutes;
 import com.mallakhamb.platform.web.body.BodyParserFilter;
 import com.mallakhamb.platform.web.body.RawBody;
+import com.mallakhamb.platform.web.body.V8Json;
 import com.mallakhamb.platform.web.query.NodeQuery;
 import com.mallakhamb.platform.web.validation.BodyChain;
 import com.mallakhamb.platform.web.validation.CommonRules;
+import com.mallakhamb.platform.web.validation.QueryRules;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -46,14 +49,22 @@ class WalkInFormsController {
     private final WalkInView view;
     private final FormPdf pdf;
     private final WalkInImports imports;
+    private final WalkInBulk bulk;
 
     private final WalkInScans scans;
 
-    WalkInFormsController(WalkInForms forms, WalkInView view, FormPdf pdf, WalkInImports imports, WalkInScans scans) {
+    WalkInFormsController(
+            WalkInForms forms,
+            WalkInView view,
+            FormPdf pdf,
+            WalkInImports imports,
+            WalkInBulk bulk,
+            WalkInScans scans) {
         this.forms = forms;
         this.view = view;
         this.pdf = pdf;
         this.imports = imports;
+        this.bulk = bulk;
         this.scans = scans;
     }
 
@@ -102,7 +113,8 @@ class WalkInFormsController {
     private static final int EXCEL_LIMIT = 2 * 1024 * 1024;
 
     private static byte @Nullable [] excelBody(HttpServletRequest request) throws IOException {
-        return RawBody.read(request, EXCEL_LIMIT, XLSX, "application/octet-stream");
+        return RawBody.read(
+                request, EXCEL_LIMIT, XLSX, "application/octet-stream", "text/csv", "application/vnd.ms-excel");
     }
 
     @GetMapping(ApiRoutes.DESK_EXCEL_TEMPLATE)
@@ -134,6 +146,80 @@ class WalkInFormsController {
         Object fileName = NodeQuery.of(request).get("fileName");
         return ApiEnvelope.ok(
                 imports.importExcel(actor(request), draftId, body, fileName instanceof String f ? f : null), null);
+    }
+
+    /** walk-in.validator.js {@code excelTeams()}: the sheet is the raw body; the meet and the answers ride in the query. */
+    private static Map<String, Object> excelTeamsQuery(HttpServletRequest request) {
+        return QueryRules.validated(
+                NodeQuery.of(request),
+                List.of(
+                        CommonRules.objectId("competitionId"),
+                        body("choices")
+                                .optional()
+                                .isString()
+                                .isLength(0, 6000)
+                                .custom(WalkInFormsController::isJson)
+                                .withMessage("choices must be JSON"),
+                        body("expect")
+                                .optional()
+                                .matches(s -> s.matches("^(0[xh])?[0-9a-fA-F]+$"))
+                                .isLength(0, 64),
+                        body("team").optional().isString().isLength(0, 254),
+                        body("fileName").optional().isString().isLength(0, 200)));
+    }
+
+    /** validator.js {@code isJSON}: it parses, to an object or an array. */
+    private static boolean isJson(@Nullable Object value) {
+        try {
+            Object parsed = V8Json.parse(value == null ? "" : value.toString());
+            return parsed instanceof Map<?, ?> || parsed instanceof List<?>;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    @PostMapping(ApiRoutes.DESK_EXCEL_PREVIEW)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> previewExcel(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        byte[] file = excelBody(request);
+        Map<String, Object> q = excelTeamsQuery(request);
+        response.setHeader("Cache-Control", "no-store");
+        return ApiEnvelope.ok(
+                bulk.previewExcel(
+                        actor(request), Objects.requireNonNull(q.get("competitionId")), file, q.get("choices")),
+                null);
+    }
+
+    @PostMapping(ApiRoutes.DESK_EXCEL_START)
+    @Requires(Capability.ADMIN)
+    ApiEnvelope<?> startExcel(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        byte[] file = excelBody(request);
+        Map<String, Object> q = excelTeamsQuery(request);
+        response.setHeader("Cache-Control", "no-store");
+        return ApiEnvelope.ok(
+                bulk.startExcel(
+                        actor(request),
+                        Objects.requireNonNull(q.get("competitionId")),
+                        file,
+                        q.get("choices"),
+                        q.get("expect"),
+                        q.get("team"),
+                        q.get("fileName")),
+                null);
+    }
+
+    @PostMapping(ApiRoutes.DESK_EXCEL_REPORT)
+    @Requires(Capability.ADMIN)
+    ResponseEntity<byte[]> excelReport(HttpServletRequest request) throws IOException {
+        byte[] file = excelBody(request);
+        Map<String, Object> q = excelTeamsQuery(request);
+        byte[] report = bulk.excelReport(
+                actor(request), Objects.requireNonNull(q.get("competitionId")), file, q.get("choices"));
+        return ResponseEntity.ok()
+                .header("Cache-Control", "no-store")
+                .header("Content-Type", XLSX)
+                .header("Content-Disposition", "attachment; filename=\"mallakhamb-import-report.xlsx\"")
+                .body(report);
     }
 
     /** {@code formPdf}: the printable form, as a download. */

@@ -144,4 +144,104 @@ public final class TeamChampionship {
         }
         return Ranking.rankByScore(scored, t -> Js.get(t, "totalScore"));
     }
+
+    /** {@code round2(n)}: {@code Number((Number(n) || 0).toFixed(2))}. */
+    private static double round2(double n) {
+        return JsNumber.fixed(Double.isNaN(n) || n == 0 ? 0 : n, 2);
+    }
+
+    /**
+     * {@code rankOverallTeamChampionship(teams, { ageGroups, apparatus })}: one standing per gender over every age
+     * group x apparatus slot; a team with its best N in every slot is complete and ranks above every short one; totals
+     * on two decimals.
+     */
+    public static List<Object> rankOverallTeamChampionship(Rulebook r, @Nullable Object teams, @Nullable Object slots) {
+        List<Object> ageGroups = listOf(Js.isUndefined(slots) ? null : Js.get(slots, "ageGroups"));
+        List<Object> wanted = new ArrayList<>();
+        for (Object a : listOf(Js.isUndefined(slots) ? null : Js.get(slots, "apparatus"))) {
+            String key = Ranking.apparatusKey(a);
+            if (!wanted.contains(key)) {
+                wanted.add(key);
+            }
+        }
+        List<Object> scored = new ArrayList<>();
+        for (Object team : listOf(teams)) {
+            double teamSize = effectiveTeamSize(r, Js.get(team, "maxTeamSize"));
+            double need = countedScoresFor(r, teamSize);
+            List<Object> performances = new ArrayList<>();
+            for (Object p : listOf(Js.get(team, "performances"))) {
+                if (!Js.truthy(Js.get(p, "isAbsent"))
+                        && wanted.contains(Ranking.apparatusKey(Js.get(p, "apparatus")))) {
+                    performances.add(p);
+                }
+            }
+            List<Object> gaps = new ArrayList<>();
+            List<Object> groups = new ArrayList<>();
+            double sum = 0;
+            for (Object ageGroup : ageGroups) {
+                List<Object> inGroup = new ArrayList<>();
+                for (Object p : performances) {
+                    if (Js.strictEquals(Js.get(p, "ageGroup"), ageGroup)) {
+                        inGroup.add(p);
+                    }
+                }
+                Map<String, Object> input = new LinkedHashMap<>();
+                input.put("maxTeamSize", teamSize);
+                input.put("performances", inGroup);
+                Map<String, Object> group = scoreTeam(r, input);
+                for (Object key : wanted) {
+                    double have = 0;
+                    for (Object a : listOf(group.get("apparatus"))) {
+                        if (Js.strictEquals(Js.get(a, "apparatus"), key)) {
+                            have = listOf(Js.get(a, "counted")).size();
+                            break;
+                        }
+                    }
+                    if (have < need) {
+                        Map<String, Object> gap = new LinkedHashMap<>();
+                        gap.put("ageGroup", ageGroup);
+                        gap.put("apparatus", key);
+                        gap.put("have", have);
+                        gap.put("need", need);
+                        gaps.add(gap);
+                    }
+                }
+                Map<String, Object> row = new LinkedHashMap<>();
+                row.put("ageGroup", ageGroup);
+                row.put("subtotal", group.get("totalScore"));
+                row.put("apparatus", group.get("apparatus"));
+                groups.add(row);
+                sum += Js.num(group.get("totalScore"));
+            }
+            Map<String, Object> out = copy(team);
+            out.remove("performances");
+            out.put("teamSize", teamSize);
+            out.put("countedPerApparatus", need);
+            out.put("totalScore", round2(sum));
+            out.put("ageGroups", groups);
+            out.put("gaps", gaps);
+            out.put("complete", !ageGroups.isEmpty() && !wanted.isEmpty() && gaps.isEmpty());
+            scored.add(out);
+        }
+        List<Object> complete = Ranking.rankByScore(
+                scored.stream()
+                        .filter(t -> Boolean.TRUE.equals(Js.get(t, "complete")))
+                        .toList(),
+                t -> Js.get(t, "totalScore"));
+        List<Object> out = new ArrayList<>(complete);
+        for (Object t : Ranking.rankByScore(
+                scored.stream()
+                        .filter(t -> !Boolean.TRUE.equals(Js.get(t, "complete")))
+                        .toList(),
+                t -> Js.get(t, "totalScore"))) {
+            Map<String, Object> m = copy(t);
+            m.put("rank", Js.num(m.get("rank")) + complete.size());
+            out.add(m);
+        }
+        return out;
+    }
+
+    private static List<Object> listOf(@Nullable Object v) {
+        return Js.truthy(v) && v instanceof List<?> l ? new ArrayList<Object>(l) : new ArrayList<>();
+    }
 }

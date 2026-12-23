@@ -281,8 +281,8 @@ public final class MongooseCompat {
 
     /**
      * The document Mongoose would save, its keys in Mongoose's own order (the server moves {@code _id} first when it
-     * stores it): the schema's paths in order, {@code _id} where the schema has it; then the document arrays
-     * defaulted in Mongoose's second pass ({@code levelTeams}); then what a pre-validate hook set
+     * stores it): the schema's paths in order, {@code _id} where the schema has it; then the document arrays and
+     * {@code Date.now} defaults in Mongoose's second pass ({@code levelTeams}); then what a pre-validate hook set
      * ({@code setByHooks}, e.g. a player's {@code loginId}); validated; then the timestamps and the version key, which
      * {@code save()} adds. {@link #toObject} is this order.
      */
@@ -300,7 +300,8 @@ public final class MongooseCompat {
                 doc.put("_id", input.containsKey("_id") ? cast(model, p, input.get("_id")) : defaultValue(model, p));
                 continue;
             }
-            if (!input.containsKey(name) && documentArrayDefault(p)) {
+            // a function default (a document array's, Date.now) is applied after the given values are set
+            if (!input.containsKey(name) && (documentArrayDefault(p) || dateNowDefault(p))) {
                 deferred.add(p);
                 continue;
             }
@@ -1415,6 +1416,17 @@ public final class MongooseCompat {
     /** {@link #findOneAndUpdate(MongoDatabase, String, Map, Map)} with {@code { projection }} given as a select string. */
     public @Nullable Document findOneAndUpdate(
             MongoDatabase db, String modelName, Map<String, ?> filter, Map<String, ?> update, @Nullable String select) {
+        return findOneAndUpdate(db, modelName, filter, update, select, null);
+    }
+
+    /** {@code findOneAndUpdate(filter, update, { new: true, sort })}: the first document in {@code sort} order is the one updated. */
+    public @Nullable Document findOneAndUpdate(
+            MongoDatabase db,
+            String modelName,
+            Map<String, ?> filter,
+            Map<String, ?> update,
+            @Nullable String select,
+            @Nullable Document sort) {
         Model model = model(modelName);
         Document cast = castUpdate(model, update, false);
         if (cast.get("$set") instanceof Document set) {
@@ -1456,6 +1468,9 @@ public final class MongooseCompat {
                 new com.mongodb.client.model.FindOneAndUpdateOptions()
                         .returnDocument(com.mongodb.client.model.ReturnDocument.AFTER)
                         .projection(projection(model, select));
+        if (sort != null) {
+            options.sort(sort);
+        }
         return db.getCollection(model.collection()).findOneAndUpdate(castFilter(model, filter), cast, options);
     }
 

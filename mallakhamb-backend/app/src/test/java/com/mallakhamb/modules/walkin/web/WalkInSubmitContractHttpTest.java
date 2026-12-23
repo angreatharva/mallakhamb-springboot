@@ -23,6 +23,7 @@ import org.springframework.test.context.DynamicPropertySource;
             "RATE_LIMIT_ENABLED=false",
             "ACCOUNT_RATE_LIMIT_ENABLED=false",
             "EMAIL_PROVIDER=none",
+            "EMAIL_CAPTURE=true",
             "JWT_SECRET=" + LoginContractTestBase.TWIN_JWT_SECRET,
             "CSRF_SECRET=" + LoginContractTestBase.TWIN_CSRF_SECRET,
             // the query plans (and so the order of an unsorted read) follow Node's indexes
@@ -33,7 +34,7 @@ class WalkInSubmitContractHttpTest extends StepsContractTestBase {
 
     private static final int PORT = 27182;
     private static final List<String> COLLECTIONS =
-            List.of("competitions", "walkinregistrations", "auditlogs", "players");
+            List.of("competitions", "walkinregistrations", "auditlogs", "players", "e2e_outbox", "emailsendlogs");
     private static PrivateMongod mongod;
 
     @DynamicPropertySource
@@ -42,6 +43,11 @@ class WalkInSubmitContractHttpTest extends StepsContractTestBase {
             mongod = PrivateMongod.start(PORT);
         }
         registry.add("MONGODB_URI", () -> mongod == null ? "mongodb://127.0.0.1:1/" + DB : mongod.uri(DB));
+    }
+
+    @Override
+    protected List<String> unorderedDocs() {
+        return List.of("emailsendlogs");
     }
 
     @Override

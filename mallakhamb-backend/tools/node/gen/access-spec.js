@@ -41,4 +41,14 @@ const CAPABILITIES = {
   'authenticate > requireRole(judge,admin,superadmin)': 'JUDGE_OR_ADMIN',
 };
 
-module.exports = { ROLE_GUARDS, SCOPE_GUARDS, LOCK_GUARD, CAPABILITIES };
+/**
+ * Routes Node serves that its Server/docs/openapi.json does not list (Node's own `docs:openapi:check` reports them):
+ * the operationId each would get. Remove an entry once the old repo documents the route (K151).
+ */
+const UNDOCUMENTED_OPERATIONS = {
+  'POST /api/desk/excel/preview': 'deskExcelPreview',
+  'POST /api/desk/excel/report': 'deskExcelReport',
+  'POST /api/desk/excel/start': 'deskExcelStart',
+};
+
+module.exports = { ROLE_GUARDS, SCOPE_GUARDS, LOCK_GUARD, CAPABILITIES, UNDOCUMENTED_OPERATIONS };

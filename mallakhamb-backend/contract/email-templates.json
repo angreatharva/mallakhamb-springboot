@@ -111,6 +111,21 @@
     "text": "Hello User,\n\nA & B <c>\n\nLine \"one\"\nLine 'two' & <three>\n\n\n\nBest regards,\nMallakhamb Competition Team",
     "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body {\n      font-family: Arial, sans-serif;\n      line-height: 1.6;\n      color: #333;\n    }\n    .container {\n      max-width: 600px;\n      margin: 0 auto;\n      padding: 20px;\n    }\n    .notification-box {\n      background-color: #f8f9fa;\n      border-left: 4px solid #007bff;\n      padding: 15px;\n      margin: 20px 0;\n    }\n    .button {\n      display: inline-block;\n      padding: 10px 20px;\n      background-color: #007bff;\n      color: white;\n      text-decoration: none;\n      border-radius: 5px;\n      margin: 10px 0;\n    }\n    .footer {\n      margin-top: 30px;\n      font-size: 12px;\n      color: #666;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"container\">\n    <h2>A &amp; B &lt;c&gt;</h2>\n    <p>Hello User,</p>\n\n    <div class=\"notification-box\">\n      <p>Line &quot;one&quot;<br>Line &#39;two&#39; &amp; &lt;three&gt;</p>\n    </div>\n\n    \n    \n    <div class=\"footer\">\n      <p>Best regards,<br>Mallakhamb Competition Team</p>\n    </div>\n  </div>\n</body>\n</html>"
    }
+  },
+  {
+   "template": "notification",
+   "data": {
+    "userName": "Dee <Dancer>",
+    "title": "Participation certificates: A & B",
+    "message": "2 participation certificates for DSOM-A are ready.",
+    "actionUrl": "https://app.test/certificates?c=x&team=64f000000000000000000002",
+    "actionText": "View certificates"
+   },
+   "out": {
+    "subject": "Participation certificates: A & B - Mallakhamb Competition",
+    "text": "Hello Dee <Dancer>,\n\nParticipation certificates: A & B\n\n2 participation certificates for DSOM-A are ready.\n\nView certificates: https://app.test/certificates?c=x&team=64f000000000000000000002\n\nBest regards,\nMallakhamb Competition Team",
+    "html": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body {\n      font-family: Arial, sans-serif;\n      line-height: 1.6;\n      color: #333;\n    }\n    .container {\n      max-width: 600px;\n      margin: 0 auto;\n      padding: 20px;\n    }\n    .notification-box {\n      background-color: #f8f9fa;\n      border-left: 4px solid #007bff;\n      padding: 15px;\n      margin: 20px 0;\n    }\n    .button {\n      display: inline-block;\n      padding: 10px 20px;\n      background-color: #007bff;\n      color: white;\n      text-decoration: none;\n      border-radius: 5px;\n      margin: 10px 0;\n    }\n    .footer {\n      margin-top: 30px;\n      font-size: 12px;\n      color: #666;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"container\">\n    <h2>Participation certificates: A &amp; B</h2>\n    <p>Hello Dee &lt;Dancer&gt;,</p>\n\n    <div class=\"notification-box\">\n      <p>2 participation certificates for DSOM-A are ready.</p>\n    </div>\n\n    \n    <a href=\"https://app.test/certificates?c=x&amp;team=64f000000000000000000002\" class=\"button\">View certificates</a>\n    \n    \n    <div class=\"footer\">\n      <p>Best regards,<br>Mallakhamb Competition Team</p>\n    </div>\n  </div>\n</body>\n</html>"
+   }
   }
  ]
 }

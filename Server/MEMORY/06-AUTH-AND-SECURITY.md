@@ -302,6 +302,44 @@ distinct limiters, all defined in `security.middleware.js`:
   judge account. Falls back to an IP key only when the request carries no
   identifier at all.
 
+## Password Help Desk (readable reset codes, 2026-11-29)
+
+docs/participation-certificates-plan.md Part B. Undoes part of audit H3 on
+purpose (owner's choice): the account still stores only the code's HASH, but
+`PasswordResetRequest` (`src/models/PasswordResetRequest.js`) keeps an
+AES-GCM copy (`data-encryption.util`) so `/api/superadmin/helpdesk/*` and
+`/api/admin/helpdesk/*` can show it when Gmail cannot deliver it.
+
+- Written by `OTPService` through `otpService.resetLog`
+  (`services/auth/password-reset-log.service.js`, set in bootstrap; null in unit
+  harnesses). Closed (copy wiped) on use (`authentication.resetPasswordWithOTP`,
+  `account.confirmEmailChange`), on a newer code, on the 5th wrong guess, on
+  cancel, and by `sweepExpired` (run on every list). TTL deletes rows 7 days after
+  expiry. A no-email player's request logs a row with no code and does NOT
+  supersede a code the desk already made.
+- Scope lives in `PasswordHelpdeskService.scopeOf`: Super Admin = all but
+  superadmin accounts; Admin = players/coaches/judges of `Admin.competitions`
+  (entries, team coach + co-coaches, judge seats), never an admin. Re-read per call.
+- Each code is audited once per admin (`RESET_CODE_SHOWN`, also
+  `RESET_CODE_ISSUED`), not on every 15 s refresh; 30 new codes shown per admin
+  per hour (counted from `revealedBy`, so it survives restarts). Writes: 30/hour.
+- The 24 h count and the "Gmail limit reached" flag are in MongoDB
+  (`services/email/email-ledger.js`; `EmailSendLog` one row per attempt
+  `{at, kind, account, competition?, outcome}`, TTL 48 h; `EmailSettings` _id
+  'main': `dailyLimit` 500, `reserve` 100, `quotaExhaustedUntil`), shared by
+  both VMs and Render, surviving restarts. Every `sendEmail` carries a `kind`.
+  Gmail 429 → `quotaExhaustedUntil` ($max, 24 h or "Retry after") + this
+  process's `localHeldUntil`; held sends never call the provider →
+  `EMAIL_QUOTA_EXHAUSTED` → delivery `held_quota`. Settings read through a
+  30 s cache. Every ledger call has a 2 s timeout and never throws: a DB problem
+  never blocks a reset email (status then says `degraded`, count null).
+  `ledger.reserve({n})` (lease on the settings doc, cap dailyLimit - reserve)
+  is for the certificates desk; unused so far. Super Admin edits limit/reserve:
+  `PUT /api/superadmin/helpdesk/email-settings` (reason, EMAIL_SETTINGS_UPDATED).
+- `PASSWORD_HELPDESK_ENABLED=false`: routes 404, nothing logged.
+- The key: `DATA_ENCRYPTION_KEY`, else derived from `JWT_SECRET` — rotating it
+  makes open codes unreadable (the list shows "New code" instead).
+
 ## Competition scope and the end-date lock
 
 Two independent, composable guards — read both before writing a new

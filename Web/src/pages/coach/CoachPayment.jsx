@@ -9,7 +9,7 @@ import { loadRazorpayScript, RAZORPAY_THEME } from '@/utils/payment/razorpay';
 import { Button, Heading, Input, Notice, Panel, Tag as UiTag, TextLink } from '@/components/ui';
 import { PageHeader } from '@/components/shell';
 import {
-  getCompetitionPlayerFeeRupees, calculateTeamPaymentAmount, calculatePlayerFee, unpaidPlayers, isPlayerPaid, paidButRemoved,
+  getCompetitionPlayerFeeRupees, calculateTeamPaymentAmount, calculatePlayerFee, unpaidPlayers, paidButRemoved,
   resolveFeeWindow, formatFeeWindowDate, FEE_PHASE,
 } from '@/utils/scoring/competitionFee';
 
@@ -146,7 +146,7 @@ const CoachPayment = () => {
       setProcessing(true);
       await coachAPI.resubmitPaidTeam();
       setSubmittedVia('free');
-      toast.success('Team submitted again — nothing new to pay.');
+      toast.success(reopened ? 'Team submitted again — nothing new to pay.' : 'Team submitted — this competition has no entry fee.');
       await fetchTeamData();
     } catch (error) {
       const message = error?.response?.data?.message || error?.response?.data?.error?.message || 'Could not submit the team.';
@@ -290,7 +290,8 @@ const CoachPayment = () => {
   // A team the Super Admin reopened lists who has paid: only the others owe.
   const paidEntries = team?.paidEntries || [];
   const reopened = paidEntries.length > 0;
-  const playerCount = unpaidPlayers(team?.players || [], paidEntries).length;
+  const owing = unpaidPlayers(team?.players || [], paidEntries);
+  const playerCount = owing.length;
   const lateFeeTotal = feeWindow.lateFeePerPlayer * playerCount;
   const nothingNewToPay = reopened && playerCount === 0 && (team?.players?.length || 0) > 0;
   // Paid players the coach removed after the reopen: their fee is not refunded.
@@ -312,6 +313,10 @@ const CoachPayment = () => {
    * never be the thing that decides a fee is zero.
    */
   const discountApplied = appliedDiscount?.applied === true;
+  // A free meet (₹0 player fee, no late fee yet): Razorpay has no ₹0 order, so
+  // the team goes through the same no-charge submit as a fully paid reopen.
+  const freeEntry = !reopened && feeConfigured && playerCount > 0 && calculateTotal() === 0;
+  const submitWithoutPayment = nothingNewToPay || freeEntry;
   const payableTotal = discountApplied ? (appliedDiscount.payableAmount ?? 0) : calculateTotal();
 
   if (loading) {
@@ -458,7 +463,7 @@ const CoachPayment = () => {
               <Notice tone="info" title="Team reopened by the admin" className="mb-5">
                 {nothingNewToPay
                   ? `Every player is already paid for. Submit the team again to lock it — nothing is charged.${removedNote}`
-                  : `Players already paid for are not charged again. You pay only for the ${playerCount} new player${playerCount === 1 ? '' : 's'}.${removedNote}`}
+                  : `Players already paid for are not charged again, and a player replacing a removed one takes their paid place. You pay only for the ${playerCount} new player${playerCount === 1 ? '' : 's'}.${removedNote}`}
               </Notice>
             )}
 
@@ -474,7 +479,7 @@ const CoachPayment = () => {
                           ({typeof p.apparatus === 'string' ? p.apparatus : (Object.keys(p.apparatus||{}).length > 0 ? 'Multiple' : 'Base')})
                         </span>
                       </div>
-                      {isPlayerPaid(p, paidEntries)
+                      {!owing.includes(p)
                         ? <span className="text-success-fg type-caption">Paid</span>
                         : <span className="text-fg tabular-nums">₹{calculatePlayerFee(p, team.competition).toLocaleString()}</span>}
                     </div>
@@ -539,7 +544,7 @@ const CoachPayment = () => {
             </div>
 
             {/* Discount code — only when the server says codes are being taken */}
-            {discountEnabled && !nothingNewToPay && (
+            {discountEnabled && !submitWithoutPayment && (
               <div className="mb-6">
                 {discountApplied ? (
                   <Notice tone="success" title={`${appliedDiscount.percent}% off applied`}>
@@ -586,22 +591,24 @@ const CoachPayment = () => {
               <Button
                 size="lg"
                 block
-                onClick={nothingNewToPay ? handleResubmit : discountApplied ? handleFreeSubmit : handlePayment}
+                onClick={submitWithoutPayment ? handleResubmit : discountApplied ? handleFreeSubmit : handlePayment}
                 loading={processing}
-                icon={processing ? null : (discountApplied || nothingNewToPay ? CheckCircle : CreditCard)}
+                icon={processing ? null : (discountApplied || submitWithoutPayment ? CheckCircle : CreditCard)}
               >
                 {processing
-                  ? (discountApplied || nothingNewToPay ? 'Submitting Team…' : 'Processing Payment...')
+                  ? (discountApplied || submitWithoutPayment ? 'Submitting Team…' : 'Processing Payment...')
                   : nothingNewToPay
                     ? 'Submit Team — Nothing New to Pay'
-                    : discountApplied
-                      ? 'Submit Team — No Payment Due'
-                      : `Pay ₹${calculateTotal().toLocaleString()}`}
+                    : freeEntry
+                      ? 'Submit Team — No Fee'
+                      : discountApplied
+                        ? 'Submit Team — No Payment Due'
+                        : `Pay ₹${calculateTotal().toLocaleString()}`}
               </Button>
 
               <p className="flex items-center justify-center gap-2 text-fg-muted type-caption m-0">
                 <Lock className="w-3 h-3" aria-hidden="true" />
-                {nothingNewToPay ? 'Checked on the server: every player is paid for' : discountApplied ? 'Discount verified on the server' : 'Secure Razorpay checkout'}
+                {nothingNewToPay ? 'Checked on the server: every player is paid for' : freeEntry ? 'This competition charges no entry fee' : discountApplied ? 'Discount verified on the server' : 'Secure Razorpay checkout'}
               </p>
             </div>
           </Panel>

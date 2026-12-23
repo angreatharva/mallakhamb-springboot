@@ -19,6 +19,20 @@ const finalScore = fc.oneof(
 const performance = fc.record({ apparatus: apparatusKey, finalScore, playerId: fc.constantFrom(...PLAYER_IDS.slice(0, 12)) }, { requiredKeys: ['apparatus', 'finalScore'] });
 const teamArb = fc.record({ teamId: fc.constantFrom(...TEAM_IDS), maxTeamSize: teamSize, performances: fc.array(performance, { maxLength: 14 }) }, { requiredKeys: ['teamId', 'performances'] });
 
+const AGE_GROUPS = ['Under10', 'Under12', 'Under14'];
+const overallPerformance = fc.record({
+  apparatus: apparatusKey, finalScore, ageGroup: fc.constantFrom(...AGE_GROUPS, 'Under16', undefined),
+  isAbsent: fc.constantFrom(true, false, undefined), playerId: fc.constantFrom(...PLAYER_IDS.slice(0, 12)),
+}, { requiredKeys: ['apparatus', 'finalScore', 'ageGroup'] });
+const overallTeam = fc.record({
+  teamId: fc.constantFrom(...TEAM_IDS), teamName: fc.constantFrom('Tigers', 'Lions'), maxTeamSize: teamSize,
+  performances: fc.array(overallPerformance, { maxLength: 40 }),
+}, { requiredKeys: ['teamId', 'performances'] });
+const slots = fc.record({
+  ageGroups: fc.subarray(AGE_GROUPS, { maxLength: 3 }),
+  apparatus: fc.subarray(APPARATUS, { maxLength: 3 }).chain((a) => fc.oneof({ weight: 5, arbitrary: fc.constant(a) }, { weight: 1, arbitrary: fc.constant([...a, ...a, 'Pole']) })),
+}, { requiredKeys: ['ageGroups', 'apparatus'] });
+
 const entry = fc.record({
   gender: fc.constantFrom('Male', 'Female'),
   ageGroup: fc.constantFrom('Under12', 'Under14', 'AllAges'),
@@ -28,6 +42,7 @@ const entry = fc.record({
 const operations = {
   scoreTeam: { run: (t) => team.scoreTeam(t), args: fc.tuple(maybe(teamArb, 20)) },
   rankTeamChampionship: { run: (ts) => team.rankTeamChampionship(ts), args: fc.tuple(fc.array(teamArb, { maxLength: 6 })) },
+  rankOverallTeamChampionship: { run: (ts, s) => team.rankOverallTeamChampionship(ts, s), args: fc.tuple(fc.array(overallTeam, { maxLength: 5 }), fc.oneof({ weight: 9, arbitrary: slots }, { weight: 1, arbitrary: fc.constant(undefined) })) },
   countedScoresFor: { run: (s) => team.countedScoresFor(s), args: fc.tuple(teamSize) },
   hasRoomInSquad: {
     run: (max, entries, gender, ageGroup, exclude) => team.hasRoomInSquad(max, entries, gender, ageGroup, exclude),
@@ -58,10 +73,18 @@ function curated() {
       [{ maxTeamSize: 6, performances: [{ apparatus: 'Rope Mallakhamb', finalScore: 1.0005 }, { apparatus: 'Rope Mallakhamb', finalScore: 8.1255 }] }],
       [null],
     ],
+    rankOverallTeamChampionship: [
+      [[], { ageGroups: ['Under12'], apparatus: ['Pole Mallakhamb'] }],
+      [[{ teamId: 'a', performances: [] }], undefined],
+      [[{ teamId: 'a', maxTeamSize: 4, performances: [8.1, 8.2, 8.3].map((s) => ({ apparatus: 'Pole Mallakhamb', ageGroup: 'Under12', finalScore: s })) },
+        { teamId: 'b', maxTeamSize: 4, performances: [8.1, 8.2].map((s) => ({ apparatus: 'Pole Mallakhamb', ageGroup: 'Under12', finalScore: s })) }],
+        { ageGroups: ['Under12'], apparatus: ['Pole Mallakhamb'] }],
+      [[{ teamId: 'a', performances: [] }], { ageGroups: [], apparatus: ['Pole Mallakhamb'] }],
+    ],
     rankTeamChampionship: [[[]], [[{ teamId: 'a', performances: [] }, { teamId: 'b', performances: [] }]]],
   };
 }
 
-const counts = { scoreTeam: { committed: 1000 }, rankTeamChampionship: { committed: 400, full: 50000 } };
+const counts = { scoreTeam: { committed: 1000 }, rankTeamChampionship: { committed: 400, full: 50000 }, rankOverallTeamChampionship: { committed: 600, full: 50000 } };
 
 module.exports = { name: 'team', operations, curated, counts };

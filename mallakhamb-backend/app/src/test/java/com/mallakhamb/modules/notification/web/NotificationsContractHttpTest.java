@@ -34,7 +34,7 @@ class NotificationsContractHttpTest extends StepsContractTestBase {
 
     private static final int PORT = 27165;
     private static final List<String> COLLECTIONS =
-            List.of("e2e_outbox", "coaches", "admins", "judges", "players", "accountrequests");
+            List.of("e2e_outbox", "coaches", "admins", "judges", "players", "accountrequests", "emailsendlogs");
     private static PrivateMongod mongod;
 
     @DynamicPropertySource
@@ -43,6 +43,11 @@ class NotificationsContractHttpTest extends StepsContractTestBase {
             mongod = PrivateMongod.start(PORT);
         }
         registry.add("MONGODB_URI", () -> mongod == null ? "mongodb://127.0.0.1:1/" + DB : mongod.uri(DB));
+    }
+
+    @Override
+    protected List<String> unorderedDocs() {
+        return List.of("emailsendlogs");
     }
 
     @Override

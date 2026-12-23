@@ -1,11 +1,13 @@
 package com.mallakhamb.modules.notification.api;
 
+import com.mallakhamb.kernel.vocabulary.EmailSendLogKind;
 import com.mallakhamb.modules.notification.application.EmailService;
 import com.mallakhamb.modules.notification.infrastructure.EmailTemplates;
 import com.mallakhamb.platform.json.JsValues;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Component;
 
@@ -14,6 +16,8 @@ import org.springframework.stereotype.Component;
  * ({@code _sendInBackground}). The other modules' notices (a coach told a Player ID, level teams, qualifiers) join
  * this class with those modules.
  */
+// the send's outcome (a future) is read only where a log row records it; the other notices leave it
+@SuppressWarnings("FutureReturnValueIgnored")
 @Component
 public class Notifications {
 
@@ -25,7 +29,8 @@ public class Notifications {
 
     /** {@code user.email || user.username}. */
     private static String addressOf(Map<String, ?> user) {
-        return JsValues.string(JsValues.or(user.get("email"), user.get("username")));
+        Object to = JsValues.or(user.get("email"), user.get("username"));
+        return JsValues.truthy(to) ? JsValues.string(to) : "";
     }
 
     /** {@code user.name || user.firstName || user.username || 'User'}. */
@@ -35,17 +40,25 @@ public class Notifications {
     }
 
     /** generateAndSendOTP's email: the reset code, valid for {@code expiryMinutes}. */
-    public void resetCode(Map<String, ?> user, String code, int expiryMinutes) {
-        email.inBackground("OTP", addressOf(user), EmailTemplates.otp(code, nameOf(user), expiryMinutes));
+    public CompletableFuture<String> resetCode(Map<String, ?> user, String code, int expiryMinutes) {
+        return email.inBackground(
+                "OTP",
+                addressOf(user),
+                EmailTemplates.otp(code, nameOf(user), expiryMinutes),
+                EmailSendLogKind.PASSWORD_RESET.wire());
     }
 
     /** notifyPasswordChanged(user): the password-reset confirmation. */
     public void passwordChanged(Map<String, ?> user) {
-        email.inBackground("password-changed notice", addressOf(user), EmailTemplates.passwordReset(nameOf(user)));
+        email.inBackground(
+                "password-changed notice",
+                addressOf(user),
+                EmailTemplates.passwordReset(nameOf(user)),
+                EmailSendLogKind.PASSWORD_CHANGED.wire());
     }
 
     /** sendEmailChangeCode(to, { userName, code, expiryMinutes }): to the new address. */
-    public void emailChangeCode(String to, String userName, String code, int expiryMinutes) {
+    public CompletableFuture<String> emailChangeCode(String to, String userName, String code, int expiryMinutes) {
         String message = String.join(
                 "\n",
                 "Your confirmation code is " + code + ".",
@@ -53,10 +66,11 @@ public class Notifications {
                 "Enter it on your profile page within " + expiryMinutes
                         + " minutes to use this address for your Mallakhamb account.",
                 "If you did not ask for this, ignore this email — nothing changes.");
-        email.inBackground(
+        return email.inBackground(
                 "email-change code",
                 to,
-                EmailTemplates.notification(userName, "Confirm your new email address", message));
+                EmailTemplates.notification(userName, "Confirm your new email address", message),
+                EmailSendLogKind.EMAIL_CHANGE.wire());
     }
 
     /** notifyEmailChanged(to, { userName, newEmail }): to the address being replaced. */
@@ -69,7 +83,8 @@ public class Notifications {
         email.inBackground(
                 "email-changed notice",
                 to,
-                EmailTemplates.notification(userName, "Your email address was changed", message));
+                EmailTemplates.notification(userName, "Your email address was changed", message),
+                EmailSendLogKind.EMAIL_CHANGE.wire());
     }
 
     /**
@@ -111,7 +126,8 @@ public class Notifications {
                 EmailTemplates.notification(
                         registered ? players.getFirst().get("firstName") : "there",
                         registered ? "Your Player ID" : "Your Player IDs",
-                        String.join("\n", message)));
+                        String.join("\n", message)),
+                EmailSendLogKind.PLAYER_ID.wire());
     }
 
     /** A coach of a team the player has at another level, for {@link #levelTeamSet}. */
@@ -146,7 +162,8 @@ public class Notifications {
                                     "",
                                     finalNote,
                                     "",
-                                    "If this is a mistake, please contact the competition office.")));
+                                    "If this is a mistake, please contact the competition office.")),
+                    EmailSendLogKind.LEVEL_TEAM.wire());
         }
         for (OtherCoach other : others) {
             Map<String, ?> coach = other.coach();
@@ -165,7 +182,8 @@ public class Notifications {
                                     "",
                                     "They stay with your team, " + other.teamName() + ", for " + other.levelName()
                                             + ".",
-                                    finalNote)));
+                                    finalNote)),
+                    EmailSendLogKind.LEVEL_TEAM.wire());
         }
     }
 
@@ -206,7 +224,43 @@ public class Notifications {
                 EmailTemplates.notification(
                         JsValues.truthy(coach.get("firstName")) ? coach.get("firstName") : "Coach",
                         "Player ID for " + name,
-                        message));
+                        message),
+                EmailSendLogKind.PLAYER_ID.wire());
+    }
+
+    /** A player of an imported sheet: the name and Player ID that go in the coach's one list. */
+    public record ListedPlayer(String name, String loginId) {}
+
+    /**
+     * notifyCoachOfPlayerIds(coachId, players, teamName, competitionName): every Player ID of one walk-in Excel import
+     * in ONE email to the coach (nothing without players or a coach address). Never carries a password.
+     */
+    public void coachPlayerIds(
+            Map<String, ?> coach, List<ListedPlayer> players, String teamName, String competitionName) {
+        if (players.isEmpty() || !JsValues.truthy(coach.get("email"))) {
+            return;
+        }
+        String team = teamName.isEmpty() ? "" : " (" + teamName + ")";
+        String meet = competitionName.isEmpty() ? "" : " for " + competitionName;
+        List<String> message = new ArrayList<>();
+        message.add("These players" + team + " were registered and entered" + meet
+                + " at the competition desk. They have no email address, so their Player IDs come to you:");
+        message.add("");
+        for (ListedPlayer p : players) {
+            message.add(p.name() + ": " + p.loginId());
+        }
+        message.add("");
+        message.add("A new player's password is your default player password, which you can see on your profile. A"
+                + " player who already had a Player ID keeps their own password. Please pass these on to the"
+                + " players.");
+        email.inBackground(
+                "Coach Player IDs",
+                JsValues.string(coach.get("email")),
+                EmailTemplates.notification(
+                        JsValues.truthy(coach.get("firstName")) ? coach.get("firstName") : "Coach",
+                        players.size() + " Player ID" + (players.size() == 1 ? "" : "s") + team,
+                        String.join("\n", message)),
+                EmailSendLogKind.PLAYER_ID.wire());
     }
 
     /**
@@ -240,7 +294,19 @@ public class Notifications {
                 EmailTemplates.notification(
                         JsValues.truthy(coach.get("firstName")) ? coach.get("firstName") : "Coach",
                         "Qualified: " + finalLabel,
-                        String.join("\n", message)));
+                        String.join("\n", message)),
+                EmailSendLogKind.QUALIFIERS.wire());
+    }
+
+    /** getQuotaStatus(): the shared 24 h count, the limit and the flag, for the Help Desk banner. */
+    public Map<String, Object> quotaStatus() {
+        return email.quotaStatus();
+    }
+
+    /** ledger.updateSettings: the daily limit and the reserve (Super Admin); the values before. */
+    public com.mallakhamb.modules.notification.application.EmailLedger.Settings updateEmailSettings(
+            int dailyLimit, int reserve, Object actorId) {
+        return email.ledger().updateSettings(dailyLimit, reserve, actorId);
     }
 
     /** The provider's own check, for system health. */

@@ -11,9 +11,13 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * A throwaway mongod for one test class: 127.0.0.1 on a port of its own (never 27017), data in a temp directory,
- * killed and removed when the JVM exits. Tests only ever use twin_test_* databases on it.
+ * killed and removed when the next test class starts its own (test classes run one at a time in one fork) or when
+ * the JVM exits. Tests only ever use twin_test_* databases on it.
  */
 public final class PrivateMongod {
+
+    /** The one still running: ~90 classes each keeping theirs until JVM exit ran an 8 GB machine out of memory. */
+    private static @Nullable Runnable stopPrevious;
 
     private final int port;
 
@@ -54,6 +58,12 @@ public final class PrivateMongod {
         if (open(port)) {
             throw new IllegalStateException("something already listens on " + port);
         }
+        synchronized (PrivateMongod.class) {
+            if (stopPrevious != null) {
+                stopPrevious.run();
+                stopPrevious = null;
+            }
+        }
         Path dbPath = Files.createTempDirectory("twin-test-mongod-");
         Process mongod = new ProcessBuilder(
                         binary.toString(),
@@ -69,7 +79,7 @@ public final class PrivateMongod {
                 .redirectErrorStream(true)
                 .redirectOutput(dbPath.resolve("mongod.log").toFile())
                 .start();
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+        Runnable stop = () -> {
             mongod.destroy();
             try {
                 mongod.waitFor();
@@ -80,7 +90,11 @@ public final class PrivateMongod {
             } catch (InterruptedException | IOException e) {
                 // best effort: a temp directory left behind
             }
-        }));
+        };
+        synchronized (PrivateMongod.class) {
+            stopPrevious = stop;
+        }
+        Runtime.getRuntime().addShutdownHook(new Thread(stop));
         long deadline = System.currentTimeMillis() + 30_000;
         while (!open(port)) {
             if (!mongod.isAlive() || System.currentTimeMillis() > deadline) {

@@ -23,6 +23,15 @@ final class PlayerMatch {
         return s.replaceAll("(?i)&#x27;|&#39;", "'").toUpperCase(Locale.ROOT).replaceAll("[^A-Z]", "");
     }
 
+    /** {@code lastWord(value)}: the last whitespace-separated word. */
+    private static String lastWord(@Nullable Object value) {
+        String s = (JsValues.truthy(value) ? JsValues.string(value) : "")
+                .replaceAll("(?i)&#x27;|&#39;", "'")
+                .strip();
+        String[] words = s.split("\\s+", -1);
+        return words[words.length - 1];
+    }
+
     static int levenshtein(String a, String b) {
         if (a.equals(b)) {
             return 0;
@@ -101,6 +110,11 @@ final class PlayerMatch {
         if (sameDate) {
             boolean swapped = rf.equals(pl) && rl.equals(pf);
             if (swapped || levenshtein(rf + rl, pf + pl) <= MAX_NAME_DISTANCE) {
+                return "close";
+            }
+            // "ATHARVA RAJESH ANGRE" on a sheet vs "Atharva Angre" on file: a middle name
+            if (rf.equals(pf)
+                    && normName(lastWord(row.get("lastName"))).equals(normName(lastWord(player.get("lastName"))))) {
                 return "close";
             }
         }

@@ -172,6 +172,13 @@ class ScoreSavesController {
             if (floor != null) {
                 return refuse(400, floor, "VALIDATION_ERROR");
             }
+            // the total must be the sum of the slip's own sections, in 0-10; an absent mark stores zeros
+            String totalError = scoreData.get("markAbsent").equals(true)
+                    ? null
+                    : saves.slipTotalError(body.get("score"), body.get("breakdown"));
+            if (totalError != null) {
+                return refuse(400, totalError, "VALIDATION_ERROR");
+            }
             scoreData.put("judgeType", effectiveJudgeType);
             scoreData.put(
                     "playerScores",
@@ -183,6 +190,8 @@ class ScoreSavesController {
                 return refuse(403, "Only the Senior Judge can Final Submit and lock scores", "FORBIDDEN");
             }
             scoreData.put("isFinalSubmit", true);
+            // the Senior Judge locks the stored marks, never the copy on their phone; an admin still writes marks
+            scoreData.put("finalSubmitFromStored", isSeniorJudge && !isAdmin);
             if (JsValues.truthy(body.get("panelSize"))) {
                 scoreData.put("panelSize", body.get("panelSize"));
             }

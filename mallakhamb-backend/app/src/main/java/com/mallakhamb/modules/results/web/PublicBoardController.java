@@ -90,4 +90,19 @@ class PublicBoardController {
         return ApiEnvelope.ok(board.teamChampionship(
                 Objects.requireNonNull(q.get("competitionId")), q.get("gender"), q.get("ageGroup")));
     }
+
+    /** public.validator.js {@code getPublicOverallTeamChampionship()}: the meet and the gender. */
+    @GetMapping(ApiRoutes.PUBLIC_OVERALL_TEAM_CHAMPIONSHIP)
+    @Requires(Capability.PUBLIC)
+    ApiEnvelope<?> overallTeamChampionship(HttpServletRequest request) {
+        Map<String, Object> q = QueryRules.validated(
+                NodeQuery.of(request),
+                List.of(
+                        CommonRules.objectId("competitionId"),
+                        body("gender")
+                                .isIn(List.of("Male", "Female"))
+                                .withMessage("gender must be one of: Male, Female")));
+        return ApiEnvelope.ok(
+                board.overallTeamChampionship(Objects.requireNonNull(q.get("competitionId")), q.get("gender")));
+    }
 }

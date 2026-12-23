@@ -22,11 +22,11 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
  * list validation per cell. Two workbooks with the same lines read and look the same, whatever their bytes (W7c:
  * POI against ExcelJS).
  */
-final class XlsxGeometry {
+public final class XlsxGeometry {
 
     private XlsxGeometry() {}
 
-    static List<String> of(byte[] xlsx) throws IOException {
+    public static List<String> of(byte[] xlsx) throws IOException {
         List<String> out = new ArrayList<>();
         try (XSSFWorkbook wb = new XSSFWorkbook(new ByteArrayInputStream(xlsx))) {
             out.add("creator " + wb.getProperties().getCoreProperties().getCreator());

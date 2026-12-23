@@ -8,6 +8,7 @@ import com.mallakhamb.engines.rulebook.RulebookRegistry;
 import com.mallakhamb.engines.team.TeamChampionship;
 import com.mallakhamb.kernel.vocabulary.AgeGroup;
 import com.mallakhamb.kernel.vocabulary.Gender;
+import com.mallakhamb.modules.notification.api.Notifications;
 import com.mallakhamb.modules.payment.application.TeamPayments;
 import com.mallakhamb.modules.registration.application.CoachSignUp;
 import com.mallakhamb.modules.registration.application.EntryService;
@@ -66,6 +67,7 @@ public class WalkInView {
     private final PlayerTeams playerTeams;
     private final RulebookRegistry rulebooks;
     private final TeamPayments payments;
+    private final Notifications notifications;
     private final Clock clock;
 
     public WalkInView(
@@ -78,6 +80,7 @@ public class WalkInView {
             PlayerTeams playerTeams,
             RulebookRegistry rulebooks,
             TeamPayments payments,
+            Notifications notifications,
             Clock clock) {
         this.mongo = mongo;
         this.compat = compat;
@@ -88,6 +91,7 @@ public class WalkInView {
         this.playerTeams = playerTeams;
         this.rulebooks = rulebooks;
         this.payments = payments;
+        this.notifications = notifications;
         this.clock = clock;
     }
 
@@ -97,6 +101,41 @@ public class WalkInView {
     static String tidyName(@Nullable Object value) {
         String s = JsValues.truthy(value) ? JsValues.string(value) : "";
         return JsStrings.trim(s.toUpperCase(java.util.Locale.ROOT).replaceAll(WalkInDesk.JS_SPACE, " "));
+    }
+
+    /**
+     * {@code _mailPlayerIds(draftId, competition)}: one email to the coach with every Player ID on an imported form;
+     * best-effort, never throws.
+     */
+    private void mailPlayerIds(Object draftId, Map<String, Object> competition) {
+        try {
+            Document draft = compat.findById(mongo.getDb(), WalkInForms.MODEL, draftId, null);
+            List<Notifications.ListedPlayer> players = new ArrayList<>();
+            for (Object r : draft == null ? List.of() : WalkInForms.list(draft.get("rows"))) {
+                if (JsValues.truthy(JsValues.get(r, "loginId"))) {
+                    players.add(new Notifications.ListedPlayer(
+                            titleCase(JsValues.get(r, "firstName")) + " " + titleCase(JsValues.get(r, "lastName")),
+                            JsValues.string(JsValues.get(r, "loginId"))));
+                }
+            }
+            if (draft == null || players.isEmpty()) {
+                return;
+            }
+            Document coach = compat.findById(
+                    mongo.getDb(), "Coach", Objects.requireNonNull(WalkInForms.idOf(draft.get("coach"))), null);
+            Document team = draft.get("team") == null
+                    ? null
+                    : compat.findById(mongo.getDb(), "Team", Objects.requireNonNull(draft.get("team")), "name");
+            if (coach != null) {
+                notifications.coachPlayerIds(
+                        coach,
+                        players,
+                        team != null && JsValues.truthy(team.get("name")) ? JsValues.string(team.get("name")) : "",
+                        JsValues.string(competition.get("name")));
+            }
+        } catch (RuntimeException e) {
+            // best-effort, as in Node: the form is submitted whether or not this mail goes
+        }
     }
 
     /** {@code titleCase(value)}: "D'SOUZA" is "D'Souza". */
@@ -199,6 +238,11 @@ public class WalkInView {
                 rulebooks.current(), competition, types, configured, Eligibility.customAgeGroupsOf(competition));
     }
 
+    /** {@code _offeredGroups(competition, gender)}: the age groups the meet runs for a gender, youngest first. */
+    List<Object> offeredGroups(Document competition, String gender) {
+        return offer(competition).groups(gender);
+    }
+
     /** {@code buildFormLayout().pages}: each printed page's number and its sections, boys first, youngest first. */
     private List<Map<String, Object>> formPages(Rulebook r) {
         List<String> keys = new ArrayList<>();
@@ -252,8 +296,10 @@ public class WalkInView {
         Integer cap = TeamChampionship.isValidTeamSize(r, competition.get("maxTeamSize"))
                 ? (int) Js.toNumber(competition.get("maxTeamSize"))
                 : null;
-        List<Document> teamPlayers =
-                compat.find(mongo.getDb(), "Player", rosterFilter(WalkInForms.idOf(draft.get("team"))), MATCH_FIELDS);
+        // a team the import has not created yet has nobody on it
+        List<Document> teamPlayers = JsValues.truthy(draft.get("team"))
+                ? compat.find(mongo.getDb(), "Player", rosterFilter(WalkInForms.idOf(draft.get("team"))), MATCH_FIELDS)
+                : List.of();
         Map<String, Integer> duplicateKeys = new HashMap<>();
         Set<String> linkedIds = new HashSet<>();
         Map<String, Integer> squadCount = new HashMap<>();
@@ -950,11 +996,11 @@ public class WalkInView {
         return paid(actor, draftId, "razorpay", out);
     }
 
-    /** {@code resubmitPaid(actor, draftId)}: a reopened team with nobody new to pay for, locked again at no charge. */
+    /** {@code resubmitPaid(actor, draftId)}: a reopened team with nobody new to pay for, or any team at a free meet, submitted at no charge. */
     public Map<String, Object> resubmitPaid(Principal actor, Object draftId) {
         Payable p = payable(actor, draftId);
         Map<String, Object> out = payments.resubmit(p.coachId(), p.competitionId());
-        return paid(actor, draftId, "already-paid", out);
+        return paid(actor, draftId, Boolean.TRUE.equals(out.get("freeEntry")) ? "free" : "already-paid", out);
     }
 
     /** {@code quoteDiscount(actor, draftId, code)}. */
@@ -1219,6 +1265,9 @@ public class WalkInView {
         Object teamId = Objects.requireNonNull(draft.get("team"));
         Object level = competition.get("level");
         PlayerTeams.Actor who = teamActor(actor);
+        // An imported sheet mails the coach ONE list of Player IDs, not one mail per player (owner Q4).
+        boolean fromExcel =
+                WalkInForms.list(locked.get("rows")).stream().anyMatch(r -> "excel".equals(JsValues.get(r, "source")));
         Map<String, Map<String, Object>> checkedRow = new HashMap<>();
         for (Map<String, Object> row : checked.rows()) {
             checkedRow.put(JsValues.string(row.get("_id")), row);
@@ -1267,7 +1316,8 @@ public class WalkInView {
                         input.put("gender", row.get("gender"));
                         input.put("guardianConsent", draft.get("guardianConsent"));
                         input.put("confirmDuplicate", true);
-                        Map<String, Object> made = signUp.register(coachId, input, null, level, who, "walk-in-desk");
+                        Map<String, Object> made =
+                                signUp.register(coachId, input, null, level, who, "walk-in-desk", !fromExcel);
                         Map<?, ?> player = (Map<?, ?>) Objects.requireNonNull(made.get("player"));
                         playerId = player.get("_id");
                         loginId = player.get("loginId");
@@ -1319,6 +1369,9 @@ public class WalkInView {
             done.put("status", "submitted");
             done.put("submittedAt", new Date(clock.millis()));
             compat.findOneAndUpdate(mongo.getDb(), WalkInForms.MODEL, Map.of("_id", id), Map.of("$set", done));
+            if (fromExcel) {
+                mailPlayerIds(id, competition);
+            }
             Map<String, Object> details = new LinkedHashMap<>();
             details.put("draft", JsValues.string(draftId));
             details.put("coach", coachId);
@@ -1368,7 +1421,7 @@ public class WalkInView {
         }
         Object teamId = Objects.requireNonNull(team.get("_id"));
         if (registration == null) {
-            entries.coachRegisterTeam(teamId, competitionId, coachRef);
+            entries.coachRegisterTeam(teamId, competitionId, coachRef, !WalkInForms.isCoach(actor));
         }
         Map<String, Object> q = new LinkedHashMap<>();
         q.put("competition", competitionId);

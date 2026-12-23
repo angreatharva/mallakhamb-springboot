@@ -22,7 +22,7 @@ Nothing in this repo deploys anywhere.
 | `mallakhamb-backend/` | **The product.** Gradle (Groovy) multi-project: `:kernel` (JDK only), `:engines` (kernel only), `:app` (Spring Boot 4.2.0 war, run with `java -jar`); conventions in `build-logic/`, versions in `gradle/libs.versions.toml`. Java 25. Group `com.mallakhamb`. |
 | `mallakhamb-backend/tools/node/` | Port kit, written in Node: generators (`gen`), golden engine vectors (`golden`), the twin-run recorder and replayer (`twinrun`). It `require`s code from `Server/src`. |
 | `docs/springboot-migration/` | The plan, ADRs, API matrix, and drafts of the agent kit (skills and agents move into `.claude/` in Stage 2). |
-| `Server/` | **The reference Node backend, read-only.** It is a snapshot of old-repo `master` at `1ccade8` (2026-11-23). It is the oracle for the golden vectors and the twin-run. Do not fix bugs here. Fixes go to the old repo and are re-synced (see below). `Server/MEMORY/` is the agent map of it. |
+| `Server/` | **The reference Node backend, read-only.** It is a snapshot of old-repo `master` at `decb4c0` (2026-12-16; synced 2026-12-23, was `1ccade8`). It is the oracle for the golden vectors and the twin-run. Do not fix bugs here. Fixes go to the old repo and are re-synced (see below). `Server/MEMORY/` is the agent map of it. |
 | `Web/` | React SPA, snapshot from the same day. Out of scope: its contract must not change. `Web/MEMORY/` maps it. |
 | `deploy/`, `ocr/`, `render.yaml` | Production ops and the OCR sidecar, kept for reference (cutover runbook, systemd, Caddy). Read-only here. |
 

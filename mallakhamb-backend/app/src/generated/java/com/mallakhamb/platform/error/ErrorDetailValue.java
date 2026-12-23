@@ -21,6 +21,7 @@ public enum ErrorDetailValue implements WireEnum {
     NOT_SUBMITTED("reason"),
     ON_ANOTHER_TEAM("reason"),
     POSSIBLE_DUPLICATE("reason"),
+    PREVIEW_CHANGED("reason"),
     ROWS_INVALID("reason"),
     SQUAD_FULL("reason"),
     TEAM_FINAL_AT_LEVEL("reason"),

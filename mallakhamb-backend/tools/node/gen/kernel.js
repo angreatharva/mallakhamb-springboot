@@ -17,7 +17,7 @@ const path = require('node:path');
 const { SERVER, requireServer } = require('../lib/server');
 const enums = require('./enums');
 const { writeOrCheck } = require('./output');
-const { CONCEPTS, SUBSETS, FIELD_CONCEPT, DISPLAY_FORM_FIELDS, PATTERN_FIELDS } = require('./kernel-spec');
+const { CONCEPTS, SUBSETS, FIELD_CONCEPT, DISPLAY_FORM_FIELDS, PATTERN_FIELDS, FIELD_PATTERNS } = require('./kernel-spec');
 
 const BACKEND = path.resolve(__dirname, '..', '..', '..');
 // Generated sources live in their own source directory, excluded from Spotless: the generator owns their layout.
@@ -72,7 +72,7 @@ function coverage(report, values) {
   for (const f of report.fields) {
     const k = key(f);
     if (!f.values) {
-      const rule = f.equals.map((e) => PATTERN_FIELDS[e]).find(Boolean);
+      const rule = FIELD_PATTERNS[k] || f.equals.map((e) => PATTERN_FIELDS[e]).find(Boolean);
       if (!rule) fail(`${k}: pattern ${f.pattern} is not covered by PATTERN_FIELDS`);
       fields.push({ field: k, concept: rule });
       continue;

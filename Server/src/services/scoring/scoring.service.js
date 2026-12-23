@@ -66,6 +66,29 @@ function pauseBeforeRetry(attempt) {
   return new Promise((resolve) => setTimeout(resolve, Math.random() * ceiling));
 }
 
+
+/**
+ * Two slip breakdowns carry the same marks. Key order and Mongo's `_id`s are
+ * ignored, so a stored slip equals the same slip sent again.
+ */
+function sameMarks(a, b) {
+  const canon = (v) => {
+    if (Array.isArray(v)) return v.map(canon);
+    if (v && typeof v === 'object' && !(v instanceof Date)) {
+      const o = typeof v.toObject === 'function' ? v.toObject() : v;
+      // Mongo drops empty objects and undefined fields on save; so does this.
+      return Object.keys(o).filter((k) => k !== '_id' && o[k] !== undefined).sort()
+        .reduce((acc, k) => {
+          const c = canon(o[k]);
+          if (!(c && typeof c === 'object' && !Array.isArray(c) && Object.keys(c).length === 0)) acc[k] = c;
+          return acc;
+        }, {});
+    }
+    return typeof v === 'number' ? Math.round(v * 1000) : v;
+  };
+  return JSON.stringify(canon(a ?? null)) === JSON.stringify(canon(b ?? null));
+}
+
 class ScoringService {
   /**
    * Create a scoring service
@@ -402,6 +425,14 @@ class ScoringService {
    * @private
    */
   async _afterScoreChange(doc) {
+    // Participation certificates: a published score may earn one. Debounced,
+    // and never allowed to fail a score save.
+    try {
+      const meetId = doc?.competition?._id || doc?.competition;
+      if (meetId) this.certificates?.nudge?.(String(meetId));
+    } catch (error) {
+      this.logger.error('Certificate nudge failed', { error: error.message });
+    }
     try {
       if (!this.qualificationService || !doc) return;
       const type = toCompetitionTypeSlug(doc.competitionType);
@@ -474,6 +505,8 @@ class ScoringService {
         // not reopen anything: `saveScores` refuses a write naming a locked
         // apparatus whatever `isLocked` says.
         lockedApparatus: [],
+        // …and the Competition II / III per-athlete locks.
+        'playerScores.$[].scorerLocked': false,
         updatedAt: new Date()
       });
 
@@ -1066,6 +1099,8 @@ class ScoringService {
           // again (published-score.util reads `isFinalized`). An athlete marked
           // ABSENT stays final: only a per-athlete unlock clears that.
           'playerScores.$[open].isFinalized': false,
+          // The Competition II / III per-athlete locks, absent rows included.
+          'playerScores.$[].scorerLocked': false,
           unlockedBy: adminId,
           unlockedAt: new Date()
         },
@@ -1133,6 +1168,7 @@ class ScoringService {
     const rowApparatus = apparatusKey(row.apparatus);
     row.isFinalized = false;
     row.finalizedAt = undefined;
+    row.scorerLocked = false;
     // Reopening an athlete marked absent un-marks them: the panel scores the
     // performance afresh (user rule 2026-11-15).
     if (row.isAbsent) {
@@ -1240,7 +1276,7 @@ class ScoringService {
       throw new AuthorizationError("Only the Senior Judge of this panel can unlock a judge's edits");
     }
     const rowApparatus = apparatusKey(row.apparatus);
-    if (row.isFinalized || doc.isLocked
+    if (row.isFinalized || doc.isLocked || row.scorerLocked
       || (doc.lockedApparatus || []).some((a) => apparatusKey(a) === rowApparatus)) {
       throw new ConflictError("This athlete's scores are already submitted and locked");
     }
@@ -1327,7 +1363,7 @@ class ScoringService {
         { competition: competitionId, ageGroup },
         // `lockedApparatus` cleared for the same reason as the single-score
         // unlocks: it is what `saveScores` refuses writes on.
-        { isLocked: false, lockedApparatus: [], unlockedBy: adminId, unlockedAt: new Date() }
+        { isLocked: false, lockedApparatus: [], 'playerScores.$[].scorerLocked': false, unlockedBy: adminId, unlockedAt: new Date() }
       );
 
       this.logger.info('Scores unlocked', { competitionId, ageGroup, adminId });
@@ -1598,6 +1634,18 @@ class ScoringService {
       // A panel judge's own single-slip save: resubmitting a slip already on
       // file is an "Edit My Score" and counts against SLIP_EDIT_LIMIT.
       const countSlipEdit = scoreData.countSlipEdit === true;
+      /*
+       * A Senior Judge's Final Submit locks the marks THE SERVER HOLDS
+       * (judging e2e loop F2/F3). It used to send every judge's total from the
+       * Senior Judge's phone and spread them over the stored ones, so a phone
+       * that missed a judge's edit put the old mark back, and one that had not
+       * loaded a judge's slip stored 0 for them and finalized the athlete on
+       * it. Set by the controller from the authenticated seat; admins keep
+       * writing marks directly.
+       */
+      const finalFromStored = scoreData.finalSubmitFromStored === true;
+      const PANEL_FIELDS = ['seniorJudge', 'judge1', 'judge2', 'judge3', 'judge4'];
+      const FIELD_LABEL = { seniorJudge: 'Senior Judge', judge1: 'Judge 1', judge2: 'Judge 2', judge3: 'Judge 3', judge4: 'Judge 4' };
       const timeDeductionOf = (time) => (
         time ? Number(this.calculationService.calculateTimeDeduction(time)) || 0 : 0
       );
@@ -1644,6 +1692,13 @@ class ScoringService {
         judgeScores: { seniorJudge: 0, judge1: 0, judge2: 0, judge3: 0, judge4: 0 },
         judgeSlips: [],
         breakdown: null,
+        // Not the schema default, whose combination is the full 1.60.
+        scoreBreakdown: {
+          difficulty: { aClass: 0, bClass: 0, cClass: 0, total: 0 },
+          combination: { fullApparatusUtilization: false, rightLeftExecution: false, forwardBackwardFlexibility: false, minimumElementCount: false, total: 0 },
+          execution: 0,
+          originality: 0,
+        },
         executionAverage: 0,
         baseScore: 0,
         baseScoreApplied: false,
@@ -1686,6 +1741,20 @@ class ScoringService {
       const competitionTypeKey = scoreData.competitionType
         ? toCompetitionTypeDisplay(scoreData.competitionType)
         : 'Competition I';
+
+      // Competition II / III are individual events: the Scorer's lock is per
+      // athlete (`scorerLocked` on the row), so a teammate who has not
+      // performed yet stays open (user rule 2026-12-14).
+      const perAthleteLock = competitionTypeKey !== 'Competition I';
+      /** Mark the rows this write sent as locked by the Scorer. */
+      const stampAthleteLocks = (rows) => {
+        if (!(perAthleteLock && scoreData.isLocked)) return rows;
+        for (const ps of processedPlayerScores) {
+          const i = findSquadPlace(rows, ps);
+          if (i >= 0) rows[i].scorerLocked = true;
+        }
+        return rows;
+      };
 
       // The full document identity, matching the unique index on Score.
       const scoreIdentity = {
@@ -1803,6 +1872,29 @@ class ScoringService {
               continue;
             }
 
+            if (finalFromStored) {
+              const size = Number(incomingPlayerScore.panelSize || existingPlayerScore.panelSize) || 0;
+              const stored = existingPlayerScore.judgeScores || {};
+              const missing = size >= 3
+                ? PANEL_FIELDS.slice(0, size).filter((f) => !(Number(stored[f]) > 0))
+                : ['the panel size'];
+              if (missing.length) {
+                throw new ValidationError(
+                  `Cannot Final Submit ${existingPlayerScore.playerName || 'this athlete'} yet: waiting for ${missing.map((f) => FIELD_LABEL[f] || f).join(', ')}`
+                );
+              }
+              const plain = typeof existingPlayerScore.toObject === 'function' ? existingPlayerScore.toObject() : existingPlayerScore;
+              const row = this.calculationService.calculateCompletePlayerScore({ ...plain, panelSize: size }, { panelSize: size });
+              row.finalScore = Number(Math.max(
+                0,
+                (Number(row.averageMarks) || 0) - (Number(row.deduction) || 0) - (Number(row.otherDeduction) || 0)
+              ).toFixed(3));
+              row.isFinalized = true;
+              row.finalizedAt = new Date();
+              mergedPlayerScores[existingPlayerIndex] = row;
+              continue;
+            }
+
             // Merge judgeSlips by role (upsert per judge)
             const existingSlips = Array.isArray(existingPlayerScore.judgeSlips)
               ? [...existingPlayerScore.judgeSlips]
@@ -1817,7 +1909,11 @@ class ScoringService {
                 const plain = typeof prior?.toObject === 'function' ? prior.toObject() : prior;
                 // Never taken from a payload: only this counter moves it.
                 let editCount = Number(plain.editCount) || 0;
-                if (countSlipEdit && Number(plain.total) > 0) {
+                // The SAME slip sent again (a phone retrying on a weak link, a
+                // double tap) is not an edit (judging e2e loop F6).
+                const sameSlip = Number(plain.total) === Number(slip.total)
+                  && sameMarks(plain.breakdown, slip.breakdown);
+                if (countSlipEdit && Number(plain.total) > 0 && !sameSlip) {
                   if (editCount >= SLIP_EDIT_LIMIT) {
                     throw new BusinessRuleError(
                       `You have used all ${SLIP_EDIT_LIMIT} edits for ${existingPlayerScore.playerName || 'this athlete'}. Ask the admin to restore your edits.`,
@@ -1889,6 +1985,9 @@ class ScoringService {
                 - (Number(merged.otherDeduction) || 0)
             ).toFixed(3));
           } else {
+            if (finalFromStored) {
+              throw new ValidationError(`Cannot Final Submit ${incomingPlayerScore.playerName || 'this athlete'} yet: no judge's slip is stored`);
+            }
             // New player score
             if (scoreData.panelSize && !incomingPlayerScore.panelSize) {
               incomingPlayerScore.panelSize = scoreData.panelSize;
@@ -1979,6 +2078,18 @@ class ScoringService {
             `Scores for ${blocked.join(', ')} are locked and cannot be modified`
           );
         }
+        // Competition II / III: the athlete the Scorer locked, and only them.
+        const athleteBlocked = processedPlayerScores
+          .filter((ps) => {
+            const i = findSquadPlace(existingScore?.playerScores || [], ps);
+            return i >= 0 && existingScore.playerScores[i].scorerLocked === true;
+          })
+          .map((ps) => ps.playerName || 'this athlete');
+        if (athleteBlocked.length > 0) {
+          throw new ValidationError(
+            `Scores for ${athleteBlocked.join(', ')} are locked and cannot be modified`
+          );
+        }
 
         /*
          * A Scorer's Lock & Submit waits for the Senior Judge (user rule
@@ -2014,7 +2125,7 @@ class ScoringService {
          * sent — not the document.
          */
         const lockedAfter = new Set(lockedAlready);
-        if (scoreData.isLocked) {
+        if (scoreData.isLocked && !perAthleteLock) {
           for (const ps of processedPlayerScores) lockedAfter.add(apparatusKey(ps.apparatus));
         }
         scoreDocData.lockedApparatus = [...lockedAfter];
@@ -2030,7 +2141,7 @@ class ScoringService {
          * published results read `lockedApparatus` alongside it.
          */
         if (existingScore) {
-          scoreDocData.playerScores = buildMergedPlayerScores(existingScore);
+          scoreDocData.playerScores = stampAthleteLocks(buildMergedPlayerScores(existingScore));
           scoreDocData.isLocked = existingScore.isLocked;
 
           /*
@@ -2122,6 +2233,7 @@ class ScoringService {
               finalizedAt: ps.finalizedAt || new Date(),
             }));
           }
+          scoreDocData.playerScores = stampAthleteLocks([...scoreDocData.playerScores]);
 
           try {
             savedScore = await this.scoreRepository.create(scoreDocData);

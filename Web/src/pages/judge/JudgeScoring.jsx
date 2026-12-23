@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useId, useContext } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { CheckCircle, Send, BookOpen, X, Minus
+import { CheckCircle, Send, Minus
 } from 'lucide-react';
 import { AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
@@ -30,51 +30,6 @@ import ScorerScoring from './ScorerScoring'; // Import scorer component
 import TimeKeeperScoring from './TimeKeeperScoring';
 import { J, JudgeAmbience, PANEL_REVIEW_PATH, ACTIVE_SESSION_KEY, playerIdOf, normalizeBreakdown, DecimalInput, scoringCacheKey, DifficultyPicker, DIFFICULTY_CLASSES, JudgeHeader, ScoringFor, SlipReadOnly } from './judgeShared';
 import { useJudgeSession, useJudgeInfo, useJudgePanelData } from './useJudgePanelData';
-import { BodyScrollLock } from '@/hooks/useBodyScrollLock';
-
-// ─── COP PDF Modal ────────────────────────────────────────────────────────────
-const CopPdfModal = ({ isOpen, onClose }) => {
-  if (!isOpen) return null;
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <div className="fixed inset-0 z-[9999] flex flex-col" data-appearance="dark" role="dialog" aria-modal="true" aria-label="Code of Points" style={{ background: 'var(--scrim)', backdropFilter: 'blur(12px)' }}>
-          <BodyScrollLock />
-          {/* Modal header */}
-          <div
-            className="flex items-center justify-between px-4 sm:px-6 py-3 flex-shrink-0 border-b"
-            style={{ background: 'rgb(var(--accent) / 0.12)', borderColor: 'rgb(var(--accent) / 0.25)' }}
-          >
-            <div className="flex items-center gap-3">
-              <div
-                className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-                style={{ background: 'rgb(var(--accent))' }}
-              >
-                <BookOpen className="w-4 h-4 text-ink" />
-              </div>
-              <div>
-                <p className="text-ink font-black text-sm leading-tight">Code of Points</p>
-                <p className="text-xs" style={{ color: 'rgb(var(--accent-fg) / 0.8)' }}>COP Mallakhamb — Rules &amp; Scoring Guide</p>
-              </div>
-            </div>
-            <button onClick={onClose} className="w-9 h-9 tap-safe rounded-xl flex items-center justify-center border transition-all duration-200 hover:bg-red-500/10" style={{ borderColor: 'rgb(var(--danger-fg) / 0.3)', color: FG.danger }} aria-label="Close COP PDF">
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-          {/* PDF iframe */}
-          <div className="flex-1 min-h-0">
-            <iframe
-              src="/docs/COP-Mallakhamb.pdf"
-              title="COP Mallakhamb Rules"
-              className="w-full h-full"
-              style={{ border: 'none' }}
-            />
-          </div>
-        </div>
-      )}
-    </AnimatePresence>
-  );
-};
 
 const ScoreInput = ({ label, ariaLabel, value, onChange, hint }) => {
   const readOnly = useContext(SlipReadOnly);
@@ -221,6 +176,7 @@ const JudgeSlip = () => {
   const judgeInfo = useJudgeInfo();
   const {
     panelScores, setPanelScores, finalized, socket, isConnected, loaded: panelLoaded,
+    loadFailed: panelLoadFailed, refetchScores,
     mySeat: panelMySeat, seatReady,
   } = useJudgePanelData({ judgeInfo, session });
 
@@ -238,7 +194,6 @@ const JudgeSlip = () => {
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [showCopModal, setShowCopModal] = useState(false);
   // Senior Judge's "Absent" (user rule 2026-11-15) — asks before it writes.
   const [confirmAbsent, setConfirmAbsent] = useState(false);
   /*
@@ -433,6 +388,26 @@ const JudgeSlip = () => {
     }
   }, [submitted, finalized]);
 
+  /** Put a submitted slip (score + breakdown) back on the form. */
+  const applySubmittedSlip = (myScore) => {
+    if (!myScore?.breakdown) return;
+    const b = normalizeBreakdown(myScore.breakdown, myScore.score);
+    setScores({
+      difficulty: {
+        aClass: b.difficulty.aClass || 0,
+        bClass: b.difficulty.bClass || 0,
+        cClass: b.difficulty.cClass || 0,
+        total: b.difficulty.total || 0,
+      },
+      combination: {
+        checked: { ...buildInitialCombination().checked, ...(b.combination.checked || {}) },
+        total: b.combination.total ?? 0,
+      },
+      execution: b.execution || 0,
+      bonus: b.bonus || 0,
+    });
+  };
+
   // Restore an already-submitted slip once the panel feed lands, so the form
   // shows what this judge sent. Normally this also hands off straight to
   // Panel Review; while the judge is deliberately re-editing (resumeEditing),
@@ -444,23 +419,7 @@ const JudgeSlip = () => {
     const myScore = panelScores[myJudgeType];
     if (!myScore) return;
     restoredRef.current = true;
-    if (myScore.breakdown) {
-      const b = normalizeBreakdown(myScore.breakdown, myScore.score);
-      setScores({
-        difficulty: {
-          aClass: b.difficulty.aClass || 0,
-          bClass: b.difficulty.bClass || 0,
-          cClass: b.difficulty.cClass || 0,
-          total: b.difficulty.total || 0,
-        },
-        combination: {
-          checked: { ...buildInitialCombination().checked, ...(b.combination.checked || {}) },
-          total: b.combination.total ?? 0,
-        },
-        execution: b.execution || 0,
-        bonus: b.bonus || 0,
-      });
-    }
+    applySubmittedSlip(myScore);
     setSlipReady(true);
     if (editingRef.current) return;
     setSubmitted(true);
@@ -468,12 +427,35 @@ const JudgeSlip = () => {
     navigate(PANEL_REVIEW_PATH, { replace: true, state: activeSessionData });
   }, [panelScores, judgeInfo, navigate, activeSessionData, myJudgeType]);
 
-  // The read settled without a slip of ours (or failed): nothing to wait for.
-  // Not before the seat is known either — until then "no slip of mine" is only
-  // "not looked up yet", and opening the form then showed a blank slip.
+  // The read settled without a slip of ours: nothing to wait for. Not before
+  // the seat is known either — until then "no slip of mine" is only "not
+  // looked up yet", and opening the form then showed a blank slip.
+  //
+  // A FAILED read is not "no slip of mine". Re-editing on a weak link used to
+  // open a blank slip here; the judge fixed one mark, submitted, and wiped the
+  // rest (live report, judging e2e loop F1). So: use the slip Panel Review had
+  // on screen, else keep waiting and retry — never open blank.
+  const editFrom = location.state?.editFrom;
   useEffect(() => {
-    if (panelLoaded && seatReady) setSlipReady(true);
-  }, [panelLoaded, seatReady]);
+    if (!panelLoaded || !seatReady || restoredRef.current) return;
+    if (editingRef.current && panelLoadFailed) {
+      if (editFrom?.breakdown) {
+        restoredRef.current = true;
+        applySubmittedSlip(editFrom);
+        setSlipReady(true);
+      }
+      return;
+    }
+    setSlipReady(true);
+  }, [panelLoaded, seatReady, panelLoadFailed]); // eslint-disable-line react-hooks/exhaustive-deps -- editFrom is navigation state, fixed for the page's life
+
+  // Still waiting on a failed read: try again every few seconds.
+  const waitingOnFailedRead = !slipReady && editingRef.current && panelLoadFailed;
+  useEffect(() => {
+    if (!waitingOnFailedRead) return undefined;
+    const t = setTimeout(() => refetchScores?.(), 3000);
+    return () => clearTimeout(t);
+  }, [waitingOnFailedRead, panelLoaded, refetchScores]);
 
   // Covers the judge who is re-editing their slip (resumeEditing) at the
   // moment the Senior Judge finalizes elsewhere — the panel score is now
@@ -742,7 +724,17 @@ const JudgeSlip = () => {
         {!slipReady && (
           <div className="fixed inset-0 z-50 flex items-center justify-center"
             style={{ background: 'rgb(var(--bg) / 0.85)' }} role="status" aria-live="polite">
-            <p className="text-sm font-bold text-ink">Loading your submitted score…</p>
+            {waitingOnFailedRead ? (
+              <div className="flex flex-col items-center gap-3 px-6 text-center">
+                <p className="text-sm font-bold text-ink">Could not load your submitted score — check the connection. Retrying…</p>
+                <div className="flex gap-2">
+                  <button type="button" onClick={() => refetchScores?.()} className="rounded-lg px-4 py-2 text-sm font-bold bg-surface-raised text-ink">Retry now</button>
+                  <button type="button" onClick={() => navigate(PANEL_REVIEW_PATH, { replace: true, state: activeSessionData })} className="rounded-lg px-4 py-2 text-sm font-bold text-fg-muted">Back</button>
+                </div>
+              </div>
+            ) : (
+              <p className="text-sm font-bold text-ink">Loading your submitted score…</p>
+            )}
           </div>
         )}
 
@@ -826,9 +818,6 @@ const JudgeSlip = () => {
                             </span>
                           </div>
 
-                          <button onClick={() => setShowCopModal(true)} className="w-full flex items-center justify-center gap-2 py-3 min-h-[44px] rounded-xl border text-xs font-bold transition-all duration-200 mt-2" style={{ borderColor: 'rgb(var(--accent) / 0.3)', color: 'rgb(var(--accent-fg))', background: 'rgb(var(--accent) / 0.06)' }}>
-                            <BookOpen className="w-3.5 h-3.5" aria-hidden="true" /> View COP Rules Reference
-                          </button>
                         </div>
                       )}
 
@@ -853,14 +842,11 @@ const JudgeSlip = () => {
 
                           <div className="flex items-center justify-between pt-3 border-t border-ink/5">
                             <span className="text-xs font-bold text-fg-muted">Combination Subtotal</span>
-                            <span className="text-xl font-black text-fg-secondary">
+                            <span className="text-xl font-black" style={{ color: Math.abs(scores.combination.total - 1.60) < 0.01 ? FG.success : FG.warning }}>
                               {scores.combination.total.toFixed(2)} <span className="text-xs font-normal text-fg-muted">/ 1.60</span>
                             </span>
                           </div>
 
-                          <button onClick={() => setShowCopModal(true)} className="w-full flex items-center justify-center gap-2 py-3 min-h-[44px] rounded-xl border text-xs font-bold transition-all duration-200 mt-2" style={{ borderColor: 'rgb(var(--accent) / 0.3)', color: 'rgb(var(--accent-fg))', background: 'rgb(var(--accent) / 0.06)' }}>
-                            <BookOpen className="w-3.5 h-3.5" aria-hidden="true" /> View COP Rules Reference
-                          </button>
                         </div>
                       )}
 
@@ -911,9 +897,6 @@ const JudgeSlip = () => {
                             <ScoreRow label="4. Originality" value={parseFloat(scores.bonus || 0)} max="0.20" />
                           </div>
 
-                          <button onClick={() => setShowCopModal(true)} className="w-full flex items-center justify-center gap-2 py-3 min-h-[44px] rounded-xl border text-xs font-bold transition-all duration-200" style={{ borderColor: 'rgb(var(--accent) / 0.3)', color: 'rgb(var(--accent-fg))', background: 'rgb(var(--accent) / 0.06)' }}>
-                            <BookOpen className="w-3.5 h-3.5" aria-hidden="true" /> View COP Rules Reference
-                          </button>
                         </div>
                       )}
                               </div>
@@ -986,7 +969,7 @@ const JudgeSlip = () => {
                         ))}
                       </div>
                       <div className="flex justify-end pt-2">
-                        <span className="text-lg font-black text-fg-secondary">
+                        <span className="text-lg font-black" style={{ color: Math.abs(scores.combination.total - 1.60) < 0.01 ? FG.success : FG.warning }}>
                           {scores.combination.total.toFixed(2)} <span className="text-xs font-normal text-fg-muted">/ 1.60</span>
                         </span>
                       </div>
@@ -1054,9 +1037,6 @@ const JudgeSlip = () => {
                           Not connected to server. Scores cannot be submitted.
                         </p>
                       )}
-                      <button onClick={() => setShowCopModal(true)} className="flex items-center justify-center gap-2 py-2.5 rounded-xl border text-xs font-bold transition-all duration-200" style={{ borderColor: 'rgb(var(--accent) / 0.3)', color: 'rgb(var(--accent-fg))', background: 'rgb(var(--accent) / 0.06)' }}>
-                        <BookOpen className="w-3.5 h-3.5" aria-hidden="true" /> COP Rules
-                      </button>
                     </div>
                   </div>
                 </div>
@@ -1101,7 +1081,6 @@ const JudgeSlip = () => {
       </main>
 
       {/* Modals */}
-      <CopPdfModal isOpen={showCopModal} onClose={() => setShowCopModal(false)} />
       <ConfirmDialog open={confirmAbsent} onClose={() => setConfirmAbsent(false)} onConfirm={markAbsent}
         tone="danger" confirmText="Mark Absent" title={`Mark ${selectedPlayer.name} absent?`}>
         Every judge&apos;s score, the time and every deduction are saved as 0, and the final score is 0.00.
@@ -1144,10 +1123,15 @@ const JudgeScoring = () => {
   // a person seated as both Scorer and Time Keeper it carries the role they
   // chose in the dashboard's role popup. The stored primary seat only covers a
   // refresh that lost the state.
+  // A session naming an athlete comes from the team roster or Panel Review and
+  // is always a judge slip. Without this, a Senior Judge whose PRIMARY seat is
+  // Scorer (other panels in the same meet) got the Scorer view, which found no
+  // team and bounced to the dashboard (prod, 2026-12-09, Male Under 10).
+  const isSlip = !!location.state?.player;
   const primary = storedJudgeUser?.judgeType;
-  const isScorer = location.state?.isScorer
-    || (!location.state?.isTimeKeeper && primary === 'Scorer');
-  const isTimeKeeper = !isScorer
+  const isScorer = !isSlip && (location.state?.isScorer
+    || (!location.state?.isTimeKeeper && primary === 'Scorer'));
+  const isTimeKeeper = !isSlip && !isScorer
     && (location.state?.isTimeKeeper || primary === 'Time Keeper');
 
   if (isTimeKeeper) return <TimeKeeperScoring />;

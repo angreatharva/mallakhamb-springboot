@@ -39,7 +39,7 @@ class SuperAdminPlayersContractHttpTest extends StepsContractTestBase {
 
     private static final int PORT = 27199;
     private static final List<String> COLLECTIONS =
-            List.of("competitions", "players", "transactions", "e2e_razorpay", "e2e_outbox");
+            List.of("competitions", "players", "transactions", "e2e_razorpay", "e2e_outbox", "emailsendlogs");
     static final int FAKE_PORT = 5172;
     private static PrivateMongod mongod;
     private static RazorpayFake fake;
@@ -51,6 +51,11 @@ class SuperAdminPlayersContractHttpTest extends StepsContractTestBase {
             fake = new RazorpayFake(FAKE_PORT, mongod.uri(DB), DB);
         }
         registry.add("MONGODB_URI", () -> mongod == null ? "mongodb://127.0.0.1:1/" + DB : mongod.uri(DB));
+    }
+
+    @Override
+    protected List<String> unorderedDocs() {
+        return List.of("emailsendlogs");
     }
 
     @Override

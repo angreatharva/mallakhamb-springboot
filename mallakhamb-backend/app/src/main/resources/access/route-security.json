@@ -84,6 +84,464 @@
       ]
     },
     {
+      "operationId": "adminCertBoard",
+      "method": "GET",
+      "path": "/api/admin/certificates/meets/{competitionId}/list",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminCertCorrect",
+      "method": "PUT",
+      "path": "/api/admin/certificates/issues/{issueId}",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminCertEmailCancel",
+      "method": "POST",
+      "path": "/api/admin/certificates/meets/{competitionId}/email/cancel",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminCertEmailContinue",
+      "method": "POST",
+      "path": "/api/admin/certificates/meets/{competitionId}/email/continue",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminCertEmailRetry",
+      "method": "POST",
+      "path": "/api/admin/certificates/meets/{competitionId}/email/retry",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminCertEmailSend",
+      "method": "POST",
+      "path": "/api/admin/certificates/meets/{competitionId}/email/send",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminCertEmailStatus",
+      "method": "GET",
+      "path": "/api/admin/certificates/meets/{competitionId}/email",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminCertIssueNow",
+      "method": "POST",
+      "path": "/api/admin/certificates/meets/{competitionId}/issue-now",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminCertIssuePdf",
+      "method": "GET",
+      "path": "/api/admin/certificates/issues/{issueId}/pdf",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminCertPoster",
+      "method": "GET",
+      "path": "/api/admin/certificates/meets/{competitionId}/poster.pdf",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminCertQr",
+      "method": "GET",
+      "path": "/api/admin/certificates/meets/{competitionId}/qr.png",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminCertResetDryRun",
+      "method": "POST",
+      "path": "/api/admin/certificates/meets/{competitionId}/reset-dry-run",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminCertRevoke",
+      "method": "POST",
+      "path": "/api/admin/certificates/issues/{issueId}/revoke",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminCertSaveSettings",
+      "method": "PUT",
+      "path": "/api/admin/certificates/meets/{competitionId}",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminCertSettings",
+      "method": "GET",
+      "path": "/api/admin/certificates/meets/{competitionId}",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminCertZip",
+      "method": "GET",
+      "path": "/api/admin/certificates/meets/{competitionId}/zip",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
       "operationId": "adminClearTieBreakDraw",
       "method": "DELETE",
       "path": "/api/admin/tie-break/draws",
@@ -326,6 +784,46 @@
       ]
     },
     {
+      "operationId": "adminExportLots",
+      "method": "GET",
+      "path": "/api/admin/lots/export",
+      "capability": "ADMIN",
+      "competitionScope": "validateCompetitionContext",
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
+    },
+    {
+      "operationId": "adminGetInvitedCoaches",
+      "method": "GET",
+      "path": "/api/admin/invited-coaches",
+      "capability": "ADMIN",
+      "competitionScope": "validateCompetitionContext",
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        }
+      ]
+    },
+    {
       "operationId": "adminGetJudges",
       "method": "GET",
       "path": "/api/admin/judges",
@@ -362,6 +860,174 @@
         },
         {
           "step": "competitionContext"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminHelpdeskChangeEmail",
+      "method": "POST",
+      "path": "/api/admin/helpdesk/accounts/{type}/{accountId}/email",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "enabled"
+        },
+        {
+          "step": "other",
+          "name": "<anonymous>"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminHelpdeskIssueCode",
+      "method": "POST",
+      "path": "/api/admin/helpdesk/accounts/{type}/{accountId}/code",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "enabled"
+        },
+        {
+          "step": "other",
+          "name": "<anonymous>"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminHelpdeskRequests",
+      "method": "GET",
+      "path": "/api/admin/helpdesk/requests",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "enabled"
+        }
+      ]
+    },
+    {
+      "operationId": "adminHelpdeskSearch",
+      "method": "GET",
+      "path": "/api/admin/helpdesk/accounts",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "enabled"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "adminHelpdeskTemporaryPassword",
+      "method": "POST",
+      "path": "/api/admin/helpdesk/accounts/{type}/{accountId}/temporary-password",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "enabled"
+        },
+        {
+          "step": "other",
+          "name": "<anonymous>"
         },
         {
           "step": "validator"
@@ -816,6 +1482,40 @@
         {
           "step": "guard",
           "guard": "REQUIRE_ADMIN"
+        }
+      ]
+    },
+    {
+      "operationId": "adminSetInvitedCoaches",
+      "method": "PUT",
+      "path": "/api/admin/invited-coaches",
+      "capability": "ADMIN",
+      "competitionScope": "validateCompetitionContext",
+      "lockedAfterEnd": {
+        "param": null
+      },
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "competitionContext"
+        },
+        {
+          "step": "lock"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
         }
       ]
     },
@@ -1937,6 +2637,147 @@
         {
           "step": "guard",
           "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "coachCertificateMeets",
+      "method": "GET",
+      "path": "/api/coaches/certificates/competitions",
+      "capability": "COACH",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        }
+      ]
+    },
+    {
+      "operationId": "coachCertificatePdf",
+      "method": "GET",
+      "path": "/api/coaches/certificates/{issueId}/pdf",
+      "capability": "COACH",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "coachCertificates",
+      "method": "GET",
+      "path": "/api/coaches/certificates",
+      "capability": "COACH",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "coachCertificateZip",
+      "method": "GET",
+      "path": "/api/coaches/certificates/zip",
+      "capability": "COACH",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "limiter",
+          "limiter": "user"
+        },
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_COACH"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
         },
         {
           "step": "validator"
@@ -3160,6 +4001,135 @@
         {
           "step": "guard",
           "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "deskExcelPreview",
+      "method": "POST",
+      "path": "/api/desk/excel/preview",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user@walk-in.routes"
+        },
+        {
+          "step": "other",
+          "name": "rawParser"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "deskExcelReport",
+      "method": "POST",
+      "path": "/api/desk/excel/report",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user@walk-in.routes"
+        },
+        {
+          "step": "other",
+          "name": "rawParser"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "deskExcelStart",
+      "method": "POST",
+      "path": "/api/desk/excel/start",
+      "capability": "ADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_ADMIN"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user@walk-in.routes"
+        },
+        {
+          "step": "other",
+          "name": "rawParser"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
         },
         {
           "step": "validator"
@@ -4994,6 +5964,135 @@
       ]
     },
     {
+      "operationId": "publicCertificateList",
+      "method": "GET",
+      "path": "/api/public/certificates/list",
+      "capability": "PUBLIC",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "other",
+          "name": "noindex"
+        },
+        {
+          "step": "other",
+          "name": "<anonymous>"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "publicCertificateMeets",
+      "method": "GET",
+      "path": "/api/public/certificates/competitions",
+      "capability": "PUBLIC",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "other",
+          "name": "noindex"
+        },
+        {
+          "step": "other",
+          "name": "<anonymous>"
+        }
+      ]
+    },
+    {
+      "operationId": "publicCertificatePdf",
+      "method": "GET",
+      "path": "/api/public/certificates/{issueId}/pdf",
+      "capability": "PUBLIC",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "other",
+          "name": "noindex"
+        },
+        {
+          "step": "other",
+          "name": "<anonymous>"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "publicCertificateZip",
+      "method": "GET",
+      "path": "/api/public/certificates/zip",
+      "capability": "PUBLIC",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "other",
+          "name": "noindex"
+        },
+        {
+          "step": "other",
+          "name": "<anonymous>"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
       "operationId": "publicCompetitions",
       "method": "GET",
       "path": "/api/public/competitions",
@@ -5041,6 +6140,25 @@
         {
           "step": "guard",
           "guard": "REQUIRE_ROLE_JUDGE_ADMIN_SUPERADMIN"
+        }
+      ]
+    },
+    {
+      "operationId": "publicOverallTeamChampionship",
+      "method": "GET",
+      "path": "/api/public/overall-team-championship",
+      "capability": "PUBLIC",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
         }
       ]
     },
@@ -5408,6 +6526,730 @@
       ]
     },
     {
+      "operationId": "saCertArchiveTemplate",
+      "method": "DELETE",
+      "path": "/api/superadmin/certificates/templates/{templateId}",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertBoard",
+      "method": "GET",
+      "path": "/api/superadmin/certificates/meets/{competitionId}/list",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertCatalogue",
+      "method": "GET",
+      "path": "/api/superadmin/certificates/catalogue",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertCorrect",
+      "method": "PUT",
+      "path": "/api/superadmin/certificates/issues/{issueId}",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertDuplicate",
+      "method": "POST",
+      "path": "/api/superadmin/certificates/templates/{templateId}/duplicate",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertEmailCancel",
+      "method": "POST",
+      "path": "/api/superadmin/certificates/meets/{competitionId}/email/cancel",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertEmailContinue",
+      "method": "POST",
+      "path": "/api/superadmin/certificates/meets/{competitionId}/email/continue",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertEmailRetry",
+      "method": "POST",
+      "path": "/api/superadmin/certificates/meets/{competitionId}/email/retry",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertEmailSend",
+      "method": "POST",
+      "path": "/api/superadmin/certificates/meets/{competitionId}/email/send",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertEmailStatus",
+      "method": "GET",
+      "path": "/api/superadmin/certificates/meets/{competitionId}/email",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertIssueNow",
+      "method": "POST",
+      "path": "/api/superadmin/certificates/meets/{competitionId}/issue-now",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertIssuePdf",
+      "method": "GET",
+      "path": "/api/superadmin/certificates/issues/{issueId}/pdf",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertPoster",
+      "method": "GET",
+      "path": "/api/superadmin/certificates/meets/{competitionId}/poster.pdf",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertPreview",
+      "method": "POST",
+      "path": "/api/superadmin/certificates/templates/{templateId}/preview",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertQr",
+      "method": "GET",
+      "path": "/api/superadmin/certificates/meets/{competitionId}/qr.png",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertRenameTemplate",
+      "method": "POST",
+      "path": "/api/superadmin/certificates/templates/{templateId}/rename",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertResetDryRun",
+      "method": "POST",
+      "path": "/api/superadmin/certificates/meets/{competitionId}/reset-dry-run",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertRevoke",
+      "method": "POST",
+      "path": "/api/superadmin/certificates/issues/{issueId}/revoke",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertSaveSettings",
+      "method": "PUT",
+      "path": "/api/superadmin/certificates/meets/{competitionId}",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertSaveTemplate",
+      "method": "PUT",
+      "path": "/api/superadmin/certificates/templates/{templateId}",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertSettings",
+      "method": "GET",
+      "path": "/api/superadmin/certificates/meets/{competitionId}",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertTemplate",
+      "method": "GET",
+      "path": "/api/superadmin/certificates/templates/{templateId}",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertTemplatePdf",
+      "method": "GET",
+      "path": "/api/superadmin/certificates/templates/{templateId}/pdf",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertTemplates",
+      "method": "GET",
+      "path": "/api/superadmin/certificates/templates",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertUpload",
+      "method": "POST",
+      "path": "/api/superadmin/certificates/templates",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "rawParser"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertVerify",
+      "method": "POST",
+      "path": "/api/superadmin/certificates/templates/{templateId}/verify",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saCertZip",
+      "method": "GET",
+      "path": "/api/superadmin/certificates/meets/{competitionId}/zip",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
       "operationId": "saChangeCoach",
       "method": "POST",
       "path": "/api/superadmin/fix/teams/{teamId}/change-coach",
@@ -5722,6 +7564,211 @@
         {
           "step": "guard",
           "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saHelpdeskChangeEmail",
+      "method": "POST",
+      "path": "/api/superadmin/helpdesk/accounts/{type}/{accountId}/email",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "enabled"
+        },
+        {
+          "step": "other",
+          "name": "<anonymous>"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saHelpdeskEmailSettings",
+      "method": "PUT",
+      "path": "/api/superadmin/helpdesk/email-settings",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "enabled"
+        },
+        {
+          "step": "other",
+          "name": "<anonymous>"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saHelpdeskIssueCode",
+      "method": "POST",
+      "path": "/api/superadmin/helpdesk/accounts/{type}/{accountId}/code",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "enabled"
+        },
+        {
+          "step": "other",
+          "name": "<anonymous>"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saHelpdeskRequests",
+      "method": "GET",
+      "path": "/api/superadmin/helpdesk/requests",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "enabled"
+        }
+      ]
+    },
+    {
+      "operationId": "saHelpdeskSearch",
+      "method": "GET",
+      "path": "/api/superadmin/helpdesk/accounts",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "enabled"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "saHelpdeskTemporaryPassword",
+      "method": "POST",
+      "path": "/api/superadmin/helpdesk/accounts/{type}/{accountId}/temporary-password",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "other",
+          "name": "enabled"
+        },
+        {
+          "step": "other",
+          "name": "<anonymous>"
+        },
+        {
+          "step": "validator"
         },
         {
           "step": "validator"
@@ -6713,6 +8760,40 @@
       ]
     },
     {
+      "operationId": "superAdminExportEntries",
+      "method": "GET",
+      "path": "/api/superadmin/entries/export",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
+    },
+    {
+      "operationId": "superAdminExportLots",
+      "method": "GET",
+      "path": "/api/superadmin/lots/export",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
+    },
+    {
       "operationId": "superAdminGetCompetition",
       "method": "GET",
       "path": "/api/superadmin/competitions/{id}",
@@ -6726,6 +8807,29 @@
         {
           "step": "guard",
           "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
+    },
+    {
+      "operationId": "superAdminGetInvitedCoaches",
+      "method": "GET",
+      "path": "/api/superadmin/invited-coaches",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
         }
       ]
     },
@@ -7071,6 +9175,35 @@
         {
           "step": "guard",
           "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
+    },
+    {
+      "operationId": "superAdminSetInvitedCoaches",
+      "method": "PUT",
+      "path": "/api/superadmin/invited-coaches",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
         }
       ]
     },

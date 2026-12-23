@@ -270,7 +270,8 @@ public final class Eligibility {
         List<Object> own = new ArrayList<>();
         for (Object def : customAgeGroupsOf(c)) {
             double[] range = range(r, Js.get(def, "key"), c);
-            if (range != null && a >= range[0] && a <= range[1]) {
+            // play up: any custom group they are not too old for (owner 2026-12-05; exact range before)
+            if (range != null && a <= range[1]) {
                 own.add(Js.get(def, "key"));
             }
         }
@@ -447,8 +448,6 @@ public final class Eligibility {
             String label = ageGroupLabel(ageGroup, customAgeGroupsOf(competition));
             if (range == null) {
                 problem = label + " is not an age group of this competition";
-            } else if (isCustomAgeGroup(ageGroup) && Js.num(age) < range[0]) {
-                problem = "too young for " + label;
             } else {
                 problem = "too old for " + label;
             }

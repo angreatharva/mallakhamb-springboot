@@ -144,6 +144,7 @@ public abstract class LoginContractTestBase {
         private final Map<String, String> hashes = new LinkedHashMap<>();
         private final Map<String, String> uuids = new LinkedHashMap<>();
         private final Map<String, String> oids = new LinkedHashMap<>();
+        private final Map<String, String> batches = new LinkedHashMap<>();
         /** A recovered six-digit code -> its label, for a reply that shows it once. */
         private final Map<String, String> codes = new LinkedHashMap<>();
 
@@ -161,12 +162,29 @@ public abstract class LoginContractTestBase {
             return out.toString();
         }
 
+        /** A request path with the ids an earlier reply made: {@code <oid#n>} back to the id this run gave. */
+        String unmaskPath(String path) {
+            return replace(
+                    path,
+                    Pattern.compile("<oid#(\\d+)>"),
+                    m -> oids.entrySet().stream()
+                            .filter(e -> e.getValue().equals(m.group()))
+                            .map(Map.Entry::getKey)
+                            .findFirst()
+                            .orElse(m.group()));
+        }
+
         String text(String s) {
             s = s.replaceAll("\\$2[aby]\\$12\\$[./A-Za-z0-9]{53}", "<bcrypt12>");
             s = s.replaceAll("[0-9a-f]{64}\\.[0-9a-z]+\\.[A-Za-z0-9_-]{43}", "<csrf>");
             s = s.replaceAll("\"correlationId\":\"[^\"]*\"", "\"correlationId\":\"<correlation>\"");
             s = s.replaceAll("\"temporaryPassword\":\"[A-Za-z0-9]{10}\"", "\"temporaryPassword\":\"<temp>\"");
             s = s.replaceAll("v1:[A-Za-z0-9+/]+=*:[A-Za-z0-9+/]+=*:[A-Za-z0-9+/]*=*", "<enc v1>");
+            // certificate-mail.service.js's batch id: six random bytes in hex
+            s = replace(
+                    s,
+                    Pattern.compile("\"batch\":\"([0-9a-f]{12})\""),
+                    m -> "\"batch\":\"" + name(batches, m.group(1), "batch") + "\"");
             s = replace(
                     s,
                     Pattern.compile("\"code\":\"(\\d{6})\""),
@@ -194,6 +212,13 @@ public abstract class LoginContractTestBase {
                     m -> m.group(1).startsWith("64") || !oids.containsKey(m.group(1))
                             ? m.group()
                             : "\"" + oids.get(m.group(1)) + "\"");
+            // an id a reply made, inside a message: "Certificate with id '<id>' not found"
+            s = replace(
+                    s,
+                    Pattern.compile("'([0-9a-f]{24})'"),
+                    m -> m.group(1).startsWith("64") || !oids.containsKey(m.group(1))
+                            ? m.group()
+                            : "'" + oids.get(m.group(1)) + "'");
             s = replace(s, Pattern.compile("eyJ[\\w-]+\\.(eyJ[\\w-]+)\\.[\\w-]+"), m -> {
                 try {
                     JsonNode claims = JSON.readTree(

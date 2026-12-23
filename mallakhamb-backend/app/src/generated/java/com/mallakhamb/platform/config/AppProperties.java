@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * Node: {@code config.}.
  */
-public record AppProperties(Server server, Database database, Jwt jwt, Email email, Security security, Razorpay razorpay, Payments payments, Cache cache, Features features, Redis redis, Ocr ocr, Observability observability) {
+public record AppProperties(Server server, Database database, Jwt jwt, Email email, Security security, Razorpay razorpay, Payments payments, Cache cache, Features features, Certificates certificates, Redis redis, Ocr ocr, Observability observability) {
 
     /**
      * Node: {@code config.server}.
@@ -176,9 +176,21 @@ public record AppProperties(Server server, Database database, Jwt jwt, Email ema
      * <li>{@code enableCaching}: {@code ENABLE_CACHING}
      * <li>{@code enableMetrics}: {@code ENABLE_METRICS}
      * <li>{@code coachPaperForm}: {@code COACH_PAPER_FORM_ENABLED}
+     * <li>{@code passwordHelpdesk}: {@code PASSWORD_HELPDESK_ENABLED}
      * </ul>
      */
-    public static record Features(boolean enableCaching, boolean enableMetrics, boolean coachPaperForm) {}
+    public static record Features(boolean enableCaching, boolean enableMetrics, boolean coachPaperForm, boolean passwordHelpdesk) {}
+
+    /**
+     * Node: {@code config.certificates}.
+     *
+     * <ul>
+     * <li>{@code mode}: {@code CERTIFICATES_MODE}
+     * <li>{@code dryRunTo}: {@code CERTIFICATES_DRYRUN_TO}
+     * <li>{@code autoContinueHourIst}: {@code CERTIFICATES_AUTO_CONTINUE_HOUR_IST}
+     * </ul>
+     */
+    public static record Certificates(String mode, String dryRunTo, int autoContinueHourIst) {}
 
     /**
      * Node: {@code config.redis}.

@@ -152,6 +152,18 @@ public class CoachSignUp {
             @Nullable Object givenLevel,
             PlayerTeams.Actor actor,
             String via) {
+        return register(coachId, input, competitionId, givenLevel, actor, via, true);
+    }
+
+    /** {@code register} with {@code notify: false} (an imported sheet): the coach is mailed once for all of them. */
+    public Map<String, Object> register(
+            Object coachId,
+            Map<String, Object> input,
+            @Nullable Object competitionId,
+            @Nullable Object givenLevel,
+            PlayerTeams.Actor actor,
+            String via,
+            boolean notify) {
         Object level = JsValues.truthy(givenLevel) ? givenLevel : null;
         if (level == null && competitionId != null && JsValues.truthy(competitionId)) {
             Map<String, Object> q = new LinkedHashMap<>();
@@ -254,7 +266,9 @@ public class CoachSignUp {
                     .addKeyValue("error", e.getMessage())
                     .log("Could not write the audit log for a coach player action");
         }
-        notifications.coachPlayerId(coach, player, true, JsValues.string(team.get("name")));
+        if (notify) {
+            notifications.coachPlayerId(coach, player, true, JsValues.string(team.get("name")));
+        }
         Map<String, Object> shown = new LinkedHashMap<>();
         for (String k : List.of("_id", "firstName", "lastName", "loginId", "gender", "dateOfBirth", "emailType")) {
             if (player.containsKey(k)) {

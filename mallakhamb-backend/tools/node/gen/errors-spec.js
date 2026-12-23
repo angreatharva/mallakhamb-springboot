@@ -44,6 +44,7 @@ const DETAIL_VALUES = {
   NOT_SUBMITTED: { key: 'reason' },
   ON_ANOTHER_TEAM: { key: 'reason' },
   POSSIBLE_DUPLICATE: { key: 'reason' },
+  PREVIEW_CHANGED: { key: 'reason' }, // walk-in excel start (K151)
   ROWS_INVALID: { key: 'reason' },
   SQUAD_FULL: { key: 'reason' },
   TEAM_FINAL_AT_LEVEL: { key: 'reason' },

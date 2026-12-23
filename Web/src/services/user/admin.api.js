@@ -18,6 +18,10 @@ export const createAdminAPI = (basePath = '/admin') => ({
   login: (data) => api.post(`${basePath}/login`, data),
   getDashboard: () => api.get(`${basePath}/dashboard`),
   getAllTeams: (params) => api.get(`${basePath}/teams`, { params }),
+  // Invite-only meets (State / National / International, user rule 2026-12-14).
+  // An admin's meet is the signed-in one; the super admin names it.
+  getInvitedCoaches: (competitionId) => api.get(`${basePath}/invited-coaches`, { params: { competitionId } }),
+  setInvitedCoaches: (coachIds, competitionId) => api.put(`${basePath}/invited-coaches`, { coachIds, competitionId }),
   getTeamDetails: (teamId, params) => api.get(`${basePath}/teams/${teamId}`, { params }),
   getAllPlayers: (params) => api.get(`${basePath}/players`, { params }),
   getTeamScores: (params) => api.get(`${basePath}/scores/team`, { params }),
@@ -72,6 +76,18 @@ export const createAdminAPI = (basePath = '/admin') => ({
     finalizeAll: (competitionId) => api.post(`${basePath}/finals/finalize-all`, { competitionId }),
     /** Super Admin only (/superadmin), before the final's first score. */
     reopen: (finalId, competitionId) => api.post(`${basePath}/finals/${finalId}/reopen`, { competitionId }),
+  },
+  /**
+   * Password Help Desk (docs/participation-certificates-plan.md, Part B).
+   * Under /admin the server limits it to the accounts of this admin's meets;
+   * under /superadmin to everyone but the owner's own account.
+   */
+  helpdesk: {
+    requests: () => api.get(`${basePath}/helpdesk/requests`),
+    search: (q, type) => api.get(`${basePath}/helpdesk/accounts`, { params: { q, ...(type ? { type } : {}) } }),
+    issueCode: (type, id) => api.post(`${basePath}/helpdesk/accounts/${type}/${id}/code`),
+    temporaryPassword: (type, id, reason) => api.post(`${basePath}/helpdesk/accounts/${type}/${id}/temporary-password`, { reason }),
+    changeEmail: (type, id, data) => api.post(`${basePath}/helpdesk/accounts/${type}/${id}/email`, data),
   },
 });
 

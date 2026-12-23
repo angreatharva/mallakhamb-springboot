@@ -35,7 +35,7 @@ import org.springframework.test.context.DynamicPropertySource;
 class PlayerTeamsContractHttpTest extends StepsContractTestBase {
 
     private static final int PORT = 27172;
-    private static final List<String> COLLECTIONS = List.of("players", "auditlogs", "e2e_outbox");
+    private static final List<String> COLLECTIONS = List.of("players", "auditlogs", "e2e_outbox", "emailsendlogs");
     private static PrivateMongod mongod;
     private static final int SOCKET_PORT = freePort();
 
@@ -46,6 +46,11 @@ class PlayerTeamsContractHttpTest extends StepsContractTestBase {
         }
         registry.add("MONGODB_URI", () -> mongod == null ? "mongodb://127.0.0.1:1/" + DB : mongod.uri(DB));
         registry.add("SOCKET_PORT", () -> SOCKET_PORT);
+    }
+
+    @Override
+    protected List<String> unorderedDocs() {
+        return List.of("emailsendlogs");
     }
 
     @Override
