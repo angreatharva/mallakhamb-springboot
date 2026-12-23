@@ -212,7 +212,8 @@ public class ScoreReads {
                 "$or",
                 List.of(
                         new Document("isLocked", true),
-                        new Document("lockedApparatus.0", new Document("$exists", true))));
+                        new Document("lockedApparatus.0", new Document("$exists", true)),
+                        new Document("playerScores.scorerLocked", true)));
         if (JsValues.truthy(teamId)) {
             q.put("teamId", teamId);
         }
