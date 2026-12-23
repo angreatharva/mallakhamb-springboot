@@ -1,0 +1,16 @@
+# osv-scanner ignores. Only for packages that never reach the war; each with its reason (K161).
+[[IgnoredVulns]]
+id = "GHSA-3cqm-mf7h-prrj"
+reason = "okhttp 3.12.12: test classpath only (io.socket:socket.io-client for the socket contract tests); not in the war"
+
+[[IgnoredVulns]]
+id = "GHSA-w33c-445m-f8w7"
+reason = "okio 1.15.0: test classpath only (via socket.io-client's okhttp); not in the war"
+
+[[IgnoredVulns]]
+id = "GHSA-3vqj-43w4-2q58"
+reason = "org.json 20090211: test classpath only (socket.io-client); not in the war"
+
+[[IgnoredVulns]]
+id = "GHSA-4jq9-2xhw-jpx7"
+reason = "org.json 20090211: test classpath only (socket.io-client); not in the war"

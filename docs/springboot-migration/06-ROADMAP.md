@@ -32,7 +32,7 @@ into `master` only at cutover. Until then `master` stays Node-deployable.
 
 ### Stage 1: Discovery refresh and recordings (21 → 27 Dec)
 - [ ] Re-run the audit (01) against master as of 21 Dec; regenerate `openapi.json` and `API-MATRIX.md`; record every December change.
-- [ ] Record the Node baseline on the OCI VM shape: `benchmarkApi.js`, `loadTest.js`, `socketLoad.js`, `meetDay.js`, `countQueries.js` → `backend/baseline/`.
+- [x] Record the Node baseline on the OCI VM shape: `benchmarkApi.js`, `loadTest.js`, `socketLoad.js`, `meetDay.js`, `countQueries.js` → `backend/baseline/`. (2026-12-23 on the standby, throwaway DB, K161.)
 - [ ] Build `backend/tools/node/golden` (engine vectors) and commit the vectors.
 - [ ] Build `backend/tools/node/twinrun` and record the HTTP corpus from Node (04 §2).
 - [ ] Build the socket recorder; record frames for every event in 03 §5.

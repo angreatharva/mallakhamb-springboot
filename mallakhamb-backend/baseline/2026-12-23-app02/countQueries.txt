@@ -1,0 +1,100 @@
+
+Fixture: 100 entered teams
+endpoint                                        queries   breakdown
+----------------------------------------------------------------------------------------------------
+GET /api/admin/dashboard/stats                        3   findOne:admins x1, findOne:competitions x1, countDocuments:judgeassignments x1
+GET /api/admin/dashboard/competition/:id              0   
+GET /api/admin/teams (limit 10)                       6   find:teams x2, findOne:admins x1, findOne:competitions x1, find:coaches x1, find:players x1
+GET /api/admin/teams/submitted                        6   findOne:admins x1, aggregate:competitions x1, find:teams x1, find:players x1, find:coaches x1, find:scores x1
+GET /api/admin/scores/team                            6   findOne:admins x1, aggregate:competitions x1, find:teams x1, find:players x1, find:coaches x1, find:scores x1
+GET /api/admin/rankings/team                          7   findOne:admins x1, aggregate:competitions x1, find:teams x1, find:players x1, find:coaches x1, find:scores x1, findOne:competitions x1
+GET /api/admin/scores/individual                      4   findOne:admins x1, find:scores x1, find:teams x1, find:tiebreakdraws x1
+GET /api/admin/judges/summary                         7   countDocuments:judgeassignments x3, findOne:admins x1, findOne:competitions x1, find:judgeassignments x1, find:judges x1
+GET /api/admin/lots                                   7   findOne:admins x1, aggregate:competitions x1, findOne:performanceorders x1, find:teams x1, find:players x1, find:coaches x1, find:scores x1
+GET /api/public/scores                                2   find:scores x1, find:teams x1
+GET /api/public/teams                                 3   findOne:competitions x1, find:teams x1, find:players x1
+GET /api/public/submitted-teams                       7   findOne:judges x1, find:judgeassignments x1, aggregate:competitions x1, find:teams x1, find:players x1, find:coaches x1, find:scores x1
+GET /api/auth/me                                      1   findOne:admins x1
+{
+  "teams": 100,
+  "rows": [
+    {
+      "name": "GET /api/admin/dashboard/stats",
+      "queries": 3,
+      "perTeam": 0.03,
+      "breakdown": "findOne:admins x1, findOne:competitions x1, countDocuments:judgeassignments x1"
+    },
+    {
+      "name": "GET /api/admin/dashboard/competition/:id",
+      "queries": 0,
+      "perTeam": 0,
+      "breakdown": ""
+    },
+    {
+      "name": "GET /api/admin/teams (limit 10)",
+      "queries": 6,
+      "perTeam": 0.06,
+      "breakdown": "find:teams x2, findOne:admins x1, findOne:competitions x1, find:coaches x1, find:players x1"
+    },
+    {
+      "name": "GET /api/admin/teams/submitted",
+      "queries": 6,
+      "perTeam": 0.06,
+      "breakdown": "findOne:admins x1, aggregate:competitions x1, find:teams x1, find:players x1, find:coaches x1, find:scores x1"
+    },
+    {
+      "name": "GET /api/admin/scores/team",
+      "queries": 6,
+      "perTeam": 0.06,
+      "breakdown": "findOne:admins x1, aggregate:competitions x1, find:teams x1, find:players x1, find:coaches x1, find:scores x1"
+    },
+    {
+      "name": "GET /api/admin/rankings/team",
+      "queries": 7,
+      "perTeam": 0.07,
+      "breakdown": "findOne:admins x1, aggregate:competitions x1, find:teams x1, find:players x1, find:coaches x1, find:scores x1, findOne:competitions x1"
+    },
+    {
+      "name": "GET /api/admin/scores/individual",
+      "queries": 4,
+      "perTeam": 0.04,
+      "breakdown": "findOne:admins x1, find:scores x1, find:teams x1, find:tiebreakdraws x1"
+    },
+    {
+      "name": "GET /api/admin/judges/summary",
+      "queries": 7,
+      "perTeam": 0.07,
+      "breakdown": "countDocuments:judgeassignments x3, findOne:admins x1, findOne:competitions x1, find:judgeassignments x1, find:judges x1"
+    },
+    {
+      "name": "GET /api/admin/lots",
+      "queries": 7,
+      "perTeam": 0.07,
+      "breakdown": "findOne:admins x1, aggregate:competitions x1, findOne:performanceorders x1, find:teams x1, find:players x1, find:coaches x1, find:scores x1"
+    },
+    {
+      "name": "GET /api/public/scores",
+      "queries": 2,
+      "perTeam": 0.02,
+      "breakdown": "find:scores x1, find:teams x1"
+    },
+    {
+      "name": "GET /api/public/teams",
+      "queries": 3,
+      "perTeam": 0.03,
+      "breakdown": "findOne:competitions x1, find:teams x1, find:players x1"
+    },
+    {
+      "name": "GET /api/public/submitted-teams",
+      "queries": 7,
+      "perTeam": 0.07,
+      "breakdown": "findOne:judges x1, find:judgeassignments x1, aggregate:competitions x1, find:teams x1, find:players x1, find:coaches x1, find:scores x1"
+    },
+    {
+      "name": "GET /api/auth/me",
+      "queries": 1,
+      "perTeam": 0.01,
+      "breakdown": "findOne:admins x1"
+    }
+  ]
+}

@@ -44,7 +44,7 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 - [x] Context-pack builder (07 §2): `npm run context-pack -- <opId>|--all` → `build/context-packs/` (298 packs: 89 traced, 209 static; ≤ 12k tokens per file, K41)
 - [x] `--target` for `testApi.js`: not applicable here (`Server/` is read-only; `twin:replay --url` covers it, K42)
 - [x] `gen-enums`, `gen-catalogues` report mode → `generated/VOCABULARY-DRIFT.md`; every row decided in doc 11
-- [!] Node performance baseline on the OCI VM shape: shared infrastructure, **after 21 Dec**. VM facts recorded (K160): A1.Flex 1 OCPU / 4 GB aarch64, UTC, Node 24.22. Not run: load on production Node is off-limits; needs a throwaway VM of that shape or an owner window
+- [x] Node performance baseline on the OCI VM shape: recorded on the standby against a throwaway database (K161, `baseline/COMPARISON.md`)
 - [x] O4 time zone answered on both VMs: UTC; golden vectors re-checked on production's Node 24.22, full-set manifest refreshed (K160)
 
 ## Stage 2 — foundation (outline; details in 06)
@@ -53,7 +53,8 @@ starts once M3 is green. If M0 can't be fixed in the morning, do M2 first
 - [x] Error Prone + NullAway in the convention plugin: works on Java 25 (K43)
 - [>] `:tools` subproject for `portCheck` / `copCheck`: not needed; replaced by the per-slice oracle, replay and mutation check (O5)
 - [x] Socket.IO spike (M4): 14/14 pass, results in 03 §3.1; branch `spike/socketio` kept, not merged
-- [ ] Re-check S1 (Caddy + TLS) on staging, and S12 stop ordering in a real shutdown (Stage 6/7)
+- [x] S12 stop ordering in a real shutdown: confirmed on the standby with SIGTERM (K161)
+- [ ] Re-check S1 (Caddy + TLS) on staging (Stage 6)
 - [x] Milestone 2a: kernel + catalogues **frozen 2026-11-24 (D13)**; review pack [doc 12](../docs/springboot-migration/12-MILESTONE-2A-REVIEW.md). Deferred items listed there move to their stages
 - [x] Skeleton: config, envelope, errors, Mongo compat, security, `identity` module. Slices done: 1 web platform (K45), 2 configuration at startup (K46), 3a Mongo collections + indexes at startup (K47), 3b migration log (K48), fixes (K49, K50), 4 body parsing + Express send (K51, K52), 5a edge: Helmet, compression, HTTPS backstop, CORS (K53), review fixes (K54), 5b cookies + CSRF (K55), 5c JWT auth + route guards (K56), 5d route chains + competition scope + lock (K57), query parser qs (K58), 5e rate limiters (K59); the security slice is complete. Identity in progress (I1-I5 below)
   - [x] Identity I1 MongooseCompat: Node's Mongoose writes recorded (`contract:mongoose`, K60); `gen-models` + `MongooseCompat` insert/update held to it document by document (K61).
@@ -139,10 +140,21 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 - [x] New operations, batch 3 (K155–K157): participation certificates (52).
 - [x] Season re-record on `decb4c0` (25,379 exchanges) and replay on Java: 0 diffs (K159).
 
+## Stages 6–8 (owner-gated; local and standby parts done 2026-12-23)
+
+- [x] Stage 6 files ready, not applied: switch script, drop-ins, Temurin installer, Socket.IO on 5002 (K161)
+- [x] CI workflow written (`.github/workflows/backend.yml`), runs once pushed
+- [ ] Stage 6 on the VMs: install Temurin, Java on the standby against staging, 14 days of green e2e (owner)
+- [x] Stage 7 security, local: 17 Node suites mapped and ported, PII scan, filter order test, dependency scan + Tomcat fix (K161)
+- [x] Stage 7 performance preview on the VM shape: Java beats Node on every meet-day endpoint (K161)
+- [ ] Stage 7 on staging: 8 h soak, socket storm, failover and rollback drills, ZAP baseline, owner device walk-through
+- [ ] Stage 8 cutover (runbook 05 §7, a window with no meet within ±7 days)
+
 ## Log
 
 | Date | Task | Note |
 |---|---|---|
+| 2026-12-23 | Stages 1/2/6/7 | Node baseline + Node-vs-Java meet day on the standby (throwaway DB, cleaned up): Java faster everywhere, 377 MB. S12 confirmed. Stage 6 files ready (Socket.IO 5002). Security suites mapped and ported, PII scan (F55), Tomcat 11.0.29, cert fixtures fixed. Gate 455/0 (K161). |
 | 2026-12-23 | Stage 0/1 VM checks | Read-only SSH to both VMs: UTC (O4 closed), A1.Flex 1/4 GB, Node 24.22 at `decb4c0`. Vectors hold on Node 24 (jsnumber inputs drift, answers equal; Java full set 199/0). Full-set manifest refreshed. Stage 0 has nothing left (K160). |
 | 2026-11-24 | S0.1 | Doc 10 written. Boot 4.2.0 adopted. Three owner questions raised. The audit is 44 commits stale. |
 | 2026-11-24 | S0.2, S0.7 | Owner approved O1–O3 → D10–D12 in README. 4.1.2 references updated to 4.2.0. Morning queue M0–M6 planned. |

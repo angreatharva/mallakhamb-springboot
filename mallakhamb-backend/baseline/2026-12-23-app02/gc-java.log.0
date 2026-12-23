@@ -1,0 +1,5 @@
+[0.044s][info][gc] Using Serial
+[8.025s][info][gc] GC(0) Pause Young (Allocation Failure) 103M->8M(371M) 90.741ms
+[10.231s][info][gc] GC(1) Pause Full (Metadata GC Threshold) 82M->13M(371M) 79.394ms
+[13.034s][info][gc] GC(2) Pause Full (Metadata GC Threshold) 91M->20M(371M) 96.129ms
+[19.232s][info][gc] GC(3) Pause Young (Allocation Failure) 122M->30M(371M) 37.675ms

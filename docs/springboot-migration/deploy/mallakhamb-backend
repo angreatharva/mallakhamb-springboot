@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# mallakhamb-backend node|java|status — choose which runtime mallakhamb.service (and the e2e API) starts (05 §1).
+# The unit names never change, so mallakhamb-promote/-demote/-role and the backup guards need no edits.
+# Copy to /usr/local/bin with the drop-ins in /usr/local/share/mallakhamb/ (install.sh, Stage 6).
+set -euo pipefail
+MODE="${1:?usage: mallakhamb-backend node|java|status}"
+SHARE=/usr/local/share/mallakhamb
+LIVE_DROPIN=/etc/systemd/system/mallakhamb.service.d/backend.conf
+E2E_DROPIN=/etc/systemd/system/mallakhamb-e2e-api.service.d/backend.conf
+SNIPPET=/etc/caddy/snippets/socket-upstream
+
+current() { if [ -f "$LIVE_DROPIN" ]; then echo java; else echo node; fi; }
+[ "$MODE" = status ] && { echo "backend: $(current)"; exit 0; }
+[ "$(id -u)" = 0 ] || { echo "run as root" >&2; exit 1; }
+
+case "$MODE" in
+  java)
+    WAR=/opt/mallakhamb/current/backend/mallakhamb-backend.war
+    [ -f "$WAR" ] || { echo "no $WAR in the current release: deploy a release that has the Java build" >&2; exit 1; }
+    [ -x /usr/lib/jvm/temurin-25-jre-arm64/bin/java ] || { echo "Temurin 25 is not installed (install-java.sh)" >&2; exit 1; }
+    install -D -m 0644 "$SHARE/backend-java.conf" "$LIVE_DROPIN"
+    install -D -m 0644 "$SHARE/backend-java-e2e.conf" "$E2E_DROPIN"
+    install -m 0644 "$SHARE/socket-upstream.java" "$SNIPPET.new"
+    ;;
+  node)
+    rm -f "$LIVE_DROPIN" "$E2E_DROPIN"
+    install -m 0644 "$SHARE/socket-upstream.node" "$SNIPPET.new"
+    ;;
+  *) echo "usage: mallakhamb-backend node|java|status" >&2; exit 1 ;;
+esac
+
+# Validate as the caddy user: as root, `caddy validate` creates root-owned log files that later stop Caddy.
+mv "$SNIPPET" "$SNIPPET.old" 2>/dev/null || true
+mv "$SNIPPET.new" "$SNIPPET"
+if ! sudo -u caddy caddy validate --config /etc/caddy/Caddyfile >/dev/null 2>&1; then
+  echo "caddy validate failed; snippet restored" >&2
+  [ -f "$SNIPPET.old" ] && mv "$SNIPPET.old" "$SNIPPET"
+  exit 1
+fi
+rm -f "$SNIPPET.old"
+systemctl daemon-reload
+# Restart only where the API is running (the active); the standby keeps it stopped and picks the mode up on promote.
+if systemctl is-active --quiet mallakhamb; then systemctl restart mallakhamb; fi
+systemctl reload caddy
+echo "backend: $(current)"

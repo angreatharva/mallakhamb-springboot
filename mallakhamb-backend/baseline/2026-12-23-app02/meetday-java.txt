@@ -1,0 +1,23 @@
+
+Target http://127.0.0.1:6200 | meet Loadtest | 8 panels × 7 seats + 200 spectators | 10 min | think 5–10 s | slips on | generator: 1 CPUs
+56 seats signed in.
+  15:58:23  1238 requests, 0 5xx
+  15:59:23  2508 requests, 0 5xx
+  16:00:23  3808 requests, 0 5xx
+  16:01:23  5088 requests, 0 5xx
+  16:02:23  6367 requests, 0 5xx
+  16:03:23  7649 requests, 0 5xx
+  16:04:23  8937 requests, 0 5xx
+  16:05:23  10221 requests, 0 5xx
+  16:06:23  11503 requests, 0 5xx
+  16:07:23  12790 requests, 0 5xx
+
+endpoint                                          req   req/s     p50     p95     p99  5xx  4xx  net
+GET /public/scores (results page)                7963   12.87     2.8    10.2    21.7    0    0    0
+GET /public/submitted-teams (judge dashboard)    3170    5.12    11.8    35.4    76.7    0    0    0
+GET /judge/scores/team (scorer, one team)         628    1.02     5.6    19.9    42.4    0    0    0
+GET /judge/lots (time keeper)                     640    1.03    11.9    37.3      82    0    0    0
+POST /public/save-score (slip)                    389    0.63    33.3   111.1   883.8    0    0    0
+
+C6C request criteria (p95 < 500 ms, zero 5xx, every endpoint): PASS
+Host CPU < 70 %, Node CPU < 60 %, memory < 70 %: read them in Grafana for this window.

@@ -1,0 +1,94 @@
+
+========================================================================
+SCALE: 100 teams x 10 athletes
+========================================================================
+  seeded: 100 teams, 1000 athletes, 600 score docs, 216 seats (2.6s)
+      1.7ms p50     2.8ms p95      0.1KB  GET /api/health/live
+      2.6ms p50     3.9ms p95      0.1KB  GET /api/health/ready
+      1.5ms p50     2.4ms p95      0.1KB  GET /api/csrf-token
+      2.1ms p50     2.4ms p95      2.9KB  GET /api/public/cop-rules
+      3.4ms p50    19.4ms p95      0.3KB  GET /api/auth/me
+     15.1ms p50      36ms p95      0.7KB  GET /api/admin/dashboard/stats
+      1.7ms p50     3.9ms p95      1.8KB  GET /api/admin/dashboard/competition/:id
+     43.8ms p50    66.4ms p95      0.3KB  GET /api/superadmin/dashboard
+      7.3ms p50    10.9ms p95      0.1KB  GET /api/superadmin/stats
+     23.2ms p50    54.5ms p95     19.8KB  GET /api/admin/teams (page 1, limit 10)
+     42.5ms p50    59.7ms p95    196.9KB  GET /api/admin/teams (limit 100)
+     10.9ms p50    21.6ms p95        4KB  GET /api/admin/players (page 1, limit 10)
+     25.9ms p50    42.4ms p95    192.3KB  GET /api/superadmin/teams
+      5.8ms p50     7.3ms p95     25.7KB  GET /api/superadmin/coaches
+     22.7ms p50    41.1ms p95     96.5KB  GET /api/admin/teams/submitted (category)
+     52.6ms p50   156.7ms p95    437.6KB  GET /api/admin/teams/submitted (no filter)
+     20.4ms p50    56.2ms p95     96.5KB  GET /api/public/submitted-teams
+      1.6ms p50     3.3ms p95      1.9KB  GET /api/judge/teams
+     28.9ms p50    53.1ms p95    323.9KB  GET /api/admin/scores/team
+     29.7ms p50    51.7ms p95    323.9KB  GET /api/judge/scores/team
+     24.1ms p50    51.8ms p95    337.6KB  GET /api/admin/scores/individual
+     22.4ms p50     179ms p95    337.6KB  GET /api/admin/scores/individual (slug — known empty)
+     40.3ms p50      68ms p95    601.8KB  GET /api/admin/rankings/team
+     20.9ms p50    48.1ms p95    323.4KB  GET /api/admin/rankings/individual
+        6ms p50     9.7ms p95     10.1KB  GET /api/admin/judges
+     23.8ms p50    40.2ms p95    144.3KB  GET /api/admin/judges/summary
+      3.8ms p50    13.7ms p95      1.2KB  GET /api/admin/judge-accounts
+       20ms p50      35ms p95       70KB  GET /api/admin/lots
+      2.3ms p50     3.1ms p95      1.4KB  GET /api/public/competitions
+     35.9ms p50    56.7ms p95    193.5KB  GET /api/public/teams
+        2ms p50     4.9ms p95      0.8KB  GET /api/public/scores (all, unfiltered)
+     96.2ms p50   257.7ms p95   2225.6KB  GET /api/public/scores (competition) <<
+     19.3ms p50    53.3ms p95    235.7KB  GET /api/public/scores (category)
+     14.2ms p50    31.3ms p95      5.4KB  GET /api/coaches/dashboard
+      7.5ms p50    18.7ms p95      3.1KB  GET /api/coaches/search-players
+      2.6ms p50     3.7ms p95        2KB  GET /api/competitions/:id
+     35.3ms p50    50.5ms p95      194KB  GET /api/competitions/:id/registrations
+      4.5ms p50     8.8ms p95      0.1KB  GET /api/admin/transactions
+      2.9ms p50     3.8ms p95      0.1KB  GET /api/admin/transactions/summary
+     15.5ms p50    28.8ms p95      2.6KB  GET /api/admin/teams/:teamId
+      2.5ms p50       5ms p95      3.2KB  GET /api/teams/:id
+
+==============================================================================================================
+RESULTS — p95 milliseconds by scale
+==============================================================================================================
+endpoint                                            100t
+--------------------------------------------------------------------------------------------------------------
+GET /api/public/scores (competition)               257.7
+GET /api/admin/scores/individual (slug — known empty)       179
+GET /api/admin/teams/submitted (no filter)         156.7
+GET /api/admin/rankings/team                          68
+GET /api/superadmin/dashboard                       66.4
+GET /api/admin/teams (limit 100)                    59.7
+GET /api/public/teams                               56.7
+GET /api/public/submitted-teams                     56.2
+GET /api/admin/teams (page 1, limit 10)             54.5
+GET /api/public/scores (category)                   53.3
+GET /api/admin/scores/team                          53.1
+GET /api/admin/scores/individual                    51.8
+GET /api/judge/scores/team                          51.7
+GET /api/competitions/:id/registrations             50.5
+GET /api/admin/rankings/individual                  48.1
+GET /api/superadmin/teams                           42.4
+GET /api/admin/teams/submitted (category)           41.1
+GET /api/admin/judges/summary                       40.2
+GET /api/admin/dashboard/stats                        36
+GET /api/admin/lots                                   35
+GET /api/coaches/dashboard                          31.3
+GET /api/admin/teams/:teamId                        28.8
+GET /api/admin/players (page 1, limit 10)           21.6
+GET /api/auth/me                                    19.4
+GET /api/coaches/search-players                     18.7
+GET /api/admin/judge-accounts                       13.7
+GET /api/superadmin/stats                           10.9
+GET /api/admin/judges                                9.7
+GET /api/admin/transactions                          8.8
+GET /api/superadmin/coaches                          7.3
+GET /api/teams/:id                                     5
+GET /api/public/scores (all, unfiltered)             4.9
+GET /api/health/ready                                3.9
+GET /api/admin/dashboard/competition/:id             3.9
+GET /api/admin/transactions/summary                  3.8
+GET /api/competitions/:id                            3.7
+GET /api/judge/teams                                 3.3
+GET /api/public/competitions                         3.1
+GET /api/health/live                                 2.8
+GET /api/csrf-token                                  2.4
+GET /api/public/cop-rules                            2.4
+--------------------------------------------------------------------------------------------------------------

@@ -1,0 +1,7 @@
+
+Fixture: 100 teams, 6 panel(s) x 6 seats, 30 slips each
+
+connect       {"n":36,"p50":7,"p95":12.4,"max":22.2}
+fan-out       {"n":900,"p50":5.1,"p95":10.1,"max":24.4}
+throughput    163.6 slips/s (180 slips, 900 deliveries, 1.1s)
+delivery      900/900 — all delivered

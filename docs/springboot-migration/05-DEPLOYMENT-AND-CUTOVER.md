@@ -12,7 +12,7 @@ war (run with `java -jar`), Caddy gets one extra route, and Render is retired (D
 ## 1. Process layout on each app VM
 
 ```text
-Caddy :443 ─┬─ api.<host>  /socket.io/*  → 127.0.0.1:5001   (Netty: Socket.IO)      [Java mode]
+Caddy :443 ─┬─ api.<host>  /socket.io/*  → 127.0.0.1:5002   (Netty: Socket.IO)      [Java mode]
             │                             → 127.0.0.1:5000   (Node: same port)        [Node mode]
             ├─ api.<host>  everything else → 127.0.0.1:5000  (Tomcat in Java mode, Express in Node mode)
             ├─ app.<host>  static SPA (unchanged)
@@ -33,7 +33,7 @@ unit too. **Node 24 stays installed** on both VMs: the seed and setup scripts
 the e2e lifecycle runs are Node (ADR-009).
 
 The same script swaps a Caddy snippet (`/etc/caddy/snippets/socket-upstream`)
-between `5001` (Java) and `5000` (Node), validates it as the `caddy` user (the
+between `5002` (Java) and `5000` (Node), validates it as the `caddy` user (the
 known `caddy validate` root-owned-log trap), and reloads.
 
 The files, ready to copy into the old repo's `deploy/server/caddy/` when the
@@ -110,7 +110,7 @@ Same env file, same variable names: `AppProperties` binds `MONGODB_URI`,
 `LOCKOUT_DURATION_MINUTES`, `CACHE_*`, `GIT_COMMIT`, … through relaxed binding,
 **with the same defaults and the same refuse-to-start validations**.
 `mallakhamb-envcheck` keeps working unchanged. New, Java-only:
-`JAVA_TOOL_OPTIONS` (in the drop-in, not the secret), `SOCKETIO_PORT=5001`.
+`JAVA_TOOL_OPTIONS` (in the drop-in, not the secret), `SOCKET_PORT=5002` (not 5001: the e2e API binds 127.0.0.1:5001; the e2e Java instance uses `SOCKET_PORT=5003`, K161). Files: [deploy/mallakhamb-backend](deploy/mallakhamb-backend), [deploy/backend-java.conf](deploy/backend-java.conf), [deploy/backend-java-e2e.conf](deploy/backend-java-e2e.conf), [deploy/install-java.sh](deploy/install-java.sh).
 Dropped: `KEEP_ALIVE*` (Render-only), `REDIS_URL` (ADR-006; a startup warning
 if it is still set).
 

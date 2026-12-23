@@ -14,6 +14,8 @@ mallakhamb-backend/generated/** text eol=lf
 mallakhamb-backend/contract/** text eol=lf
 # ...except the workbooks the Excel oracle uploads, which are zips
 mallakhamb-backend/contract/excel/** binary
+# ...and the certificate uploads (PDF, PNG, JPEG): eol conversion corrupted three of them
+mallakhamb-backend/contract/certs/** binary
 mallakhamb-backend/app/src/generated/** text eol=lf
 mallakhamb-backend/app/src/main/resources/mongo/** text eol=lf
 mallakhamb-backend/kernel/src/generated/** text eol=lf

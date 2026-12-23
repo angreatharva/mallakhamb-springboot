@@ -5,6 +5,9 @@ plugins {
     alias(libs.plugins.spring.dependency.management)
 }
 
+// Embedded Tomcat follows the catalog, not Boot 4.2.0's 11.0.27 (GHSA-hjgg-fgrg-v37h, fixed in 11.0.29; K161).
+ext['tomcat.version'] = libs.versions.tomcat.get()
+
 dependencies {
     implementation project(':engines')
     implementation libs.spring.boot.starter.webmvc
