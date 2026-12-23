@@ -161,6 +161,18 @@ public abstract class LoginContractTestBase {
             return out.toString();
         }
 
+        /** A request path with the ids an earlier reply made: {@code <oid#n>} back to the id this run gave. */
+        String unmaskPath(String path) {
+            return replace(
+                    path,
+                    Pattern.compile("<oid#(\\d+)>"),
+                    m -> oids.entrySet().stream()
+                            .filter(e -> e.getValue().equals(m.group()))
+                            .map(Map.Entry::getKey)
+                            .findFirst()
+                            .orElse(m.group()));
+        }
+
         String text(String s) {
             s = s.replaceAll("\\$2[aby]\\$12\\$[./A-Za-z0-9]{53}", "<bcrypt12>");
             s = s.replaceAll("[0-9a-f]{64}\\.[0-9a-z]+\\.[A-Za-z0-9_-]{43}", "<csrf>");

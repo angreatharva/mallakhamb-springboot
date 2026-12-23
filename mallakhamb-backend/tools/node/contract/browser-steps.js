@@ -73,7 +73,8 @@ class Jar {
  * recording). The step keeps `raw` as it is; the Java replay builds the same bytes.
  */
 function rawBytes(raw) {
-  if (raw.file !== undefined) return require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', '..', 'contract', raw.file));
+  // `pad`: that many zero bytes after the file (a valid PDF that is over a size limit)
+  if (raw.file !== undefined) return Buffer.concat([require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', '..', 'contract', raw.file)), Buffer.alloc(raw.pad || 0)]);
   if (raw.pkZeros !== undefined) return Buffer.concat([Buffer.from('PK'), Buffer.alloc(raw.pkZeros)]);
   return Buffer.from(raw.base64, 'base64');
 }
@@ -94,6 +95,17 @@ function maskNumbers(text, keys) {
  * same way.
  */
 const LEADING_ID = /^\{"_id":\{"\$oid":"[0-9a-f]{24}"\},/;
+/**
+ * A stored PDF (a template's `pdf`) as `<pdf SHA>` when it is the very bytes that were uploaded (the document's own
+ * `sha256`), else `<generated pdf>`: another library writes a re-built page differently (StepsContractTestBase does the same).
+ */
+function maskPdf(doc) {
+  return doc.replace(/"pdf":\{"\$binary":\{"base64":"([^"]*)","subType":"00"\}\}/, (m, b64) => {
+    const sha = crypto.createHash('sha256').update(Buffer.from(b64, 'base64')).digest('hex');
+    return doc.includes(`"sha256":"${sha}"`) ? `"pdf":"<pdf ${sha.slice(0, 16)}>"` : '"pdf":"<generated pdf>"';
+  });
+}
+
 function settleDocs(docs) {
   const key = (d) => d.replace(LEADING_ID, '');
   return [...docs].sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
@@ -121,7 +133,7 @@ function settleFields(doc, keys) {
   return out;
 }
 
-async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName, collections, seed, seeded = {}, steps, settle = () => 0, recordIndexes = false, nodeEnv = {}, unorderedFields = {}, unorderedDocs = [] }) {
+async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName, collections, seed, seeded = {}, steps, settle = () => 0, recordIndexes = false, nodeEnv = {}, unorderedFields = {}, unorderedDocs = [], maskPdfs = false }) {
   const check = process.argv.includes('--check');
   const mongo = await startMongo({ port: mongoPort, name: label });
   let json;
@@ -153,6 +165,7 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         const o = {};
         for (const c of collections) o[c] = (await db.collection(c).find({}).sort({ _id: 1 }).toArray()).map((d) => BSON.EJSON.stringify(settleFields(d, unorderedFields[c]), { relaxed: false }));
         for (const c of unorderedDocs) if (o[c]) o[c] = settleDocs(o[c]);
+        if (maskPdfs) for (const c of collections) o[c] = o[c].map(maskPdf);
         return o;
       };
       // a replay that reads without a sort gets Node's order only on Node's indexes, the migrations' included
@@ -259,7 +272,10 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         if (step.method !== 'GET') headers['Content-Type'] = step.raw ? step.raw.type : 'application/json';
         const res = await fetch(`${node.url}${step.path}`, { method: step.method, headers, body: step.method === 'GET' ? undefined : step.raw ? rawBytes(step.raw) : withCodes(JSON.stringify(step.body || {})) });
         // a binary answer (a PDF, a workbook) is kept as base64; the replay compares it in its own way
-        let body = step.binary ? Buffer.from(await res.arrayBuffer()).toString('base64') : await res.text();
+        // `digest`: the bytes only as their SHA-256 ("sha256:<hex>"), for a reply that must be the very file that was stored
+        let body;
+        if (step.digest) body = `sha256:${crypto.createHash('sha256').update(Buffer.from(await res.arrayBuffer())).digest('hex')}`;
+        else body = step.binary ? Buffer.from(await res.arrayBuffer()).toString('base64') : await res.text();
         const setCookie = res.headers.getSetCookie();
         jar.take(setCookie);
         try {

@@ -122,8 +122,41 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
     private static final java.util.regex.Pattern LEADING_ID =
             java.util.regex.Pattern.compile("^\\{\"_id\":\\{\"\\$oid\":\"[0-9a-f]{24}\"\\},");
 
+    /** A collection holding stored PDFs (browser-steps.js maskPdfs): shown as <pdf SHA> or <generated pdf>. */
+    protected boolean maskPdfs() {
+        return false;
+    }
+
+    private static final java.util.regex.Pattern PDF_FIELD = java.util.regex.Pattern.compile(
+            "\"pdf\":\\{\"\\$binary\":\\{\"base64\":\"([^\"]*)\",\"subType\":\"00\"\\}\\}");
+
+    static String sha256(byte[] bytes) {
+        try {
+            return java.util.HexFormat.of()
+                    .formatHex(
+                            java.security.MessageDigest.getInstance("SHA-256").digest(bytes));
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    private static String maskPdf(String doc) {
+        java.util.regex.Matcher m = PDF_FIELD.matcher(doc);
+        if (!m.find()) {
+            return doc;
+        }
+        String sha = sha256(java.util.Base64.getDecoder().decode(m.group(1)));
+        String shown =
+                doc.contains("\"sha256\":\"" + sha + "\"") ? "<pdf " + sha.substring(0, 16) + ">" : "<generated pdf>";
+        return doc.substring(0, m.start()) + "\"pdf\":\"" + shown + "\"" + doc.substring(m.end());
+    }
+
     private Map<String, List<String>> settle(Map<String, List<String>> dump) {
         Map<String, List<String>> out = new LinkedHashMap<>(dump);
+        if (maskPdfs()) {
+            out.replaceAll((c, docs) ->
+                    docs.stream().map(StepsContractTestBase::maskPdf).toList());
+        }
         for (String c : unorderedDocs()) {
             List<String> docs = out.get(c);
             if (docs != null) {
@@ -265,7 +298,7 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                     jar.cookies.put(n, new String[] {value, n.startsWith("refresh_token") ? "/api/auth/refresh" : "/"});
                 }
                 String method = step.get("method").asString();
-                String path = step.get("path").asString();
+                String path = masker.unmaskPath(step.get("path").asString());
                 List<String[]> headers = new ArrayList<>(base);
                 headers.add(new String[] {"X-CSRF-Token", csrfHeader});
                 String cookie = jar.header(path);
@@ -395,7 +428,12 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                                     : h.getValue().asString());
                 }
                 assertThat(javaHeaders).as(name + " headers").isEqualTo(nodeHeaders);
-                if (step.path("binary").asBoolean(false)) {
+                if (step.path("digest").asBoolean(false)) {
+                    // browser-steps.js digest: the reply must be the very bytes that were stored
+                    assertThat("sha256:" + sha256(reply.bytes()))
+                            .as(name + " body")
+                            .isEqualTo(step.get("body").asString());
+                } else if (step.path("binary").asBoolean(false)) {
                     compareBinary(
                             name,
                             java.util.Base64.getDecoder()
@@ -419,8 +457,10 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
     /** browser-steps.js's {@code rawBytes}: a file under contract/, base64, or "PK" and {@code pkZeros} zero bytes. */
     private static byte[] rawBytes(JsonNode raw) throws java.io.IOException {
         if (raw.has("file")) {
-            return java.nio.file.Files.readAllBytes(java.nio.file.Path.of(
+            byte[] file = java.nio.file.Files.readAllBytes(java.nio.file.Path.of(
                     System.getProperty("contract.dir"), raw.get("file").asString()));
+            // pad: that many zero bytes after the file (a valid PDF that is over a size limit)
+            return java.util.Arrays.copyOf(file, file.length + raw.path("pad").asInt(0));
         }
         if (raw.has("pkZeros")) {
             byte[] out = new byte[2 + raw.get("pkZeros").asInt()];

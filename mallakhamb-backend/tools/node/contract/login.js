@@ -306,7 +306,9 @@ function makeMasker() {
       for (const docs of Object.values(e.db)) for (const d of docs) for (const m of d.matchAll(/"tokenHash":"([0-9a-f]{64})"/g)) {
         if (!hashes.has(m[1])) throw new Error('a stored tokenHash matches no refresh cookie');
       }
-      return { ...e, setCookie: e.setCookie.map(text), body: text(e.body), db };
+      // a request path that names an id an earlier reply made (a template just uploaded) shows the label it has there
+      const path = typeof e.path === 'string' ? e.path.replace(/[0-9a-f]{24}/g, (id) => (id.startsWith('64') || !oids.has(id) ? id : oids.get(id))) : e.path;
+      return { ...e, ...(path === undefined ? {} : { path }), setCookie: e.setCookie.map(text), body: text(e.body), db };
     },
   };
 }
