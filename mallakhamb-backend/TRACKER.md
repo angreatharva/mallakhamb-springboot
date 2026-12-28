@@ -147,6 +147,7 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 - [x] Stage 6 started on the standby (K162): Temurin installed, Java war in `/opt/mallakhamb/java`, the e2e API switched to Java; first e2e PASSED (681 s vs Node 927 s)
 - [ ] 14 days of green e2e on Java (standby slots 06:00/12:00 IST, from 2026-12-24)
 - [x] Port `GET /metrics` (Prometheus, same names and labels, token-gated) (K163)
+- [x] Node and Java full e2e in parallel on the standby, two throwaway databases, watched in Grafana: both PASSED (K164)
 - [ ] Planned role switch so Java serves the staging hosts; memory under e2e + live API (owner)
 - [x] Stage 7 security, local: 17 Node suites mapped and ported, PII scan, filter order test, dependency scan + Tomcat fix (K161)
 - [x] Stage 7 performance preview on the VM shape: Java beats Node on every meet-day endpoint (K161)
@@ -157,6 +158,7 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 
 | Date | Task | Note |
 |---|---|---|
+| 2026-12-29 | Parallel e2e | Node and Java at once on app-02: both PASSED, logs identical except timings; Java 1,473 s vs 1,679 s, p95 95 vs 196 ms, 0 5xx. Scheduled Java e2e 6/6 (K164). |
 | 2026-12-23 | /metrics | Ported with Node's names, labels, buckets and token gate; jvm_* added; 371 route labels generated; oracles 49+3 steps; gate 462/0 (K163). |
 | 2026-12-23 | Stage 6 on the standby | Temurin + war on app-02; e2e API only on Java (live unit stays Node, failover unchanged). First e2e PASSED in 681 s. Unit exit 143 fixed. Gap: no `/metrics` in Java (K162). |
 | 2026-12-23 | Stages 1/2/6/7 | Node baseline + Node-vs-Java meet day on the standby (throwaway DB, cleaned up): Java faster everywhere, 377 MB. S12 confirmed. Stage 6 files ready (Socket.IO 5002). Security suites mapped and ported, PII scan (F55), Tomcat 11.0.29, cert fixtures fixed. Gate 455/0 (K161). |

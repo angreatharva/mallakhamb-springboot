@@ -46,6 +46,20 @@ if [ -z "$FORCE" ]; then
   [ "$grc" = 0 ] || { echo "e2eGuard could not run (exit $grc)" >&2; exit 11; }
 fi
 
+# Cleanup is armed before anything is created, so an early failure leaves nothing behind.
+alloy_on() {   # a config Alloy rejects is never loaded: the run goes on without the dashboards
+  cp -p /etc/alloy/config.alloy /etc/alloy/config.alloy.mk-orig
+  cat /etc/alloy/config.alloy.mk-orig "$ALLOY_SNIPPET" > "$STATE/config.alloy"
+  alloy validate "$STATE/config.alloy" >/dev/null || { echo "Alloy rejects the config; dashboards stay empty" >&2; return; }
+  cat "$STATE/config.alloy" > /etc/alloy/config.alloy; systemctl reload alloy
+}
+alloy_off() {
+  [ -f /etc/alloy/config.alloy.mk-orig ] || return 0
+  mv /etc/alloy/config.alloy.mk-orig /etc/alloy/config.alloy; systemctl reload alloy || systemctl restart alloy
+}
+[ -f /etc/alloy/config.alloy.mk-orig ] && { echo "REFUSED: config.alloy.mk-orig is left from an earlier run" >&2; exit 1; }
+trap 'alloy_off; systemctl stop mk-e2e-api-node mk-e2e-api-java mk-e2e-mongod-node mk-e2e-mongod-java 2>/dev/null; rm -rf "$ALLOY_SNIPPET" "$STATE"/config.alloy "$STATE"/node-db "$STATE"/java-db "$STATE"/*.env "$STATE"/*.token' EXIT
+
 # 2. One environment per side: app.env + the nightly e2e's overrides, its own port, database, secrets.
 rnd() { openssl rand -hex "$1"; }
 render() {   # $1 side, $2 port, $3 mongo port
@@ -97,7 +111,7 @@ systemd-run --quiet --unit mk-e2e-api-java "${api_props[@]}" -p "EnvironmentFile
   "$JAVA" -jar mallakhamb-backend.war
 for port in 5011 5021; do
   for _ in $(seq 1 60); do curl -fsS -H 'X-Forwarded-Proto: https' "http://127.0.0.1:$port/api/health/live" >/dev/null 2>&1 && break; sleep 3; done
-  curl -fsS -H 'X-Forwarded-Proto: https' "http://127.0.0.1:$port/api/health/live" >/dev/null || { echo "API on $port never answered" >&2; FAILED=1; }
+  curl -fsS -H 'X-Forwarded-Proto: https' "http://127.0.0.1:$port/api/health/live" >/dev/null || { echo "API on $port never answered" >&2; journalctl -u mk-e2e-api-node -u mk-e2e-api-java -n 40 --no-pager > "$LOG/startup-failure.txt"; exit 12; }
 done
 
 # 5. Alloy scrapes both while they run (separate scrape_job labels; the live dashboards never match them).
@@ -106,6 +120,7 @@ prometheus.scrape "mk_e2e_node" {
   targets           = [{"__address__" = "127.0.0.1:5011"}]
   metrics_path      = "/metrics"
   scrape_interval   = "15s"
+  http_headers      = {"X-Forwarded-Proto" = ["https"]}
   bearer_token_file = "$STATE/node.token"
   forward_to        = [prometheus.relabel.mk_e2e_node.receiver]
 }
@@ -120,6 +135,7 @@ prometheus.scrape "mk_e2e_java" {
   targets           = [{"__address__" = "127.0.0.1:5021"}]
   metrics_path      = "/metrics"
   scrape_interval   = "15s"
+  http_headers      = {"X-Forwarded-Proto" = ["https"]}
   bearer_token_file = "$STATE/java.token"
   forward_to        = [prometheus.relabel.mk_e2e_java.receiver]
 }
@@ -131,11 +147,6 @@ prometheus.relabel "mk_e2e_java" {
   forward_to = [prometheus.remote_write.grafana.receiver]
 }
 EOF
-alloy_on() { [ -f /etc/alloy/config.alloy.mk-orig ] || cp -p /etc/alloy/config.alloy /etc/alloy/config.alloy.mk-orig
-  cat /etc/alloy/config.alloy.mk-orig "$ALLOY_SNIPPET" > /etc/alloy/config.alloy; systemctl reload alloy || systemctl restart alloy; }
-alloy_off() { [ -f /etc/alloy/config.alloy.mk-orig ] && mv /etc/alloy/config.alloy.mk-orig /etc/alloy/config.alloy
-  rm -f "$ALLOY_SNIPPET"; systemctl reload alloy || systemctl restart alloy; }
-trap 'alloy_off; systemctl stop mk-e2e-api-node mk-e2e-api-java mk-e2e-mongod-node mk-e2e-mongod-java 2>/dev/null; rm -rf "$STATE"/node-db "$STATE"/java-db "$STATE"/*.env "$STATE"/*.token' EXIT
 alloy_on
 
 # 6. The season, both sides at once.
