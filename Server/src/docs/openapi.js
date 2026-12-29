@@ -833,6 +833,18 @@ function buildPaths() {
     responses: { 200: ok('Assigned competitions', { type: 'array', items: ref('Competition') }) },
   }));
 
+  add('/api/auth/nearby-place', 'post', op({
+    tag: 'Auth', operationId: 'nearbyPlace',
+    summary: 'The town a device is in',
+    description: 'Used to show nearby competitions first. The position is neither stored nor logged. 503 when no geocoding key is configured or Google does not answer.',
+    requestBody: jsonBody(inline({ latitude: { type: 'number' }, longitude: { type: 'number' } }, ['latitude', 'longitude'])),
+    responses: {
+      200: ok('Town, and every name a competition place may match', inline({ town: { ...S.str, nullable: true }, names: { type: 'array', items: S.str } })),
+      ...VALIDATION_ERROR,
+      503: errorResponse('Lookup is off or unavailable'),
+    },
+  }));
+
   // ===================== Players =====================
 
   add('/api/players/register', 'post', op({
@@ -1984,6 +1996,45 @@ function buildPaths() {
     summary: 'Re-sequence one team\'s athletes',
     requestBody: jsonBody(inline({ ...categoryBody, teamId: S.id, playerIds: { type: 'array', items: S.id } }, ['gender', 'ageGroup', 'competitionType', 'teamId', 'playerIds'])),
     responses: { 200: ok('Order set', ref('RunningOrder')), ...VALIDATION_ERROR },
+  }));
+
+  // ===================== Competition requests ("Host a competition") =====================
+
+  const COMPETITION_REQUEST = inline({
+    _id: S.id,
+    requester: inline({ name: S.str, organisation: S.str, email: S.str, phone: S.str, message: S.str }, []),
+    competition: { type: 'object', description: 'The same details creating a competition takes, less `admins`; the year comes from the start date.' },
+    status: { type: 'string', enum: ['pending', 'approved', 'rejected'] },
+    rejectReason: S.str,
+  }, []);
+  add('/api/public/competition-requests', 'post', op({
+    tag: 'Public', auth: false, operationId: 'publicCompetitionRequest',
+    summary: 'Ask to run a competition here',
+    description: 'Mails the addresses in `COMPETITION_REQUEST_EMAILS`. Five an hour per address, three waiting per email.',
+    requestBody: jsonBody(inline({
+      requester: inline({ name: S.str, organisation: S.str, email: S.str, phone: S.str, message: S.str }, ['name', 'organisation', 'email', 'phone']),
+      competition: { type: 'object' },
+    }, ['requester', 'competition'])),
+    responses: { 201: ok('Request sent'), 400: errorResponse('Something in the form is wrong'), 429: errorResponse('Too many requests') },
+  }));
+  add('/api/superadmin/competition-requests', 'get', op({
+    tag: 'Super admin', roles: 'superadmin', operationId: 'superAdminCompetitionRequests',
+    summary: 'Competition requests: waiting first (oldest on top), then the latest decided',
+    responses: { 200: ok('Requests', { type: 'array', items: COMPETITION_REQUEST }) },
+  }));
+  add('/api/superadmin/competition-requests/{requestId}/approve', 'post', op({
+    tag: 'Super admin', roles: 'superadmin', operationId: 'superAdminApproveCompetitionRequest',
+    summary: 'Approve: create the competition and tell the organiser',
+    parameters: [pathParam('requestId', 'Competition request')],
+    requestBody: jsonBody(inline({ giveRequesterAccess: { type: 'boolean', default: true }, adminIds: { type: 'array', items: S.id } }, [])),
+    responses: { 200: ok('Approved'), 404: errorResponse('No such request') },
+  }));
+  add('/api/superadmin/competition-requests/{requestId}/reject', 'post', op({
+    tag: 'Super admin', roles: 'superadmin', operationId: 'superAdminRejectCompetitionRequest',
+    summary: 'Reject, with a reason that is emailed to the organiser',
+    parameters: [pathParam('requestId', 'Competition request')],
+    requestBody: jsonBody(inline({ reason: S.str }, ['reason'])),
+    responses: { 200: ok('Rejected'), 404: errorResponse('No such request') },
   }));
 
   // ===================== Public =====================
