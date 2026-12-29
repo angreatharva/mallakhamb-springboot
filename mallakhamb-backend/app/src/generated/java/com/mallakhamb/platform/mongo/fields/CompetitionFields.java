@@ -58,6 +58,9 @@ public final class CompetitionFields {
     public static final String REGISTERED_TEAMS_PAYMENT_GATEWAY = "registeredTeams.paymentGateway";
     public static final String REGISTERED_TEAMS_PAYMENT_ID = "registeredTeams.paymentId";
     public static final String REGISTERED_TEAMS_PAYMENT_ORDER_ID = "registeredTeams.paymentOrderId";
+    public static final String REGISTERED_TEAMS_PAYMENT_ORDERS = "registeredTeams.paymentOrders";
+    public static final String REGISTERED_TEAMS_PAYMENT_ORDERS_ORDER_ID = "registeredTeams.paymentOrders.orderId";
+    public static final String REGISTERED_TEAMS_PAYMENT_ORDERS_RECORDED_BY = "registeredTeams.paymentOrders.recordedBy";
     public static final String REGISTERED_TEAMS_PAYMENT_SIGNATURE = "registeredTeams.paymentSignature";
     public static final String REGISTERED_TEAMS_PAYMENT_STATUS = "registeredTeams.paymentStatus";
     public static final String REGISTERED_TEAMS_PAYMENT_VERIFIED_AT = "registeredTeams.paymentVerifiedAt";

@@ -3,7 +3,7 @@
 package com.mallakhamb.platform.error;
 
 /**
- * Every message text Node can send to a client, deduplicated (672 texts). The text is in
+ * Every message text Node can send to a client, deduplicated (673 texts). The text is in
  * messages/messages.properties; {@link #args()} is how many {0}, {1}, ... placeholders it has.
  */
 public enum MessageKey {
@@ -572,6 +572,7 @@ public enum MessageKey {
     THE_LAST_DATE_TO_PAY_FEES_MUST_488D03(0),
     THE_LAST_DATE_TO_PAY_FEES_MUST_8DABDE(0),
     THE_PASSWORD_HELP_DESK_IS_SWITCHED_OFF(0),
+    THE_PLAYER_S_DETAILS_CAN_NO_LONGER(0),
     THE_PLAYERS_SHEET_HAS_NO_PLAYERS(0),
     THE_PLAYERS_SHEET_S_COLUMNS_WERE_CHANGED(1),
     THE_PUBLIC_CODE_IS_3_24_LETTERS(0),

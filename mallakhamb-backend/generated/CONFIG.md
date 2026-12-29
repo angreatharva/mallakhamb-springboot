@@ -38,6 +38,6 @@
 | `CLIENT_URL` | infrastructure/createApp.js:235 |
 | `ENABLE_API_DOCS` | routes/index.js:101 |
 | `ENABLE_DEBUG_ROUTES` | infrastructure/createApp.js:221 |
-| `JWT_SECRET` | middleware/csrf.middleware.js:102 |
+| `JWT_SECRET` | middleware/csrf.middleware.js:107 |
 | `LOG_DIR` | infrastructure/logger.js:92 |
-| `NODE_ENV` | infrastructure/createApp.js:39, infrastructure/createApp.js:187, infrastructure/createApp.js:221, infrastructure/createApp.js:234, infrastructure/health-monitor.js:513, middleware/auth.middleware.js:92, middleware/csrf.middleware.js:183, middleware/error.middleware.js:125, routes/index.js:101 |
+| `NODE_ENV` | infrastructure/createApp.js:39, infrastructure/createApp.js:187, infrastructure/createApp.js:221, infrastructure/createApp.js:234, infrastructure/health-monitor.js:513, middleware/auth.middleware.js:92, middleware/csrf.middleware.js:188, middleware/error.middleware.js:125, routes/index.js:101 |

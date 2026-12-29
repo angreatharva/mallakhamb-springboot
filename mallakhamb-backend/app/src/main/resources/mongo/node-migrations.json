@@ -19,6 +19,7 @@
   "015_drop_age_cutoff_override.js",
   "016_automatic_finals.js",
   "017_finals_per_age_group.js",
-  "018_finals_all_ages_again.js"
+  "018_finals_all_ages_again.js",
+  "019_payment_amount_in_rupees.js"
  ]
 }
