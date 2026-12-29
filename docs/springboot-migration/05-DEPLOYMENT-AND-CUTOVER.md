@@ -116,8 +116,17 @@ if it is still set).
 
 ## 6. Monitoring continuity
 
-- The Prometheus endpoint path, auth token and **metric names/labels** stay the same (02 §10), so the four OCI dashboards and the alert rules keep working on cutover day. New panels for the JVM (heap, GC pauses, threads, AOT cache hit) go into the Runtime dashboard; the Node event-loop panels are kept until Node is removed.
-- New alerts: GC pause > 500 ms; heap used > 90 % for 5 min; `MemoryHigh` throttling events.
+- The Prometheus endpoint path, auth token and **metric names/labels** stay the same (02 §10), so the OCI dashboards keep working on cutover day, except the Runtime one (use `mallakhamb-runtime-java`). Of the 50 alert rules, 48 need no change (K165).
+- **Two alert rules must change before the switch** (K165); as they are, both would stay silently green on Java. The new expressions work on Node and Java, so they can go in first and survive a rollback. Edit `RULES` in the old repo's `deploy/monitoring/alerts/apply-alerts.js`, set both thresholds to `gt 0`, regenerate the YAML and apply (not on a meet day or within 48 h before one):
+  - `mk-event-loop` (`nodejs_eventloop_lag_p99_seconds` does not exist in Java; the Java side watches the share of time spent in GC, over 10 %):
+    ```promql
+    (nodejs_eventloop_lag_p99_seconds{scrape_job="mallakhamb-api"} > 0.2) or (sum by (instance) (rate(jvm_gc_collection_seconds_sum{scrape_job="mallakhamb-api"}[5m])) > 0.1)
+    ```
+  - `mk-memory` (fires at 1,306 MiB, but systemd kills Java at `MemoryMax=1200M`; the Java side fires at 900 MiB, below `MemoryHigh=1000M`):
+    ```promql
+    (process_resident_memory_bytes{scrape_job="mallakhamb-api"} > 1369020826) or (process_resident_memory_bytes{scrape_job="mallakhamb-api"} > 943718400 and on (instance) jvm_runtime_info{scrape_job="mallakhamb-api"})
+    ```
+- Optional extra alerts, not written: heap used > 90 % for 5 min; `MemoryHigh` throttling events.
 - Grafana synthetics, health checks and the e2e latency stat are unchanged (same URLs).
 
 ## 7. Cutover runbook (Stage 8)
