@@ -17,6 +17,7 @@ public sealed interface EntityId
                 CertificateTemplateId,
                 CoachId,
                 CompetitionId,
+                CompetitionRequestId,
                 EmailSendLogId,
                 EmailSettingsId,
                 JudgeId,

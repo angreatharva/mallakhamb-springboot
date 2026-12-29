@@ -47,7 +47,8 @@ public final class AppPropertiesReader {
                     env.getString("RESEND_FROM_EMAIL", "")),
                 env.getString("EMAIL_PROVIDER", "nodemailer"),
                 env.getBoolean("EMAIL_CAPTURE", false),
-                env.getString("EMAIL_USER", "")),
+                env.getString("EMAIL_USER", ""),
+                env.getArray("COMPETITION_REQUEST_EMAILS", List.of())),
             new AppProperties.Security(
                 env.getNumber("BCRYPT_ROUNDS", 12),
                 env.getNumber("OTP_LENGTH", 6),
@@ -85,6 +86,8 @@ public final class AppPropertiesReader {
                 env.getString("OCR_URL", ""),
                 env.getString("OCR_TOKEN", ""),
                 env.getNumber("OCR_TIMEOUT_MS", 60000)),
+            new AppProperties.Geocoding(
+                env.getString("GOOGLE_GEOCODING_API_KEY", "")),
             new AppProperties.Observability(
                 env.getArray("METRICS_TOKEN", List.of())));
     }

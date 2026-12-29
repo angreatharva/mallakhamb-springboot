@@ -5409,6 +5409,32 @@
       ]
     },
     {
+      "operationId": "nearbyPlace",
+      "method": "POST",
+      "path": "/api/auth/nearby-place",
+      "capability": "AUTHENTICATED",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "limiter",
+          "limiter": "user@auth.routes"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
       "operationId": "paperFormCancel",
       "method": "DELETE",
       "path": "/api/coaches/paper-form/draft/{draftId}",
@@ -6089,6 +6115,20 @@
         },
         {
           "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "publicCompetitionRequest",
+      "method": "POST",
+      "path": "/api/public/competition-requests",
+      "capability": "PUBLIC",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "other",
+          "name": "<anonymous>"
         }
       ]
     },
@@ -8506,6 +8546,38 @@
       ]
     },
     {
+      "operationId": "superAdminApproveCompetitionRequest",
+      "method": "POST",
+      "path": "/api/superadmin/competition-requests/{requestId}/approve",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
       "operationId": "superAdminAssignAdmin",
       "method": "POST",
       "path": "/api/superadmin/competitions/{id}/admins",
@@ -8561,6 +8633,23 @@
       "operationId": "superAdminCoachStatus",
       "method": "PUT",
       "path": "/api/superadmin/coaches/{coachId}/status",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        }
+      ]
+    },
+    {
+      "operationId": "superAdminCompetitionRequests",
+      "method": "GET",
+      "path": "/api/superadmin/competition-requests",
       "capability": "SUPERADMIN",
       "competitionScope": null,
       "lockedAfterEnd": null,
@@ -9060,6 +9149,29 @@
       "operationId": "superAdminRejectAccountRequest",
       "method": "POST",
       "path": "/api/superadmin/account-requests/{requestId}/reject",
+      "capability": "SUPERADMIN",
+      "competitionScope": null,
+      "lockedAfterEnd": null,
+      "chain": [
+        {
+          "step": "authenticate"
+        },
+        {
+          "step": "guard",
+          "guard": "REQUIRE_SUPER_ADMIN"
+        },
+        {
+          "step": "validator"
+        },
+        {
+          "step": "validationErrors"
+        }
+      ]
+    },
+    {
+      "operationId": "superAdminRejectCompetitionRequest",
+      "method": "POST",
+      "path": "/api/superadmin/competition-requests/{requestId}/reject",
       "capability": "SUPERADMIN",
       "competitionScope": null,
       "lockedAfterEnd": null,

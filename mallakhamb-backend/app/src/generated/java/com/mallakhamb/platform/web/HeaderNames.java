@@ -8,7 +8,7 @@ package com.mallakhamb.platform.web;
  */
 public final class HeaderNames {
 
-    /** Read by Node at controllers/auth.controller.js:186. */
+    /** Read by Node at controllers/auth.controller.js:192. */
     public static final String REQ_AUTHORIZATION = "authorization";
 
     /** Read by Node at socket/socket.manager.js:128. */

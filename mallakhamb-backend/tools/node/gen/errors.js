@@ -55,6 +55,7 @@ function literals() {
     /\b(?:code|reason)\s*[:=]\s*'([A-Z][A-Z0-9_]{2,})'/g,
     /new BaseError\([^,]+,\s*\d{3},\s*'([A-Z][A-Z0-9_]{2,})'/g,
     /new \w*Error\([^)]*?,\s*'([A-Z][A-Z0-9_]{3,})'\s*\)/g, // a code passed positionally: new OcrUnavailableError(msg, 'OCR_BUSY')
+    /\bsuper\([^)]*?,\s*\d{3},\s*'([A-Z][A-Z0-9_]{2,})'\s*\)/g, // a BaseError subclass a service defines for itself
   ];
   for (const file of sourceFiles(path.join(SERVER, 'src'))) {
     if (file === REGISTRY) continue;

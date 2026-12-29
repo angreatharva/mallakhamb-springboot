@@ -7,24 +7,24 @@
 
 | Line | Node's message |
 |---|---|
-| 236 | MONGODB_URI is required |
-| 240 | JWT_SECRET is required |
-| 245 | JWT_SECRET must be at least 32 characters long |
-| 250 | PORT must be between 1 and 65535 |
-| 255 | DB_POOL_MIN must be non-negative |
-| 259 | DB_POOL_MAX must be greater than or equal to DB_POOL_MIN |
-| 264 | DB_CONNECT_TIMEOUT must be at least 1000ms |
-| 268 | DB_SOCKET_TIMEOUT must be at least 1000ms |
-| 273 | BCRYPT_ROUNDS should be between 10 and 15 for security and performance |
-| 278 | OTP_LENGTH should be between 4 and 8 |
-| 282 | OTP_EXPIRY_MINUTES must be at least 1 |
-| 290 | EMAIL_USER and EMAIL_PASS are required when using nodemailer provider |
-| 296 | RESEND_API_KEY is required when using resend provider |
-| 303 | GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN and EMAIL_USER are required when using gmail-api provider |
-| 308 | EMAIL_CAPTURE=true is only for EMAIL_PROVIDER=none (the lifecycle check); it would copy real mail into the database |
-| 319 | EMAIL_PROVIDER=none is only allowed on a throw-away database (name ending in "_e2e"); this one is "${dbName \|\| '(none in MONGODB_URI)'}" |
-| 330 | DISCOUNT_CODE must be set when DISCOUNT_CODE_ENABLED is true |
-| 336 | CORS_ORIGINS must be configured in production |
+| 242 | MONGODB_URI is required |
+| 246 | JWT_SECRET is required |
+| 251 | JWT_SECRET must be at least 32 characters long |
+| 256 | PORT must be between 1 and 65535 |
+| 261 | DB_POOL_MIN must be non-negative |
+| 265 | DB_POOL_MAX must be greater than or equal to DB_POOL_MIN |
+| 270 | DB_CONNECT_TIMEOUT must be at least 1000ms |
+| 274 | DB_SOCKET_TIMEOUT must be at least 1000ms |
+| 279 | BCRYPT_ROUNDS should be between 10 and 15 for security and performance |
+| 284 | OTP_LENGTH should be between 4 and 8 |
+| 288 | OTP_EXPIRY_MINUTES must be at least 1 |
+| 296 | EMAIL_USER and EMAIL_PASS are required when using nodemailer provider |
+| 302 | RESEND_API_KEY is required when using resend provider |
+| 309 | GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN and EMAIL_USER are required when using gmail-api provider |
+| 314 | EMAIL_CAPTURE=true is only for EMAIL_PROVIDER=none (the lifecycle check); it would copy real mail into the database |
+| 325 | EMAIL_PROVIDER=none is only allowed on a throw-away database (name ending in "_e2e"); this one is "${dbName \|\| '(none in MONGODB_URI)'}" |
+| 336 | DISCOUNT_CODE must be set when DISCOUNT_CODE_ENABLED is true |
+| 342 | CORS_ORIGINS must be configured in production |
 
 ## Variables read outside config-manager (`process.env.X`): decide each at port time
 
@@ -35,9 +35,9 @@
 | `ALLOW_LOSSY_TRANSACTION_DEDUP` | migrations/011_transaction_webhook_idempotency.js:71 |
 | `ALLOW_TEST_TOKEN` | middleware/auth.middleware.js:93 |
 | `API_PUBLIC_URL` | routes/docs.routes.js:77 |
-| `CLIENT_URL` | infrastructure/createApp.js:229 |
+| `CLIENT_URL` | infrastructure/createApp.js:235 |
 | `ENABLE_API_DOCS` | routes/index.js:101 |
-| `ENABLE_DEBUG_ROUTES` | infrastructure/createApp.js:215 |
+| `ENABLE_DEBUG_ROUTES` | infrastructure/createApp.js:221 |
 | `JWT_SECRET` | middleware/csrf.middleware.js:102 |
 | `LOG_DIR` | infrastructure/logger.js:92 |
-| `NODE_ENV` | infrastructure/createApp.js:39, infrastructure/createApp.js:187, infrastructure/createApp.js:215, infrastructure/createApp.js:228, infrastructure/health-monitor.js:513, middleware/auth.middleware.js:92, middleware/csrf.middleware.js:183, middleware/error.middleware.js:125, routes/index.js:101 |
+| `NODE_ENV` | infrastructure/createApp.js:39, infrastructure/createApp.js:187, infrastructure/createApp.js:221, infrastructure/createApp.js:234, infrastructure/health-monitor.js:513, middleware/auth.middleware.js:92, middleware/csrf.middleware.js:183, middleware/error.middleware.js:125, routes/index.js:101 |

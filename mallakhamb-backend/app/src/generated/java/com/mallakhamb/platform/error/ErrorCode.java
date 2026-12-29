@@ -45,6 +45,7 @@ public enum ErrorCode implements WireEnum {
     OCR_UNAVAILABLE(503, false),
     OCR_UNREADABLE(422, false),
     OPERATION_NOT_ALLOWED(422),
+    PLACE_LOOKUP_UNAVAILABLE(503, false),
     RATE_LIMIT_EXCEEDED(429, false),
     RESOURCE_ALREADY_EXISTS(409),
     RESOURCE_NOT_FOUND(404),

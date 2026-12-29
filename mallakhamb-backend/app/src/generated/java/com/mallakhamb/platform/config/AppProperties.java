@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * Node: {@code config.}.
  */
-public record AppProperties(Server server, Database database, Jwt jwt, Email email, Security security, Razorpay razorpay, Payments payments, Cache cache, Features features, Certificates certificates, Redis redis, Ocr ocr, Observability observability) {
+public record AppProperties(Server server, Database database, Jwt jwt, Email email, Security security, Razorpay razorpay, Payments payments, Cache cache, Features features, Certificates certificates, Redis redis, Ocr ocr, Geocoding geocoding, Observability observability) {
 
     /**
      * Node: {@code config.server}.
@@ -72,9 +72,10 @@ public record AppProperties(Server server, Database database, Jwt jwt, Email ema
      * <li>{@code provider}: {@code EMAIL_PROVIDER}
      * <li>{@code capture}: {@code EMAIL_CAPTURE}
      * <li>{@code from}: {@code EMAIL_USER}
+     * <li>{@code competitionRequestEmails}: {@code COMPETITION_REQUEST_EMAILS}
      * </ul>
      */
-    public static record Email(Nodemailer nodemailer, GmailApi gmailApi, Resend resend, String provider, boolean capture, String from) {
+    public static record Email(Nodemailer nodemailer, GmailApi gmailApi, Resend resend, String provider, boolean capture, String from, List<String> competitionRequestEmails) {
 
         /**
          * Node: {@code config.email.nodemailer}.
@@ -211,6 +212,15 @@ public record AppProperties(Server server, Database database, Jwt jwt, Email ema
      * </ul>
      */
     public static record Ocr(String url, String token, int timeoutMs) {}
+
+    /**
+     * Node: {@code config.geocoding}.
+     *
+     * <ul>
+     * <li>{@code apiKey}: {@code GOOGLE_GEOCODING_API_KEY}
+     * </ul>
+     */
+    public static record Geocoding(String apiKey) {}
 
     /**
      * Node: {@code config.observability}.

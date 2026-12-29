@@ -14,7 +14,7 @@ public enum Capability {
     ADMIN(true, List.of(NodeGuard.REQUIRE_ADMIN)),
     /** Node: authenticate > requireAdminOrScorer. 2 operation(s). */
     ADMIN_OR_SCORER(true, List.of(NodeGuard.REQUIRE_ADMIN_OR_SCORER)),
-    /** Node: authenticate. 16 operation(s). */
+    /** Node: authenticate. 17 operation(s). */
     AUTHENTICATED(true, List.of()),
     /** Node: authenticate > requireCoach. 51 operation(s). */
     COACH(true, List.of(NodeGuard.REQUIRE_COACH)),
@@ -24,11 +24,11 @@ public enum Capability {
     JUDGE_OR_ADMIN(true, List.of(NodeGuard.REQUIRE_ROLE_JUDGE_ADMIN_SUPERADMIN)),
     /** Node: authenticate > requirePlayer. 8 operation(s). */
     PLAYER(true, List.of(NodeGuard.REQUIRE_PLAYER)),
-    /** Node: no guard. 34 operation(s). */
+    /** Node: no guard. 35 operation(s). */
     PUBLIC(false, List.of()),
     /** Node: authenticate > requireJudge > requireSequenceManager. 2 operation(s). */
     SEQUENCE_MANAGER_JUDGE(true, List.of(NodeGuard.REQUIRE_JUDGE, NodeGuard.REQUIRE_SEQUENCE_MANAGER)),
-    /** Node: authenticate > requireSuperAdmin. 143 operation(s). */
+    /** Node: authenticate > requireSuperAdmin. 146 operation(s). */
     SUPERADMIN(true, List.of(NodeGuard.REQUIRE_SUPER_ADMIN));
 
     private final boolean authenticated;

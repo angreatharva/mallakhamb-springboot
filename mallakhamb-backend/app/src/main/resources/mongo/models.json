@@ -6844,6 +6844,145 @@
    ]
   },
   {
+   "model": "CompetitionRequest",
+   "collection": "competitionrequests",
+   "timestamps": {
+    "createdAt": "createdAt",
+    "updatedAt": "updatedAt"
+   },
+   "versionKey": "__v",
+   "minimize": true,
+   "paths": [
+    {
+     "path": "requester",
+     "nested": [
+      {
+       "path": "name",
+       "instance": "String",
+       "required": true,
+       "validators": [
+        {
+         "type": "required",
+         "message": "Path `{PATH}` is required."
+        }
+       ]
+      },
+      {
+       "path": "organisation",
+       "instance": "String",
+       "required": true,
+       "validators": [
+        {
+         "type": "required",
+         "message": "Path `{PATH}` is required."
+        }
+       ]
+      },
+      {
+       "path": "email",
+       "instance": "String",
+       "lowercase": true,
+       "required": true,
+       "validators": [
+        {
+         "type": "required",
+         "message": "Path `{PATH}` is required."
+        }
+       ]
+      },
+      {
+       "path": "phone",
+       "instance": "String",
+       "required": true,
+       "validators": [
+        {
+         "type": "required",
+         "message": "Path `{PATH}` is required."
+        }
+       ]
+      },
+      {
+       "path": "message",
+       "instance": "String",
+       "default": {
+        "value": ""
+       }
+      }
+     ]
+    },
+    {
+     "path": "competition",
+     "instance": "Mixed",
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "status",
+     "instance": "String",
+     "default": {
+      "value": "pending"
+     },
+     "enum": [
+      "pending",
+      "approved",
+      "rejected"
+     ],
+     "validators": [
+      {
+       "type": "enum",
+       "message": "`{VALUE}` is not a valid enum value for path `{PATH}`."
+      }
+     ]
+    },
+    {
+     "path": "decidedBy",
+     "instance": "ObjectId",
+     "default": {
+      "value": null
+     },
+     "ref": "Admin"
+    },
+    {
+     "path": "decidedAt",
+     "instance": "Date",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "rejectReason",
+     "instance": "String",
+     "default": {
+      "value": null
+     }
+    },
+    {
+     "path": "_id",
+     "instance": "ObjectId",
+     "default": {
+      "fn": "defaultId"
+     }
+    },
+    {
+     "path": "createdAt",
+     "instance": "Date"
+    },
+    {
+     "path": "updatedAt",
+     "instance": "Date"
+    },
+    {
+     "path": "__v",
+     "instance": "Number"
+    }
+   ]
+  },
+  {
    "model": "SessionRevocation",
    "collection": "sessionrevocations",
    "timestamps": null,

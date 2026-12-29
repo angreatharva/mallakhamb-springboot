@@ -587,6 +587,9 @@ public final class ApiRoutes {
     /** {@code POST /api/superadmin/login} (loginSuperAdmin). */
     public static final String LOGIN_SUPER_ADMIN = "/superadmin/login";
 
+    /** {@code POST /api/auth/nearby-place} (nearbyPlace). */
+    public static final String NEARBY_PLACE = "/auth/nearby-place";
+
     /** {@code DELETE /api/coaches/paper-form/draft/{draftId}} (paperFormCancel). */
     public static final String PAPER_FORM_CANCEL = "/coaches/paper-form/draft/{draftId}";
 
@@ -649,6 +652,9 @@ public final class ApiRoutes {
 
     /** {@code GET /api/public/certificates/zip} (publicCertificateZip). */
     public static final String PUBLIC_CERTIFICATE_ZIP = "/public/certificates/zip";
+
+    /** {@code POST /api/public/competition-requests} (publicCompetitionRequest). */
+    public static final String PUBLIC_COMPETITION_REQUEST = "/public/competition-requests";
 
     /** {@code GET /api/public/competitions} (publicCompetitions). */
     public static final String PUBLIC_COMPETITIONS = "/public/competitions";
@@ -938,6 +944,9 @@ public final class ApiRoutes {
     /** {@code POST /api/superadmin/account-requests/{requestId}/approve} (superAdminApproveAccountRequest). */
     public static final String SUPER_ADMIN_APPROVE_ACCOUNT_REQUEST = "/superadmin/account-requests/{requestId}/approve";
 
+    /** {@code POST /api/superadmin/competition-requests/{requestId}/approve} (superAdminApproveCompetitionRequest). */
+    public static final String SUPER_ADMIN_APPROVE_COMPETITION_REQUEST = "/superadmin/competition-requests/{requestId}/approve";
+
     /** {@code POST /api/superadmin/competitions/{id}/admins} (superAdminAssignAdmin). */
     public static final String SUPER_ADMIN_ASSIGN_ADMIN = "/superadmin/competitions/{id}/admins";
 
@@ -946,6 +955,9 @@ public final class ApiRoutes {
 
     /** {@code PUT /api/superadmin/coaches/{coachId}/status} (superAdminCoachStatus). */
     public static final String SUPER_ADMIN_COACH_STATUS = "/superadmin/coaches/{coachId}/status";
+
+    /** {@code GET /api/superadmin/competition-requests} (superAdminCompetitionRequests). */
+    public static final String SUPER_ADMIN_COMPETITION_REQUESTS = "/superadmin/competition-requests";
 
     /** {@code POST /api/superadmin/admins} (superAdminCreateAdmin). */
     public static final String SUPER_ADMIN_CREATE_ADMIN = "/superadmin/admins";
@@ -1024,6 +1036,9 @@ public final class ApiRoutes {
 
     /** {@code POST /api/superadmin/account-requests/{requestId}/reject} (superAdminRejectAccountRequest). */
     public static final String SUPER_ADMIN_REJECT_ACCOUNT_REQUEST = "/superadmin/account-requests/{requestId}/reject";
+
+    /** {@code POST /api/superadmin/competition-requests/{requestId}/reject} (superAdminRejectCompetitionRequest). */
+    public static final String SUPER_ADMIN_REJECT_COMPETITION_REQUEST = "/superadmin/competition-requests/{requestId}/reject";
 
     /** {@code DELETE /api/superadmin/competitions/{id}/admins/{adminId}} (superAdminRemoveAdmin). */
     public static final String SUPER_ADMIN_REMOVE_ADMIN = "/superadmin/competitions/{id}/admins/{adminId}";

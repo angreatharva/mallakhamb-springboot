@@ -18,6 +18,7 @@ Each `rateLimit({...})` / limiter definition: window, max, key and refusal.
 | middleware/security.middleware.js:582 | `{ name: 'reset-request', windowMs: 60 * 60 * 1000, max: 5, failedOnly: false, message: 'Too many reset co` |
 | middleware/security.middleware.js:589 | `{ name: 'reset-guess', windowMs: 15 * 60 * 1000, max: 10, failedOnly: true, message: 'Too many wrong code` |
 | routes/certificates.routes.js:221 | `{ windowMs, max, skip, standardHeaders: true, legacyHeaders: false, message: { success: false, error: { message: 'Too many request` |
+| routes/competition-request.routes.js:17 | `{ windowMs: 60 * 60 * 1000, max: 5, skip: () => container.resolve('config').get('server.nodeEnv') === 'test', // A refus` |
 | routes/password-helpdesk.routes.js:55 | `{ windowMs: 60 * 60 * 1000, max: 30, keyGenerator: (req) => 'helpdesk:${req.user?._id \|\| 'anon'}', skip: () => config.ge` |
 
 ## Cache keys

@@ -15,6 +15,7 @@ enum	CertificationLevel	International	National	State	District	Club
 enum	EmailType	self	guardian	none
 enum	AccountRequestKind	email-change	password-reset
 enum	AccountRequestStatus	awaiting-code	awaiting-coach	approved	done	rejected	expired
+enum	CompetitionRequestStatus	pending	approved	rejected
 enum	QualificationStatus	waiting	waiting_draw	set
 enum	SkipReason	team_cap	withdrawn
 enum	TransactionSource	coach	superadmin
@@ -74,6 +75,7 @@ id	CertificateMeetId	certificatemeets
 id	CertificateTemplateId	certificatetemplates
 id	CoachId	coaches
 id	CompetitionId	competitions
+id	CompetitionRequestId	competitionrequests
 id	EmailSendLogId	emailsendlogs
 id	EmailSettingsId	emailsettings
 id	JudgeId	judgeassignments
@@ -126,6 +128,7 @@ field	Competition.startedAgeGroups[].gender	Gender	-
 field	Competition.startedAgeGroups[].ageGroup	AgeGroup.category	-
 field	Competition.startedAgeGroups[].competitionType	CompetitionType	-
 field	Competition.championshipType	ChampionshipType	nullable
+field	CompetitionRequest.status	CompetitionRequestStatus	-
 field	EmailSendLog.kind	EmailSendLogKind	-
 field	EmailSendLog.account	EmailSendLogAccount	-
 field	EmailSendLog.outcome	EmailSendLogOutcome	-
