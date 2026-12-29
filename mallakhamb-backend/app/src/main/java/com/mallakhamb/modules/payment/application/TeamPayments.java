@@ -6,6 +6,7 @@ import com.mallakhamb.engines.js.JsValidationError;
 import com.mallakhamb.platform.config.AppProperties;
 import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
+import com.mallakhamb.platform.json.JsStrings;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.mongo.MongooseCompat;
 import java.time.Clock;
@@ -48,7 +49,7 @@ public class TeamPayments {
         this.clock = clock;
     }
 
-    private record Loaded(Document competition, Map<?, ?> registration) {}
+    record Loaded(Document competition, Map<?, ?> registration) {}
 
     /** {@code _loadRegistration(coachId, competitionId)}: the meet (not deleted) and this coach's registration. */
     private Loaded load(String coachId, String competitionId) {
@@ -57,12 +58,27 @@ public class TeamPayments {
         if (competition == null) {
             throw notFound("Competition not found");
         }
+        Map<?, ?> registration = registrationOf(competition, coachId);
+        if (registration == null) {
+            throw notFound("Team not registered for this competition");
+        }
+        return new Loaded(competition, registration);
+    }
+
+    private static @Nullable Map<?, ?> registrationOf(Document competition, String coachId) {
         for (Object rt : list(competition.get("registeredTeams"))) {
             if (rt instanceof Map<?, ?> m && coachId.equals(JsValues.string(JsValues.or(m.get("coach"), "")))) {
-                return new Loaded(competition, m);
+                return m;
             }
         }
-        throw notFound("Team not registered for this competition");
+        return null;
+    }
+
+    /** This coach's registration as it is now, or null. */
+    private @Nullable Map<?, ?> registrationOf(String coachId, String competitionId) {
+        Document competition = compat.findOne(
+                mongo.getDb(), "Competition", compat.notDeleted("Competition", Map.of("_id", competitionId)), null);
+        return competition == null ? null : registrationOf(competition, coachId);
     }
 
     /** {@code quoteTeamPaymentWithDiscount(coachId, competitionId, code)}: the price with the code, no side effects. */
@@ -255,6 +271,18 @@ public class TeamPayments {
             }
             throw e;
         }
+        // Before the coach can pay: this is how the webhook finds the entry if the browser never comes back.
+        Map<String, Object> placed = new LinkedHashMap<>();
+        placed.put("orderId", order.get("id"));
+        if (recordedBy != null) {
+            placed.put("recordedBy", recordedBy);
+        }
+        Document push = new Document(
+                "registeredTeams.$[registration].paymentOrders",
+                compat.castPushedEntry("Competition", "registeredTeams.paymentOrders", placed));
+        if (!updateRegistration(l, new Document("$push", push), REGISTRATION_BY_TEAM)) {
+            throw notFound("Team not registered for this competition");
+        }
         Map<String, Object> out = new LinkedHashMap<>();
         Map<String, Object> o = new LinkedHashMap<>();
         o.put("id", order.get("id"));
@@ -334,7 +362,7 @@ public class TeamPayments {
             tx.put("paymentStatus", "failed");
             tx.put("description", "Payment failed for team submission");
             tx.put("metadata", metadata);
-            compat.insertOne(mongo.getDb(), "Transaction", tx);
+            recordPayment(tx);
             throw invalid("Payment " + Js.string(details.get("status")) + ". Please try again or contact support.");
         }
         if (!order.equals(details.get("order_id"))) {
@@ -348,46 +376,28 @@ public class TeamPayments {
                 throw invalid("Payment verification failed: this payment was made for a different registration");
             }
         }
-        if (compat.findOne(
-                                mongo.getDb(),
-                                "Competition",
-                                compat.notDeleted("Competition", Map.of("registeredTeams.paymentId", payment)),
-                                null)
-                        != null
-                || compat.findOne(
-                                mongo.getDb(),
-                                "Transaction",
-                                compat.notDeleted("Transaction", Map.of("metadata.razorpay_payment_id", payment)),
-                                null)
-                        != null) {
-            throw invalid("Payment verification failed: this payment has already been used");
+        try {
+            assertPaymentNotUsed(payment);
+        } catch (RuntimeException e) {
+            // The webhook may have completed this very entry since it was read above.
+            Map<?, ?> latest = registrationOf(coachId, competitionId);
+            if (latest != null
+                    && JsValues.truthy(latest.get("isSubmitted"))
+                    && Objects.equals(latest.get("paymentId"), paymentId)) {
+                out.put("alreadySubmitted", true);
+                out.put("payment", payload);
+                return out;
+            }
+            throw e;
         }
         Document team = team(reg.get("team"));
         if (team == null) {
             throw notFound("Team not found");
         }
-        double createdAt = Js.num(details.get("created_at"));
-        Js.JsDateValue paidAt = new Js.JsDateValue(Double.isFinite(createdAt) ? createdAt * 1000 : clock.millis());
-        int playerCount = owing(l);
-        Map<String, Object> window = Fees.resolveFeeWindow(l.competition(), paidAt, clock.millis());
-        double expected = amount(l, paidAt) * 100;
-        Object paidAmount = details.get("amount");
-        if (!(paidAmount instanceof Number n) || n.doubleValue() != expected) {
-            throw invalid("Payment verification failed: Amount mismatch");
-        }
-        Date now = new Date(clock.millis());
-        Map<String, Object> fields = new LinkedHashMap<>();
-        fields.put("isSubmitted", true);
-        fields.put("submittedAt", now);
-        fields.put("paymentStatus", "completed");
-        fields.put("paymentId", paymentId);
-        fields.put("paymentOrderId", orderId);
-        fields.put("paymentSignature", signature);
-        fields.put("paymentVerifiedAt", now);
-        fields.put("paymentAmount", bson(paidAmount));
         // Node also sets paymentMethod, but the registration schema has no such path, so Mongoose drops it
-        fields.put("paidEntries", paidEntries(l, paidAt));
-        updateRegistration(l, fields);
+        Completed done = completeTeamEntry(l, details, order, Map.of("paymentSignature", signature));
+        int playerCount = done.playerCount();
+        Map<String, Object> window = done.feeWindow();
         Map<String, Object> metadata = new LinkedHashMap<>();
         metadata.put("razorpay_order_id", orderId);
         metadata.put("razorpay_payment_id", paymentId);
@@ -398,12 +408,12 @@ public class TeamPayments {
         metadata.put("feePhase", window.get("phase"));
         metadata.put("lateFeePerPlayer", bson(window.get("lateFeePerPlayer")));
         metadata.put("lateFeeTotal", bson(Js.num(window.get("lateFeePerPlayer")) * playerCount));
-        metadata.put("submittedAt", now);
+        metadata.put("submittedAt", new Date(clock.millis()));
         metadata.put("verified", true);
         Map<String, Object> tx = new LinkedHashMap<>();
         tx.put("source", "coach");
         tx.put("type", "team_submission");
-        tx.put("amount", n.doubleValue() / 100);
+        tx.put("amount", Js.num(details.get("amount")) / 100);
         tx.put("competition", l.competition().get("_id"));
         tx.put("team", reg.get("team"));
         tx.put("coach", new ObjectId(coachId));
@@ -418,23 +428,145 @@ public class TeamPayments {
                                 ? " submitted at the walk-in desk"
                                 : " submitted by coach for competition"));
         tx.put("metadata", metadata);
+        recordPayment(tx);
+        out.put("payment", payload);
+        return out;
+    }
+
+    record Completed(int playerCount, Map<String, Object> feeWindow) {}
+
+    /**
+     * team-payment.js {@code completeTeamEntry}, for the coach's browser and the webhook, in either order: the amount
+     * checked against what the squad owes at the moment Razorpay took the payment, then the entry paid and submitted.
+     */
+    Completed completeTeamEntry(Loaded l, Map<?, ?> payment, Object orderId, Map<String, Object> more) {
+        Js.JsDateValue paidAt = paidAt(payment);
+        Map<String, Object> window = Fees.resolveFeeWindow(l.competition(), paidAt, clock.millis());
+        double expected = amount(l, paidAt) * 100;
+        if (!(payment.get("amount") instanceof Number n) || n.doubleValue() != expected) {
+            throw invalid(AMOUNT_MISMATCH);
+        }
+        Date now = new Date(clock.millis());
+        Map<String, Object> fields = new LinkedHashMap<>();
+        fields.put("isSubmitted", true);
+        fields.put("submittedAt", now);
+        fields.put("paymentStatus", "completed");
+        fields.put("paymentGateway", "razorpay");
+        if (payment.get("id") != null) {
+            fields.put("paymentId", castString(payment.get("id")));
+        }
+        fields.put("paymentOrderId", castString(orderId));
+        fields.put("paymentVerifiedAt", now);
+        fields.put("paymentAmount", bson(n.doubleValue() / 100)); // rupees, like every stored amount
+        fields.put("paidEntries", paidEntries(l, paidAt));
+        fields.putAll(more);
+        updateRegistration(l, fields);
+        return new Completed(owing(l), window);
+    }
+
+    static final String AMOUNT_MISMATCH = "Payment verification failed: Amount mismatch";
+
+    /** razorpay.gateway.js {@code paidAtFrom(payment)}: Razorpay's own {@code created_at}, else now. */
+    Js.JsDateValue paidAt(Map<?, ?> payment) {
+        double createdAt = Js.num(payment.get("created_at"));
+        return new Js.JsDateValue(Double.isFinite(createdAt) ? createdAt * 1000 : clock.millis());
+    }
+
+    /**
+     * razorpay.gateway.js {@code assertPaymentNotUsed}: on no registration and no completed transaction (a 'failed' row
+     * paid for nothing: Razorpay can still capture that payment).
+     */
+    void assertPaymentNotUsed(String paymentId) {
+        if (compat.findOne(
+                                mongo.getDb(),
+                                "Competition",
+                                compat.notDeleted("Competition", Map.of("registeredTeams.paymentId", paymentId)),
+                                null)
+                        != null
+                || recordedPayment(paymentId) != null) {
+            throw invalid("Payment verification failed: this payment has already been used");
+        }
+    }
+
+    /** The completed transaction this payment already has, if any. */
+    @Nullable Document recordedPayment(@Nullable Object paymentId) {
+        Map<String, Object> filter = new LinkedHashMap<>();
+        filter.put("metadata.razorpay_payment_id", paymentId);
+        filter.put("paymentStatus", "completed");
+        return compat.findOne(mongo.getDb(), "Transaction", compat.notDeleted("Transaction", filter), null);
+    }
+
+    /**
+     * team-payment.js {@code recordPayment}: the payment's transaction, once per payment id (the unique index: 11000
+     * means the other caller was first). A payment first reported failed and then captured: that row becomes the
+     * completed one, and a completed row never goes back.
+     */
+    void recordPayment(Map<String, Object> tx) {
         try {
             compat.insertOne(mongo.getDb(), "Transaction", tx);
         } catch (com.mongodb.MongoWriteException e) {
-            // the webhook recorded this payment first (the unique index): keep its row, only add who took it
             if (e.getError().getCode() != 11000) {
                 throw e;
             }
-            if (recordedBy != null) {
+            if ("completed".equals(tx.get("paymentStatus")) && tx.get("metadata") instanceof Map<?, ?> metadata) {
                 compat.updateMany(
                         mongo.getDb(),
                         "Transaction",
-                        Map.of("metadata.razorpay_payment_id", payment),
-                        Map.of("$set", Map.of("recordedBy", recordedBy)));
+                        Map.of(
+                                "metadata.razorpay_payment_id",
+                                Objects.requireNonNull(metadata.get("razorpay_payment_id")),
+                                "paymentStatus",
+                                Map.of("$ne", "completed")),
+                        Map.of("$set", tx));
             }
         }
-        out.put("payment", payload);
-        return out;
+    }
+
+    // ---- the webhook's half
+    // ------------------------------------------------------------------------------------------
+
+    /** {@code findOne({ 'registeredTeams.paymentOrders.orderId': orderId })} and the registration that placed it. */
+    @Nullable Loaded byOrder(Object orderId) {
+        Document competition = compat.findOne(
+                mongo.getDb(),
+                "Competition",
+                compat.notDeleted("Competition", Map.of("registeredTeams.paymentOrders.orderId", orderId)),
+                null);
+        for (Object rt : competition == null ? List.of() : list(competition.get("registeredTeams"))) {
+            if (rt instanceof Map<?, ?> m && order(m, orderId) != null) {
+                return new Loaded(Objects.requireNonNull(competition), m);
+            }
+        }
+        return null;
+    }
+
+    /** The registration's saved order with this id, compared strictly as Node does. */
+    static @Nullable Map<?, ?> order(Map<?, ?> registration, Object orderId) {
+        for (Object o : list(registration.get("paymentOrders"))) {
+            if (o instanceof Map<?, ?> m && orderId.equals(m.get("orderId"))) {
+                return m;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * CompetitionRepository {@code markPaymentFailed}: not on an entry already paid. The condition is part of the
+     * write, so a payment landing meanwhile still wins.
+     */
+    void markPaymentFailed(Loaded l) {
+        updateRegistration(
+                l,
+                new Document("$set", new Document("registeredTeams.$[registration].paymentStatus", "failed")),
+                new Document("registration.paymentStatus", new Document("$ne", "completed")));
+    }
+
+    /** Mongoose's String cast of a {@code trim: true} path: a string trimmed, a number or boolean as JS writes it. */
+    private static Object castString(Object v) {
+        if (v instanceof String s) {
+            return JsStrings.trim(s);
+        }
+        return v instanceof Number || v instanceof Boolean ? JsValues.string(v) : v;
     }
 
     private static void putDefined(Map<String, Object> to, Map<String, Object> from, String key) {
@@ -513,19 +645,29 @@ public class TeamPayments {
 
     /** CompetitionRepository {@code updateRegistrationFields}: {@code $set} on the registration found by team. */
     private void updateRegistration(Loaded l, Map<String, Object> fields) {
-        Object teamId = Objects.requireNonNull(l.registration().get("team"));
         Document set = new Document();
         fields.forEach((k, v) -> set.put("registeredTeams.$[registration]." + k, v));
-        set.put("updatedAt", new Date(clock.millis()));
-        mongo.getDb()
-                .getCollection("competitions")
-                .updateOne(
-                        new Document("_id", l.competition().get("_id"))
-                                .append("isDeleted", new Document("$ne", true))
-                                .append("registeredTeams.team", teamId),
-                        new Document("$set", set),
-                        new com.mongodb.client.model.UpdateOptions()
-                                .arrayFilters(List.of(new Document("registration.team", teamId))));
+        updateRegistration(l, new Document("$set", set), REGISTRATION_BY_TEAM);
+    }
+
+    private static final Document REGISTRATION_BY_TEAM = new Document();
+
+    /** {@code updateOne} on one registration, matched by its team and {@code condition}: false when there is none. */
+    private boolean updateRegistration(Loaded l, Document update, Document condition) {
+        Object teamId = Objects.requireNonNull(l.registration().get("team"));
+        Document set = new Document(update.get("$set", new Document())).append("updatedAt", new Date(clock.millis()));
+        Document filter = new Document("registration.team", teamId);
+        filter.putAll(condition);
+        return mongo.getDb()
+                        .getCollection("competitions")
+                        .updateOne(
+                                new Document("_id", l.competition().get("_id"))
+                                        .append("isDeleted", new Document("$ne", true))
+                                        .append("registeredTeams.team", teamId),
+                                new Document(update).append("$set", set),
+                                new com.mongodb.client.model.UpdateOptions().arrayFilters(List.of(filter)))
+                        .getMatchedCount()
+                > 0;
     }
 
     /** {@code transactionRepository.create([...])}: a ₹0 team submission. */

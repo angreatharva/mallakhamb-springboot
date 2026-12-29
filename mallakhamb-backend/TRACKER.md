@@ -153,6 +153,9 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 - [x] `fixes/K166-alert-rules-java.patch` applied in the old clone and its alert YAML regenerated; committed there in `55e51e4` (2026-12-29) (K166)
 - [x] **Owner:** old repo pushed (`origin/master` = `46781c7`, 2026-12-29) (K166)
 - [x] Sync the Node reference to `46781c7`; port nearby-place and the competition request workflow (K167, K168)
+- [x] Sync the Node reference to `f54329c`; port its three payment fixes (K169)
+- [ ] Re-record the season corpus on `f54329c` (it predates `paymentOrders`) (K169)
+- [ ] **Owner:** merge `sync/node-f54329c`; check that Razorpay captures payments automatically (F57)
 - [ ] Put a war built from this `master` on the standby before its e2e or users meet the new routes (the one there, `4252f3a`, answers 404) (owner)
 - [ ] Planned role switch so Java serves the staging hosts; memory under e2e + live API (owner)
 - [x] Stage 7 security, local: 17 Node suites mapped and ported, PII scan, filter order test, dependency scan + Tomcat fix (K161)
@@ -164,6 +167,7 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 
 | Date | Task | Note |
 |---|---|---|
+| 2026-12-29 | Re-sync to f54329c, payment fixes ported | Webhook, team payments and paid add-player match Node (webhook 39 + 3 steps, add-player 54); races and rollback tested. Season replay: Java and the new Node differ from the old recording in the same 3,955 places, all the new `paymentOrders` field; 469 tests, 0 failures. (K169) |
 | 2026-12-29 | Re-sync to 46781c7, two features ported | nearby-place (12 steps) and competition requests (83 steps) match Node; unknown competition types now refused on create and update too. Season replay on Java 0 diffs; 466 tests, 0 failures. (K168) |
 | 2026-12-29 | Alert rules live | `mk-event-loop` and `mk-memory` updated in Grafana for Node and Java; 50 rules healthy, none firing. Old-repo patch ready (K166). |
 | 2026-12-29 | Alert rules | 50 live rules checked: 48 fine on Java, 2 would never fire; replacements for both stacks written and tested, not applied (K165). |

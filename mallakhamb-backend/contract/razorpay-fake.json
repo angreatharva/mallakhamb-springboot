@@ -98,6 +98,36 @@
       "order_id": "order_sa_elsewhere",
       "method": "upi",
       "created_at": 1798446600
+    },
+    "pay_fake_1": {
+      "id": "pay_fake_1",
+      "entity": "payment",
+      "amount": 37500,
+      "currency": "INR",
+      "status": "captured",
+      "order_id": "order_fake_1",
+      "method": "upi",
+      "created_at": 1798446600
+    },
+    "pay_fake_2": {
+      "id": "pay_fake_2",
+      "entity": "payment",
+      "amount": 37500,
+      "currency": "INR",
+      "status": "captured",
+      "order_id": "order_fake_2",
+      "method": "upi",
+      "created_at": 1798446600
+    },
+    "pay_fake_3": {
+      "id": "pay_fake_3",
+      "entity": "payment",
+      "amount": 37500,
+      "currency": "INR",
+      "status": "captured",
+      "order_id": "order_fake_3",
+      "method": "upi",
+      "created_at": 1798446600
     }
   },
   "orders": {
@@ -163,6 +193,36 @@
       "status": "paid",
       "notes": {
         "competitionId": "64c0000000000000000000cb"
+      }
+    },
+    "order_fake_1": {
+      "id": "order_fake_1",
+      "entity": "order",
+      "amount": 37500,
+      "currency": "INR",
+      "status": "paid",
+      "notes": {
+        "competitionId": "64c000000000000000000009"
+      }
+    },
+    "order_fake_2": {
+      "id": "order_fake_2",
+      "entity": "order",
+      "amount": 37500,
+      "currency": "INR",
+      "status": "paid",
+      "notes": {
+        "competitionId": "64c000000000000000000009"
+      }
+    },
+    "order_fake_3": {
+      "id": "order_fake_3",
+      "entity": "order",
+      "amount": 37500,
+      "currency": "INR",
+      "status": "paid",
+      "notes": {
+        "competitionId": "64c000000000000000000009"
       }
     }
   }

@@ -5,7 +5,7 @@
  * own cookie jars (cookie paths honoured, cleared cookies dropped). A step is { name, actor, method, path, sortKeys (key names whose object value is put in alphabetical key order), userType
  * (X-User-Type), sendHeaders (more request headers), body, bearer (the actor's last login token as Authorization), keepHeaders (more reply headers to
  * record, lower-case), settleData (fields of the reply's `data` an upsert orders as mongod pleases: put in this order, as
- * settleFields does for a dump), metrics (a /metrics scrape: compared as
+ * settleFields does for a dump), server (another server calls, as Razorpay does: no cookies, no CSRF token), metrics (a /metrics scrape: compared as
  * lib/metrics-text.js normalises it), prep }. A socket step is { name, socket: 'connect' | 'emit' | 'disconnect', as (the
  * socket's label), actor (whose login token or cookies it uses), auth ({ token: '<token>' } for the actor's token, a raw
  * token, or { userType } for the cookie), cookie (send the actor's cookies), origin, event, data }; from the first one on,
@@ -265,9 +265,9 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
           const value = seededRaw ? seeded[seededRaw[1]] : other ? jarOf(other[1]).cookies.get(other[2]).value : v;
           jar.cookies.set(n, { value, path: n.startsWith('refresh_token') ? '/api/auth/refresh' : '/' });
         }
-        const headers = { Host: L.HOST, 'X-Forwarded-Proto': 'https', Origin: L.ORIGIN, 'X-CSRF-Token': csrf.token };
+        const headers = { Host: L.HOST, 'X-Forwarded-Proto': 'https', Origin: L.ORIGIN, ...(step.server ? {} : { 'X-CSRF-Token': csrf.token }) };
         const cookie = jar.header(step.path);
-        if (cookie) headers.Cookie = cookie;
+        if (cookie && !step.server) headers.Cookie = cookie;
         if (step.userType) headers['X-User-Type'] = step.userType;
         if (step.bearer) headers.Authorization = `Bearer ${tokens.get(step.bearer)}`;
         Object.assign(headers, step.sendHeaders || {});

@@ -305,7 +305,8 @@ public final class MongooseCompat {
                 deferred.add(p);
                 continue;
             }
-            if ("Number".equals(String.valueOf(p.instance())) && input.get(name) instanceof String s) {
+            if ("Number".equals(String.valueOf(p.instance()))
+                    && (input.get(name) instanceof String || input.get(name) instanceof Double d && Double.isNaN(d))) {
                 try {
                     put(model, doc, p, input);
                 } catch (WriteError e) {
@@ -314,8 +315,9 @@ public final class MongooseCompat {
                             name,
                             new FieldError(
                                     "Number",
-                                    "Cast to Number failed for value \"" + s + "\" (type string) at path \"" + name
-                                            + "\""));
+                                    "Cast to Number failed for value \"" + input.get(name) + "\" (type "
+                                            + (input.get(name) instanceof String ? "string" : "number")
+                                            + ") at path \"" + name + "\""));
                 }
                 continue;
             }

@@ -1226,9 +1226,9 @@
    },
    {
     "key": {
-     "registeredTeams.paymentOrderId": 1
+     "registeredTeams.paymentOrders.orderId": 1
     },
-    "name": "registeredTeams.paymentOrderId_1",
+    "name": "registeredTeams.paymentOrders.orderId_1",
     "background": true,
     "sparse": true
    },

@@ -3,6 +3,7 @@ package com.mallakhamb.modules.identity.api;
 import com.mallakhamb.modules.identity.application.CoachTeamService;
 import com.mallakhamb.modules.identity.application.LoginService;
 import com.mallakhamb.modules.identity.application.RegistrationService;
+import com.mongodb.client.MongoDatabase;
 import java.util.Map;
 import org.bson.Document;
 import org.jspecify.annotations.Nullable;
@@ -28,6 +29,16 @@ public class PlayerAccounts {
     /** {@code playerRepository.create(data)}: the Player ID hook, the password hashed, inserted. */
     public Document create(Map<String, Object> data) {
         return registrations.createPlayer(data);
+    }
+
+    /** {@code playerRepository.create([data], { session })}: the same in a transaction ({@code db} is bound to it). */
+    public Document create(MongoDatabase db, Map<String, Object> data) {
+        return registrations.createPlayer(db, data);
+    }
+
+    /** {@code new Player(data).validate()}: what {@link #create} would refuse, and nothing stored. */
+    public void validate(Map<String, Object> data) {
+        registrations.validatePlayer(data);
     }
 
     /** {@code playerRepository.isEmailTaken(email)}: the address is some player's own. */

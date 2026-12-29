@@ -10,9 +10,16 @@ import com.mallakhamb.modules.registration.application.EntryService;
 import com.mallakhamb.platform.config.AppProperties;
 import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
+import com.mallakhamb.platform.json.JsJson;
 import com.mallakhamb.platform.json.JsStrings;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.mongo.MongooseCompat;
+import com.mallakhamb.platform.security.DataEncryption;
+import com.mallakhamb.platform.web.body.V8Json;
+import com.mongodb.ClientSessionOptions;
+import com.mongodb.client.ClientSession;
+import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.model.UpdateOptions;
 import java.time.Clock;
 import java.util.ArrayList;
 import java.util.Date;
@@ -21,21 +28,24 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Function;
 import org.bson.Document;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.data.mongodb.MongoDatabaseFactory;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 
 /**
  * super-admin.service.js {@code addPlayer}, {@code createPlayerPaymentOrder} and {@code verifyPaymentAndAddPlayer}: the
- * Super Admin adds an athlete to an entry, free or through a Razorpay checkout priced per athlete.
- *
- * <p>Node runs the three writes of an add (the player, the meet's entries, the transaction) in one MongoDB
- * transaction. Here they run in order: the one write that can refuse on its input, the player, runs first.
+ * Super Admin adds an athlete to an entry, free or through a Razorpay checkout priced per athlete, which the webhook
+ * finishes when the browser never comes back.
  */
 @Service
 public class PlayerAdditions {
 
+    private static final Logger log = LoggerFactory.getLogger(PlayerAdditions.class);
     private static final List<String> EMAIL_TYPES = List.of("self", "guardian", "none");
 
     private final MongoTemplate mongo;
@@ -45,6 +55,7 @@ public class PlayerAdditions {
     private final Notifications notifications;
     private final RazorpayGateway gateway;
     private final TeamPayments payments;
+    private final DataEncryption encryption;
     private final RulebookRegistry rulebooks;
     private final AppProperties properties;
     private final Clock clock;
@@ -57,6 +68,7 @@ public class PlayerAdditions {
             Notifications notifications,
             RazorpayGateway gateway,
             TeamPayments payments,
+            DataEncryption encryption,
             RulebookRegistry rulebooks,
             AppProperties properties,
             Clock clock) {
@@ -67,6 +79,7 @@ public class PlayerAdditions {
         this.notifications = notifications;
         this.gateway = gateway;
         this.payments = payments;
+        this.encryption = encryption;
         this.rulebooks = rulebooks;
         this.properties = properties;
         this.clock = clock;
@@ -75,8 +88,21 @@ public class PlayerAdditions {
     // ---- adding
     // ------------------------------------------------------------------------------------------------------
 
-    /** {@code addPlayer(body, superAdminId)}: the checks, the player, the entry with its paid place, the transaction. */
-    public Map<String, Object> add(Map<String, Object> body, Object superAdminId) {
+    /** What {@link #prepare} settled: the meet, the team with its coach populated, the player to store, their address. */
+    private record Prepared(
+            Document competition,
+            Document team,
+            Map<String, Object> player,
+            @Nullable String address) {}
+
+    /** The verified payment an add is for: the amount in rupees and what its transaction keeps. */
+    private record Payment(Object amount, Map<String, Object> metadata) {}
+
+    /**
+     * {@code _prepareNewPlayer(form, superAdminId)}: every rule a new player must pass, and the document to store. Used
+     * before the payment and again when adding.
+     */
+    private Prepared prepare(Map<String, Object> body, @Nullable Object superAdminId) {
         Object competitionId = body.get("competitionId");
         Object teamId = body.get("teamId");
         Object gender = body.get("gender");
@@ -89,26 +115,24 @@ public class PlayerAdditions {
         }
         Document registered = registeredTeam(competition, teamId);
         if (registered == null) {
-            throw invalid("Team does not belong to the specified competition");
+            throw invalid(NOT_IN_MEET);
         }
         Object canonicalTeamId = canonicalTeamId(registered, teamId);
         Document team = team(canonicalTeamId);
-        if (team != null) {
-            compat.populate(mongo.getDb(), "Team", team, "coach");
+        if (team == null) {
+            throw notFound("Team not found");
         }
-        Object coach = team == null ? null : team.get("coach");
-        String coachName = coach instanceof Map<?, ?> c && !fullName(c).isEmpty() ? fullName(c) : "Unknown Coach";
+        compat.populate(mongo.getDb(), "Team", team, "coach");
         boolean offered = false;
         for (Object g : list(competition.get("ageGroups"))) {
             offered |= strictEquals(JsValues.get(g, "gender"), gender)
                     && strictEquals(JsValues.get(g, "ageGroup"), ageGroup);
         }
         if (!offered) {
-            throw invalid("Age group " + Js.string(ageGroup) + " for " + Js.string(gender)
+            throw invalid("Age group " + shown(body, "ageGroup") + " for " + shown(body, "gender")
                     + " is not available in this competition");
         }
-        String teamName = team != null && JsValues.truthy(team.get("name")) ? Js.string(team.get("name")) : "this team";
-        assertRoom(competition, registered, gender, ageGroup, teamName);
+        assertRoom(competition, registered, gender, ageGroup, Js.string(team.get("name")));
         Map<String, Object> who = new LinkedHashMap<>();
         who.put("firstName", firstName);
         who.put("lastName", lastName);
@@ -165,70 +189,83 @@ public class PlayerAdditions {
             data.put("levelTeams", List.of(hold));
         }
         data.put("password", body.get("password"));
-        Document player = accounts.create(data);
+        return new Prepared(competition, team, data, address);
+    }
 
-        List<Object> squad = new ArrayList<>(list(registered.get("players")));
-        boolean exists = squad.stream()
-                .anyMatch(p -> String.valueOf(player.get("_id")).equals(String.valueOf(JsValues.get(p, "player"))));
-        if (!exists) {
-            Map<String, Object> apparatus = new LinkedHashMap<>();
-            if (body.get("apparatus") instanceof Map<?, ?> m) {
-                m.forEach((k, v) -> apparatus.put(String.valueOf(k), v));
-            }
-            if (!JsValues.truthy(competition.get("legacyFinals"))) {
-                apparatus.remove("competition_2");
-                apparatus.remove("competition_3");
-            }
+    /** {@code addPlayer(body, superAdminId)}: a player added free of charge. */
+    public Map<String, Object> add(Map<String, Object> body, @Nullable Object superAdminId) {
+        return add(body, superAdminId, new Payment(0, Map.of()));
+    }
+
+    /**
+     * {@code addPlayer(form, superAdminId, payment)}: the player, the squad place with its paid entry, and the
+     * transaction, in one database transaction. With a payment, the unique {@code razorpay_payment_id} then lets the
+     * browser and the webhook race and still add the player exactly once.
+     */
+    private Map<String, Object> add(Map<String, Object> body, @Nullable Object superAdminId, Payment payment) {
+        Prepared p = prepare(body, superAdminId);
+        Object gender = body.get("gender");
+        Object ageGroup = body.get("ageGroup");
+        Document team = p.team();
+        Object coach = team.get("coach");
+        String address = p.address();
+        Map<String, Object> apparatus = new LinkedHashMap<>();
+        if (body.get("apparatus") instanceof Map<?, ?> m) {
+            m.forEach((k, v) -> apparatus.put(String.valueOf(k), v));
+        }
+        if (!JsValues.truthy(p.competition().get("legacyFinals"))) {
+            // Competition II and III come from the qualification engine, never from this form
+            apparatus.remove("competition_2");
+            apparatus.remove("competition_3");
+        }
+        Document player = inTransaction(db -> {
+            Document created = accounts.create(db, p.player());
+            Date now = new Date(clock.millis());
             Map<String, Object> entry = new LinkedHashMap<>();
-            entry.put("player", player.get("_id"));
+            entry.put("player", created.get("_id"));
             entry.put("ageGroup", ageGroup);
             entry.put("gender", gender);
             entry.put("apparatus", apparatus);
-            squad.add(entry);
-            registered.put("players", squad);
-            List<Object> paid = new ArrayList<>(list(registered.get("paidEntries")));
+            // Settled by the Super Admin's own payment: if the team is reopened later, not charged again
             Map<String, Object> place = new LinkedHashMap<>();
-            place.put("player", player.get("_id"));
+            place.put("player", created.get("_id"));
             place.put("amount", 0);
             place.put("paidAt", now);
-            paid.add(place);
-            registered.put("paidEntries", paid);
-            // competitionRepository.updateById(id, { registeredTeams }): Node writes the whole array back, recast
-            compat.findOneAndUpdate(
-                    mongo.getDb(),
-                    "Competition",
-                    Map.of("_id", competition.get("_id")),
-                    Map.of("$set", Map.of("registeredTeams", competition.get("registeredTeams"))));
-        }
-
-        Map<String, Object> tx = new LinkedHashMap<>();
-        tx.put("source", "superadmin");
-        tx.put("type", "player_add");
-        tx.put("amount", 0);
-        tx.put("competition", competitionId);
-        tx.put("team", canonicalTeamId);
-        if (coach instanceof Map<?, ?> c && c.get("_id") != null) {
-            tx.put("coach", c.get("_id"));
-        }
-        tx.put("player", player.get("_id"));
-        tx.put("paymentStatus", "completed");
-        tx.put(
-                "description",
-                "Player " + Js.string(firstName) + " " + Js.string(lastName) + " added by super admin to "
-                        + Js.string(ageGroup) + " " + Js.string(gender));
-        Map<String, Object> metadata = new LinkedHashMap<>();
-        metadata.put("coachName", coachName);
-        metadata.put("addedBy", "Super Admin");
-        metadata.put("teamName", team != null && JsValues.truthy(team.get("name")) ? team.get("name") : "Unknown Team");
-        tx.put("metadata", metadata);
-        compat.insertOne(mongo.getDb(), "Transaction", tx);
+            if (!enter(db, p.competition(), team, entry, place)) {
+                throw invalid(NOT_IN_MEET);
+            }
+            Map<String, Object> metadata = new LinkedHashMap<>();
+            String coachName = coach instanceof Map<?, ?> c ? fullName(c) : "";
+            metadata.put("coachName", coachName.isEmpty() ? "Unknown Coach" : coachName);
+            metadata.put("addedBy", "Super Admin");
+            metadata.put("teamName", team.get("name"));
+            metadata.putAll(payment.metadata());
+            Map<String, Object> tx = new LinkedHashMap<>();
+            tx.put("source", "superadmin");
+            tx.put("type", "player_add");
+            tx.put("amount", payment.amount());
+            tx.put("competition", body.get("competitionId"));
+            tx.put("team", team.get("_id"));
+            if (coach instanceof Map<?, ?> c && c.get("_id") != null) {
+                tx.put("coach", c.get("_id"));
+            }
+            tx.put("player", created.get("_id"));
+            tx.put("paymentStatus", "completed");
+            tx.put(
+                    "description",
+                    "Player " + Js.string(body.get("firstName")) + " " + Js.string(body.get("lastName"))
+                            + " added by super admin to " + Js.string(ageGroup) + " " + Js.string(gender));
+            tx.put("metadata", metadata);
+            compat.insertOne(db, "Transaction", tx);
+            return created;
+        });
 
         if (address != null && !address.isEmpty()) {
             notifications.playerLoginIds(address, List.of(player), true);
         } else if (coach instanceof Map<?, ?> c && c.get("_id") != null) {
             Document coachDoc = compat.findById(mongo.getDb(), "Coach", c.get("_id"), null);
             if (coachDoc != null) {
-                notifications.coachPlayerId(coachDoc, player, false, team == null ? "" : Js.string(team.get("name")));
+                notifications.coachPlayerId(coachDoc, player, false, Js.string(team.get("name")));
             }
         }
 
@@ -240,33 +277,61 @@ public class PlayerAdditions {
             out.put("email", player.get("email"));
         }
         out.put("loginId", player.get("loginId"));
-        out.put("team", canonicalTeamId);
+        out.put("team", team.get("_id"));
         out.put("ageGroup", ageGroup);
         out.put("gender", gender);
         return out;
     }
 
+    private static final String NOT_IN_MEET = "Team does not belong to the specified competition";
+
+    /** {@code addPlayerToRegistration(...)}: the squad place and its paid entry pushed in one write, found by team. */
+    private boolean enter(
+            MongoDatabase db,
+            Document competition,
+            Document team,
+            Map<String, Object> entry,
+            Map<String, Object> paid) {
+        Document push = new Document(
+                        "registeredTeams.$[registration].players",
+                        compat.castPushedEntry("Competition", "registeredTeams.players", entry))
+                .append(
+                        "registeredTeams.$[registration].paidEntries",
+                        compat.castPushedEntry("Competition", "registeredTeams.paidEntries", paid));
+        return db.getCollection("competitions")
+                        .updateOne(
+                                new Document("_id", competition.get("_id"))
+                                        .append("isDeleted", new Document("$ne", true))
+                                        .append("registeredTeams.team", team.get("_id")),
+                                new Document("$push", push)
+                                        .append("$set", new Document("updatedAt", new Date(clock.millis()))),
+                                new UpdateOptions()
+                                        .arrayFilters(List.of(new Document("registration.team", team.get("_id")))))
+                        .getMatchedCount()
+                > 0;
+    }
+
+    /** {@code mongoose.connection.transaction(work)}: the driver retries a transient conflict; a replica set is needed. */
+    private <T> T inTransaction(Function<MongoDatabase, T> work) {
+        MongoDatabaseFactory factory = mongo.getMongoDatabaseFactory();
+        try (ClientSession session =
+                factory.getSession(ClientSessionOptions.builder().build())) {
+            MongoDatabase db = factory.withSession(session).getMongoDatabase();
+            return session.withTransaction(() -> work.apply(db));
+        }
+    }
+
     // ---- the paid way
     // ------------------------------------------------------------------------------------------------
 
-    /** {@code createPlayerPaymentOrder(superAdminId, playerData)}: the same checks before money moves, then the order. */
+    /** {@code createPlayerPaymentOrder(superAdminId, playerData)}: everything an add would refuse is
+     * refused before money moves; then the order, and the whole form saved with it (encrypted) for the webhook. */
     public Map<String, Object> createOrder(Object superAdminId, Map<String, Object> body) {
         Object competitionId = body.get("competitionId");
-        Object teamId = body.get("teamId");
-        Document competition = meet(competitionId);
-        if (competition == null) {
-            throw notFound("Competition not found");
-        }
-        Document registered = registeredTeam(competition, teamId);
-        if (registered == null) {
-            throw notFound("Team not registered for this competition");
-        }
-        Document team = team(canonicalTeamId(registered, teamId));
-        if (team == null) {
-            throw notFound("Team not found");
-        }
-        assertRoom(competition, registered, body.get("gender"), body.get("ageGroup"), Js.string(team.get("name")));
-        entries.assertAgeGroup(body, body.get("gender"), body.get("ageGroup"), competition);
+        Prepared p = prepare(body, superAdminId);
+        accounts.validate(p.player());
+        Document competition = p.competition();
+        Document team = p.team();
         Js.JsDateValue quotedAt = new Js.JsDateValue(clock.millis());
         Map<String, Object> window = Fees.resolveFeeWindow(competition, quotedAt, clock.millis());
         double amount = Fees.calculatePlayerAdditionAmount(body, competition, quotedAt, clock.millis());
@@ -294,6 +359,14 @@ public class PlayerAdditions {
             }
             throw e;
         }
+        // Before the Super Admin can pay: this is how the webhook adds the player if the browser never comes back
+        Map<String, Object> saved = new LinkedHashMap<>();
+        saved.put("orderId", order.get("id"));
+        saved.put("superAdmin", superAdminId);
+        saved.put("competition", competitionId);
+        saved.put("team", team.get("_id"));
+        saved.put("details", encryption.encrypt(JsJson.stringify(body)));
+        compat.insertOne(mongo.getDb(), ORDERS, saved);
         Map<String, Object> out = new LinkedHashMap<>();
         Map<String, Object> o = new LinkedHashMap<>();
         o.put("id", order.get("id"));
@@ -355,62 +428,126 @@ public class PlayerAdditions {
         if (!(noted == null ? "" : JsValues.string(noted)).equals(wanted == null ? "" : JsValues.string(wanted))) {
             throw invalid("Payment verification failed: this payment was made for a different registration");
         }
-        if (compat.findOne(
-                                mongo.getDb(),
-                                "Competition",
-                                compat.notDeleted("Competition", Map.of("registeredTeams.paymentId", paid)),
-                                null)
-                        != null
-                || compat.findOne(
-                                mongo.getDb(),
-                                "Transaction",
-                                compat.notDeleted("Transaction", Map.of("metadata.razorpay_payment_id", paid)),
-                                null)
-                        != null) {
-            throw invalid("Payment verification failed: this payment has already been used");
-        }
-        Document competition = meet(wanted);
-        if (competition == null) {
-            throw notFound("Competition not found");
-        }
-        double createdAt = Js.num(details.get("created_at"));
-        Js.JsDateValue paidAt = new Js.JsDateValue(Double.isFinite(createdAt) ? createdAt * 1000 : clock.millis());
-        Map<String, Object> window = Fees.resolveFeeWindow(competition, paidAt, clock.millis());
-        double expected = Fees.calculatePlayerAdditionAmount(input, competition, paidAt, clock.millis()) * 100;
-        if (!(details.get("amount") instanceof Number n) || n.doubleValue() != expected) {
-            throw invalid("Payment verification failed: Amount mismatch");
-        }
-        Map<String, Object> player = add(input, superAdminId);
-
-        Map<String, Object> which = new LinkedHashMap<>();
-        which.put("player", player.get("id"));
-        which.put("competition", wanted);
-        which.put("team", input.get("teamId"));
-        Document tx = compat.findOne(mongo.getDb(), "Transaction", which, null);
-        if (tx != null) {
-            Map<String, Object> metadata = new LinkedHashMap<>();
-            if (tx.get("metadata") instanceof Map<?, ?> existing) {
-                existing.forEach((k, v) -> metadata.put(String.valueOf(k), v));
+        // The webhook may add the player first, or while this is running. The payment id is unique, so then this fails
+        // and the player is already there.
+        Map<String, Object> player;
+        try {
+            payments.assertPaymentNotUsed(paid);
+            Document saved = compat.findOne(mongo.getDb(), ORDERS, Map.of("orderId", order), null);
+            Map<String, Object> form = saved == null ? null : details(saved);
+            player = addPaid(
+                    form == null ? input : form, superAdminId, details, Map.of("razorpay_signature", signature));
+        } catch (RuntimeException e) {
+            Document recorded = payments.recordedPayment(paid);
+            Document added = recorded == null || recorded.get("player") == null
+                    ? null
+                    : compat.findOne(
+                            mongo.getDb(),
+                            "Player",
+                            compat.notDeleted("Player", Map.of("_id", recorded.get("player"))),
+                            null);
+            if (added == null) {
+                throw e;
             }
-            metadata.put("razorpay_order_id", orderId);
-            metadata.put("razorpay_payment_id", paymentId);
-            metadata.put("razorpay_signature", signature);
-            metadata.put("razorpay_status", details.get("status"));
-            putDefined(metadata, "payment_method", details.get("method"));
-            metadata.put("feePhase", window.get("phase"));
-            metadata.put("lateFeePerPlayer", TeamPayments.bson(window.get("lateFeePerPlayer")));
-            metadata.put("verifiedAt", new Date(clock.millis()));
-            metadata.put("verified", true);
-            Map<String, Object> set = new LinkedHashMap<>();
-            set.put("amount", TeamPayments.bson(Js.num(details.get("amount")) / 100));
-            set.put("paymentStatus", "completed");
-            set.put("metadata", metadata);
-            compat.findOneAndUpdate(mongo.getDb(), "Transaction", Map.of("_id", tx.get("_id")), Map.of("$set", set));
+            player = new LinkedHashMap<>();
+            player.put("id", added.get("_id"));
+            for (String k : List.of("firstName", "lastName", "email", "loginId", "team", "ageGroup", "gender")) {
+                if (added.containsKey(k)) {
+                    player.put(k, added.get(k));
+                }
+            }
         }
         Map<String, Object> out = new LinkedHashMap<>(player);
         out.put("verified", true);
         out.put("payment", payment);
         return out;
+    }
+
+    private static final String ORDERS = "PlayerPaymentOrder";
+
+    /** {@code _orderDetails(order)}: the saved form, or null when it cannot be read (the key was changed). */
+    @SuppressWarnings("unchecked")
+    private @Nullable Map<String, Object> details(Document order) {
+        String form = encryption.decrypt(order.get("details"));
+        return form == null ? null : (Map<String, Object>) V8Json.parse(form);
+    }
+
+    /**
+     * {@code _addPaidPlayer(form, superAdminId, payment, metadata)}: the amount checked against the price at the moment
+     * Razorpay took the payment, the player added with it, and the saved form deleted.
+     */
+    private Map<String, Object> addPaid(
+            Map<String, Object> form, @Nullable Object superAdminId, Map<?, ?> payment, Map<String, Object> more) {
+        Document competition = meet(form.get("competitionId"));
+        if (competition == null) {
+            throw notFound("Competition not found");
+        }
+        Js.JsDateValue paidAt = payments.paidAt(payment);
+        Map<String, Object> window = Fees.resolveFeeWindow(competition, paidAt, clock.millis());
+        double expected = Fees.calculatePlayerAdditionAmount(form, competition, paidAt, clock.millis()) * 100;
+        if (!(payment.get("amount") instanceof Number n) || n.doubleValue() != expected) {
+            throw invalid(TeamPayments.AMOUNT_MISMATCH);
+        }
+        Map<String, Object> metadata = new LinkedHashMap<>();
+        metadata.put("razorpay_order_id", payment.get("order_id"));
+        metadata.put("razorpay_payment_id", payment.get("id"));
+        putDefined(metadata, "razorpay_status", payment.get("status"));
+        putDefined(metadata, "payment_method", payment.get("method"));
+        metadata.put("feePhase", window.get("phase"));
+        metadata.put("lateFeePerPlayer", TeamPayments.bson(window.get("lateFeePerPlayer")));
+        metadata.put("verifiedAt", new Date(clock.millis()));
+        metadata.put("verified", true);
+        metadata.putAll(more);
+        Map<String, Object> player =
+                add(form, superAdminId, new Payment(TeamPayments.bson(n.doubleValue() / 100), metadata));
+        compat.deleteOne(mongo.getDb(), ORDERS, Map.of("orderId", payment.get("order_id")));
+        return player;
+    }
+
+    /**
+     * {@code completePlayerPayment(payment)}, the webhook's half: the player a captured payment is for added, unless the
+     * browser already did. Money that cannot be used is recorded for review. False when this is no player order of ours.
+     */
+    boolean completePayment(Map<?, ?> payment) {
+        Document order = compat.findOne(mongo.getDb(), ORDERS, Map.of("orderId", payment.get("order_id")), null);
+        if (order == null) {
+            return false;
+        }
+        if (payments.recordedPayment(payment.get("id")) != null) {
+            return true;
+        }
+        try {
+            Map<String, Object> form = details(order);
+            if (form == null) {
+                throw invalid("the player's details can no longer be read");
+            }
+            addPaid(form, order.get("superAdmin"), payment, Map.of());
+        } catch (RuntimeException e) {
+            if (payments.recordedPayment(payment.get("id")) != null) {
+                return true; // the browser was first
+            }
+            // A rule refused it. Anything else (the database) is thrown, so Razorpay retries.
+            if (!(e instanceof ApiException || e instanceof MongooseCompat.ValidationFailed)) {
+                throw e;
+            }
+            log.error("Player payment needs review (orderId={}): {}", order.get("orderId"), e.getMessage());
+            Map<String, Object> metadata = new LinkedHashMap<>();
+            metadata.put("razorpay_order_id", payment.get("order_id"));
+            putDefined(metadata, "razorpay_payment_id", payment.get("id"));
+            metadata.put("reconciledAt", new Date(clock.millis()));
+            metadata.put("needsReview", true);
+            Map<String, Object> tx = new LinkedHashMap<>();
+            tx.put("source", "superadmin");
+            tx.put("type", "other");
+            tx.put("competition", order.get("competition"));
+            tx.put("team", order.get("team"));
+            tx.put("amount", TeamPayments.bson(Js.num(payment.get("amount")) / 100));
+            tx.put("paymentStatus", "completed");
+            tx.put("description", "Needs review: money received but the player was not added — " + e.getMessage());
+            tx.put("metadata", metadata);
+            payments.recordPayment(tx);
+        }
+        return true;
     }
 
     // ---- shared
@@ -494,6 +631,11 @@ public class PlayerAdditions {
         if (value != null) {
             to.put(key, value);
         }
+    }
+
+    /** A form field in a message: one that was not sent reads "undefined". */
+    private static String shown(Map<String, Object> form, String key) {
+        return Js.string(form.containsKey(key) ? form.get(key) : Js.UNDEFINED);
     }
 
     private static List<?> list(@Nullable Object v) {
