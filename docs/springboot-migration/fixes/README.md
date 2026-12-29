@@ -8,6 +8,7 @@ run on Node).
 |---|---|---|
 | [F45-team-fields.patch](F45-team-fields.patch) | F45, security, medium | A team is created and updated with `name` and `description` only (`sanitizeTeamData`, and coach.service.js `createTeam`). Before, any field in the body was saved, so a coach could name any coach as a co-coach of their team. The Web app only sends `name` and `description`, so no screen changes. |
 | [F53-model-email.patch](F53-model-email.patch) | F53, medium | The Coach, Player and JudgeAccount models accept a top-level domain of 4+ letters (`.info`, `.email`, `.online`). The new pattern also has no nested repetition, so it cannot backtrack badly. |
+| [K166-alert-rules-java.patch](K166-alert-rules-java.patch) | K166, monitoring | Not part of O7. `apply-alerts.js` gets the two rules already live in Grafana since 2026-12-29. Then run `node deploy/monitoring/alerts/export-yaml.js` to regenerate the YAML. No jest test, no deploy. |
 
 Each patch includes its jest test. Checked on 2026-12-16:
 

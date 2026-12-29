@@ -149,7 +149,8 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 - [x] Port `GET /metrics` (Prometheus, same names and labels, token-gated) (K163)
 - [x] Node and Java full e2e in parallel on the standby, two throwaway databases, watched in Grafana: both PASSED (K164)
 - [x] Alert rules checked against Java metrics: 48 of 50 unchanged (K165)
-- [ ] **Owner:** apply the two changed alert rules (`mk-event-loop`, `mk-memory`; text in 05 §6) before the switch (K165)
+- [x] The two changed alert rules (`mk-event-loop`, `mk-memory`) are live in Grafana (K166)
+- [ ] **Owner:** apply `fixes/K166-alert-rules-java.patch` in the old repo, so its script does not undo them (K166)
 - [ ] Planned role switch so Java serves the staging hosts; memory under e2e + live API (owner)
 - [x] Stage 7 security, local: 17 Node suites mapped and ported, PII scan, filter order test, dependency scan + Tomcat fix (K161)
 - [x] Stage 7 performance preview on the VM shape: Java beats Node on every meet-day endpoint (K161)
@@ -160,6 +161,7 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 
 | Date | Task | Note |
 |---|---|---|
+| 2026-12-29 | Alert rules live | `mk-event-loop` and `mk-memory` updated in Grafana for Node and Java; 50 rules healthy, none firing. Old-repo patch ready (K166). |
 | 2026-12-29 | Alert rules | 50 live rules checked: 48 fine on Java, 2 would never fire; replacements for both stacks written and tested, not applied (K165). |
 | 2026-12-29 | Parallel e2e | Node and Java at once on app-02: both PASSED, logs identical except timings; Java 1,473 s vs 1,679 s, p95 95 vs 196 ms, 0 5xx. Scheduled Java e2e 6/6 (K164). |
 | 2026-12-23 | /metrics | Ported with Node's names, labels, buckets and token gate; jvm_* added; 371 route labels generated; oracles 49+3 steps; gate 462/0 (K163). |

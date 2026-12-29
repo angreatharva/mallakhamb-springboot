@@ -117,7 +117,7 @@ if it is still set).
 ## 6. Monitoring continuity
 
 - The Prometheus endpoint path, auth token and **metric names/labels** stay the same (02 §10), so the OCI dashboards keep working on cutover day, except the Runtime one (use `mallakhamb-runtime-java`). Of the 50 alert rules, 48 need no change (K165).
-- **Two alert rules must change before the switch** (K165); as they are, both would stay silently green on Java. The new expressions work on Node and Java, so they can go in first and survive a rollback. Edit `RULES` in the old repo's `deploy/monitoring/alerts/apply-alerts.js`, set both thresholds to `gt 0`, regenerate the YAML and apply (not on a meet day or within 48 h before one):
+- **Two alert rules were changed for Java and are live since 2026-12-29** (K166); the old ones would have stayed silently green. The new expressions (threshold `gt 0`) work on Node and Java, so a rollback needs no change. Still to do in the old repo: apply [fixes/K166-alert-rules-java.patch](fixes/K166-alert-rules-java.patch) and run `export-yaml.js`; until then, pasting its `apply-alerts.js` puts the old rules back.
   - `mk-event-loop` (`nodejs_eventloop_lag_p99_seconds` does not exist in Java; the Java side watches the share of time spent in GC, over 10 %):
     ```promql
     (nodejs_eventloop_lag_p99_seconds{scrape_job="mallakhamb-api"} > 0.2) or (sum by (instance) (rate(jvm_gc_collection_seconds_sum{scrape_job="mallakhamb-api"}[5m])) > 0.1)
