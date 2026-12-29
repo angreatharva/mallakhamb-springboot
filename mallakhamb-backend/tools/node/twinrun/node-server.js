@@ -18,6 +18,8 @@ const RANDOM = path.join(__dirname, 'random-preload.js');
 const TRACE = path.join(__dirname, '..', 'trace', 'trace-preload.js');
 // Points the Razorpay SDK at a local fake (razorpay-host-preload.js): does nothing unless TWINRUN_RAZORPAY_HOST is set.
 const RAZORPAY = path.join(__dirname, 'razorpay-host-preload.js');
+// Points Google Geocoding at a local fake: does nothing unless TWINRUN_GEOCODING_HOST is set.
+const GEOCODING = path.join(__dirname, 'geocoding-host-preload.js');
 const BACKEND = path.resolve(__dirname, '..', '..', '..');
 /** The seed of the twin-run's random draws (random-preload.js); a corpus records the one it used. */
 const DEFAULT_SEED = 20261219;
@@ -41,6 +43,8 @@ const TWIN_SETTINGS = {
   ENABLE_METRICS: 'false',
   CACHE_TTL_SECONDS: '0',
   OCR_URL: '',
+  GOOGLE_GEOCODING_API_KEY: '',
+  COMPETITION_REQUEST_EMAILS: '',
 };
 
 const portOpen = (port) =>
@@ -70,7 +74,7 @@ async function startNodeServer({ port, mongoUri, mongoPort, clockStart, seed = D
   fs.mkdirSync(path.dirname(logFile), { recursive: true });
   const log = fs.openSync(logFile, 'w');
   const env = twinEnv({ PORT: String(port), MONGODB_URI: mongoUri, BACKUP_URI: mongoUri, TWINRUN_CLOCK_START: clockStart, TWINRUN_SEED: String(seed), MIGRATE_ON_START: 'true', ...profile });
-  const proc = spawn(process.execPath, ['--require', GUARD, '--require', CLOCK, '--require', RANDOM, '--require', TRACE, '--require', RAZORPAY, 'scripts/startup.js', '--migrate'], { cwd: SERVER, env, stdio: ['ignore', log, log], windowsHide: true });
+  const proc = spawn(process.execPath, ['--require', GUARD, '--require', CLOCK, '--require', RANDOM, '--require', TRACE, '--require', RAZORPAY, '--require', GEOCODING, 'scripts/startup.js', '--migrate'], { cwd: SERVER, env, stdio: ['ignore', log, log], windowsHide: true });
   let exited = null;
   proc.once('exit', (code) => { exited = code; });
   const end = Date.now() + 90000;

@@ -166,6 +166,33 @@ public final class BodyChain {
         return this;
     }
 
+    private static final java.util.regex.Pattern FLOAT =
+            java.util.regex.Pattern.compile("[-+]?[0-9]*(\\.[0-9]*)?([eE][+-]?[0-9]+)?");
+
+    /** {@code .isFloat({ min, max })} (validator.js, default locale). */
+    public BodyChain isFloat(double min, double max) {
+        return standard(s -> {
+            if (s.isEmpty() || !FLOAT.matcher(s).matches()) {
+                return false;
+            }
+            double n = com.mallakhamb.kernel.number.JsNumber.numberOf(s); // NaN for "." and "-": out of any range
+            return n >= min && n <= max;
+        });
+    }
+
+    /** {@code .toFloat()}: a number, NaN when it is not a float. */
+    public BodyChain toFloat() {
+        items.add(new ValueSanitizer(s -> !s.isEmpty() && FLOAT.matcher(s).matches()
+                ? com.mallakhamb.kernel.number.JsNumber.numberOf(s)
+                : Double.NaN));
+        return this;
+    }
+
+    /** {@code .isBoolean({ strict: true })}: a JSON true or false, not its text. */
+    public BodyChain isStrictBoolean() {
+        return custom(v -> v instanceof Boolean);
+    }
+
     /** {@code .isString()}: a custom check on the raw value. */
     public BodyChain isString() {
         return custom(v -> v instanceof String);

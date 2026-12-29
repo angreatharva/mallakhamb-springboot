@@ -12,8 +12,8 @@ import org.jspecify.annotations.Nullable;
  * chains name them: createApp's {@code auth} (per IP), {@code user} (per signed-in user) and {@code judgeLogin} (per
  * judge username), on when RATE_LIMIT_ENABLED; the account-guess limiters ({@code account.failedLogin},
  * {@code account.resetRequest}, {@code account.resetGuess}), on when ACCOUNT_RATE_LIMIT_ENABLED; and the per-user
- * limiters the coach and walk-in routes make for themselves ({@code user@coach.routes}, {@code user@walk-in.routes}),
- * always on. Limits per NODE_ENV are Node's {@code RATE_LIMIT_CONFIG}.
+ * limiters the coach, walk-in and auth routes make for themselves ({@code user@coach.routes},
+ * {@code user@walk-in.routes}, {@code user@auth.routes}), always on. Limits per NODE_ENV are Node's {@code RATE_LIMIT_CONFIG}.
  */
 public final class NodeLimiters {
 
@@ -48,7 +48,7 @@ public final class NodeLimiters {
                 "Too many authentication attempts, please try again later",
                 "AUTH_RATE_LIMIT_EXCEEDED",
                 clock));
-        for (String name : new String[] {"user", "user@coach.routes", "user@walk-in.routes"}) {
+        for (String name : new String[] {"user", "user@coach.routes", "user@walk-in.routes", "user@auth.routes"}) {
             add(new NodeRateLimiter(
                     name,
                     l.windowMs(),

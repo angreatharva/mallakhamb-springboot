@@ -130,6 +130,22 @@ public class Notifications {
                 EmailSendLogKind.PLAYER_ID.wire());
     }
 
+    /** {@code emailService.sendNotification(to, { userName, title, message, actionUrl, actionText })}, with no kind. */
+    public void notice(
+            String what,
+            String to,
+            String userName,
+            String title,
+            String message,
+            String actionUrl,
+            String actionText) {
+        email.inBackground(
+                what,
+                to,
+                EmailTemplates.notification(userName, title, message, actionUrl, actionText),
+                EmailSendLogKind.OTHER.wire());
+    }
+
     /** A coach of a team the player has at another level, for {@link #levelTeamSet}. */
     public record OtherCoach(Map<String, ?> coach, String teamName, String levelName) {}
 
