@@ -391,7 +391,7 @@
     {
      "key": [
       [
-       "registeredTeams.paymentOrderId",
+       "registeredTeams.paymentOrders.orderId",
        1
       ]
      ],
@@ -1103,6 +1103,36 @@
       ]
      ],
      "options": {
+      "background": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "PlayerPaymentOrder",
+   "collection": "playerpaymentorders",
+   "indexes": [
+    {
+     "key": [
+      [
+       "orderId",
+       1
+      ]
+     ],
+     "options": {
+      "unique": true,
+      "background": true
+     }
+    },
+    {
+     "key": [
+      [
+       "createdAt",
+       1
+      ]
+     ],
+     "options": {
+      "expireAfterSeconds": 604800,
       "background": true
      }
     }

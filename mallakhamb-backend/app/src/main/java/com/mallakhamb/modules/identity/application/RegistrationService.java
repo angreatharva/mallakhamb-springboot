@@ -9,6 +9,7 @@ import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.mongo.MongooseCompat;
 import com.mallakhamb.platform.security.auth.TokenService;
 import com.mallakhamb.platform.web.validation.Sanitize;
+import com.mongodb.client.MongoDatabase;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -128,11 +129,15 @@ public class RegistrationService {
      * answers 400), the save hook hashes the password, then it is inserted.
      */
     private Document create(String model, Map<String, Object> data, Map<String, Object> setByHooks) {
+        return create(mongo.getDb(), model, data, setByHooks);
+    }
+
+    private Document create(MongoDatabase db, String model, Map<String, Object> data, Map<String, Object> setByHooks) {
         Document doc = compat.document(model, data, setByHooks);
         if (doc.get("password") instanceof String password) {
             doc.put("password", BcryptJs.hash(password, SAVE_HOOK_ROUNDS));
         }
-        return compat.insertDocument(mongo.getDb(), model, doc);
+        return compat.insertDocument(db, model, doc);
     }
 
     /** Attempts at a fresh Player ID when a concurrent registration took ours (player.repository.js). */
@@ -144,18 +149,10 @@ public class RegistrationService {
      * retried when a concurrent registration took the same Player ID.
      */
     public Document createPlayer(Map<String, Object> input) {
-        Map<String, Object> data = new LinkedHashMap<>(input);
-        if ("none".equals(data.get("emailType"))) {
-            data.remove("email"); // this.email = undefined
-        }
+        Map<String, Object> data = withoutUnusedEmail(input);
         for (int attempt = 1; ; attempt++) {
-            Map<String, Object> hooks = new LinkedHashMap<>();
-            String loginId = nextLoginId(data);
-            if (loginId != null) {
-                hooks.put("loginId", loginId);
-            }
             try {
-                return create("Player", data, hooks);
+                return create("Player", data, loginIdHook(data));
             } catch (com.mongodb.MongoWriteException e) {
                 boolean collision = e.getError().getCode() == 11000
                         && Pattern.compile("loginId|player_login_id_unique")
@@ -167,6 +164,31 @@ public class RegistrationService {
                 log.warn("Player ID taken concurrently, retrying (attempt={})", attempt);
             }
         }
+    }
+
+    /** The same in a transaction, not retried: the collision has already aborted it. */
+    public Document createPlayer(MongoDatabase db, Map<String, Object> input) {
+        Map<String, Object> data = withoutUnusedEmail(input);
+        return create(db, "Player", data, loginIdHook(data));
+    }
+
+    /** {@code new Player(input).validate()}: the pre-validate hook and the model's rules; nothing is stored. */
+    public void validatePlayer(Map<String, Object> input) {
+        Map<String, Object> data = withoutUnusedEmail(input);
+        compat.document("Player", data, loginIdHook(data));
+    }
+
+    private static Map<String, Object> withoutUnusedEmail(Map<String, Object> input) {
+        Map<String, Object> data = new LinkedHashMap<>(input);
+        if ("none".equals(data.get("emailType"))) {
+            data.remove("email"); // this.email = undefined
+        }
+        return data;
+    }
+
+    private Map<String, Object> loginIdHook(Map<String, Object> data) {
+        String loginId = nextLoginId(data);
+        return loginId == null ? Map.of() : Map.of("loginId", loginId);
     }
 
     /** The hook's {@code baseLoginId} and {@code nextFreeLoginId} against the Player IDs already stored. */

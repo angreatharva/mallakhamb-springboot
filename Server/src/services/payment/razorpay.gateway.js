@@ -28,11 +28,10 @@ const { ValidationError } = require('../../errors');
 const RAZORPAY_CURRENCY = 'INR';
 
 /**
- * Razorpay payment states that mean the money is ours.
+ * Razorpay payment states worth going on with.
  *
- * `authorized` counts as well as `captured`: an authorized payment is held and
- * will be captured, and refusing an entry at that point would reject a coach
- * who has in fact paid.
+ * `authorized` means the bank holds the money but it is not ours: uncaptured,
+ * Razorpay gives it back. `ensureCaptured` takes it before anything is marked paid.
  */
 const SUCCESSFUL_PAYMENT_STATUSES = Object.freeze(['captured', 'authorized']);
 
@@ -202,7 +201,8 @@ async function assertPaymentNotUsed({ competitionRepository, transactionReposito
   const id = String(paymentId);
   const [onRegistration, onTransaction] = await Promise.all([
     competitionRepository?.findOne?.({ 'registeredTeams.paymentId': id }, { select: '_id' }),
-    transactionRepository?.findOne?.({ 'metadata.razorpay_payment_id': id }, { select: '_id' }),
+    // A 'failed' row paid for nothing: Razorpay can still capture that payment.
+    transactionRepository?.findOne?.({ 'metadata.razorpay_payment_id': id, paymentStatus: 'completed' }, { select: '_id' }),
   ]);
   if (onRegistration || onTransaction) {
     throw new ValidationError('Payment verification failed: this payment has already been used');
@@ -211,6 +211,32 @@ async function assertPaymentNotUsed({ competitionRepository, transactionReposito
 
 function isPaymentSuccessful(paymentDetails) {
   return SUCCESSFUL_PAYMENT_STATUSES.includes(paymentDetails?.status);
+}
+
+/**
+ * Take an authorized payment, so that only money we hold pays for anything.
+ *
+ * With automatic capture on, Razorpay may capture it first and refuse ours, so
+ * a refusal is checked against the payment itself.
+ *
+ * @param {Object} config - ConfigManager
+ * @param {Object} payment - Razorpay payment entity
+ * @returns {Promise<Object>} the captured payment
+ * @throws {ValidationError} when it is still not captured
+ */
+async function ensureCaptured(config, payment) {
+  if (payment.status === 'captured') return payment;
+  const razorpay = razorpayClient(config, 'Payment verification failed: Configuration error');
+  let latest;
+  try {
+    latest = await razorpay.payments.capture(payment.id, payment.amount, RAZORPAY_CURRENCY);
+  } catch (error) {
+    latest = await fetchPaymentDetails(config, payment.id);
+  }
+  if (latest?.status !== 'captured') {
+    throw new ValidationError('Your payment is not confirmed yet. Please do not pay again. If the entry does not show as paid in a few minutes, contact support.');
+  }
+  return latest;
 }
 
 /**
@@ -240,5 +266,6 @@ module.exports = {
   assertOrderIsFor,
   assertPaymentNotUsed,
   isPaymentSuccessful,
+  ensureCaptured,
   paidAtFrom,
 };

@@ -231,6 +231,9 @@ path	Competition	registeredTeams.paymentAmount	REGISTERED_TEAMS_PAYMENT_AMOUNT
 path	Competition	registeredTeams.paymentGateway	REGISTERED_TEAMS_PAYMENT_GATEWAY
 path	Competition	registeredTeams.paymentId	REGISTERED_TEAMS_PAYMENT_ID
 path	Competition	registeredTeams.paymentOrderId	REGISTERED_TEAMS_PAYMENT_ORDER_ID
+path	Competition	registeredTeams.paymentOrders	REGISTERED_TEAMS_PAYMENT_ORDERS
+path	Competition	registeredTeams.paymentOrders.orderId	REGISTERED_TEAMS_PAYMENT_ORDERS_ORDER_ID
+path	Competition	registeredTeams.paymentOrders.recordedBy	REGISTERED_TEAMS_PAYMENT_ORDERS_RECORDED_BY
 path	Competition	registeredTeams.paymentSignature	REGISTERED_TEAMS_PAYMENT_SIGNATURE
 path	Competition	registeredTeams.paymentStatus	REGISTERED_TEAMS_PAYMENT_STATUS
 path	Competition	registeredTeams.paymentVerifiedAt	REGISTERED_TEAMS_PAYMENT_VERIFIED_AT
@@ -409,6 +412,15 @@ path	Player	resetPasswordToken	RESET_PASSWORD_TOKEN
 path	Player	stateUnit	STATE_UNIT
 path	Player	team	TEAM
 path	Player	updatedAt	UPDATED_AT
+collection	PlayerPaymentOrder	playerpaymentorders
+path	PlayerPaymentOrder	__v	VERSION
+path	PlayerPaymentOrder	_id	ID
+path	PlayerPaymentOrder	competition	COMPETITION
+path	PlayerPaymentOrder	createdAt	CREATED_AT
+path	PlayerPaymentOrder	details	DETAILS
+path	PlayerPaymentOrder	orderId	ORDER_ID
+path	PlayerPaymentOrder	superAdmin	SUPER_ADMIN
+path	PlayerPaymentOrder	team	TEAM
 collection	PlayerTeamConflict	playerteamconflicts
 path	PlayerTeamConflict	__v	VERSION
 path	PlayerTeamConflict	_id	ID

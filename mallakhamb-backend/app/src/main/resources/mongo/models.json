@@ -1561,6 +1561,34 @@
         "trim": true
        },
        {
+        "path": "paymentOrders",
+        "instance": "Array",
+        "default": {
+         "fn": "function() { let arr = fn.call(this); if (arr != null && !Array.isArray(arr)) { arr = [arr]; } // Leave it up to `cast()` to convert this to a documentarray return arr; }"
+        },
+        "items": {
+         "instance": "Embedded",
+         "paths": [
+          {
+           "path": "orderId",
+           "instance": "String",
+           "required": true,
+           "validators": [
+            {
+             "type": "required",
+             "message": "Path `{PATH}` is required."
+            }
+           ]
+          },
+          {
+           "path": "recordedBy",
+           "instance": "ObjectId",
+           "ref": "Admin"
+          }
+         ]
+        }
+       },
+       {
         "path": "paymentId",
         "instance": "String",
         "trim": true
@@ -5681,6 +5709,85 @@
     {
      "path": "updatedAt",
      "instance": "Date"
+    },
+    {
+     "path": "__v",
+     "instance": "Number"
+    }
+   ]
+  },
+  {
+   "model": "PlayerPaymentOrder",
+   "collection": "playerpaymentorders",
+   "timestamps": null,
+   "versionKey": "__v",
+   "minimize": true,
+   "paths": [
+    {
+     "path": "orderId",
+     "instance": "String",
+     "required": true,
+     "unique": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "superAdmin",
+     "instance": "ObjectId",
+     "ref": "Admin"
+    },
+    {
+     "path": "competition",
+     "instance": "ObjectId",
+     "required": true,
+     "ref": "Competition",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "team",
+     "instance": "ObjectId",
+     "required": true,
+     "ref": "Team",
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "details",
+     "instance": "String",
+     "required": true,
+     "validators": [
+      {
+       "type": "required",
+       "message": "Path `{PATH}` is required."
+      }
+     ]
+    },
+    {
+     "path": "createdAt",
+     "instance": "Date",
+     "default": {
+      "fn": "Date.now"
+     }
+    },
+    {
+     "path": "_id",
+     "instance": "ObjectId",
+     "default": {
+      "fn": "defaultId"
+     }
     },
     {
      "path": "__v",

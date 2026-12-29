@@ -83,6 +83,7 @@ id	JudgeAccountId	judges
 id	PasswordResetRequestId	passwordresetrequests
 id	PerformanceOrderId	performanceorders
 id	PlayerId	players
+id	PlayerPaymentOrderId	playerpaymentorders
 id	PlayerTeamConflictId	playerteamconflicts
 id	QualificationId	qualifications
 id	RefreshTokenId	refreshtokens

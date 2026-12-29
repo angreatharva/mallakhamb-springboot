@@ -340,9 +340,13 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                 String method = step.get("method").asString();
                 String path = masker.unmaskPath(step.get("path").asString());
                 List<String[]> headers = new ArrayList<>(base);
-                headers.add(new String[] {"X-CSRF-Token", csrfHeader});
+                // browser-steps.js server: another server calls, with no cookies and no CSRF token
+                boolean server = step.path("server").asBoolean(false);
+                if (!server) {
+                    headers.add(new String[] {"X-CSRF-Token", csrfHeader});
+                }
                 String cookie = jar.header(path);
-                if (!cookie.isEmpty()) {
+                if (!server && !cookie.isEmpty()) {
                     headers.add(new String[] {"Cookie", cookie});
                 }
                 if (step.has("userType")) {

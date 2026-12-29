@@ -91,7 +91,7 @@ const STEPS = [
   save('score: accepted', sheet),
   hook('webhook: no signature', { event: 'payment.captured' }, false),
   hook('webhook: an event nobody handles', { event: 'refund.created' }, true),
-  hook('webhook: no matching order', { event: 'payment.captured', payload: { payment: { entity: { order_id: 'order_none' } } } }, true),
+  hook('webhook: no matching order', { event: 'payment.failed', payload: { payment: { entity: { order_id: 'order_none' } } } }, true),
   { name: 'email: a reset code sent', actor: 'anon', method: 'POST', path: '/api/auth/forgot-password', body: { email: 'admin@x.test' }, settleMs: 1000 },
   // ---- sockets
   { name: 'socket: connects', socket: 'connect', as: 'adm', actor: 'admin', auth: { token: '<token>' } },

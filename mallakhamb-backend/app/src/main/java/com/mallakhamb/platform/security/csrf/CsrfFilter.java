@@ -4,6 +4,8 @@ import com.mallakhamb.platform.json.JsJson;
 import com.mallakhamb.platform.json.JsJsonHttpMessageConverter;
 import com.mallakhamb.platform.security.AuthCookies;
 import com.mallakhamb.platform.security.NodeCookies;
+import com.mallakhamb.platform.web.ApiRoutes;
+import com.mallakhamb.platform.web.CorrelationIdFilter;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -22,6 +24,8 @@ import org.springframework.web.filter.OncePerRequestFilter;
  *
  * <ol>
  *   <li>GET, HEAD and OPTIONS pass;
+ *   <li>Razorpay's webhook, POST at its two exact addresses: a server with no cookie and no way to get a token; its
+ *       body is HMAC-signed and checked by {@code PaymentWebhooks};
  *   <li>a request with {@code Authorization: Bearer ...} passes (no ambient credentials to forge);
  *   <li>no {@code X-CSRF-Token}: 403 {@code CSRF_TOKEN_MISSING};
  *   <li>with the {@code csrf-token} cookie: the header must equal it (double submit), else {@code CSRF_TOKEN_INVALID};
@@ -37,6 +41,8 @@ public class CsrfFilter extends OncePerRequestFilter {
     public static final String COOKIE = "csrf-token";
     public static final String HEADER = "x-csrf-token";
     private static final Set<String> SAFE_METHODS = Set.of("GET", "HEAD", "OPTIONS");
+    private static final Set<String> WEBHOOK_PATHS =
+            Set.of("/api" + ApiRoutes.RAZORPAY_WEBHOOK, "/api" + ApiRoutes.RAZORPAY_WEBHOOK_PUBLIC);
 
     private final CsrfTokens tokens;
 
@@ -44,10 +50,21 @@ public class CsrfFilter extends OncePerRequestFilter {
         this.tokens = tokens;
     }
 
+    /** Express's req.path: the trailing-slash filter has already changed what getRequestURI answers. */
+    private static String pathAsSent(HttpServletRequest request) {
+        String url = CorrelationIdFilter.originalUrl(request);
+        int query = url.indexOf('?');
+        return query < 0 ? url : url.substring(0, query);
+    }
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
         if (SAFE_METHODS.contains(request.getMethod())) {
+            chain.doFilter(request, response);
+            return;
+        }
+        if ("POST".equals(request.getMethod()) && WEBHOOK_PATHS.contains(pathAsSent(request))) {
             chain.doFilter(request, response);
             return;
         }

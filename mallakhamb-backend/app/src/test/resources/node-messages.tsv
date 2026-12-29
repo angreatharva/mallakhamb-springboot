@@ -12,7 +12,7 @@ message	A_REGISTERED_JUDGE_MUST_BE_SELECTED_FOR	0	"A registered judge must be se
 message	A_TEMPLATE_CAN_HAVE_AT_MOST_30	0	"A template can have at most 30 fields"	services/certificates/certificate-template.service.js:68	1
 message	A_VALID_AGEGROUP_IS_REQUIRED	0	"A valid ageGroup is required"	validators/public.validator.js:47	1
 message	A_VALID_COMPETITIONID_IS_REQUIRED	0	"A valid competitionId is required"	routes/public.routes.js:63	1
-message	A_VALID_PER_PLAYER_FEE_INR_IS	0	"A valid per-player fee (INR) is required for each competition"	services/user/super-admin.service.js:467	2
+message	A_VALID_PER_PLAYER_FEE_INR_IS	0	"A valid per-player fee (INR) is required for each competition"	services/user/super-admin.service.js:473	2
 message	ACCESS_DENIED	0	"Access denied"	errors/authorization.error.js:15	1
 message	ACCESS_DENIED_SUPER_ADMIN_PRIVILEGES_REQUIRED	0	"Access denied. Super Admin privileges required."	middleware/auth.middleware.js:489	1
 message	ACCOUNT_IS_INACTIVE	0	"Account is inactive"	middleware/auth.middleware.js:237	5
@@ -30,7 +30,7 @@ message	ADMIN_REMOVED_FROM_COMPETITION_SUCCESSFULLY	0	"Admin removed from compet
 message	ADMIN_REMOVED_SUCCESSFULLY	0	"Admin removed successfully"	controllers/competition.controller.js:108	1
 message	ADMIN_UPDATED_SUCCESSFULLY	0	"Admin updated successfully."	controllers/super-admin.controller.js:57	1
 message	AGE_GROUP_ENDED	1	"Age group {0} ended"	services/scoring/scoring.service.js:1538	1
-message	AGE_GROUP_FOR_IS_NOT_AVAILABLE_IN	2	"Age group {0} for {1} is not available in this competition"	services/user/super-admin.service.js:1147	1
+message	AGE_GROUP_FOR_IS_NOT_AVAILABLE_IN	2	"Age group {0} for {1} is not available in this competition"	services/user/super-admin.service.js:1201	1
 message	AGE_GROUP_IS_NOT_DEFINED_FOR_THIS	1	"Age group {0} is not defined for this competition"	utils/data/custom-age-groups.util.js:158	1
 message	AGE_GROUP_IS_REQUIRED	0	"Age group is required"	validators/admin.validator.js:212	12
 message	AGE_GROUPS_MUST_BE_AN_ARRAY	0	"Age groups must be an array"	utils/data/custom-age-groups.util.js:144	3
@@ -98,8 +98,8 @@ message	CHOOSE_WHETHER_THE_OLD_COACH_STAYS_AS	0	"Choose whether the old coach st
 message	CHOOSE_WHICH_JUDGE_TO_UNLOCK	0	"Choose which judge to unlock"	controllers/admin.controller.js:385	1
 message	COACH_CHANGED	0	"Coach changed."	routes/superadmin-corrections.routes.js:101	1
 message	COACH_DOES_NOT_OWN_THIS_TEAM	0	"Coach does not own this team"	services/competition/registration.service.js:76	2
-message	COACH_IS_ALREADY_ASSIGNED_TO_A_TEAM	0	"Coach is already assigned to a team"	services/user/coach.service.js:1565	1
-message	COACH_IS_NOT_ASSIGNED_TO_ANY_TEAM	0	"Coach is not assigned to any team"	services/user/coach.service.js:1632	1
+message	COACH_IS_ALREADY_ASSIGNED_TO_A_TEAM	0	"Coach is already assigned to a team"	services/user/coach.service.js:1496	1
+message	COACH_IS_NOT_ASSIGNED_TO_ANY_TEAM	0	"Coach is not assigned to any team"	services/user/coach.service.js:1563	1
 message	COACH_NAME_MUST_BE_BETWEEN_1_AND	0	"Coach name must be between 1 and 100 characters"	validators/admin.validator.js:64	1
 message	COACH_REGISTERED_SUCCESSFULLY_PLEASE_CREATE_YOUR_TEAM	0	"Coach registered successfully. Please create your team."	controllers/coach.controller.js:32	1
 message	COACH_STATUS_UPDATED_SUCCESSFULLY	0	"Coach status updated successfully."	controllers/super-admin.controller.js:79	1
@@ -121,7 +121,7 @@ message	COMPETITION_IS_REQUIRED	0	"Competition is required"	services/competition
 message	COMPETITION_MUST_BE_AN_ID	0	"competition must be an id"	routes/stats.routes.js:30	1
 message	COMPETITION_NAME_IS_REQUIRED	0	"Competition name is required"	validators/competition.validator.js:15	1
 message	COMPETITION_NAME_MUST_BE_BETWEEN_3_AND	0	"Competition name must be between 3 and 200 characters"	validators/competition.validator.js:15	2
-message	COMPETITION_NOT_FOUND	0	"Competition not found"	services/user/super-admin.service.js:1124	1
+message	COMPETITION_NOT_FOUND	0	"Competition not found"	services/user/super-admin.service.js:1176	1
 message	COMPETITION_PLACE_IS_REQUIRED	0	"Competition place is required"	validators/competition.validator.js:71	1
 message	COMPETITION_RESTORED	0	"Competition restored."	routes/superadmin-corrections.routes.js:54	1
 message	COMPETITION_SELECTED_SUCCESSFULLY_YOU_CAN_NOW_ADD	0	"Competition selected successfully. You can now add players."	controllers/coach.controller.js:130	1
@@ -177,7 +177,7 @@ message	EMAIL_PROVIDER_UNREACHABLE_OR_CREDENTIALS_REJECTED	0	"Email provider unr
 message	EMAIL_SERVICE_CONFIGURED_NO_HEALTH_CHECK_AVAILABLE	0	"Email service configured (no health check available)"	infrastructure/health-monitor.js:430	1
 message	EMAIL_SERVICE_NOT_CONFIGURED	0	"Email service not configured"	infrastructure/health-monitor.js:407	1
 message	EMAIL_SETTINGS_ARE_NOT_AVAILABLE_ON_THIS	0	"Email settings are not available on this server"	services/auth/password-helpdesk.service.js:166	1
-message	EMAILTYPE_MUST_BE_ONE_OF	1	"emailType must be one of: {0}"	services/user/super-admin.service.js:1166	2
+message	EMAILTYPE_MUST_BE_ONE_OF	1	"emailType must be one of: {0}"	services/user/super-admin.service.js:1220	2
 message	EMAILTYPE_MUST_BE_SELF_OR_GUARDIAN	0	"emailType must be self or guardian"	services/auth/account.service.js:226	4
 message	END_DATE_CANNOT_BE_BEFORE_START_DATE	0	"End date cannot be before start date"	models/Competition.js:98	2
 message	END_DATE_IS_REQUIRED	0	"End date is required"	services/competition/competition-request.service.js:86	1
@@ -243,7 +243,7 @@ message	INVALID_JUDGE_ACCOUNT_ID	0	"Invalid judge account ID"	validators/admin.v
 message	INVALID_JUDGE_TYPE	0	"Invalid judge type"	validators/admin.validator.js:235	2
 message	INVALID_PAYMENT_STATUS	0	"Invalid payment status"	services/competition/registration.service.js:473	1
 message	INVALID_PLAYER_ID	0	"Invalid player id"	services/superadmin/team-admin.service.js:266	1
-message	INVALID_RAZORPAY_WEBHOOK_SIGNATURE	0	"Invalid Razorpay webhook signature"	services/payment/payment.service.js:82	1
+message	INVALID_RAZORPAY_WEBHOOK_SIGNATURE	0	"Invalid Razorpay webhook signature"	services/payment/payment.service.js:86	1
 message	INVALID_REFRESH_TOKEN	0	"Invalid refresh token"	services/auth/token.service.js:283	1
 message	INVALID_REQUEST_ID	0	"Invalid request id"	routes/competition-request.routes.js:38	1
 message	INVALID_ROOM_ID	0	"Invalid room ID"	socket/socket.manager.js:545	1
@@ -287,7 +287,7 @@ message	JUDGE_UPDATED_SUCCESSFULLY	0	"Judge updated successfully"	controllers/ad
 message	LAST_NAME_IS_REQUIRED	0	"Last name is required"	routes/coach.routes.js:83	4
 message	LAST_NAME_MUST_BE_AT_MOST_50	0	"Last name must be at most 50 characters"	validators/judge.validator.js:55	2
 message	LAST_NAME_MUST_BE_BETWEEN_2_AND	0	"Last name must be between 2 and 50 characters"	validators/player.validator.js:97	2
-message	LATE_FEE_MUST_BE_A_NUMBER_OF	0	"Late fee must be a number of rupees, zero or more"	services/user/super-admin.service.js:86	1
+message	LATE_FEE_MUST_BE_A_NUMBER_OF	0	"Late fee must be a number of rupees, zero or more"	services/user/super-admin.service.js:92	1
 message	LATITUDE_MUST_BE_BETWEEN_90_AND_90	0	"latitude must be between -90 and 90"	validators/account.validator.js:44	1
 message	LEFT_COMPETITION_ROOM	0	"Left competition room"	socket/handlers/notification.handler.js:100	1
 message	LEVEL_MUST_BE	1	"Level must be {0}"	models/Competition.js:17	4
@@ -301,17 +301,17 @@ message	LUCKY_DRAW_CLEARED	0	"Lucky draw cleared"	controllers/tie-break-draw.con
 message	LUCKY_DRAW_RECORDED	0	"Lucky draw recorded"	controllers/tie-break-draw.controller.js:56	1
 message	MAX_TEAM_SIZE_MUST_BE_4_OR	0	"Max team size must be 4 or 6 players per age group"	validators/competition.validator.js:61	2
 message	MAX_TEAM_SIZE_MUST_BE_ONE_OF	1	"Max team size must be one of: {0}"	models/Competition.js:65	1
-message	MISSING_RAZORPAY_SIGNATURE	0	"Missing Razorpay signature"	services/payment/payment.service.js:38	1
+message	MISSING_RAZORPAY_SIGNATURE	0	"Missing Razorpay signature"	services/payment/payment.service.js:42	1
 message	MISSING_REQUIRED_FIELDS	1	"Missing required fields: {0}"	services/scoring/scoring.service.js:1616	1
 message	MISSING_REQUIRED_FIELDS_ROOMID_PLAYERID	0	"Missing required fields: roomId, playerId"	socket/handlers/scoring.handler.js:363	1
 message	MISSING_REQUIRED_FIELDS_ROOMID_PLAYERID_JUDGETYPE_SCORE	0	"Missing required fields: roomId, playerId, judgeType, score"	socket/handlers/scoring.handler.js:229	1
 message	MISSING_REQUIRED_FIELDS_ROOMID_PLAYERID_SCORES	0	"Missing required fields: roomId, playerId, scores"	socket/handlers/scoring.handler.js:428	1
-message	MISSING_REQUIRED_PAYMENT_DETAILS	0	"Missing required payment details"	services/user/coach.service.js:1232	5
+message	MISSING_REQUIRED_PAYMENT_DETAILS	0	"Missing required payment details"	services/user/coach.service.js:1240	5
 message	MUST_BE_A_BOOLEAN	1	"{0} must be a boolean"	validators/common.validator.js:272	2
 message	MUST_BE_A_NON_EMPTY_ARRAY	1	"{0} must be a non-empty array"	validators/performance-order.validator.js:38	1
 message	MUST_BE_A_NUMBER	1	"{0} must be a number"	validators/common.validator.js:252	1
 message	MUST_BE_A_STRING_OR_OBJECTID_RECEIVED	2	"{0} must be a string or ObjectId, received {1}"	utils/data/objectid.util.js:95	1
-message	MUST_BE_A_VALID_DATE	1	"{0} must be a valid date"	services/user/super-admin.service.js:49	4
+message	MUST_BE_A_VALID_DATE	1	"{0} must be a valid date"	services/user/super-admin.service.js:55	4
 message	MUST_BE_AN_AGE_GROUP	1	"{0} must be an age group"	validators/common.validator.js:192	1
 message	MUST_BE_AN_ARRAY_WITH_TO_ITEMS	3	"{0} must be an array with {1} to {2} items"	validators/common.validator.js:307	1
 message	MUST_BE_AT_MOST_CHARACTERS	2	"{0} must be at most {1} characters"	services/competition/competition-request.service.js:30	2
@@ -326,7 +326,7 @@ message	NEW_EMAIL_IS_REQUIRED	0	"New email is required"	validators/account.valid
 message	NEW_PASSWORD_MUST_BE_AT_LEAST_8	0	"New password must be at least 8 characters"	services/user/user.service.js:208	1
 message	NEW_PASSWORD_MUST_BE_DIFFERENT_FROM_THE	0	"New password must be different from the current one"	services/auth/account.service.js:190	2
 message	NO_EMAIL_CHANGE_IS_WAITING_FOR_A	0	"No email change is waiting for a code. Start again from your profile."	services/auth/account.service.js:270	1
-message	NO_MATCHING_ORDER_FOUND	0	"No matching order found"	services/payment/payment.service.js:97	3
+message	NO_MATCHING_ORDER_FOUND	0	"No matching order found"	services/payment/payment.service.js:101	3
 message	NO_MIGRATIONS_TO_ROLLBACK	0	"No migrations to rollback"	infrastructure/database/migration-runner.js:314	1
 message	NO_PENDING_MIGRATIONS	0	"No pending migrations"	infrastructure/database/migration-runner.js:256	1
 message	NO_REFRESH_TOKEN_PROVIDED	0	"No refresh token provided"	controllers/auth.controller.js:224	2
@@ -375,7 +375,7 @@ message	OTP_MUST_CONTAIN_ONLY_NUMBERS	0	"OTP must contain only numbers"	validato
 message	OTP_VERIFICATION_FAILED	0	"OTP verification failed"	services/auth/authentication.service.js:439	1
 message	PAGE_MUST_BE_A_PAGE_NUMBER	0	"page must be a page number"	validators/walk-in.validator.js:54	1
 message	PAGE_MUST_BE_A_POSITIVE_INTEGER	0	"Page must be a positive integer"	validators/common.validator.js:109	1
-message	PARENT_GUARDIAN_NAME_AND_PHONE_ARE_REQUIRED_0A4D25	0	"Parent/guardian name and phone are required for a player without their own email"	services/user/super-admin.service.js:1173	1
+message	PARENT_GUARDIAN_NAME_AND_PHONE_ARE_REQUIRED_0A4D25	0	"Parent/guardian name and phone are required for a player without their own email"	services/user/super-admin.service.js:1227	1
 message	PARENT_GUARDIAN_NAME_AND_PHONE_ARE_REQUIRED_13F3C4	0	"Parent/guardian name and phone are required for this account"	services/auth/account.service.js:165	1
 message	PARENT_GUARDIAN_NAME_IS_REQUIRED	0	"Parent/guardian name is required"	validators/player.validator.js:57	1
 message	PARENT_GUARDIAN_NAME_MUST_BE_BETWEEN_2	0	"Parent/guardian name must be between 2 and 100 characters"	validators/player.validator.js:57	1
@@ -389,16 +389,17 @@ message	PASSWORD_RESET_SUCCESSFULLY_YOU_CAN_NOW_LOG	0	"Password reset successful
 message	PASSWORD_RESET_YOU_CAN_NOW_SIGN_IN	0	"Password reset. You can now sign in with your Player ID."	controllers/account-request.controller.js:51	1
 message	PAUSES_MUST_BE_WHOLE_NUMBERS	0	"Pauses must be whole numbers"	socket/handlers/scoring.handler.js:377	1
 message	PAY_FROM_YOUR_DASHBOARD_PAY_FEES	0	"Pay from your dashboard (Pay Fees)."	services/walk-in/walk-in.service.js:1715	1
-message	PAYMENT_PLEASE_TRY_AGAIN_OR_CONTACT_SUPPORT	1	"Payment {0}. Please try again or contact support."	services/user/coach.service.js:1324	2
+message	PAYMENT_PLEASE_TRY_AGAIN_OR_CONTACT_SUPPORT	1	"Payment {0}. Please try again or contact support."	services/user/coach.service.js:1331	2
 message	PAYMENT_STATUS_IS_PENDING_COMPLETED_OR_FAILED	0	"Payment status is pending, completed or failed"	services/superadmin/entries-admin.service.js:217	1
-message	PAYMENT_VERIFICATION_FAILED_AMOUNT_MISMATCH	0	"Payment verification failed: Amount mismatch"	services/user/coach.service.js:1388	2
-message	PAYMENT_VERIFICATION_FAILED_CONFIGURATION_ERROR	0	"Payment verification failed: Configuration error"	services/payment/razorpay.gateway.js:113	1
-message	PAYMENT_VERIFICATION_FAILED_INVALID_SIGNATURE	0	"Payment verification failed: Invalid signature"	services/user/coach.service.js:1278	2
-message	PAYMENT_VERIFICATION_FAILED_ORDER_MISMATCH	0	"Payment verification failed: Order mismatch"	services/user/coach.service.js:1333	2
+message	PAYMENT_VERIFICATION_FAILED_AMOUNT_MISMATCH	0	"Payment verification failed: Amount mismatch"	services/payment/team-payment.js:60	2
+message	PAYMENT_VERIFICATION_FAILED_CONFIGURATION_ERROR	0	"Payment verification failed: Configuration error"	services/payment/razorpay.gateway.js:112	1
+message	PAYMENT_VERIFICATION_FAILED_INVALID_SIGNATURE	0	"Payment verification failed: Invalid signature"	services/user/coach.service.js:1287	2
+message	PAYMENT_VERIFICATION_FAILED_ORDER_MISMATCH	0	"Payment verification failed: Order mismatch"	services/user/coach.service.js:1340	2
+message	PAYMENT_VERIFICATION_FAILED_THE_TEAM	1	"Payment verification failed: the team {0}"	services/payment/team-payment.js:83	1
 message	PAYMENT_VERIFICATION_FAILED_THIS_PAYMENT_HAS_ALREADY	0	"Payment verification failed: this payment has already been used"	services/payment/razorpay.gateway.js:208	1
-message	PAYMENT_VERIFICATION_FAILED_THIS_PAYMENT_WAS_MADE	0	"Payment verification failed: this payment was made for a different registration"	services/payment/razorpay.gateway.js:188	1
-message	PAYMENT_VERIFICATION_FAILED_UNABLE_TO_VERIFY_PAYMENT	0	"Payment verification failed: Unable to verify payment status"	services/payment/razorpay.gateway.js:146	1
-message	PAYMENT_VERIFICATION_FAILED_UNABLE_TO_VERIFY_THE	0	"Payment verification failed: Unable to verify the order"	services/payment/razorpay.gateway.js:172	1
+message	PAYMENT_VERIFICATION_FAILED_THIS_PAYMENT_WAS_MADE	0	"Payment verification failed: this payment was made for a different registration"	services/payment/razorpay.gateway.js:187	1
+message	PAYMENT_VERIFICATION_FAILED_UNABLE_TO_VERIFY_PAYMENT	0	"Payment verification failed: Unable to verify payment status"	services/payment/razorpay.gateway.js:145	1
+message	PAYMENT_VERIFICATION_FAILED_UNABLE_TO_VERIFY_THE	0	"Payment verification failed: Unable to verify the order"	services/payment/razorpay.gateway.js:171	1
 message	PHONE_NUMBER_IS_REQUIRED	0	"Phone number is required"	validators/common.validator.js:329	2
 message	PHONE_NUMBER_MUST_CONTAIN_BETWEEN_10_AND	0	"Phone number must contain between 10 and 15 digits"	services/competition/competition-request.service.js:50	1
 message	PHOTO_MUST_BE_SMALLER_THAN_300_KB	0	"Photo must be smaller than 300 KB"	validators/judge.validator.js:100	1
@@ -432,7 +433,7 @@ message	PLAYER_REMOVED_FROM_TEAM_SUCCESSFULLY_D068DB	0	"Player removed from team
 message	PLAYER_SCORES_ARE_REQUIRED	0	"Player scores are required"	validators/scoring.validator.js:192	1
 message	PLAYER_SCORES_VALIDATION_FAILED	0	"Player scores validation failed"	services/scoring/scoring.service.js:644	1
 message	PLAYER_STATUS_UPDATED_SUCCESSFULLY	0	"Player status updated successfully"	controllers/admin.controller.js:228	1
-message	PLAYER_WITH_THIS_EMAIL_ALREADY_EXISTS	0	"Player with this email already exists"	services/user/super-admin.service.js:1176	1
+message	PLAYER_WITH_THIS_EMAIL_ALREADY_EXISTS	0	"Player with this email already exists"	services/user/super-admin.service.js:1230	1
 message	PLAYERID_IS_REQUIRED_TO_MARK_AN_ATHLETE	0	"playerId is required to mark an athlete absent"	controllers/admin.controller.js:519	1
 message	PLAYERIDS_MUST_BE_A_NON_EMPTY_ARRAY	0	"playerIds must be a non-empty array"	services/competition/performance-order.service.js:548	2
 message	PLAYERS_FROM_THIS_FORM_ARE_ALREADY_REGISTERED	0	"Players from this form are already registered; it cannot be cancelled. Finish it, or remove the players from the coach's entry."	services/walk-in/walk-in.service.js:1105	1
@@ -440,7 +441,7 @@ message	PLEASE_ENTER_A_VALID_EMAIL	0	"Please enter a valid email"	models/Admin.j
 message	PLEASE_PROVIDE_A_VALID_EMAIL_ADDRESS	0	"Please provide a valid email address"	validators/account.validator.js:54	5
 message	PROFILE_UPDATED	0	"Profile updated."	controllers/auth.controller.js:145	1
 message	PROFILE_UPDATED_SUCCESSFULLY	0	"Profile updated successfully"	controllers/judge.controller.js:70	1
-message	RAZORPAY_SECRET_IS_NOT_CONFIGURED	0	"Razorpay secret is not configured"	services/payment/payment.service.js:37	1
+message	RAZORPAY_SECRET_IS_NOT_CONFIGURED	0	"Razorpay secret is not configured"	services/payment/payment.service.js:41	1
 message	REASON_MUST_BE_BETWEEN_10_AND_500	0	"Reason must be between 10 and 500 characters"	validators/admin.validator.js:107	1
 message	REFRESH_TOKEN_EXPIRED	0	"Refresh token expired"	services/auth/token.service.js:298	1
 message	REFRESH_TOKEN_REUSE_DETECTED_PLEASE_LOG_IN	0	"Refresh token reuse detected. Please log in again."	services/auth/token.service.js:293	1
@@ -481,7 +482,7 @@ message	SELECT_AT_LEAST_ONE_COMPETITION_TYPE	0	"Select at least one competition 
 message	SEND_BETWEEN_0_AND_ROWS	1	"Send between 0 and {0} rows"	services/walk-in/walk-in.service.js:1217	1
 message	SESSION_ENDED_PLEASE_LOG_IN_AGAIN	0	"Session ended. Please log in again."	middleware/auth.middleware.js:200	3
 message	SESSION_EXPIRED_PLEASE_LOG_IN_AGAIN	0	"Session expired. Please log in again."	services/auth/token.service.js:306	1
-message	SET_A_LAST_DATE_TO_PAY_FEES	0	"Set a last date to pay fees before setting a late fee amount"	services/user/super-admin.service.js:138	1
+message	SET_A_LAST_DATE_TO_PAY_FEES	0	"Set a last date to pay fees before setting a late fee amount"	services/user/super-admin.service.js:144	1
 message	SET_YOUR_DEFAULT_PLAYER_PASSWORD_ON_YOUR	0	"Set your default player password on your profile first"	services/user/coach-player.service.js:136	1
 message	SIGNED_OUT_EVERYWHERE	0	"Signed out everywhere."	routes/superadmin-corrections.routes.js:75	1
 message	SOMETHING_CHANGED_SINCE_THE_PREVIEW_CHECK_THE	0	"Something changed since the preview. Check the new preview and confirm again."	services/walk-in/walk-in.service.js:876	1
@@ -503,7 +504,7 @@ message	SUCCESSFULLY_LEFT_SCORING_ROOM	0	"Successfully left scoring room"	socket
 message	SUCCESSFULLY_ROLLED_BACK_MIGRATION	1	"Successfully rolled back migration: {0}"	infrastructure/database/migration-runner.js:327	1
 message	SUPER_ADMIN_ONLY	0	"Super Admin only"	services/certificates/certificate-mail.service.js:331	1
 message	SUPER_ADMINS_HAVE_ACCESS_TO_ALL_COMPETITIONS	0	"Super admins have access to all competitions"	services/user/admin.service.js:190	1
-message	TEAM_ALREADY_HAS_A_COACH_ASSIGNED	0	"Team already has a coach assigned"	services/user/coach.service.js:1582	1
+message	TEAM_ALREADY_HAS_A_COACH_ASSIGNED	0	"Team already has a coach assigned"	services/user/coach.service.js:1513	1
 message	TEAM_APPEARS_MORE_THAN_ONCE_IN_THE	1	"Team {0} appears more than once in the order"	services/competition/performance-order.service.js:485	1
 message	TEAM_APPROVED_SUCCESSFULLY	0	"Team approved successfully"	controllers/admin.controller.js:182	1
 message	TEAM_CREATED_SUCCESSFULLY	0	"Team created successfully"	controllers/team.controller.js:41	1
@@ -511,7 +512,7 @@ message	TEAM_CREATED_SUCCESSFULLY_YOU_CAN_NOW_REGISTER	0	"Team created successfu
 message	TEAM_DATA_IS_REQUIRED	0	"Team data is required"	services/user/coach.service.js:158	1
 message	TEAM_DELETED_SUCCESSFULLY_61C2D2	0	"Team deleted successfully."	controllers/super-admin.controller.js:114	1
 message	TEAM_DELETED_SUCCESSFULLY_EE0DB2	0	"Team deleted successfully"	controllers/team.controller.js:57	1
-message	TEAM_DOES_NOT_BELONG_TO_THE_SPECIFIED	0	"Team does not belong to the specified competition"	services/user/super-admin.service.js:1130	1
+message	TEAM_DOES_NOT_BELONG_TO_THE_SPECIFIED	0	"Team does not belong to the specified competition"	services/user/super-admin.service.js:1182	2
 message	TEAM_HAS_NOT_BEEN_SUBMITTED_BY_COACH	0	"Team has not been submitted by coach yet"	services/user/judge.service.js:445	1
 message	TEAM_ID_IS_REQUIRED	0	"Team ID is required"	validators/admin.validator.js:185	9
 message	TEAM_IS_ALREADY_APPROVED	0	"Team is already approved"	services/user/admin.service.js:1269	1
@@ -551,7 +552,7 @@ message	THAT_PLAYER_IS_NOT_A_QUALIFIER_OF	0	"That player is not a qualifier of t
 message	THE_ADMIN_ACCOUNT_FOR_IS_DEACTIVATED_ACTIVATE	1	"The Admin account for {0} is deactivated. Activate it, or pick another admin."	services/competition/competition-request.service.js:205	1
 message	THE_CODE_IS_6_DIGITS	0	"The code is 6 digits"	validators/account.validator.js:66	2
 message	THE_COMPETITION_LEVEL_IS_MISSING	0	"The competition level is missing"	services/team/player-team.service.js:76	1
-message	THE_COMPETITION_OPENING_DATE_MUST_BE_BEFORE	0	"The competition opening date must be before the competition start date"	services/user/super-admin.service.js:122	1
+message	THE_COMPETITION_OPENING_DATE_MUST_BE_BEFORE	0	"The competition opening date must be before the competition start date"	services/user/super-admin.service.js:128	1
 message	THE_DRAW_MUST_NAME_EXACTLY_THE_TIED	0	"The draw must name exactly the tied players"	services/scoring/qualification.service.js:500	1
 message	THE_EXCEL_FILE_IS_LARGER_THAN_1	0	"The Excel file is larger than 1 MB"	services/walk-in/excel.service.js:150	1
 message	THE_FILE_IS_EMPTY	0	"The file is empty"	services/certificates/certificate-template.service.js:176	1
@@ -560,10 +561,11 @@ message	THE_FORM_READER_COULD_NOT_BE_REACHED	0	"The form reader could not be rea
 message	THE_FORM_READER_IS_BUSY_TRY_AGAIN	0	"The form reader is busy. Try again in a moment."	services/walk-in/ocr.client.js:77	2
 message	THE_FORM_READER_IS_NOT_SET_UP	0	"The form reader is not set up on this server. Enter the form by hand."	services/walk-in/ocr.client.js:101	1
 message	THE_IMPORT_ANSWERS_COULD_NOT_BE_READ	0	"The import answers could not be read"	services/walk-in/walk-in.service.js:598	1
-message	THE_LAST_DATE_TO_PAY_FEES_CANNOT	0	"The last date to pay fees cannot be before the competition opening date"	services/user/super-admin.service.js:105	1
-message	THE_LAST_DATE_TO_PAY_FEES_MUST_488D03	0	"The last date to pay fees must be before the competition end date"	services/user/super-admin.service.js:128	1
-message	THE_LAST_DATE_TO_PAY_FEES_MUST_8DABDE	0	"The last date to pay fees must be before the competition start date"	services/user/super-admin.service.js:125	1
+message	THE_LAST_DATE_TO_PAY_FEES_CANNOT	0	"The last date to pay fees cannot be before the competition opening date"	services/user/super-admin.service.js:111	1
+message	THE_LAST_DATE_TO_PAY_FEES_MUST_488D03	0	"The last date to pay fees must be before the competition end date"	services/user/super-admin.service.js:134	1
+message	THE_LAST_DATE_TO_PAY_FEES_MUST_8DABDE	0	"The last date to pay fees must be before the competition start date"	services/user/super-admin.service.js:131	1
 message	THE_PASSWORD_HELP_DESK_IS_SWITCHED_OFF	0	"The Password Help Desk is switched off"	routes/password-helpdesk.routes.js:47	1
+message	THE_PLAYER_S_DETAILS_CAN_NO_LONGER	0	"the player's details can no longer be read"	services/user/super-admin.service.js:1141	1
 message	THE_PLAYERS_SHEET_HAS_NO_PLAYERS	0	"The Players sheet has no players"	services/walk-in/excel.service.js:449	1
 message	THE_PLAYERS_SHEET_S_COLUMNS_WERE_CHANGED	1	"The Players sheet's columns were changed (\"{0}\" is missing). Use the template as it is."	services/walk-in/excel.service.js:404	1
 message	THE_PUBLIC_CODE_IS_3_24_LETTERS	0	"The public code is 3–24 letters, digits or dashes"	services/certificates/certificate.service.js:210	1
@@ -574,7 +576,7 @@ message	THE_SQUAD_IS_FULL_TICK_ALLOW_A_6F3F0F	2	"The {0} {1} squad is full. Tick
 message	THE_START_DATE_HAS_PASSED_REJECT_THIS	0	"The start date has passed. Reject this request and ask for new dates."	services/competition/competition-request.service.js:166	1
 message	THE_START_DATE_MUST_BE_IN_THE	0	"The start date must be in the future"	services/competition/competition-request.service.js:87	1
 message	THE_SUPER_ADMIN_ACCOUNT_CANNOT_BE_DEACTIVATED	0	"The Super Admin account cannot be deactivated"	services/superadmin/accounts-admin.service.js:280	2
-message	THE_SUPER_ADMIN_ACCOUNT_CANNOT_BE_DELETED	0	"The Super Admin account cannot be deleted"	services/user/super-admin.service.js:257	1
+message	THE_SUPER_ADMIN_ACCOUNT_CANNOT_BE_DELETED	0	"The Super Admin account cannot be deleted"	services/user/super-admin.service.js:263	1
 message	THE_SUPER_ADMIN_PASSWORD_IS_CHANGED_FROM	0	"The Super Admin password is changed from your own profile"	services/superadmin/accounts-admin.service.js:249	1
 message	THERE_ARE_NO_PLAYERS_ON_THIS_FORM	0	"There are no players on this form"	services/walk-in/walk-in.service.js:1613	1
 message	THERE_IS_NOTHING_TO_PAY_EVERY_PLAYER	0	"There is nothing to pay — every player is already paid for. Submit the team instead."	services/user/coach.service.js:864	3
@@ -654,7 +656,7 @@ message	VALIDATION_ERROR	0	"Validation error"	middleware/validation.middleware.j
 message	VALIDATION_FAILED	0	"Validation failed"	routes/team.routes.js:42	1
 message	WE_COULD_NOT_APPROVE_REASON_YOU_CAN	2	"We could not approve \"{0}\".\n\nReason: {1}\n\nYou can change the details and send a new request."	services/competition/competition-request.service.js:226	1
 message	WE_SENT_A_6_DIGIT_CODE_TO	1	"We sent a 6-digit code to {0}."	controllers/auth.controller.js:170	1
-message	WEBHOOK_EVENT_IGNORED	0	"Webhook event ignored"	services/payment/payment.service.js:92	1
+message	WEBHOOK_EVENT_IGNORED	0	"Webhook event ignored"	services/payment/payment.service.js:96	1
 message	WEBHOOK_PROCESSED_SUCCESSFULLY	0	"Webhook processed successfully."	controllers/payment.controller.js:33	1
 message	WITH_ID_NOT_FOUND	2	"{0} with id '{1}' not found"	errors/not-found.error.js	1
 message	YEAR_IS_REQUIRED	0	"Year is required"	validators/competition.validator.js:78	1
@@ -671,6 +673,7 @@ message	YOU_CAN_ONLY_UPDATE_YOUR_OWN_TEAMS	0	"You can only update your own teams
 message	YOU_CANNOT_VIEW_THIS_TEAM_REGISTRATION	0	"You cannot view this team registration"	services/competition/registration.service.js:559	1
 message	YOU_DO_NOT_HAVE_PERMISSION_TO_REGISTER	0	"You do not have permission to register this team"	services/user/coach.service.js:211	1
 message	YOU_HAVE_USED_ALL_EDITS_FOR_ASK	2	"You have used all {0} edits for {1}. Ask the admin to restore your edits."	services/scoring/scoring.service.js:1918	1
+message	YOUR_PAYMENT_IS_NOT_CONFIRMED_YET_PLEASE	0	"Your payment is not confirmed yet. Please do not pay again. If the entry does not show as paid in a few minutes, contact support."	services/payment/razorpay.gateway.js:237	1
 resource	"Account"	services/auth/account.service.js:102	2
 resource	"Admin"	services/competition/competition-request.service.js:173	12
 resource	"Age group"	services/scoring/scoring.service.js:1515	1
@@ -682,10 +685,10 @@ resource	"Co-coach"	services/superadmin/team-admin.service.js:201	2
 resource	"Coach"	services/superadmin/team-admin.service.js:55	9
 resource	"Coach not found"	services/user/coach.service.js:976	2
 resource	"Competition"	services/auth/authentication.service.js:576	42
-resource	"Competition not found"	services/user/coach.service.js:814	5
+resource	"Competition not found"	services/user/coach.service.js:814	4
 resource	"Competition request"	services/competition/competition-request.service.js:142	1
 resource	"Conflict"	services/team/player-team-admin.service.js:251	1
-resource	"Deleted competition"	services/user/super-admin.service.js:574	1
+resource	"Deleted competition"	services/user/super-admin.service.js:580	1
 resource	"Final"	services/scoring/qualification.service.js:450	1
 resource	"Finalists for this category"	services/competition/performance-order.service.js:375	1
 resource	"History entry"	services/superadmin/correction.service.js:191	1
@@ -702,7 +705,7 @@ resource	"Score row"	services/superadmin/score-correction.service.js:113	2
 resource	"Score sheet"	services/superadmin/score-correction.service.js:111	2
 resource	"Squad entry"	services/superadmin/entries-admin.service.js:160	2
 resource	"Submitted teams for this category"	services/competition/performance-order.service.js:368	1
-resource	"Super admin account"	services/user/super-admin.service.js:198	1
+resource	"Super admin account"	services/user/super-admin.service.js:204	1
 resource	"Team"	services/competition/registration.service.js:66	21
 resource	"Team in this category"	services/competition/performance-order.service.js:554	1
 resource	"Team not found"	services/user/coach.service.js:1019	4

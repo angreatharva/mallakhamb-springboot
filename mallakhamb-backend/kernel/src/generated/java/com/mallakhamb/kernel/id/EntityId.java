@@ -25,6 +25,7 @@ public sealed interface EntityId
                 PasswordResetRequestId,
                 PerformanceOrderId,
                 PlayerId,
+                PlayerPaymentOrderId,
                 PlayerTeamConflictId,
                 QualificationId,
                 RefreshTokenId,

@@ -14,7 +14,7 @@ import org.bson.Document;
 
 /**
  * tools/node/contract/razorpay-fake.js in Java, on the same contract/razorpay-fake.json: orders created (refused for
- * {@code refuseTeamName}), payments and orders fetched, and each request written to {@code e2e_razorpay} as
+ * {@code refuseTeamName}), payments and orders fetched, payments captured, and each request written to {@code e2e_razorpay} as
  * {@code { method, path, keyId, body }}, so the replay compares what both servers sent.
  */
 public final class RazorpayFake implements AutoCloseable {
@@ -22,6 +22,7 @@ public final class RazorpayFake implements AutoCloseable {
     private final HttpServer server;
     private final MongoClient client;
     private int orders;
+    private final java.util.Set<String> captured = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     public RazorpayFake(int port, String mongoUri, String db) throws IOException {
         Document canned =
@@ -64,12 +65,29 @@ public final class RazorpayFake implements AutoCloseable {
                                 .append("notes", notes));
                 return;
             }
+            if ("POST".equals(exchange.getRequestMethod()) && p.length == 5 && "capture".equals(p[4])) {
+                String how = canned.get("capture", Document.class).getString(p[3]);
+                if (how != null) {
+                    captured.add(p[3]);
+                }
+                boolean taken = "taken".equals(how);
+                send(
+                        exchange,
+                        taken ? 200 : 400,
+                        taken ? entity(canned.get("payments", Document.class), p[3]) : missing);
+                return;
+            }
             Document found = "GET".equals(exchange.getRequestMethod()) && p.length == 4
-                    ? canned.get(p[2], new Document()).get(p[3], Document.class)
+                    ? entity(canned.get(p[2], new Document()), p[3])
                     : null;
             send(exchange, found == null ? 400 : 200, found == null ? missing : found);
         });
         server.start();
+    }
+
+    private Document entity(Document all, String id) {
+        Document found = all.get(id, Document.class);
+        return found == null || !captured.contains(id) ? found : new Document(found).append("status", "captured");
     }
 
     String url() {

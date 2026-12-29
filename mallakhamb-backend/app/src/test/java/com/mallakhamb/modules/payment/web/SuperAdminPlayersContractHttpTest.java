@@ -14,7 +14,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
-/** {@code contract/saplayerpay.json} (tools/node/contract/coachpay.js): the coach paying for their own team (Razorpay through a local fake, RazorpayFake; the discount code; the no-charge resubmit). */
+/** {@code contract/saplayerpay.json} (tools/node/contract/saplayerpay.js): the Super Admin adding an athlete, free or paid (Razorpay through a local fake, RazorpayFake), and the webhook finishing a paid add. */
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {
@@ -28,6 +28,7 @@ import org.springframework.test.context.DynamicPropertySource;
             "EMAIL_CAPTURE=true",
             "RAZORPAY_KEY_ID=rzp_test_twinrun",
             "RAZORPAY_KEY_SECRET=twinrun-only-not-a-secret-rzp",
+            "RAZORPAY_WEBHOOK_SECRET=twinrun-only-webhook-secret",
             "mallakhamb.razorpay.host=http://127.0.0.1:" + SuperAdminPlayersContractHttpTest.FAKE_PORT,
             "JWT_SECRET=" + LoginContractTestBase.TWIN_JWT_SECRET,
             "CSRF_SECRET=" + LoginContractTestBase.TWIN_CSRF_SECRET,
@@ -38,8 +39,14 @@ import org.springframework.test.context.DynamicPropertySource;
 class SuperAdminPlayersContractHttpTest extends StepsContractTestBase {
 
     private static final int PORT = 27199;
-    private static final List<String> COLLECTIONS =
-            List.of("competitions", "players", "transactions", "e2e_razorpay", "e2e_outbox", "emailsendlogs");
+    private static final List<String> COLLECTIONS = List.of(
+            "competitions",
+            "players",
+            "transactions",
+            "playerpaymentorders",
+            "e2e_razorpay",
+            "e2e_outbox",
+            "emailsendlogs");
     static final int FAKE_PORT = 5172;
     private static PrivateMongod mongod;
     private static RazorpayFake fake;
@@ -47,7 +54,7 @@ class SuperAdminPlayersContractHttpTest extends StepsContractTestBase {
     @DynamicPropertySource
     static void mongo(DynamicPropertyRegistry registry) throws Exception {
         if (PrivateMongod.binary() != null && mongod == null) {
-            mongod = PrivateMongod.start(PORT);
+            mongod = PrivateMongod.startReplicaSet(PORT);
             fake = new RazorpayFake(FAKE_PORT, mongod.uri(DB), DB);
         }
         registry.add("MONGODB_URI", () -> mongod == null ? "mongodb://127.0.0.1:1/" + DB : mongod.uri(DB));

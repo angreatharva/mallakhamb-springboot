@@ -1,12 +1,18 @@
 package com.mallakhamb.testing;
 
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
+import com.mongodb.client.MongoDatabase;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.Socket;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.List;
 import java.util.stream.Stream;
+import org.bson.Document;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -48,6 +54,30 @@ public final class PrivateMongod {
 
     /** Starts mongod on {@code port}; fails if the port is taken or there is no binary. */
     public static PrivateMongod start(int port) throws IOException, InterruptedException {
+        return start(port, List.of());
+    }
+
+    /** As {@link #start}, a one-member replica set as the port kit runs Node on: what a transaction needs. */
+    public static PrivateMongod startReplicaSet(int port) throws IOException, InterruptedException {
+        PrivateMongod mongod = start(port, List.of("--replSet", "rs0"));
+        try (MongoClient client = MongoClients.create("mongodb://127.0.0.1:" + port + "/?directConnection=true")) {
+            MongoDatabase admin = client.getDatabase("admin");
+            admin.runCommand(new Document(
+                    "replSetInitiate",
+                    new Document("_id", "rs0")
+                            .append("members", List.of(new Document("_id", 0).append("host", "127.0.0.1:" + port)))));
+            long deadline = System.currentTimeMillis() + 30_000;
+            while (!admin.runCommand(new Document("hello", 1)).getBoolean("isWritablePrimary", false)) {
+                if (System.currentTimeMillis() > deadline) {
+                    throw new IllegalStateException("the replica set on " + port + " has no primary");
+                }
+                Thread.sleep(200);
+            }
+        }
+        return mongod;
+    }
+
+    private static PrivateMongod start(int port, List<String> more) throws IOException, InterruptedException {
         if (port == 27017) {
             throw new IllegalArgumentException("27017 is the owner's MongoDB");
         }
@@ -65,17 +95,19 @@ public final class PrivateMongod {
             }
         }
         Path dbPath = Files.createTempDirectory("twin-test-mongod-");
-        Process mongod = new ProcessBuilder(
-                        binary.toString(),
-                        "--port",
-                        String.valueOf(port),
-                        "--bind_ip",
-                        "127.0.0.1",
-                        "--dbpath",
-                        dbPath.toString(),
-                        "--setParameter",
-                        "ttlMonitorEnabled=false",
-                        "--quiet")
+        List<String> command = new ArrayList<>(List.of(
+                binary.toString(),
+                "--port",
+                String.valueOf(port),
+                "--bind_ip",
+                "127.0.0.1",
+                "--dbpath",
+                dbPath.toString(),
+                "--setParameter",
+                "ttlMonitorEnabled=false",
+                "--quiet"));
+        command.addAll(more);
+        Process mongod = new ProcessBuilder(command)
                 .redirectErrorStream(true)
                 .redirectOutput(dbPath.resolve("mongod.log").toFile())
                 .start();

@@ -4,12 +4,8 @@ import com.mallakhamb.engines.js.Js;
 import com.mallakhamb.platform.config.AppProperties;
 import com.mallakhamb.platform.error.ApiException;
 import com.mallakhamb.platform.error.ErrorCode;
-import com.mallakhamb.platform.json.JsStrings;
 import com.mallakhamb.platform.json.JsValues;
 import com.mallakhamb.platform.metrics.Metrics;
-import com.mallakhamb.platform.mongo.MongooseCompat;
-import com.mongodb.client.model.FindOneAndUpdateOptions;
-import com.mongodb.client.model.ReturnDocument;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.Clock;
@@ -18,18 +14,19 @@ import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.regex.Pattern;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
-import org.bson.Document;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 
 /**
- * payment.service.js: a Razorpay webhook checked against its signature, then a captured or failed payment written to
- * the registration holding that order, and recorded as a transaction.
+ * payment.service.js: a Razorpay webhook checked against its signature, then a captured or failed payment applied
+ * to the entry that placed the order (or, for a Super Admin's order, the player added) and recorded as a transaction.
+ * It does what the browser does, in either order, so a payment counts even when the browser never comes back.
  */
 @Service
 public class PaymentWebhooks {
@@ -38,18 +35,27 @@ public class PaymentWebhooks {
     public static final String IGNORED = "Webhook event ignored";
     public static final String NO_MATCH = "No matching order found";
 
-    private final MongoTemplate mongo;
-    private final MongooseCompat compat;
+    private static final Pattern OBJECT_ID = Pattern.compile("[0-9a-fA-F]{24}");
+
+    private final TeamPayments teams;
+    private final PlayerAdditions players;
+    private final RazorpayGateway gateway;
     private final AppProperties properties;
     private final Clock clock;
     private final Metrics metrics;
     private volatile boolean warnedKeySecretFallback;
 
     PaymentWebhooks(
-            MongoTemplate mongo, MongooseCompat compat, AppProperties properties, Clock clock, Metrics metrics) {
+            TeamPayments teams,
+            PlayerAdditions players,
+            RazorpayGateway gateway,
+            AppProperties properties,
+            Clock clock,
+            Metrics metrics) {
         this.metrics = metrics;
-        this.mongo = mongo;
-        this.compat = compat;
+        this.teams = teams;
+        this.players = players;
+        this.gateway = gateway;
         this.properties = properties;
         this.clock = clock;
     }
@@ -116,97 +122,125 @@ public class PaymentWebhooks {
             log.warn("Webhook carried no order id");
             return NO_MATCH;
         }
-        Map<?, ?> entity = entityAt instanceof Map<?, ?> m ? m : Map.of();
-        Object amountAt = at(entity, "amount");
-        double rupees = Js.toNumber(amountAt) / 100;
-        boolean hasAmount = Double.isFinite(Js.toNumber(amountAt));
-        String status = event.equals("payment.captured") ? "completed" : "failed";
-        Object paymentId = at(entity, "id");
-        Date now = new Date(clock.millis());
-        Map<String, Object> fields = new LinkedHashMap<>();
-        fields.put("paymentStatus", status);
-        if (status.equals("completed")) {
-            fields.put("paymentGateway", "razorpay");
-            if (!Js.isUndefined(paymentId)) {
-                fields.put("paymentId", castString(paymentId));
+        Map<?, ?> payment = (Map<?, ?>) entityAt; // it held the order id
+        boolean captured = event.equals("payment.captured");
+        TeamPayments.Loaded entry = teams.byOrder(orderId);
+        if (entry == null) {
+            // Not a team's order: perhaps the Super Admin adding one player.
+            if (captured && (players.completePayment(payment) || recordUnmatched(payment, orderId))) {
+                return null;
             }
-            fields.put("paymentVerifiedAt", now);
-            if (hasAmount) {
-                fields.put("paymentAmount", TeamPayments.bson(rupees));
-            }
-        }
-        Object order = castString(orderId);
-        Document match = applyResult(order, fields, now);
-        Map<?, ?> registration = null;
-        for (Object rt : match == null ? List.of() : match.getList("registeredTeams", Object.class, List.of())) {
-            // Node compares the stored id with the one it was sent, strictly
-            if (rt instanceof Map<?, ?> r && java.util.Objects.equals(r.get("paymentOrderId"), orderId)) {
-                registration = r;
-                break;
-            }
-        }
-        if (match == null || registration == null) {
-            log.info("No matching order found for webhook");
+            log.warn("No matching order found for webhook");
             return NO_MATCH;
         }
+        // Any failure below is thrown: Razorpay redelivers until it gets a 200, and every step is safe to repeat.
+        String problem = null;
+        if (captured) {
+            problem = applyCaptured(entry, payment, orderId);
+        } else {
+            teams.markPaymentFailed(entry);
+        }
+        Map<?, ?> registration = entry.registration();
         Map<String, Object> tx = new LinkedHashMap<>();
         tx.put("source", "coach");
-        tx.put("type", "team_submission");
-        tx.put("competition", match.get("_id"));
+        tx.put("type", problem == null ? "team_submission" : "other");
+        tx.put("competition", entry.competition().get("_id"));
         tx.put("team", registration.get("team"));
         tx.put("coach", registration.get("coach"));
-        if (hasAmount) {
-            tx.put("amount", TeamPayments.bson(rupees));
+        Object recordedBy = Objects.requireNonNull(TeamPayments.order(registration, orderId))
+                .get("recordedBy");
+        if (recordedBy != null) {
+            tx.put("recordedBy", recordedBy);
         }
-        tx.put("paymentStatus", status);
-        tx.put("description", "Razorpay " + event + " reconciled from webhook");
-        Map<String, Object> metadata = new LinkedHashMap<>();
-        metadata.put("razorpay_event", event);
-        metadata.put("razorpay_order_id", jsBson(orderId));
-        if (!Js.isUndefined(paymentId)) {
-            metadata.put("razorpay_payment_id", jsBson(paymentId)); // undefined is dropped when stored
+        tx.put("amount", TeamPayments.bson(Js.toNumber(at(payment, "amount")) / 100)); // Razorpay reports paise
+        tx.put("paymentStatus", captured ? "completed" : "failed");
+        tx.put(
+                "description",
+                problem == null
+                        ? "Razorpay " + event + " reconciled from webhook"
+                        : "Needs review: money received but not used for the entry — " + problem);
+        tx.put("metadata", metadata(event, orderId, payment, problem != null));
+        teams.recordPayment(tx);
+        if (problem == null) {
+            log.info("Razorpay webhook reconciled (event={})", event);
+        } else {
+            log.error("Razorpay payment needs review (event={}): {}", event, problem);
         }
-        metadata.put("reconciledAt", now);
-        tx.put("metadata", metadata);
-        try {
-            compat.insertOne(mongo.getDb(), "Transaction", tx);
-        } catch (RuntimeException e) {
-            // the registration is updated; a 5xx would only make Razorpay redeliver an applied event
-            log.info("Webhook transaction not recorded: {}", e.getClass().getSimpleName());
-        }
-        log.info("Razorpay webhook reconciled");
         return null;
     }
 
     /**
-     * CompetitionRepository {@code applyPaymentWebhookResult}: one {@code findOneAndUpdate} by order id, the
-     * registration matched by an array filter, the meet's id and registrations after the write.
+     * {@code recordUnmatchedPayment}: money for a team order no entry holds any more (the coach withdrew while paying,
+     * and the saved orders went with the entry), recorded for review from the notes we wrote on Razorpay's order. False
+     * when the order is not for a team at a meet here.
      */
-    private @Nullable Document applyResult(Object orderId, Map<String, Object> fields, Date now) {
-        Document set = new Document();
-        fields.forEach((k, v) -> set.put("registeredTeams.$[registration]." + k, v));
-        set.put("updatedAt", now);
-        return mongo.getDb()
-                .getCollection("competitions")
-                .findOneAndUpdate(
-                        new Document("registeredTeams.paymentOrderId", orderId)
-                                .append("isDeleted", new Document("$ne", true)),
-                        new Document("$set", set),
-                        new FindOneAndUpdateOptions()
-                                .arrayFilters(List.of(new Document("registration.paymentOrderId", orderId)))
-                                .returnDocument(ReturnDocument.AFTER)
-                                .projection(new Document("_id", 1).append("registeredTeams", 1)));
+    private boolean recordUnmatched(Map<?, ?> payment, Object orderId) {
+        Object notes = gateway.fetchOrder(JsValues.string(orderId)).get("notes");
+        for (String key : List.of("competitionId", "coachId", "teamId")) {
+            if (!(at(notes, key) instanceof String id && OBJECT_ID.matcher(id).matches())) {
+                return false;
+            }
+        }
+        if (teams.meet(at(notes, "competitionId")) == null) {
+            return false;
+        }
+        Map<String, Object> tx = new LinkedHashMap<>();
+        tx.put("source", "coach");
+        tx.put("type", "other");
+        tx.put("competition", at(notes, "competitionId"));
+        tx.put("team", at(notes, "teamId"));
+        tx.put("coach", at(notes, "coachId"));
+        if (JsValues.truthy(JsValues.get(notes, "recordedBy"))) {
+            tx.put("recordedBy", at(notes, "recordedBy"));
+        }
+        tx.put("amount", TeamPayments.bson(Js.toNumber(at(payment, "amount")) / 100));
+        tx.put("paymentStatus", "completed");
+        tx.put("description", "Needs review: money received but the team is no longer entered");
+        tx.put("metadata", metadata("payment.captured", orderId, payment, true));
+        teams.recordPayment(tx);
+        log.error("Razorpay payment needs review: the team is no longer entered");
+        return true;
     }
 
-    /** Mongoose's String cast of a {@code trim: true} path: a string trimmed, a number or boolean as JS writes it. */
-    private static Object castString(Object v) {
-        if (v instanceof String s) {
-            return JsStrings.trim(s);
+    private Map<String, Object> metadata(Object event, Object orderId, Map<?, ?> payment, boolean needsReview) {
+        Map<String, Object> metadata = new LinkedHashMap<>();
+        metadata.put("razorpay_event", event);
+        metadata.put("razorpay_order_id", orderId);
+        Object paymentId = at(payment, "id");
+        if (!Js.isUndefined(paymentId)) {
+            metadata.put("razorpay_payment_id", jsBson(paymentId)); // undefined is dropped when stored
         }
-        if (v instanceof Number || v instanceof Boolean) {
-            return JsValues.string(v);
+        metadata.put("reconciledAt", new Date(clock.millis()));
+        if (needsReview) {
+            metadata.put("needsReview", true);
         }
-        return v;
+        return metadata;
+    }
+
+    /**
+     * {@code applyCapturedPayment}: the team submitted as the coach's browser would have; why the money could not be
+     * used (a second payment, or an amount the squad does not owe), or null when all is well.
+     */
+    private @Nullable String applyCaptured(TeamPayments.Loaded entry, Map<?, ?> payment, Object orderId) {
+        // Already applied. Checked by payment, not by isSubmitted: a redelivery must not submit again a team the
+        // Super Admin has since reopened.
+        Object paymentId = at(payment, "id");
+        if (Objects.equals(at(entry.registration(), "paymentId"), paymentId)
+                || teams.recordedPayment(Js.isUndefined(paymentId) ? null : jsBson(paymentId)) != null) {
+            return null;
+        }
+        if (JsValues.truthy(entry.registration().get("isSubmitted"))) {
+            return "the team was already submitted";
+        }
+        try {
+            teams.completeTeamEntry(entry, payment, orderId, Map.of());
+            return null;
+        } catch (ApiException e) {
+            if (e.code() == ErrorCode.VALIDATION_ERROR) {
+                return e.getMessage();
+            }
+            throw e;
+        }
     }
 
     /** A parsed JSON value as js-bson writes it into a Mixed path: whole numbers as int32, all the way down. */
