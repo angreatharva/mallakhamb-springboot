@@ -24,7 +24,7 @@ class RouteSecurityManifestTest {
         }
         List<JsonNode> ops = new ArrayList<>();
         manifest.get("operations").forEach(ops::add);
-        assertThat(ops).hasSize(371);
+        assertThat(ops).hasSize(376);
         Set<String> ids = new HashSet<>();
         Set<Capability> used = EnumSet.noneOf(Capability.class);
         for (JsonNode op : ops) {
