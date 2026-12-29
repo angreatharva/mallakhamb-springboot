@@ -63,6 +63,8 @@ class ConfigManager {
         // it triggered. Refused with any provider that really sends.
         capture: this.getBoolean('EMAIL_CAPTURE', false),
         from: this.getString('EMAIL_USER', ''),
+        // Who hears about a new competition request (/host-competition). Empty = nobody is mailed.
+        competitionRequestEmails: this.getArray('COMPETITION_REQUEST_EMAILS', []),
         nodemailer: {
           host: this.getString('EMAIL_HOST', 'smtp.gmail.com'),
           port: this.getNumber('EMAIL_PORT', 587),
@@ -206,6 +208,10 @@ class ConfigManager {
         url: this.getString('OCR_URL', ''),
         token: this.getString('OCR_TOKEN', ''),
         timeoutMs: this.getNumber('OCR_TIMEOUT_MS', 60000),
+      },
+      // Google Geocoding, for "competitions near me". Empty key = off: people pick a place by hand.
+      geocoding: {
+        apiKey: this.getString('GOOGLE_GEOCODING_API_KEY', ''),
       },
       observability: {
         /**

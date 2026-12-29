@@ -25,6 +25,7 @@ public final class VocabularyTypes {
             CertificationLevel.class,
             ChampionshipType.class,
             CompetitionLevel.class,
+            CompetitionRequestStatus.class,
             CompetitionStatus.class,
             CompetitionType.class,
             ElementClass.class,

@@ -25,6 +25,7 @@ const CONCEPTS = {
   EmailType: { field: 'Player.emailType' },
   AccountRequestKind: { field: 'AccountRequest.kind' },
   AccountRequestStatus: { field: 'AccountRequest.status' },
+  CompetitionRequestStatus: { field: 'CompetitionRequest.status' },
   QualificationStatus: { field: 'Qualification.status' },
   SkipReason: { field: 'Qualification.skipped[].reason' },
   TransactionSource: { field: 'Transaction.source' },

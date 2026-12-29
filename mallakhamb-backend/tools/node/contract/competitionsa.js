@@ -81,6 +81,7 @@ const STEPS = [
   st('create: two custom groups with one name', 'POST', S, { ...base, customAgeGroups: [{ label: 'Vets' }, { label: ' vets ' }] }),
   st('create: a custom group named like a COP one', 'POST', S, { ...base, customAgeGroups: [{ label: 'Under 12' }], ageGroups: [{ gender: 'Female', ageGroup: 'CustomUnder12' }] }),
   st('create: an unknown level (Mongoose)', 'POST', S, { ...base, level: 'galactic' }),
+  st('create: two unknown types and no level (Mongoose, by element)', 'POST', S, { ...base, competitionTypes: ['competition_9', 'competition_1', 'x'], level: undefined }),
   st('create: ends before it starts (Mongoose)', 'POST', S, { ...base, endDate: iso(19 * DAY) }),
   // ---- create
   st('create', 'POST', S, {
@@ -109,6 +110,7 @@ const STEPS = [
     ageGroups: [{ gender: 'Male', ageGroup: 'CustomVeterans' }, { gender: 'Male', ageGroup: 'CustomMasters' }],
     apparatusByGender: { competition_1: { Male: ['Pole Mallakhamb'] }, competition_2: { Female: ['Rope Mallakhamb'] } },
   }),
+  st('update: an unknown type', 'PUT', `${S}/${mid(2)}`, { competitionTypes: ['competition_9'] }),
   st('update: the status, unchecked', 'PUT', `${S}/${mid(1)}`, { status: 'completed' }),
   st('update: the entries overwritten', 'PUT', `${S}/${mid(2)}`, { registeredTeams: [], description: 'Reset' }),
   // ---- delete and restore

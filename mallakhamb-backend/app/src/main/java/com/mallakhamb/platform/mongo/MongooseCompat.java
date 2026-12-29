@@ -370,7 +370,7 @@ public final class MongooseCompat {
      * {@code doc.validate()}: each path's validators in order, the first failure being the path's error. Paths are
      * reported as Mongoose reports them: first the required paths the document does not have (Mongoose's "require"
      * state, built by {@code schema.requiredPaths()}, which walks the schema backwards), then every other path in
-     * schema order.
+     * schema order, then the elements of arrays of plain values.
      */
     void validate(Model model, Document doc) {
         validate(model, doc, java.util.Set.of());
@@ -405,8 +405,36 @@ public final class MongooseCompat {
                 }
             }
         }
+        for (Object[] leaf : leaves) {
+            PathSpec p = (PathSpec) leaf[1];
+            checkElements(model, p, (String) leaf[0], ((Map<?, ?>) leaf[2]).get(p.path()), doc, errors);
+        }
         if (!errors.isEmpty()) {
             throw new ValidationFailed(model.name(), errors);
+        }
+    }
+
+    /** An array of plain values: each element's own validators, reported as {@code path.0} after every other path. */
+    private void checkElements(
+            Model model,
+            PathSpec p,
+            String path,
+            @Nullable Object value,
+            Document root,
+            Map<String, FieldError> errors) {
+        PathSpec item = p.items();
+        // shortcut: a document array's elements are not checked here, the services check what a caller can send in one
+        if (item == null || !item.children().isEmpty() || !(value instanceof List<?> list)) {
+            return;
+        }
+        for (int i = 0; i < list.size(); i++) {
+            for (Validator v : item.validators()) {
+                FieldError e = check(model, item, v, path + "." + i, true, list.get(i), root);
+                if (e != null) {
+                    errors.put(path + "." + i, e);
+                    break;
+                }
+            }
         }
     }
 
@@ -1459,6 +1487,7 @@ public final class MongooseCompat {
                         break;
                     }
                 }
+                checkElements(model, p, e.getKey(), e.getValue(), new Document(), errors);
             }
             if (!errors.isEmpty()) {
                 throw new ValidationFailed("", errors);

@@ -84,6 +84,10 @@
    "pattern": "/api/auth/competitions/assigned"
   },
   {
+   "method": "POST",
+   "pattern": "/api/auth/nearby-place"
+  },
+  {
    "method": "GET",
    "pattern": "/api/auth/me"
   },
@@ -1639,6 +1643,37 @@
   },
   {
    "method": "GET",
+   "pattern": "/api/superadmin/competition-requests",
+   "refused": [
+    "/api/superadmin/**",
+    "/api/superadmin/**"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/superadmin/competition-requests/:requestId/approve",
+   "refused": [
+    "/api/superadmin/**",
+    "/api/superadmin/**",
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/superadmin/competition-requests/:requestId/reject",
+   "refused": [
+    "/api/superadmin/**",
+    "/api/superadmin/**",
+    null,
+    null
+   ]
+  },
+  {
+   "method": "GET",
    "pattern": "/api/superadmin/history",
    "refused": [
     "/api/superadmin/**",
@@ -2787,6 +2822,10 @@
   {
    "method": "POST",
    "pattern": "/api/public/payments/razorpay/webhook"
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/public/competition-requests"
   },
   {
    "method": "POST",

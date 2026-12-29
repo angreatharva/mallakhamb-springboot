@@ -6,8 +6,8 @@ const catalogues = require('../gen/catalogues');
 
 test('gen-enums reads every model without a database and finds the known age-group split', () => {
   const r = enums.report();
-  // 18 models; Coach and SessionRevocation have no enum fields.
-  assert.equal(new Set(r.fields.map((f) => f.model)).size, 22);
+  // Coach and SessionRevocation have no enum fields.
+  assert.equal(new Set(r.fields.map((f) => f.model)).size, 23);
   const age = r.fields.filter((f) => /ageGroup$/i.test(f.path.replace(/\[\]/g, '')));
   const patterns = new Set(age.map((f) => f.pattern));
   assert.ok(patterns.size >= 2, 'entry and category age-group patterns differ (AllAges)');

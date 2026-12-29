@@ -11,8 +11,8 @@ import org.jspecify.annotations.Nullable;
 /**
  * One express-rate-limit 8.7.0 limiter with its own MemoryStore, as each {@code rateLimit()} call in Node has: a
  * fixed window per key from its first hit, {@code standardHeaders: true} (draft-6 RateLimit headers, Retry-After on a
- * refusal), a skip rule, and for {@code skipSuccessfulRequests} limiters a hit given back once the response finishes
- * below 400 (unless the window has turned).
+ * refusal), a skip rule, and a hit the caller can give back (unless the window has turned) for a
+ * limiter that skips successful or failed requests.
  */
 public final class NodeRateLimiter {
 
@@ -44,7 +44,7 @@ public final class NodeRateLimiter {
     private final long windowMs;
     private final int max;
     private final Function<Request, @Nullable String> key;
-    private final boolean failedOnly;
+    private final boolean returnsHits;
     private final String message;
     private final String code;
     private final Clock clock;
@@ -53,13 +53,15 @@ public final class NodeRateLimiter {
 
     /**
      * @param key the bucket for a request, or null to skip it (Node's {@code skip}: no headers, not counted)
+     * @param returnsHits a hit can be given back: by the caller, when the response is one the limiter does not count
+     *     ({@code skipSuccessfulRequests} or {@code skipFailedRequests})
      */
     public NodeRateLimiter(
             String name,
             long windowMs,
             int max,
             Function<Request, @Nullable String> key,
-            boolean failedOnly,
+            boolean returnsHits,
             String message,
             String code,
             Clock clock) {
@@ -67,7 +69,7 @@ public final class NodeRateLimiter {
         this.windowMs = windowMs;
         this.max = max;
         this.key = key;
-        this.failedOnly = failedOnly;
+        this.returnsHits = returnsHits;
         this.message = message;
         this.code = code;
         this.clock = clock;
@@ -122,7 +124,7 @@ public final class NodeRateLimiter {
         if (refused) {
             headers.put("Retry-After", Long.toString(resetSeconds));
         }
-        Runnable giveBack = failedOnly ? () -> giveBack(client, resetAt) : null;
+        Runnable giveBack = returnsHits ? () -> giveBack(client, resetAt) : null;
         return new Hit(headers, refused, giveBack);
     }
 

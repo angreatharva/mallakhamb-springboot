@@ -29,7 +29,7 @@ class FieldsNodeParityTest {
         }
         Map<String, String> collections =
                 rows.stream().filter(r -> r[0].equals("collection")).collect(Collectors.toMap(r -> r[1], r -> r[2]));
-        assertThat(collections).hasSize(25);
+        assertThat(collections).hasSize(26);
         for (var model : collections.entrySet()) {
             Class<?> type = Class.forName(getClass().getPackageName() + "." + model.getKey() + "Fields");
             Map<String, String> java = new TreeMap<>();

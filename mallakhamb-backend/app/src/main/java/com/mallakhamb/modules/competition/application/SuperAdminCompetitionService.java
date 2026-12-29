@@ -76,16 +76,16 @@ public class SuperAdminCompetitionService {
         this.competitions = competitions;
     }
 
-    private static ApiException invalid(String message) {
+    static ApiException invalid(String message) {
         return ApiException.of(ErrorCode.VALIDATION_ERROR, message, Map.of());
     }
 
-    private static ApiException notFound(String what) {
+    static ApiException notFound(String what) {
         return ApiException.of(ErrorCode.NOT_FOUND, what + " not found", Map.of());
     }
 
     /** JS {@code Number(value)}. */
-    private static double number(@Nullable Object value) {
+    static double number(@Nullable Object value) {
         return switch (value) {
             case null -> 0;
             case Number n -> n.doubleValue();
@@ -99,7 +99,7 @@ public class SuperAdminCompetitionService {
     }
 
     /** {@code new Date(raw)}, the time or NaN. */
-    private static double dateOf(Object raw) {
+    static double dateOf(Object raw) {
         return switch (raw) {
             case Date d -> d.getTime();
             case Number n -> n.doubleValue();
@@ -232,10 +232,10 @@ public class SuperAdminCompetitionService {
     }
 
     /**
-     * createCompetition(payload, adminId): the fee and the window checked, apparatus and age groups applied, the team
-     * size required; the meet's admins (the payload's, else the creator) each get it in their own list.
+     * buildCompetitionBody(payload): the fee and the window checked, apparatus and age groups applied, the team size
+     * required.
      */
-    public Map<String, Object> create(Map<String, Object> payload, Object adminId) {
+    Map<String, Object> buildBody(Map<String, Object> payload) {
         double playerFee = fee(field(payload, "playerFee"));
         Rulebook r = rulebooks.current();
         Map<String, Object> window = normalizeFeeWindow(payload, null);
@@ -246,6 +246,15 @@ public class SuperAdminCompetitionService {
             throw invalid(TEAM_SIZE_MESSAGE);
         }
         body.put("maxTeamSize", number(payload.get("maxTeamSize")));
+        return body;
+    }
+
+    /**
+     * createCompetition(payload, adminId): the body built; the meet's admins (the payload's, else the creator) each get
+     * it in their own list.
+     */
+    public Map<String, Object> create(Map<String, Object> payload, Object adminId) {
+        Map<String, Object> body = buildBody(payload);
         Object given = body.get("admins");
         List<?> assigned = given instanceof List<?> l && !l.isEmpty() ? l : List.of(adminId);
         Map<String, Object> input = new LinkedHashMap<>(body);

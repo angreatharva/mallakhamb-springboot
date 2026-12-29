@@ -2,7 +2,7 @@
  "about": "Node index-manager reconcileAll on an empty database, then again (contract/indexes.js)",
  "report": {
   "fresh": [
-   "  0 already correct, 76 created, 0 conflict(s), 0 undeclared, 0 failed",
+   "  0 already correct, 78 created, 0 conflict(s), 0 undeclared, 0 failed",
    "  Player",
    "    + created {\"team\":1}",
    "    + created {\"levelTeams.team\":1}",
@@ -101,11 +101,14 @@
    "    + created {\"competition\":1,\"status\":1,\"queuedAt\":1}",
    "    + created {\"status\":1,\"autoContinue\":1,\"queuedAt\":1}",
    "    + created {\"competition\":1,\"coach\":1,\"sentAt\":-1}",
+   "  CompetitionRequest",
+   "    + created {\"status\":1,\"createdAt\":-1}",
+   "    + created {\"createdAt\":-1}",
    "  Migration",
    "    + created {\"name\":1}"
   ],
   "again": [
-   "  76 already correct, 0 created, 0 conflict(s), 0 undeclared, 0 failed"
+   "  78 already correct, 0 created, 0 conflict(s), 0 undeclared, 0 failed"
   ]
  },
  "collections": {
@@ -369,6 +372,32 @@
      "team": 1
     },
     "name": "team_1",
+    "background": true
+   }
+  ],
+  "competitionrequests": [
+   {
+    "v": 2,
+    "key": {
+     "_id": 1
+    },
+    "name": "_id_"
+   },
+   {
+    "v": 2,
+    "key": {
+     "status": 1,
+     "createdAt": -1
+    },
+    "name": "status_1_createdAt_-1",
+    "background": true
+   },
+   {
+    "v": 2,
+    "key": {
+     "createdAt": -1
+    },
+    "name": "createdAt_-1",
     "background": true
    }
   ],

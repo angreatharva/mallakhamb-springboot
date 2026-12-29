@@ -151,8 +151,9 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 - [x] Alert rules checked against Java metrics: 48 of 50 unchanged (K165)
 - [x] The two changed alert rules (`mk-event-loop`, `mk-memory`) are live in Grafana (K166)
 - [x] `fixes/K166-alert-rules-java.patch` applied in the old clone and its alert YAML regenerated; committed there in `55e51e4` (2026-12-29) (K166)
-- [ ] **Owner:** push the old repo (`master` is 2 commits ahead: `55e51e4`, `ff50930`) (K166)
-- [ ] Sync the Node reference to `ff50930` and port the new place-lookup route of `55e51e4` (auth routes, `place-lookup.service.js`) (K167)
+- [x] **Owner:** old repo pushed (`origin/master` = `46781c7`, 2026-12-29) (K166)
+- [x] Sync the Node reference to `46781c7`; port nearby-place and the competition request workflow (K167, K168)
+- [ ] Put a war built from this `master` on the standby before its e2e or users meet the new routes (the one there, `4252f3a`, answers 404) (owner)
 - [ ] Planned role switch so Java serves the staging hosts; memory under e2e + live API (owner)
 - [x] Stage 7 security, local: 17 Node suites mapped and ported, PII scan, filter order test, dependency scan + Tomcat fix (K161)
 - [x] Stage 7 performance preview on the VM shape: Java beats Node on every meet-day endpoint (K161)
@@ -163,6 +164,7 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 
 | Date | Task | Note |
 |---|---|---|
+| 2026-12-29 | Re-sync to 46781c7, two features ported | nearby-place (12 steps) and competition requests (83 steps) match Node; unknown competition types now refused on create and update too. Season replay on Java 0 diffs; 466 tests, 0 failures. (K168) |
 | 2026-12-29 | Alert rules live | `mk-event-loop` and `mk-memory` updated in Grafana for Node and Java; 50 rules healthy, none firing. Old-repo patch ready (K166). |
 | 2026-12-29 | Alert rules | 50 live rules checked: 48 fine on Java, 2 would never fire; replacements for both stacks written and tested, not applied (K165). |
 | 2026-12-29 | Parallel e2e | Node and Java at once on app-02: both PASSED, logs identical except timings; Java 1,473 s vs 1,679 s, p95 95 vs 196 ms, 0 5xx. Scheduled Java e2e 6/6 (K164). |

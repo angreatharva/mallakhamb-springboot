@@ -25,12 +25,13 @@ code	INVALID_INPUT	400	registry	middleware/error.middleware.js:169
 code	INVALID_STATE	422	registry	-
 code	MISSING_REQUIRED_FIELD	400	registry	-
 code	NOT_FOUND	404	registry	routes/password-helpdesk.routes.js:47
-code	NO_REFRESH_TOKEN	401	inline	controllers/auth.controller.js:219
+code	NO_REFRESH_TOKEN	401	inline	controllers/auth.controller.js:225
 code	NO_TOKEN	401	inline	middleware/auth.middleware.js:83
 code	OCR_BUSY	503	inline	services/walk-in/ocr.client.js:77
 code	OCR_UNAVAILABLE	503	inline	services/walk-in/ocr.client.js:22
 code	OCR_UNREADABLE	422	inline	services/walk-in/ocr.client.js:121
 code	OPERATION_NOT_ALLOWED	422	registry	-
+code	PLACE_LOOKUP_UNAVAILABLE	503	inline	services/competition/place-lookup.service.js:21
 code	RATE_LIMIT_EXCEEDED	429	inline	middleware/security.middleware.js:229
 code	RESOURCE_ALREADY_EXISTS	409	registry	-
 code	RESOURCE_NOT_FOUND	404	registry	-

@@ -1318,6 +1318,38 @@
    ]
   },
   {
+   "model": "CompetitionRequest",
+   "collection": "competitionrequests",
+   "indexes": [
+    {
+     "key": [
+      [
+       "status",
+       1
+      ],
+      [
+       "createdAt",
+       -1
+      ]
+     ],
+     "options": {
+      "background": true
+     }
+    },
+    {
+     "key": [
+      [
+       "createdAt",
+       -1
+      ]
+     ],
+     "options": {
+      "background": true
+     }
+    }
+   ]
+  },
+  {
    "model": "SessionRevocation",
    "collection": "sessionrevocations",
    "indexes": []

@@ -253,6 +253,21 @@ path	Competition	startedAgeGroups.startedAt	STARTED_AGE_GROUPS_STARTED_AT
 path	Competition	status	STATUS
 path	Competition	updatedAt	UPDATED_AT
 path	Competition	year	YEAR
+collection	CompetitionRequest	competitionrequests
+path	CompetitionRequest	__v	VERSION
+path	CompetitionRequest	_id	ID
+path	CompetitionRequest	competition	COMPETITION
+path	CompetitionRequest	createdAt	CREATED_AT
+path	CompetitionRequest	decidedAt	DECIDED_AT
+path	CompetitionRequest	decidedBy	DECIDED_BY
+path	CompetitionRequest	rejectReason	REJECT_REASON
+path	CompetitionRequest	requester.email	REQUESTER_EMAIL
+path	CompetitionRequest	requester.message	REQUESTER_MESSAGE
+path	CompetitionRequest	requester.name	REQUESTER_NAME
+path	CompetitionRequest	requester.organisation	REQUESTER_ORGANISATION
+path	CompetitionRequest	requester.phone	REQUESTER_PHONE
+path	CompetitionRequest	status	STATUS
+path	CompetitionRequest	updatedAt	UPDATED_AT
 collection	EmailSendLog	emailsendlogs
 path	EmailSendLog	_id	ID
 path	EmailSendLog	account	ACCOUNT

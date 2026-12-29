@@ -37,8 +37,9 @@ const { createObservers, compareSockets, SOCKET_RULES } = require('./sockets');
 const BACKEND = path.resolve(__dirname, '..', '..', '..');
 const ALLOWED = path.join(BACKEND, 'twinrun', 'allowed-diffs.json');
 const RULES = path.join(BACKEND, 'twinrun', 'compare-rules.json');
-const PORT = 5102;
-const MONGO_PORT = 27118; // its own, so a replay can run beside a recording
+// per side, so both replays can run at once
+const PORTS = { node: 5102, java: 5104 };
+const MONGO_PORTS = { node: 27118, java: 27120 }; // their own, so a replay can run beside a recording
 
 const arg = (name) => {
   const hit = process.argv.slice(2).find((a) => a.startsWith(`--${name}=`));
@@ -203,7 +204,7 @@ async function replayOnce({ name, run, corpus, side = 'node', until = null }) {
   const { meta } = corpus;
   const entries = stepsUntil(meta, corpus.entries, until);
   const db = `twin_test_${name.replace(/-/g, '_')}_replay_e2e`;
-  const mongo = await startMongo({ port: MONGO_PORT, name: `replay-${name}` });
+  const mongo = await startMongo({ port: MONGO_PORTS[side], name: side === 'java' ? `replay-${name}-java` : `replay-${name}` });
   const logDir = path.join(BACKEND, 'build', 'twinrun', `replay-${name}`);
   fs.mkdirSync(logDir, { recursive: true });
   const allowed = loadAllowed();
@@ -218,7 +219,7 @@ async function replayOnce({ name, run, corpus, side = 'node', until = null }) {
   const started = Date.now();
   try {
     const start = side === 'java' ? startJavaServer : startNodeServer;
-    node = await start({ port: PORT, mongoUri: mongo.uriFor(db), mongoPort: mongo.port, clockStart: meta.clockStart, seed: meta.seed, name: `replay-${name}-${side}-${run}` });
+    node = await start({ port: PORTS[side], mongoUri: mongo.uriFor(db), mongoPort: mongo.port, clockStart: meta.clockStart, seed: meta.seed, name: `replay-${name}-${side}-${run}` });
     client = mongo.client(db);
     await client.connect();
     changes = await watchChanges(client, db);

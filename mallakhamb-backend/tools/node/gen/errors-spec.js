@@ -22,6 +22,7 @@ const INLINE_CODES = {
   OCR_BUSY: { status: 503, at: 'services/walk-in/ocr.client.js' }, // OcrUnavailableError
   OCR_UNAVAILABLE: { status: 503, at: 'services/walk-in/ocr.client.js' }, // OcrUnavailableError default
   OCR_UNREADABLE: { status: 422, at: 'services/walk-in/ocr.client.js' }, // new BaseError(message, 422, ...)
+  PLACE_LOOKUP_UNAVAILABLE: { status: 503, at: 'services/competition/place-lookup.service.js' },
   RATE_LIMIT_EXCEEDED: { status: 429, at: 'middleware/security.middleware.js' },
   SUPER_ADMIN_REQUIRED: { status: 403, at: 'middleware/auth.middleware.js' },
   TEAM_NOT_FOUND: { status: 404, at: 'controllers/team.controller.js' },

@@ -56,6 +56,7 @@ const CalculationService = require('../services/scoring/calculation.service');
 const TieBreakDrawService = require('../services/scoring/tie-break-draw.service');
 const WalkInService = require('../services/walk-in/walk-in.service');
 const OcrClient = require('../services/walk-in/ocr.client');
+const PlaceLookupService = require('../services/competition/place-lookup.service');
 const PaymentService = require('../services/payment/payment.service');
 
 const createCompetitionController = require('../controllers/competition.controller');
@@ -303,6 +304,7 @@ function bootstrap() {
     config: c.resolve('config'),
     logger: c.resolve('logger'),
   })), 'singleton');
+  container.register('placeLookupService', (c) => new PlaceLookupService({ config: c.resolve('config'), logger: c.resolve('logger') }), 'singleton');
   container.register('ocrClient', (c) => new OcrClient({ config: c.resolve('config'), logger: c.resolve('logger') }), 'singleton');
   // One reopen rule for Fix → Entries and the walk-in desk (docs/walk-in-desk-v2-plan.md).
   container.register('teamReopenService', (c) => {
@@ -433,6 +435,17 @@ function bootstrap() {
     adminRepository: c.resolve('adminRepository'),
     logger: c.resolve('logger'),
   }), 'singleton');
+  container.register('competitionRequestService', (c) => {
+    const CompetitionRequestService = require('../services/competition/competition-request.service');
+    return new CompetitionRequestService({
+      superAdminService: c.resolve('superAdminService'),
+      authenticationService: c.resolve('authenticationService'),
+      adminRepository: c.resolve('adminRepository'),
+      emailService: c.resolve('emailService'),
+      config: c.resolve('config'),
+      logger: c.resolve('logger'),
+    });
+  }, 'singleton');
   container.register('superAdminService', (c) => withSuperAdminUndo(c, withPlayerTeams(c, new SuperAdminService({
     correctionService: c.resolve('correctionService'),
     authenticationService: c.resolve('authenticationService'),
