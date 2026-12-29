@@ -15,6 +15,7 @@ import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
 import java.util.Base64;
 import java.util.HexFormat;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
@@ -26,7 +27,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * services/payment/razorpay.gateway.js: the Razorpay REST calls the Node SDK makes ({@code orders.create},
- * {@code payments.fetch}, {@code orders.fetch}; Basic auth with the key id and secret) and the checkout signature.
+ * {@code payments.fetch}, {@code payments.capture}, {@code orders.fetch}; Basic auth with the key id and secret) and the checkout signature.
  * {@code mallakhamb.razorpay.host} exists only so a test can point it at a local fake.
  */
 @Component
@@ -63,8 +64,38 @@ public class RazorpayGateway {
 
     /** {@code razorpay.orders.create(data)}: credentials checked first ({@code razorpayClient}). */
     public Map<String, Object> createOrder(Map<String, Object> data) {
-        String auth = auth("Razorpay credentials are not configured");
-        return call(HttpRequest.newBuilder(URI.create(host + "/v1/orders"))
+        return post("/v1/orders", auth("Razorpay credentials are not configured"), data);
+    }
+
+    /**
+     * {@code ensureCaptured(config, payment)}: an authorized payment taken, so that only money we hold pays for
+     * anything (uncaptured, Razorpay gives it back). Razorpay may capture it first and refuse ours, so a refusal is
+     * checked against the payment itself.
+     */
+    public Map<String, Object> ensureCaptured(Map<String, Object> payment) {
+        if ("captured".equals(payment.get("status"))) {
+            return payment;
+        }
+        String auth = auth(CONFIG_ERROR);
+        String id = String.valueOf(payment.get("id"));
+        Map<String, Object> data = new LinkedHashMap<>();
+        data.put("amount", payment.get("amount"));
+        data.put("currency", "INR");
+        Map<String, Object> latest;
+        try {
+            latest = post("/v1/payments/" + URLEncoder.encode(id, StandardCharsets.UTF_8) + "/capture", auth, data);
+        } catch (RuntimeException e) {
+            latest = fetchPayment(id);
+        }
+        if (!"captured".equals(latest.get("status"))) {
+            throw invalid("Your payment is not confirmed yet. Please do not pay again. If the entry does not show as"
+                    + " paid in a few minutes, contact support.");
+        }
+        return latest;
+    }
+
+    private Map<String, Object> post(String path, String auth, Map<String, Object> data) {
+        return call(HttpRequest.newBuilder(URI.create(host + path))
                 .header("Authorization", auth)
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(JSON.writeValueAsString(data)))

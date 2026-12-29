@@ -124,8 +124,28 @@
       "entity": "payment",
       "amount": 37500,
       "currency": "INR",
-      "status": "captured",
+      "status": "authorized",
       "order_id": "order_fake_3",
+      "method": "upi",
+      "created_at": 1798446600
+    },
+    "pay_held": {
+      "id": "pay_held",
+      "entity": "payment",
+      "amount": 35000,
+      "currency": "INR",
+      "status": "authorized",
+      "order_id": "order_held",
+      "method": "upi",
+      "created_at": 1798446600
+    },
+    "pay_held_first": {
+      "id": "pay_held_first",
+      "entity": "payment",
+      "amount": 35000,
+      "currency": "INR",
+      "status": "authorized",
+      "order_id": "order_held",
       "method": "upi",
       "created_at": 1798446600
     }
@@ -224,6 +244,107 @@
       "notes": {
         "competitionId": "64c000000000000000000009"
       }
+    },
+    "order_held": {
+      "id": "order_held",
+      "entity": "order",
+      "amount": 35000,
+      "currency": "INR",
+      "status": "paid",
+      "notes": {
+        "coachId": "64a0000000000000000000c6",
+        "competitionId": "64c000000000000000000009"
+      }
+    },
+    "order_withdrawn": {
+      "id": "order_withdrawn",
+      "entity": "order",
+      "amount": 35000,
+      "currency": "INR",
+      "status": "paid",
+      "notes": {
+        "coachId": "64a0000000000000000000c1",
+        "competitionId": "64c000000000000000000009",
+        "teamId": "64f0000000000000000000f1",
+        "teamName": "Tigers"
+      }
+    },
+    "order_withdrawn_desk": {
+      "id": "order_withdrawn_desk",
+      "entity": "order",
+      "amount": 35000,
+      "currency": "INR",
+      "status": "paid",
+      "notes": {
+        "coachId": "64a0000000000000000000c1",
+        "competitionId": "64c000000000000000000009",
+        "teamId": "64f0000000000000000000f1",
+        "teamName": "Tigers",
+        "recordedBy": "64a0000000000000000000a1",
+        "channel": "walk-in-desk"
+      }
+    },
+    "order_foreign": {
+      "id": "order_foreign",
+      "entity": "order",
+      "amount": 35000,
+      "currency": "INR",
+      "status": "paid",
+      "notes": {
+        "coachId": "64a0000000000000000000c1",
+        "competitionId": "64c0000000000000000000ff",
+        "teamId": "64f0000000000000000000f1",
+        "teamName": "Tigers"
+      }
+    },
+    "order_gone": {
+      "id": "order_gone",
+      "entity": "order",
+      "amount": 35000,
+      "currency": "INR",
+      "status": "paid",
+      "notes": {
+        "coachId": "64a0000000000000000000c1",
+        "competitionId": "64c0000000000000000000ce",
+        "teamId": "64f0000000000000000000f1",
+        "teamName": "Tigers"
+      }
+    },
+    "order_nope": {
+      "id": "order_nope",
+      "entity": "order",
+      "amount": 35000,
+      "currency": "INR",
+      "status": "paid",
+      "notes": []
+    },
+    "order_badnotes": {
+      "id": "order_badnotes",
+      "entity": "order",
+      "amount": 35000,
+      "currency": "INR",
+      "status": "paid",
+      "notes": {
+        "coachId": "64a0000000000000000000c1",
+        "competitionId": "64c000000000000000000009",
+        "teamId": "not-an-id",
+        "teamName": "Tigers"
+      }
+    },
+    "order_noteam": {
+      "id": "order_noteam",
+      "entity": "order",
+      "amount": 35000,
+      "currency": "INR",
+      "status": "paid",
+      "notes": {
+        "competitionId": "64c000000000000000000009",
+        "type": "player_addition"
+      }
     }
+  },
+  "capture": {
+    "pay_fake_3": "taken",
+    "pay_held_first": "taken already"
   }
 }

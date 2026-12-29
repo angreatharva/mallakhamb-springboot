@@ -158,6 +158,9 @@ const STEPS = [
   cy('redeem: right code, padded, submitted', 'POST', at('discount/redeem'), { discountCode: ` ${CODE} ` }),
   cy('redeem: again, already submitted', 'POST', at('discount/redeem'), { discountCode: 'ANYTHING' }),
   helper('redeem: the co-coach, already submitted', 'POST', at('discount/redeem'), { discountCode: CODE }),
+  // ---- money the bank only holds
+  owes('verify: authorized, and Razorpay will not capture it', 'POST', at('verify-and-submit'), paid('order_held', 'pay_held')),
+  owes('verify: authorized, captured by Razorpay first', 'POST', at('verify-and-submit'), paid('order_held', 'pay_held_first')),
 ];
 
 (async () => {

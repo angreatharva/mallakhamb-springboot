@@ -137,7 +137,11 @@ class PaymentRacesTest {
     }
 
     private static Map<String, Object> payment(String order) {
-        return Map.of("id", "pay_1", "order_id", order, "amount", 30000, "status", "captured", "method", "upi");
+        return payment(order, "pay_1");
+    }
+
+    private static Map<String, Object> payment(String order, String id) {
+        return Map.of("id", id, "order_id", order, "amount", 30000, "status", "captured", "method", "upi");
     }
 
     /** Runs {@code call} {@link #DELIVERIES} times at once; each must succeed (a throw is a 5xx to Razorpay). */
@@ -174,23 +178,43 @@ class PaymentRacesTest {
 
     @Test
     void aTeamIsPaidOnceHoweverManyDeliveriesRace() throws Exception {
-        Map<String, Object> body = Map.of(
-                "event", "payment.captured", "payload", Map.of("payment", Map.of("entity", payment("order_team"))));
-        String raw = "the raw body";
-        var mac = javax.crypto.Mac.getInstance("HmacSHA256");
-        mac.init(new javax.crypto.spec.SecretKeySpec("twinrun-only-not-a-secret-rzp".getBytes(), "HmacSHA256"));
-        String signature = java.util.HexFormat.of().formatHex(mac.doFinal(raw.getBytes()));
-
-        together(() -> {
-            assertThat(webhooks.apply(raw, signature, body)).isNull();
-            return null;
-        });
+        together(() -> deliver("pay_1"));
 
         assertThat(entry().getBoolean("isSubmitted")).isTrue();
         assertThat(entry().getString("paymentStatus")).isEqualTo("completed");
         assertThat(entry().get("paymentAmount")).isEqualTo(300);
         assertThat(entry().getList("paidEntries", Document.class)).hasSize(1);
         assertThat(count("transactions")).isEqualTo(1);
+    }
+
+    @Test
+    void ofManyDifferentPaymentsOnePaysAndTheRestAreForReview() throws Exception {
+        var ids = new java.util.concurrent.atomic.AtomicInteger();
+        together(() -> deliver("pay_" + ids.incrementAndGet()));
+
+        var transactions = mongo.getDb().getCollection("transactions");
+        Document used =
+                transactions.find(new Document("type", "team_submission")).first();
+        assertThat(count("transactions")).isEqualTo(DELIVERIES);
+        assertThat(transactions.countDocuments(new Document("metadata.needsReview", true)))
+                .isEqualTo(DELIVERIES - 1);
+        assertThat(entry().getString("paymentId"))
+                .isEqualTo(used.get("metadata", Document.class).getString("razorpay_payment_id"));
+    }
+
+    /** A signed payment.captured for the team's order. */
+    private Object deliver(String paymentId) throws Exception {
+        Map<String, Object> body = Map.of(
+                "event",
+                "payment.captured",
+                "payload",
+                Map.of("payment", Map.of("entity", payment("order_team", paymentId))));
+        String raw = "the raw body";
+        var mac = javax.crypto.Mac.getInstance("HmacSHA256");
+        mac.init(new javax.crypto.spec.SecretKeySpec("twinrun-only-not-a-secret-rzp".getBytes(), "HmacSHA256"));
+        String signature = java.util.HexFormat.of().formatHex(mac.doFinal(raw.getBytes()));
+        assertThat(webhooks.apply(raw, signature, body)).isNull();
+        return paymentId;
     }
 
     @Test

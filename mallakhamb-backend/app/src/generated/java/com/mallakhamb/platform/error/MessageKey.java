@@ -3,7 +3,7 @@
 package com.mallakhamb.platform.error;
 
 /**
- * Every message text Node can send to a client, deduplicated (673 texts). The text is in
+ * Every message text Node can send to a client, deduplicated (675 texts). The text is in
  * messages/messages.properties; {@link #args()} is how many {0}, {1}, ... placeholders it has.
  */
 public enum MessageKey {
@@ -403,6 +403,7 @@ public enum MessageKey {
     PAYMENT_VERIFICATION_FAILED_CONFIGURATION_ERROR(0),
     PAYMENT_VERIFICATION_FAILED_INVALID_SIGNATURE(0),
     PAYMENT_VERIFICATION_FAILED_ORDER_MISMATCH(0),
+    PAYMENT_VERIFICATION_FAILED_THE_TEAM(1),
     PAYMENT_VERIFICATION_FAILED_THIS_PAYMENT_HAS_ALREADY(0),
     PAYMENT_VERIFICATION_FAILED_THIS_PAYMENT_WAS_MADE(0),
     PAYMENT_VERIFICATION_FAILED_UNABLE_TO_VERIFY_PAYMENT(0),
@@ -679,7 +680,8 @@ public enum MessageKey {
     YOU_CAN_ONLY_UPDATE_YOUR_OWN_TEAMS(0),
     YOU_CANNOT_VIEW_THIS_TEAM_REGISTRATION(0),
     YOU_DO_NOT_HAVE_PERMISSION_TO_REGISTER(0),
-    YOU_HAVE_USED_ALL_EDITS_FOR_ASK(2);
+    YOU_HAVE_USED_ALL_EDITS_FOR_ASK(2),
+    YOUR_PAYMENT_IS_NOT_CONFIRMED_YET_PLEASE(0);
 
     private final int args;
 

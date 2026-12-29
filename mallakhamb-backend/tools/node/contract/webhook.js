@@ -5,7 +5,8 @@
  * settings) answering Razorpay at /api/public/payments/razorpay/webhook and /api/webhooks/razorpay, called as Razorpay
  * calls it (no cookies, no CSRF token), signed with the webhook secret: the CSRF exemption, the signature checks,
  * ignored events, the entry found by any order saved on it, submitted and paid once, a late "failed" that changes
- * nothing, money that cannot be used kept for review, and the odd payloads (no amount, a string amount, no payment id,
+ * nothing, money that cannot be used kept for review (a withdrawn team's found by the notes on Razorpay's order, from
+ * contract/razorpay-fake.json), and the odd payloads (no amount, a string amount, no payment id,
  * a numeric order id). Two short runs: no webhook secret (the key secret signs), and no secret at all.
  * Output: contract/webhook.json, contract/webhook-keysecret.json, contract/webhook-nosecret.json.
  *
@@ -15,10 +16,12 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const L = require('./login');
 const { recordSteps } = require('./browser-steps');
+const { startRazorpayFake } = require('./razorpay-fake');
 
 const DIR = path.join(__dirname, '..', '..', '..', 'contract');
 const MONGO_PORT = 27195;
 const NODE_PORT = 5169;
+const FAKE_PORT = 5173;
 const DB = 'twin_test_webhook_e2e';
 const COMP = '64c000000000000000000009';
 const GONE = '64c0000000000000000000ce';
@@ -103,6 +106,14 @@ const STEPS = [
   hook('an order nobody has', captured('order_nope')),
   hook('an order on a deleted meet', captured('order_gone')),
   hook('an entry holding only paymentOrderId', captured('order_old', 'pay_old')),
+  hook('an order of another system', captured('order_foreign', 'pay_foreign')),
+  hook('an order whose notes name no team', captured('order_noteam', 'pay_noteam')),
+  hook('an order whose notes are not ids', captured('order_badnotes', 'pay_badnotes')),
+  hook('an order Razorpay does not know', captured('order_unknown', 'pay_unknown')),
+  hook('a withdrawn team, failed', event('payment.failed', pay('order_withdrawn', 'pay_withdrawn', 35000, { status: 'failed' }))),
+  hook('a withdrawn team, captured', captured('order_withdrawn', 'pay_withdrawn')),
+  hook('a withdrawn team, delivered again', captured('order_withdrawn', 'pay_withdrawn')),
+  hook('a withdrawn team, paid at the desk', captured('order_withdrawn_desk', 'pay_withdrawn_desk')),
   // ---- applied
   hook('failed, before any payment', event('payment.failed', pay('order_wh1a', 'pay_wh1a', 35000, { status: 'failed', error_code: 'BAD_REQUEST_ERROR' })), { p: PRIVATE }),
   hook('captured: submitted and paid', captured('order_wh1')),
@@ -148,7 +159,15 @@ const NONE_STEPS = [hook('no secret at all', event('order.paid', {}))];
     settle: () => 0,
     recordIndexes: collections.length > 0,
   });
-  await run('webhook', STEPS, { RAZORPAY_WEBHOOK_SECRET: WEBHOOK_SECRET, RAZORPAY_KEY_SECRET: KEY_SECRET }, ['competitions', 'transactions']);
+  const fake = await startRazorpayFake({ port: FAKE_PORT, mongoUri: `mongodb://127.0.0.1:${MONGO_PORT}/${DB}` });
+  try {
+    await run('webhook', STEPS, {
+      RAZORPAY_WEBHOOK_SECRET: WEBHOOK_SECRET, RAZORPAY_KEY_ID: 'rzp_test_twinrun', RAZORPAY_KEY_SECRET: KEY_SECRET,
+      TWINRUN_RAZORPAY_HOST: `http://127.0.0.1:${FAKE_PORT}`,
+    }, ['competitions', 'transactions']);
+  } finally {
+    await fake.stop();
+  }
   await run('webhook-keysecret', KEY_STEPS, { RAZORPAY_KEY_SECRET: KEY_SECRET }, []);
   await run('webhook-nosecret', NONE_STEPS, {}, []);
 })().catch((e) => {

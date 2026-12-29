@@ -394,6 +394,7 @@ public class TeamPayments {
         if (team == null) {
             throw notFound("Team not found");
         }
+        details = gateway.ensureCaptured(details);
         // Node also sets paymentMethod, but the registration schema has no such path, so Mongoose drops it
         Completed done = completeTeamEntry(l, details, order, Map.of("paymentSignature", signature));
         int playerCount = done.playerCount();
@@ -460,7 +461,18 @@ public class TeamPayments {
         fields.put("paymentAmount", bson(n.doubleValue() / 100)); // rupees, like every stored amount
         fields.put("paidEntries", paidEntries(l, paidAt));
         fields.putAll(more);
-        updateRegistration(l, fields);
+        if (!submitPaid(l, fields)) {
+            Document latest = meet(Objects.requireNonNull(l.competition().get("_id")));
+            Map<?, ?> entry = latest == null
+                    ? null
+                    : registration(
+                            latest, Objects.requireNonNull(l.registration().get("team")));
+            // The other caller may have applied this same payment: that is success.
+            if (entry == null || !Objects.equals(entry.get("paymentId"), payment.get("id"))) {
+                throw invalid("Payment verification failed: the team "
+                        + (entry == null ? "is no longer entered" : "was already submitted"));
+            }
+        }
         return new Completed(owing(l), window);
     }
 
@@ -648,6 +660,49 @@ public class TeamPayments {
         Document set = new Document();
         fields.forEach((k, v) -> set.put("registeredTeams.$[registration]." + k, v));
         updateRegistration(l, new Document("$set", set), REGISTRATION_BY_TEAM);
+    }
+
+    /**
+     * CompetitionRepository {@code submitPaidRegistration}: as {@link #updateRegistration}, unless the entry is
+     * submitted already. The condition is part of the write, so two payments landing together do not both count.
+     */
+    private boolean submitPaid(Loaded l, Map<String, Object> fields) {
+        Object teamId = Objects.requireNonNull(l.registration().get("team"));
+        Document notSubmitted = new Document("$ne", true);
+        Document set = new Document();
+        fields.forEach((k, v) -> set.put("registeredTeams.$[registration]." + k, v));
+        set.put("updatedAt", new Date(clock.millis()));
+        return mongo.getDb()
+                        .getCollection("competitions")
+                        .updateOne(
+                                new Document("_id", l.competition().get("_id"))
+                                        .append("isDeleted", new Document("$ne", true))
+                                        .append(
+                                                "registeredTeams",
+                                                new Document(
+                                                        "$elemMatch",
+                                                        new Document("team", teamId)
+                                                                .append("isSubmitted", notSubmitted))),
+                                new Document("$set", set),
+                                new com.mongodb.client.model.UpdateOptions()
+                                        .arrayFilters(List.of(new Document("registration.team", teamId)
+                                                .append("registration.isSubmitted", notSubmitted))))
+                        .getMatchedCount()
+                > 0;
+    }
+
+    /** competitionRepository.findById(id): the live meet, or null. */
+    @Nullable Document meet(Object id) {
+        return compat.findOne(mongo.getDb(), "Competition", compat.notDeleted("Competition", Map.of("_id", id)), null);
+    }
+
+    private static @Nullable Map<?, ?> registration(Document competition, Object team) {
+        for (Object rt : list(competition.get("registeredTeams"))) {
+            if (rt instanceof Map<?, ?> m && team.equals(m.get("team"))) {
+                return m;
+            }
+        }
+        return null;
     }
 
     private static final Document REGISTRATION_BY_TEAM = new Document();

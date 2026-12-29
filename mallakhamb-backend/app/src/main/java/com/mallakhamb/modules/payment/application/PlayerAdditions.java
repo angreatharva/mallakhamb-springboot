@@ -433,6 +433,7 @@ public class PlayerAdditions {
         Map<String, Object> player;
         try {
             payments.assertPaymentNotUsed(paid);
+            details = gateway.ensureCaptured(details);
             Document saved = compat.findOne(mongo.getDb(), ORDERS, Map.of("orderId", order), null);
             Map<String, Object> form = saved == null ? null : details(saved);
             player = addPaid(

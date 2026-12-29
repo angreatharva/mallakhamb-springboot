@@ -15,6 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.regex.Pattern;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import org.jspecify.annotations.Nullable;
@@ -34,18 +35,27 @@ public class PaymentWebhooks {
     public static final String IGNORED = "Webhook event ignored";
     public static final String NO_MATCH = "No matching order found";
 
+    private static final Pattern OBJECT_ID = Pattern.compile("[0-9a-fA-F]{24}");
+
     private final TeamPayments teams;
     private final PlayerAdditions players;
+    private final RazorpayGateway gateway;
     private final AppProperties properties;
     private final Clock clock;
     private final Metrics metrics;
     private volatile boolean warnedKeySecretFallback;
 
     PaymentWebhooks(
-            TeamPayments teams, PlayerAdditions players, AppProperties properties, Clock clock, Metrics metrics) {
+            TeamPayments teams,
+            PlayerAdditions players,
+            RazorpayGateway gateway,
+            AppProperties properties,
+            Clock clock,
+            Metrics metrics) {
         this.metrics = metrics;
         this.teams = teams;
         this.players = players;
+        this.gateway = gateway;
         this.properties = properties;
         this.clock = clock;
     }
@@ -117,7 +127,7 @@ public class PaymentWebhooks {
         TeamPayments.Loaded entry = teams.byOrder(orderId);
         if (entry == null) {
             // Not a team's order: perhaps the Super Admin adding one player.
-            if (captured && players.completePayment(payment)) {
+            if (captured && (players.completePayment(payment) || recordUnmatched(payment, orderId))) {
                 return null;
             }
             log.warn("No matching order found for webhook");
@@ -149,6 +159,50 @@ public class PaymentWebhooks {
                 problem == null
                         ? "Razorpay " + event + " reconciled from webhook"
                         : "Needs review: money received but not used for the entry — " + problem);
+        tx.put("metadata", metadata(event, orderId, payment, problem != null));
+        teams.recordPayment(tx);
+        if (problem == null) {
+            log.info("Razorpay webhook reconciled (event={})", event);
+        } else {
+            log.error("Razorpay payment needs review (event={}): {}", event, problem);
+        }
+        return null;
+    }
+
+    /**
+     * {@code recordUnmatchedPayment}: money for a team order no entry holds any more (the coach withdrew while paying,
+     * and the saved orders went with the entry), recorded for review from the notes we wrote on Razorpay's order. False
+     * when the order is not for a team at a meet here.
+     */
+    private boolean recordUnmatched(Map<?, ?> payment, Object orderId) {
+        Object notes = gateway.fetchOrder(JsValues.string(orderId)).get("notes");
+        for (String key : List.of("competitionId", "coachId", "teamId")) {
+            if (!(at(notes, key) instanceof String id && OBJECT_ID.matcher(id).matches())) {
+                return false;
+            }
+        }
+        if (teams.meet(at(notes, "competitionId")) == null) {
+            return false;
+        }
+        Map<String, Object> tx = new LinkedHashMap<>();
+        tx.put("source", "coach");
+        tx.put("type", "other");
+        tx.put("competition", at(notes, "competitionId"));
+        tx.put("team", at(notes, "teamId"));
+        tx.put("coach", at(notes, "coachId"));
+        if (JsValues.truthy(JsValues.get(notes, "recordedBy"))) {
+            tx.put("recordedBy", at(notes, "recordedBy"));
+        }
+        tx.put("amount", TeamPayments.bson(Js.toNumber(at(payment, "amount")) / 100));
+        tx.put("paymentStatus", "completed");
+        tx.put("description", "Needs review: money received but the team is no longer entered");
+        tx.put("metadata", metadata("payment.captured", orderId, payment, true));
+        teams.recordPayment(tx);
+        log.error("Razorpay payment needs review: the team is no longer entered");
+        return true;
+    }
+
+    private Map<String, Object> metadata(Object event, Object orderId, Map<?, ?> payment, boolean needsReview) {
         Map<String, Object> metadata = new LinkedHashMap<>();
         metadata.put("razorpay_event", event);
         metadata.put("razorpay_order_id", orderId);
@@ -157,17 +211,10 @@ public class PaymentWebhooks {
             metadata.put("razorpay_payment_id", jsBson(paymentId)); // undefined is dropped when stored
         }
         metadata.put("reconciledAt", new Date(clock.millis()));
-        if (problem != null) {
+        if (needsReview) {
             metadata.put("needsReview", true);
         }
-        tx.put("metadata", metadata);
-        teams.recordPayment(tx);
-        if (problem == null) {
-            log.info("Razorpay webhook reconciled (event={})", event);
-        } else {
-            log.error("Razorpay payment needs review (event={}): {}", event, problem);
-        }
-        return null;
+        return metadata;
     }
 
     /**
