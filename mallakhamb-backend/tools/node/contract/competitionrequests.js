@@ -179,7 +179,7 @@ const STEPS = [
   reject('a long reason', '17', { reason: 'r'.repeat(501) }),
   reject('done', '17', { reason: '  The dates <b>clash</b>.\nSorry ' }),
   reject('again', '17', { reason: 'Not now' }),
-  sa('list: at the end', 'GET', SA),
+  { ...sa('list: at the end', 'GET', SA), settleTies: 'decidedAt' }, // the clock is frozen: every decision has one time
 ];
 
 recordSteps({
