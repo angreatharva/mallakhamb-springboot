@@ -52,7 +52,7 @@ function scan() {
   const str = (n) => (n && n.type === 'StringLiteral' ? n.value : null);
   for (const file of files(path.join(SERVER, 'src'))) {
     const rel = path.relative(path.join(SERVER, 'src'), file).replace(/\\/g, '/');
-    const source = fs.readFileSync(file, 'utf8');
+    const source = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n'); // the snippets are cut by length
     const ast = parser.parse(source, { sourceType: 'unambiguous' });
     const site = (n) => `${rel}:${n.loc.start.line}`;
     const snippet = (n) => source.slice(n.start, Math.min(n.end, n.start + 140)).replace(/\s+/g, ' ');
