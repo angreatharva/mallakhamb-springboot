@@ -11,7 +11,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const { SERVER } = require('../lib/server');
+const { listDir, SERVER } = require('../lib/server');
 const { BACKEND, writeOrCheck } = require('./output');
 const { INLINE_CODES, DETAIL_VALUES } = require('./errors-spec');
 
@@ -42,7 +42,7 @@ function registry() {
 }
 
 function sourceFiles(dir) {
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+  return listDir(dir).flatMap((e) => {
     const p = path.join(dir, e.name);
     return e.isDirectory() ? sourceFiles(p) : e.name.endsWith('.js') ? [p] : [];
   });

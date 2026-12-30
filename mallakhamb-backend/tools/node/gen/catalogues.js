@@ -10,7 +10,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const { SERVER, requireServer } = require('../lib/server');
+const { listDir, SERVER, requireServer } = require('../lib/server');
 
 const WEB = path.resolve(SERVER, '..', 'Web');
 
@@ -19,7 +19,7 @@ function files(dir, exts) {
   const stack = [dir];
   while (stack.length) {
     const d = stack.pop();
-    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    for (const e of listDir(d)) {
       if (e.name === 'node_modules' || e.name === 'dist' || e.name.startsWith('.')) continue;
       const p = path.join(d, e.name);
       if (e.isDirectory()) stack.push(p);

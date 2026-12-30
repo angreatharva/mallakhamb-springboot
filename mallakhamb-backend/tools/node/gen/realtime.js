@@ -12,7 +12,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const { SERVER, requireServer } = require('../lib/server');
+const { listDir, SERVER, requireServer } = require('../lib/server');
 const { BACKEND, writeOrCheck } = require('./output');
 const catalogues = require('./catalogues');
 
@@ -86,7 +86,7 @@ const fail = (msg) => {
 };
 
 function sourceFiles(dir) {
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+  return listDir(dir).flatMap((e) => {
     const p = path.join(dir, e.name);
     return e.isDirectory() ? sourceFiles(p) : e.name.endsWith('.js') ? [p] : [];
   });
