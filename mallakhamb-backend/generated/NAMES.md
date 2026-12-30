@@ -8,18 +8,18 @@ Each `rateLimit({...})` / limiter definition: window, max, key and refusal.
 
 | Where | Node |
 |---|---|
-| middleware/security.middleware.js:222 | `{ windowMs, max, message: { success: false, error: { message: 'Too many requests from this IP, please ` |
-| middleware/security.middleware.js:326 | `{ windowMs, max, keyGenerator: (req) => resolveUserId(req), message: { success: false, error: { m` |
-| middleware/security.middleware.js:374 | `{ windowMs, max, keyGenerator: (req) => { // Use user ID if authenticated, otherwise IP return req.user?._id?.t` |
-| middleware/security.middleware.js:406 | `{ windowMs, max, message: { success: false, error: { message: 'Too many authentication attempts, pleas` |
-| middleware/security.middleware.js:479 | `{ windowMs, max, keyGenerator: (req) => { const identifier = judgeLoginIdentifier(req); // Namespaced so an acc` |
-| middleware/security.middleware.js:552 | `{ windowMs, max, // Namespaced by the route (/coaches/login, /judge/login …) so one address // that is a coach and a jud` |
-| middleware/security.middleware.js:575 | `{ name: 'login', windowMs: 15 * 60 * 1000, max: 10, failedOnly: true, message: 'Too many failed sign-in a` |
-| middleware/security.middleware.js:582 | `{ name: 'reset-request', windowMs: 60 * 60 * 1000, max: 5, failedOnly: false, message: 'Too many reset co` |
-| middleware/security.middleware.js:589 | `{ name: 'reset-guess', windowMs: 15 * 60 * 1000, max: 10, failedOnly: true, message: 'Too many wrong code` |
-| routes/certificates.routes.js:221 | `{ windowMs, max, skip, standardHeaders: true, legacyHeaders: false, message: { success: false, error: { message: 'Too many request` |
-| routes/competition-request.routes.js:17 | `{ windowMs: 60 * 60 * 1000, max: 5, skip: () => container.resolve('config').get('server.nodeEnv') === 'test', // A refus` |
-| routes/password-helpdesk.routes.js:55 | `{ windowMs: 60 * 60 * 1000, max: 30, keyGenerator: (req) => 'helpdesk:${req.user?._id \|\| 'anon'}', skip: () => config.ge` |
+| middleware/security.middleware.js:222 | `{ windowMs, max, message: { success: false, error: { message: 'Too many requests from this IP, please try ag` |
+| middleware/security.middleware.js:326 | `{ windowMs, max, keyGenerator: (req) => resolveUserId(req), message: { success: false, error: { message:` |
+| middleware/security.middleware.js:374 | `{ windowMs, max, keyGenerator: (req) => { // Use user ID if authenticated, otherwise IP return req.user?._id?.toStri` |
+| middleware/security.middleware.js:406 | `{ windowMs, max, message: { success: false, error: { message: 'Too many authentication attempts, please try ` |
+| middleware/security.middleware.js:479 | `{ windowMs, max, keyGenerator: (req) => { const identifier = judgeLoginIdentifier(req); // Namespaced so an account ` |
+| middleware/security.middleware.js:552 | `{ windowMs, max, // Namespaced by the route (/coaches/login, /judge/login …) so one address // that is a coach and a judge h` |
+| middleware/security.middleware.js:575 | `{ name: 'login', windowMs: 15 * 60 * 1000, max: 10, failedOnly: true, message: 'Too many failed sign-in attemp` |
+| middleware/security.middleware.js:582 | `{ name: 'reset-request', windowMs: 60 * 60 * 1000, max: 5, failedOnly: false, message: 'Too many reset codes r` |
+| middleware/security.middleware.js:589 | `{ name: 'reset-guess', windowMs: 15 * 60 * 1000, max: 10, failedOnly: true, message: 'Too many wrong codes for` |
+| routes/certificates.routes.js:221 | `{ windowMs, max, skip, standardHeaders: true, legacyHeaders: false, message: { success: false, error: { message: 'Too many requests.` |
+| routes/competition-request.routes.js:17 | `{ windowMs: 60 * 60 * 1000, max: 5, skip: () => container.resolve('config').get('server.nodeEnv') === 'test', // A refused f` |
+| routes/password-helpdesk.routes.js:55 | `{ windowMs: 60 * 60 * 1000, max: 30, keyGenerator: (req) => 'helpdesk:${req.user?._id \|\| 'anon'}', skip: () => config.get('s` |
 
 ## Cache keys
 
