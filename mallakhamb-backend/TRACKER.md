@@ -158,7 +158,6 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 - [x] F57, F58, F59 fixed in the old repo (`72be347`), re-synced and ported (K170)
 - [x] Sync the Node reference to `d76d6eb`; port the India town list and `time_received` (K171)
 - [x] Backend CI on GitHub: fix what stopped it (K172)
-- [ ] A `mongod` in the CI job, so the contract replays run there too (K172)
 - [ ] Put a war built from this `master` on the standby before its e2e or users meet the new routes (the one there, `4252f3a`, answers 404) (owner)
 - [ ] Planned role switch so Java serves the staging hosts; memory under e2e + live API (owner)
 - [x] Stage 7 security, local: 17 Node suites mapped and ported, PII scan, filter order test, dependency scan + Tomcat fix (K161)
