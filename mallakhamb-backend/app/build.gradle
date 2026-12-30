@@ -74,6 +74,7 @@ tasks.named('test') {
     systemProperty 'contract.dir', contract.absolutePath
     // few contexts are shared between classes: keeping Spring's default 32 alive ran the test JVM out of heap
     systemProperty 'spring.test.context.cache.maxSize', '8'
+    testLogging { exceptionFormat = 'full' } // on CI the log is all there is: the report stays on the runner
 }
 
 // D11: one smoke test that the war deploys to a plain, throwaway Tomcat 11 (not a deployment target: production runs
