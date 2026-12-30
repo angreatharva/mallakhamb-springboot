@@ -44,7 +44,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '24' }
-      - run: npm ci
+      # npm pinned as on production (deploy/server/install.sh): newer ones refuse Server's lock (missing @emnapi)
+      - run: npx -y npm@11.6.2 ci
         working-directory: Server
       - run: npm ci && npm test && npm run golden:verify && npm run gen:all:check
         working-directory: mallakhamb-backend/tools/node
