@@ -76,8 +76,11 @@ class SmtpProviderTest {
     }
 
     private SmtpProvider smtp() {
-        return new SmtpProvider(
-                new AppProperties.Email.Nodemailer("127.0.0.1", server.getLocalPort(), false, "meet@x.io", "app-pass"));
+        return smtp(server.getLocalPort());
+    }
+
+    private static SmtpProvider smtp(int port) {
+        return new SmtpProvider(new AppProperties.Email.Nodemailer("127.0.0.1", port, false, "meet@x.io", "app-pass"));
     }
 
     @Test
@@ -100,8 +103,10 @@ class SmtpProviderTest {
 
     @Test
     void verifyIsFalseWhenNothingListens() throws Exception {
-        SmtpProvider down = smtp();
-        server.close();
-        assertThat(down.verify()).isFalse();
+        int port; // one nobody accepts on: closing `server` can still let its waiting accept() answer once
+        try (ServerSocket free = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
+            port = free.getLocalPort();
+        }
+        assertThat(smtp(port).verify()).isFalse();
     }
 }
