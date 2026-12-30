@@ -86,8 +86,6 @@ public final class AppPropertiesReader {
                 env.getString("OCR_URL", ""),
                 env.getString("OCR_TOKEN", ""),
                 env.getNumber("OCR_TIMEOUT_MS", 60000)),
-            new AppProperties.Geocoding(
-                env.getString("GOOGLE_GEOCODING_API_KEY", "")),
             new AppProperties.Observability(
                 env.getArray("METRICS_TOKEN", List.of())));
     }

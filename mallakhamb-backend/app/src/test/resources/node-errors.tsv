@@ -31,7 +31,6 @@ code	OCR_BUSY	503	inline	services/walk-in/ocr.client.js:77
 code	OCR_UNAVAILABLE	503	inline	services/walk-in/ocr.client.js:22
 code	OCR_UNREADABLE	422	inline	services/walk-in/ocr.client.js:121
 code	OPERATION_NOT_ALLOWED	422	registry	-
-code	PLACE_LOOKUP_UNAVAILABLE	503	inline	services/competition/place-lookup.service.js:21
 code	RATE_LIMIT_EXCEEDED	429	inline	middleware/security.middleware.js:229
 code	RESOURCE_ALREADY_EXISTS	409	registry	-
 code	RESOURCE_NOT_FOUND	404	registry	-

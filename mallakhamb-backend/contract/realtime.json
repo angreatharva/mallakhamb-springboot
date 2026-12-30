@@ -345,6 +345,27 @@
      }
     },
     "__v": 0
+   },
+   {
+    "_id": {
+     "$oid": "64a0000000000000000000b7"
+    },
+    "firstName": "Sia",
+    "lastName": "Scorer",
+    "email": "scorer@x.test",
+    "password": "$2a$04$loginoracleloginoracleJPpdhCGjURGp1hKVqv3YHuNfYKXiMAu",
+    "isActive": true,
+    "createdAt": {
+     "$date": {
+      "$numberLong": "1798363800000"
+     }
+    },
+    "updatedAt": {
+     "$date": {
+      "$numberLong": "1798363800000"
+     }
+    },
+    "__v": 0
    }
   ],
   "judgeassignments": [
@@ -612,6 +633,37 @@
    },
    {
     "_id": {
+     "$oid": "64e00000000000000000af05"
+    },
+    "judgeAccount": {
+     "$oid": "64a0000000000000000000b7"
+    },
+    "competition": {
+     "$oid": "64c000000000000000000009"
+    },
+    "gender": "Male",
+    "ageGroup": "Under14",
+    "apparatus": "Pole Mallakhamb",
+    "judgeNo": 5,
+    "judgeType": "Scorer",
+    "isActive": true,
+    "createdAt": {
+     "$date": {
+      "$numberLong": "1798363800000"
+     }
+    },
+    "updatedAt": {
+     "$date": {
+      "$numberLong": "1798363800000"
+     }
+    },
+    "__v": 0,
+    "competitionTypes": [
+     "competition_1"
+    ]
+   },
+   {
+    "_id": {
      "$oid": "64e00000000000000000af03"
     },
     "judgeAccount": {
@@ -874,6 +926,24 @@
    "frames": {}
   },
   {
+   "name": "sia: signs in",
+   "actor": "sia",
+   "method": "POST",
+   "path": "/api/judge/login",
+   "body": "{\"success\":true,\"data\":{\"judge\":{\"_id\":\"64a0000000000000000000b7\",\"firstName\":\"Sia\",\"lastName\":\"Scorer\",\"name\":\"Sia Scorer\",\"email\":\"scorer@x.test\",\"competition\":\"64c000000000000000000009\",\"judgeType\":\"Scorer\",\"judgeNo\":5,\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionTypes\":[\"competition_1\"],\"allAssignments\":[{\"_id\":\"64e00000000000000000af05\",\"competition\":\"64c000000000000000000009\",\"gender\":\"Male\",\"ageGroup\":\"Under14\",\"competitionTypes\":[\"competition_1\"],\"apparatus\":\"Pole Mallakhamb\",\"judgeType\":\"Scorer\",\"judgeNo\":5}]},\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NGEwMDAwMDAwMDAwMDAwMDAwMDAwYjciLCJ1c2VyVHlwZSI6Imp1ZGdlIiwiY29tcGV0aXRpb25JZCI6IjY0YzAwMDAwMDAwMDAwMDAwMDAwMDAwOSIsImF1dGhfdGltZSI6MTc5ODQ1MDIwMCwiaWF0IjoxNzk4NDUwMjAwLCJleHAiOjE3OTg1MzY2MDB9.pktxx1RIs3SOQxf9r1zkROjK6yuSzreXvrkssxSNDiw\",\"competition\":{\"_id\":\"64c000000000000000000009\",\"name\":\"Admin Meet\",\"level\":\"district\",\"place\":\"Pune\",\"status\":\"ongoing\",\"startDate\":\"2026-12-27T09:30:00.000Z\",\"endDate\":\"2027-01-03T09:30:00.000Z\",\"ageGroups\":[{\"gender\":\"Male\",\"ageGroup\":\"Under14\"}],\"customAgeGroups\":[]},\"competitions\":[{\"_id\":\"64c000000000000000000009\",\"name\":\"Admin Meet\",\"level\":\"district\",\"place\":\"Pune\",\"status\":\"ongoing\",\"startDate\":\"2026-12-27T09:30:00.000Z\",\"endDate\":\"2027-01-03T09:30:00.000Z\",\"ageGroups\":[{\"gender\":\"Male\",\"ageGroup\":\"Under14\"}],\"customAgeGroups\":[]}]},\"message\":\"Login successful\"}",
+   "request": "{\"email\":\"scorer@x.test\",\"password\":\"Judge-Pass-7\"}",
+   "status": 200,
+   "setCookie": [
+    "access_token_judge=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NGEwMDAwMDAwMDAwMDAwMDAwMDAwYjciLCJ1c2VyVHlwZSI6Imp1ZGdlIiwiY29tcGV0aXRpb25JZCI6IjY0YzAwMDAwMDAwMDAwMDAwMDAwMDAwOSIsImF1dGhfdGltZSI6MTc5ODQ1MDIwMCwiaWF0IjoxNzk4NDUwMjAwLCJleHAiOjE3OTg1MzY2MDB9.pktxx1RIs3SOQxf9r1zkROjK6yuSzreXvrkssxSNDiw; Max-Age=900; Path=/; Expires=Mon, 28 Dec 2026 09:45:00 GMT; HttpOnly; Secure; SameSite=None",
+    "refresh_token_judge=<refresh#5>; Max-Age=604800; Path=/api/auth/refresh; Expires=Mon, 04 Jan 2027 09:30:00 GMT; HttpOnly; Secure; SameSite=None"
+   ],
+   "headers": {
+    "content-type": "application/json; charset=utf-8"
+   },
+   "db": {},
+   "frames": {}
+  },
+  {
    "name": "coach: signs in",
    "actor": "coach",
    "method": "POST",
@@ -883,7 +953,7 @@
    "status": 200,
    "setCookie": [
     "access_token_coach=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NGEwMDAwMDAwMDAwMDAwMDAwMDAwYzEiLCJ1c2VyVHlwZSI6ImNvYWNoIiwiYXV0aF90aW1lIjoxNzk4NDUwMjAwLCJpYXQiOjE3OTg0NTAyMDAsImV4cCI6MTc5ODUzNjYwMH0.Hx0RXCWnskC-IiamgANX3sIQmfz1Bqy4k8fkRYb-8Hk; Max-Age=900; Path=/; Expires=Mon, 28 Dec 2026 09:45:00 GMT; HttpOnly; Secure; SameSite=None",
-    "refresh_token_coach=<refresh#5>; Max-Age=604800; Path=/api/auth/refresh; Expires=Mon, 04 Jan 2027 09:30:00 GMT; HttpOnly; Secure; SameSite=None"
+    "refresh_token_coach=<refresh#6>; Max-Age=604800; Path=/api/auth/refresh; Expires=Mon, 04 Jan 2027 09:30:00 GMT; HttpOnly; Secure; SameSite=None"
    ],
    "headers": {
     "content-type": "application/json; charset=utf-8"
@@ -1953,6 +2023,347 @@
      }
     ]
    },
+   "db": {}
+  },
+  {
+   "name": "Scorer: auto-joins",
+   "socket": "connect",
+   "as": "sia",
+   "actor": "sia",
+   "auth": {
+    "token": "<token>"
+   },
+   "result": {
+    "connected": true
+   },
+   "frames": {
+    "sia": [
+     {
+      "event": "room_joined",
+      "data": {
+       "roomId": "scoring_Male_Under14_competition_1",
+       "message": "Automatically joined your assigned scoring room",
+       "assignment": {
+        "gender": "Male",
+        "ageGroup": "Under14",
+        "competitionType": "competition_1",
+        "apparatus": "Pole Mallakhamb",
+        "judgeType": "Scorer"
+       }
+      }
+     }
+    ]
+   },
+   "db": {}
+  },
+  {
+   "name": "Scorer: took a time (relayed, nothing back)",
+   "socket": "emit",
+   "as": "sia",
+   "event": "time_received",
+   "data": {
+    "roomId": "scoring_Male_Under14_competition_1",
+    "playerId": "p1",
+    "teamId": "t1",
+    "apparatus": "Pole Mallakhamb",
+    "seconds": 75,
+    "notes": "x"
+   },
+   "result": null,
+   "frames": {
+    "adm": [
+     {
+      "event": "time_received",
+      "data": {
+       "playerId": "p1",
+       "teamId": "t1",
+       "apparatus": "Pole Mallakhamb",
+       "seconds": 75
+      }
+     }
+    ],
+    "nia": [
+     {
+      "event": "time_received",
+      "data": {
+       "playerId": "p1",
+       "teamId": "t1",
+       "apparatus": "Pole Mallakhamb",
+       "seconds": 75
+      }
+     },
+     {
+      "event": "time_received",
+      "data": {
+       "playerId": "p1",
+       "teamId": "t1",
+       "apparatus": "Pole Mallakhamb",
+       "seconds": 75
+      }
+     }
+    ],
+    "tia": [
+     {
+      "event": "time_received",
+      "data": {
+       "playerId": "p1",
+       "teamId": "t1",
+       "apparatus": "Pole Mallakhamb",
+       "seconds": 75
+      }
+     },
+     {
+      "event": "time_received",
+      "data": {
+       "playerId": "p1",
+       "teamId": "t1",
+       "apparatus": "Pole Mallakhamb",
+       "seconds": 75
+      }
+     }
+    ]
+   },
+   "db": {}
+  },
+  {
+   "name": "Scorer: the display form, no team or apparatus",
+   "socket": "emit",
+   "as": "sia",
+   "event": "time_received",
+   "data": {
+    "roomId": "scoring_Male_Under14_Competition I",
+    "playerId": "p1",
+    "seconds": 0
+   },
+   "result": null,
+   "frames": {
+    "adm": [
+     {
+      "event": "time_received",
+      "data": {
+       "playerId": "p1",
+       "teamId": null,
+       "apparatus": null,
+       "seconds": 0
+      }
+     }
+    ],
+    "nia": [
+     {
+      "event": "time_received",
+      "data": {
+       "playerId": "p1",
+       "teamId": null,
+       "apparatus": null,
+       "seconds": 0
+      }
+     },
+     {
+      "event": "time_received",
+      "data": {
+       "playerId": "p1",
+       "teamId": null,
+       "apparatus": null,
+       "seconds": 0
+      }
+     }
+    ],
+    "tia": [
+     {
+      "event": "time_received",
+      "data": {
+       "playerId": "p1",
+       "teamId": null,
+       "apparatus": null,
+       "seconds": 0
+      }
+     },
+     {
+      "event": "time_received",
+      "data": {
+       "playerId": "p1",
+       "teamId": null,
+       "apparatus": null,
+       "seconds": 0
+      }
+     }
+    ]
+   },
+   "db": {}
+  },
+  {
+   "name": "Scorer: seconds as text",
+   "socket": "emit",
+   "as": "sia",
+   "event": "time_received",
+   "data": {
+    "roomId": "scoring_Male_Under14_competition_1",
+    "playerId": "p1",
+    "seconds": "75"
+   },
+   "result": null,
+   "frames": {
+    "sia": [
+     {
+      "event": "error",
+      "data": {
+       "message": "Missing required fields: roomId, playerId, seconds",
+       "eventName": "time_received"
+      }
+     }
+    ]
+   },
+   "db": {}
+  },
+  {
+   "name": "Scorer: a fractional time",
+   "socket": "emit",
+   "as": "sia",
+   "event": "time_received",
+   "data": {
+    "roomId": "scoring_Male_Under14_competition_1",
+    "playerId": "p1",
+    "seconds": 75.5
+   },
+   "result": null,
+   "frames": {
+    "sia": [
+     {
+      "event": "error",
+      "data": {
+       "message": "Missing required fields: roomId, playerId, seconds",
+       "eventName": "time_received"
+      }
+     }
+    ]
+   },
+   "db": {}
+  },
+  {
+   "name": "Scorer: no player",
+   "socket": "emit",
+   "as": "sia",
+   "event": "time_received",
+   "data": {
+    "roomId": "scoring_Male_Under14_competition_1",
+    "seconds": 75
+   },
+   "result": null,
+   "frames": {
+    "sia": [
+     {
+      "event": "error",
+      "data": {
+       "message": "Missing required fields: roomId, playerId, seconds",
+       "eventName": "time_received"
+      }
+     }
+    ]
+   },
+   "db": {}
+  },
+  {
+   "name": "Scorer: not a scoring room",
+   "socket": "emit",
+   "as": "sia",
+   "event": "time_received",
+   "data": {
+    "roomId": "lobby",
+    "playerId": "p1",
+    "seconds": 75
+   },
+   "result": null,
+   "frames": {
+    "sia": [
+     {
+      "event": "error",
+      "data": {
+       "message": "Missing required fields: roomId, playerId, seconds",
+       "eventName": "time_received"
+      }
+     }
+    ]
+   },
+   "db": {}
+  },
+  {
+   "name": "Scorer: a category not its own",
+   "socket": "emit",
+   "as": "sia",
+   "event": "time_received",
+   "data": {
+    "roomId": "scoring_Female_Under12_competition_1",
+    "playerId": "p1",
+    "seconds": 75
+   },
+   "result": null,
+   "frames": {
+    "sia": [
+     {
+      "event": "error",
+      "data": {
+       "message": "Only the Scorer of this category can confirm a time",
+       "eventName": "time_received"
+      }
+     }
+    ]
+   },
+   "db": {}
+  },
+  {
+   "name": "Time Keeper: cannot confirm its own time",
+   "socket": "emit",
+   "as": "tia",
+   "event": "time_received",
+   "data": {
+    "roomId": "scoring_Male_Under14_competition_1",
+    "playerId": "p1",
+    "seconds": 75
+   },
+   "result": null,
+   "frames": {
+    "tia": [
+     {
+      "event": "error",
+      "data": {
+       "message": "Only the Scorer of this category can confirm a time",
+       "eventName": "time_received"
+      }
+     }
+    ]
+   },
+   "db": {}
+  },
+  {
+   "name": "admin: cannot confirm a time",
+   "socket": "emit",
+   "as": "adm",
+   "event": "time_received",
+   "data": {
+    "roomId": "scoring_Male_Under14_competition_1",
+    "playerId": "p1",
+    "seconds": 75
+   },
+   "result": null,
+   "frames": {
+    "adm": [
+     {
+      "event": "error",
+      "data": {
+       "message": "Only the Scorer of this category can confirm a time",
+       "eventName": "time_received"
+      }
+     }
+    ]
+   },
+   "db": {}
+  },
+  {
+   "name": "Scorer: disconnects",
+   "socket": "disconnect",
+   "as": "sia",
+   "result": null,
+   "frames": {},
    "db": {}
   },
   {

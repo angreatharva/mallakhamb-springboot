@@ -4,8 +4,8 @@
  * Competition requests (re-sync 46781c7): Node's real server in production (contract/login.js's settings), mail
  * captured, two owners to alert: the public form (its checks in order, the hidden field, a taken name, too many waiting,
  * the owners' alert and its daily limit, the limiter that does not count a refused form), the Super Admin's list,
- * approvals (a new Admin account, an existing one, none, a half-finished approval) and rejections; and the nearby-place
- * lookup switched off: contract/competitionrequests.json.
+ * approvals (a new Admin account, an existing one, none, a half-finished approval) and rejections:
+ * contract/competitionrequests.json.
  *
  *   node contract/competitionrequests.js [--check]
  */
@@ -91,7 +91,6 @@ const reject = (name, n, body = {}) => sa(`reject: ${name}`, 'POST', `${SA}/${ri
 const STEPS = [
   { name: 'super admin: signs in', actor: 'super', method: 'POST', path: L.P.superadmin, body: { email: 'super@x.test', password: 'Super-Pass-1' } },
   { name: 'admin: signs in', actor: 'admin', method: 'POST', path: L.P.admin, body: { email: 'admin@x.test', password: 'Admin-Pass-1' } },
-  { name: 'nearby place: no key', actor: 'admin', method: 'POST', path: '/api/auth/nearby-place', userType: 'admin', body: { latitude: 18.5, longitude: 73.8 } },
   // ---- the form: who asks
   form('empty', {}),
   who('a blank organisation', { organisation: ' \n ' }),

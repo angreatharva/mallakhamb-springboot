@@ -2,6 +2,7 @@ package com.mallakhamb.modules.competition.web;
 
 import static com.mallakhamb.platform.web.validation.BodyChain.body;
 
+import com.mallakhamb.engines.js.Js;
 import com.mallakhamb.modules.competition.application.PlaceLookup;
 import com.mallakhamb.platform.access.Capability;
 import com.mallakhamb.platform.access.Requires;
@@ -38,6 +39,6 @@ class NearbyPlaceController {
                         .isFloat(-180, 180)
                         .withMessage("longitude must be between -180 and 180")
                         .toFloat());
-        return ApiEnvelope.ok(places.lookup(b.get("latitude"), b.get("longitude")));
+        return ApiEnvelope.ok(places.lookup(Js.toNumber(b.get("latitude")), Js.toNumber(b.get("longitude"))));
     }
 }

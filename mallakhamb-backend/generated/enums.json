@@ -45,7 +45,13 @@
       "national",
       "international",
       "university",
-      "dso"
+      "dso",
+      "schools"
+    ],
+    "competition-levels.INVITE_ONLY_LEVELS": [
+      "state",
+      "national",
+      "international"
     ],
     "judge-seats.JUDGE_SEAT_TYPES": [
       "Senior Judge",
@@ -159,6 +165,149 @@
       "equals": []
     },
     {
+      "model": "CertificateEmail",
+      "collection": "certificateemails",
+      "path": "status",
+      "values": [
+        "queued",
+        "sending",
+        "sent",
+        "failed",
+        "uncertain",
+        "cancelled"
+      ],
+      "pattern": null,
+      "default": "queued",
+      "equals": []
+    },
+    {
+      "model": "CertificateIssue",
+      "collection": "certificateissues",
+      "path": "status",
+      "values": [
+        "issued",
+        "revoked"
+      ],
+      "pattern": null,
+      "default": "issued",
+      "equals": []
+    },
+    {
+      "model": "CertificateMeet",
+      "collection": "certificatemeets",
+      "path": "publicCode",
+      "values": null,
+      "pattern": "/^[a-z0-9-]{3,24}$/",
+      "equals": []
+    },
+    {
+      "model": "CertificateTemplate",
+      "collection": "certificatetemplates",
+      "path": "status",
+      "values": [
+        "draft",
+        "verified",
+        "archived"
+      ],
+      "pattern": null,
+      "default": "draft",
+      "equals": []
+    },
+    {
+      "model": "CertificateTemplate",
+      "collection": "certificatetemplates",
+      "path": "source.kind",
+      "values": [
+        "pdf",
+        "image"
+      ],
+      "pattern": null,
+      "equals": []
+    },
+    {
+      "model": "CertificateTemplate",
+      "collection": "certificatetemplates",
+      "path": "detectedBy",
+      "values": [
+        "text-layer",
+        "manual"
+      ],
+      "pattern": null,
+      "default": "manual",
+      "equals": []
+    },
+    {
+      "model": "CertificateTemplate",
+      "collection": "certificatetemplates",
+      "path": "fields[].type",
+      "values": [
+        "text",
+        "choice"
+      ],
+      "pattern": null,
+      "equals": []
+    },
+    {
+      "model": "CertificateTemplate",
+      "collection": "certificatetemplates",
+      "path": "fields[].align",
+      "values": [
+        "left",
+        "center",
+        "right"
+      ],
+      "pattern": null,
+      "default": "left",
+      "equals": []
+    },
+    {
+      "model": "CertificateTemplate",
+      "collection": "certificatetemplates",
+      "path": "fields[].case",
+      "values": [
+        "as-is",
+        "upper",
+        "title"
+      ],
+      "pattern": null,
+      "default": "title",
+      "equals": []
+    },
+    {
+      "model": "CertificateTemplate",
+      "collection": "certificatetemplates",
+      "path": "fields[].color",
+      "values": null,
+      "pattern": "/^#[0-9a-fA-F]{6}$/",
+      "default": "#2E2A7A",
+      "equals": []
+    },
+    {
+      "model": "CertificateTemplate",
+      "collection": "certificatetemplates",
+      "path": "fields[].mode",
+      "values": [
+        "strike",
+        "circle",
+        "tick"
+      ],
+      "pattern": null,
+      "default": "strike",
+      "equals": []
+    },
+    {
+      "model": "CertificateTemplate",
+      "collection": "certificatetemplates",
+      "path": "fields[].whenNoMatch",
+      "values": [
+        "strike-all",
+        "leave"
+      ],
+      "pattern": null,
+      "default": "strike-all",
+      "equals": []
+    },
+    {
       "model": "Competition",
       "collection": "competitions",
       "path": "level",
@@ -169,7 +318,8 @@
         "national",
         "international",
         "university",
-        "dso"
+        "dso",
+        "schools"
       ],
       "pattern": null,
       "equals": [
@@ -378,6 +528,62 @@
       "equals": []
     },
     {
+      "model": "CompetitionRequest",
+      "collection": "competitionrequests",
+      "path": "status",
+      "values": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "pattern": null,
+      "default": "pending",
+      "equals": []
+    },
+    {
+      "model": "EmailSendLog",
+      "collection": "emailsendlogs",
+      "path": "kind",
+      "values": [
+        "password_reset",
+        "password_changed",
+        "email_change",
+        "player_id",
+        "level_team",
+        "qualifiers",
+        "certificates",
+        "other"
+      ],
+      "pattern": null,
+      "default": "other",
+      "equals": []
+    },
+    {
+      "model": "EmailSendLog",
+      "collection": "emailsendlogs",
+      "path": "account",
+      "values": [
+        "main",
+        "bulk"
+      ],
+      "pattern": null,
+      "default": "main",
+      "equals": []
+    },
+    {
+      "model": "EmailSendLog",
+      "collection": "emailsendlogs",
+      "path": "outcome",
+      "values": [
+        "reserved",
+        "sent",
+        "failed",
+        "refused_quota"
+      ],
+      "pattern": null,
+      "equals": []
+    },
+    {
       "model": "Judge",
       "collection": "judgeassignments",
       "path": "competitionTypes[]",
@@ -449,6 +655,74 @@
       "equals": []
     },
     {
+      "model": "PasswordResetRequest",
+      "collection": "passwordresetrequests",
+      "path": "kind",
+      "values": [
+        "password_reset",
+        "email_change"
+      ],
+      "pattern": null,
+      "equals": []
+    },
+    {
+      "model": "PasswordResetRequest",
+      "collection": "passwordresetrequests",
+      "path": "accountType",
+      "values": [
+        "player",
+        "coach",
+        "admin",
+        "judge"
+      ],
+      "pattern": null,
+      "equals": []
+    },
+    {
+      "model": "PasswordResetRequest",
+      "collection": "passwordresetrequests",
+      "path": "delivery",
+      "values": [
+        "pending",
+        "sent",
+        "failed",
+        "held_quota",
+        "no_email",
+        "desk"
+      ],
+      "pattern": null,
+      "default": "pending",
+      "equals": []
+    },
+    {
+      "model": "PasswordResetRequest",
+      "collection": "passwordresetrequests",
+      "path": "source",
+      "values": [
+        "self",
+        "helpdesk"
+      ],
+      "pattern": null,
+      "default": "self",
+      "equals": []
+    },
+    {
+      "model": "PasswordResetRequest",
+      "collection": "passwordresetrequests",
+      "path": "closedReason",
+      "values": [
+        "used",
+        "expired",
+        "superseded",
+        "too_many_guesses",
+        "cancelled",
+        null
+      ],
+      "pattern": null,
+      "default": null,
+      "equals": []
+    },
+    {
       "model": "PerformanceOrder",
       "collection": "performanceorders",
       "path": "gender",
@@ -509,7 +783,8 @@
         "national",
         "international",
         "university",
-        "dso"
+        "dso",
+        "schools"
       ],
       "pattern": null,
       "equals": [
@@ -577,7 +852,8 @@
         "national",
         "international",
         "university",
-        "dso"
+        "dso",
+        "schools"
       ],
       "pattern": null,
       "equals": [

@@ -56,5 +56,4 @@ setting	redis.url	REDIS_URL	string	""	""
 setting	ocr.url	OCR_URL	string	""	""
 setting	ocr.token	OCR_TOKEN	string	""	""
 setting	ocr.timeoutMs	OCR_TIMEOUT_MS	number	60000	60000
-setting	geocoding.apiKey	GOOGLE_GEOCODING_API_KEY	string	""	""
 setting	observability.metricsTokens	METRICS_TOKEN	array	[]	[]

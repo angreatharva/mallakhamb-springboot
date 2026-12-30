@@ -45,6 +45,7 @@ public enum RealtimeEvent implements WireEnum {
     TEAM_REJECTED("team_rejected", Direction.OUTBOUND),
     TEAM_UPDATE("team_update", Direction.OUTBOUND),
     TEAM_UPDATED("team_updated", Direction.OUTBOUND),
+    TIME_RECEIVED("time_received", Direction.BOTH),
     TIME_RECORD("time_record", Direction.INBOUND),
     TIME_RECORDED("time_recorded", Direction.OUTBOUND);
 
