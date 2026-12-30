@@ -631,12 +631,12 @@
    "db": {}
   },
   {
-   "name": "a town and its district",
+   "name": "Pune",
    "actor": "admin",
    "method": "POST",
    "path": "/api/auth/nearby-place",
    "userType": "admin",
-   "body": "{\"success\":true,\"data\":{\"town\":\"Pune\",\"names\":[\"Pune\",\"Pune District\"]}}",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Pune\",\"names\":[\"pune\",\"poona\",\"shivaji nagar\",\"khadki\",\"kharakvasla\",\"pimpri\",\"pimpri-chinchwad\",\"pimpri chinchwad\",\"pcmc\",\"vagholi\",\"alandi\",\"dehu road\",\"koregaon\",\"chakan\",\"sasvad\",\"talegaon dabhade\",\"rajgurunagar\",\"bhor\"]}}",
    "request": "{\"latitude\":18.5204,\"longitude\":73.8567}",
    "status": 200,
    "setCookie": [],
@@ -647,20 +647,16 @@
     "ratelimit-remaining": "199",
     "ratelimit-reset": "900"
    },
-   "db": {
-    "e2e_geocoding": [
-     "{\"_id\":{\"$oid\":\"<oid#1>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=18.5204%2C73.8567&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}"
-    ]
-   }
+   "db": {}
   },
   {
-   "name": "one name for both, numbers as text",
+   "name": "Virar sees Mumbai",
    "actor": "admin",
    "method": "POST",
    "path": "/api/auth/nearby-place",
    "userType": "admin",
-   "body": "{\"success\":true,\"data\":{\"town\":\"Satara\",\"names\":[\"Satara\"]}}",
-   "request": "{\"latitude\":\"17.6805\",\"longitude\":\"-74.0\"}",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Virar\",\"names\":[\"virar\",\"sopara\",\"nalasopara\",\"nallasopara\",\"nala sopara\",\"vasai\",\"vasai-virar\",\"vasai virar\",\"bhayandar\",\"mira road\",\"gorai\",\"palghar\",\"borivli\",\"borivali\",\"khoni\",\"bhiwandi\",\"kalher\",\"goregaon\",\"thane\",\"thana\",\"khaira\",\"mulund\",\"boisar\",\"andheri\",\"pasthal\",\"powai\",\"dombivali\",\"dombivli\",\"airoli\",\"vile parle\",\"vada\",\"kalyan\",\"mumbai\",\"bombay\",\"bandra\",\"ulhasnagar\",\"mharal bk\",\"dharavi\",\"vashi\",\"ambarnath\",\"ambernath\",\"vasind\"]}}",
+   "request": "{\"latitude\":19.47,\"longitude\":72.8}",
    "status": 200,
    "setCookie": [],
    "headers": {
@@ -670,21 +666,16 @@
     "ratelimit-remaining": "198",
     "ratelimit-reset": "900"
    },
-   "db": {
-    "e2e_geocoding": [
-     "{\"_id\":{\"$oid\":\"<oid#1>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=18.5204%2C73.8567&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}",
-     "{\"_id\":{\"$oid\":\"<oid#2>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=17.6805%2C-74&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}"
-    ]
-   }
+   "db": {}
   },
   {
-   "name": "a district alone, exponents and whole numbers",
+   "name": "Satara, numbers as text",
    "actor": "admin",
    "method": "POST",
    "path": "/api/auth/nearby-place",
    "userType": "admin",
-   "body": "{\"success\":true,\"data\":{\"town\":\"Raigad\",\"names\":[\"Raigad\"]}}",
-   "request": "{\"latitude\":1.5e-7,\"longitude\":73}",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Godoli\",\"names\":[\"godoli\",\"kodoli\",\"satara\",\"rahimatpur\",\"wai\",\"koynanagar\",\"lonand\",\"karad\"]}}",
+   "request": "{\"latitude\":\"17.6805\",\"longitude\":\"74.0183\"}",
    "status": 200,
    "setCookie": [],
    "headers": {
@@ -694,16 +685,29 @@
     "ratelimit-remaining": "197",
     "ratelimit-reset": "900"
    },
-   "db": {
-    "e2e_geocoding": [
-     "{\"_id\":{\"$oid\":\"<oid#1>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=18.5204%2C73.8567&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}",
-     "{\"_id\":{\"$oid\":\"<oid#2>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=17.6805%2C-74&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}",
-     "{\"_id\":{\"$oid\":\"<oid#3>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=1.5e-7%2C73&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}"
-    ]
-   }
+   "db": {}
   },
   {
-   "name": "nothing found, at the limits",
+   "name": "the sea",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":1.5e-7,\"longitude\":73}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "196",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "the limits",
    "actor": "admin",
    "method": "POST",
    "path": "/api/auth/nearby-place",
@@ -716,54 +720,20 @@
     "content-type": "application/json; charset=utf-8",
     "ratelimit-limit": "200",
     "ratelimit-policy": "200;w=900",
-    "ratelimit-remaining": "196",
-    "ratelimit-reset": "900"
-   },
-   "db": {
-    "e2e_geocoding": [
-     "{\"_id\":{\"$oid\":\"<oid#1>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=18.5204%2C73.8567&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}",
-     "{\"_id\":{\"$oid\":\"<oid#2>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=17.6805%2C-74&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}",
-     "{\"_id\":{\"$oid\":\"<oid#3>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=1.5e-7%2C73&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}",
-     "{\"_id\":{\"$oid\":\"<oid#4>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=-90%2C180&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}"
-    ]
-   }
-  },
-  {
-   "name": "Google refuses",
-   "actor": "admin",
-   "method": "POST",
-   "path": "/api/auth/nearby-place",
-   "userType": "admin",
-   "body": "{\"success\":false,\"error\":{\"message\":\"An internal server error occurred\",\"code\":\"PLACE_LOOKUP_UNAVAILABLE\",\"correlationId\":\"<correlation>\"}}",
-   "request": "{\"latitude\":18.5,\"longitude\":73.8}",
-   "status": 503,
-   "setCookie": [],
-   "headers": {
-    "content-type": "application/json; charset=utf-8",
-    "ratelimit-limit": "200",
-    "ratelimit-policy": "200;w=900",
     "ratelimit-remaining": "195",
     "ratelimit-reset": "900"
    },
-   "db": {
-    "e2e_geocoding": [
-     "{\"_id\":{\"$oid\":\"<oid#1>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=18.5204%2C73.8567&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}",
-     "{\"_id\":{\"$oid\":\"<oid#2>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=17.6805%2C-74&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}",
-     "{\"_id\":{\"$oid\":\"<oid#3>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=1.5e-7%2C73&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}",
-     "{\"_id\":{\"$oid\":\"<oid#4>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=-90%2C180&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}",
-     "{\"_id\":{\"$oid\":\"<oid#5>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=18.5%2C73.8&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}"
-    ]
-   }
+   "db": {}
   },
   {
-   "name": "not JSON",
+   "name": "grid 8.337, 69.271",
    "actor": "admin",
    "method": "POST",
    "path": "/api/auth/nearby-place",
    "userType": "admin",
-   "body": "{\"success\":false,\"error\":{\"message\":\"An internal server error occurred\",\"code\":\"PLACE_LOOKUP_UNAVAILABLE\",\"correlationId\":\"<correlation>\"}}",
-   "request": "{\"latitude\":18.5,\"longitude\":73.8}",
-   "status": 503,
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":8.337,\"longitude\":69.271}",
+   "status": 200,
    "setCookie": [],
    "headers": {
     "content-type": "application/json; charset=utf-8",
@@ -772,16 +742,1698 @@
     "ratelimit-remaining": "194",
     "ratelimit-reset": "900"
    },
-   "db": {
-    "e2e_geocoding": [
-     "{\"_id\":{\"$oid\":\"<oid#1>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=18.5204%2C73.8567&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}",
-     "{\"_id\":{\"$oid\":\"<oid#2>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=17.6805%2C-74&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}",
-     "{\"_id\":{\"$oid\":\"<oid#3>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=1.5e-7%2C73&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}",
-     "{\"_id\":{\"$oid\":\"<oid#4>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=-90%2C180&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}",
-     "{\"_id\":{\"$oid\":\"<oid#5>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=18.5%2C73.8&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}",
-     "{\"_id\":{\"$oid\":\"<oid#6>\"},\"method\":\"GET\",\"url\":\"/maps/api/geocode/json?latlng=18.5%2C73.8&result_type=locality%7Cadministrative_area_level_3&language=en&key=twinrun+only%2Bkey\"}"
-    ]
-   }
+   "db": {}
+  },
+  {
+   "name": "grid 8.337, 72.408",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":8.337,\"longitude\":72.408}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "193",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 8.337, 75.545",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":8.337,\"longitude\":75.545}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "192",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 8.337, 78.682",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":8.337,\"longitude\":78.682}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "191",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 8.337, 81.819",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":8.337,\"longitude\":81.819}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "190",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 8.337, 84.956",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":8.337,\"longitude\":84.956}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "189",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 8.337, 88.093",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":8.337,\"longitude\":88.093}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "188",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 8.337, 91.230",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":8.337,\"longitude\":91.23}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "187",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 8.337, 94.367",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":8.337,\"longitude\":94.367}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "186",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 11.050, 69.271",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":11.05,\"longitude\":69.271}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "185",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 11.050, 72.408",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":11.05,\"longitude\":72.408}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "184",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 11.050, 75.545",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Beypore\",\"names\":[\"beypore\",\"karuvanthuruthy\",\"ariyallur\",\"kozhikode\",\"calicut\",\"city of spices\",\"cheruvannur\",\"neduva\",\"pariyapuram\",\"ferokh\",\"olavanna\",\"chelambra\",\"thenhippalam\",\"ramanattukara\",\"pantheeramkavu\",\"moonniyur\",\"nannambra\",\"kakkodi\",\"talakkolattur\",\"tirurangadi\",\"tanalur\",\"cherukavu\",\"pallikal\",\"peruvallur\",\"icchannur\",\"vazhayur\",\"tennala\",\"abdu rahiman nagar\",\"kuttikkattur\",\"tirur\",\"perumanna\",\"chemancheri\",\"atholi\",\"kuruvattur\",\"puvatuparamba\",\"ponmundam\",\"talakkad\",\"koyilandy\",\"quilandy\",\"kunnamangalam\",\"cheriyamundam\",\"kondotty\",\"mavoor\",\"vengara\",\"kannamangalam\",\"urakam\",\"tikkotti\",\"parappur\",\"triprangod\"]}}",
+   "request": "{\"latitude\":11.05,\"longitude\":75.545}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "183",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 11.050, 78.682",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Thuraiyur\",\"names\":[\"thuraiyur\",\"turaiyur\",\"mannachanallur\",\"bhikshandarkovil\",\"lalgudi\",\"nangavaram\",\"tiruchirappalli\",\"trichinopoly\",\"tiruchi\",\"trichy\",\"tiruchchirappalli\",\"pappakurichchi\",\"musiri\",\"ellakkudi\",\"perambalur\",\"tiruverumbur\",\"koothappar\",\"kulittalai\",\"navalpattu\",\"tuvagudi\",\"ariyalur\",\"tammampatti\",\"thiruvaiyaru\"]}}",
+   "request": "{\"latitude\":11.05,\"longitude\":78.682}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "182",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 11.050, 81.819",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":11.05,\"longitude\":81.819}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "181",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 11.050, 84.956",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":11.05,\"longitude\":84.956}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "180",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 11.050, 88.093",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":11.05,\"longitude\":88.093}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "179",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 11.050, 91.230",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":11.05,\"longitude\":91.23}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "178",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 11.050, 94.367",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":11.05,\"longitude\":94.367}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "177",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 13.763, 69.271",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":13.763000000000002,\"longitude\":69.271}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "176",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 13.763, 72.408",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":13.763000000000002,\"longitude\":72.408}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "175",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 13.763, 75.545",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Shivamogga\",\"names\":[\"shivamogga\",\"shimoga\",\"bhadravati\",\"tarikere\",\"tirthahalli\",\"birur\"]}}",
+   "request": "{\"latitude\":13.763000000000002,\"longitude\":75.545}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "174",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 13.763, 78.682",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Pileru\",\"names\":[\"pileru\",\"madanapalle\",\"rayachoti\",\"punganuru\"]}}",
+   "request": "{\"latitude\":13.763000000000002,\"longitude\":78.682}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "173",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 13.763, 81.819",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":13.763000000000002,\"longitude\":81.819}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "172",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 13.763, 84.956",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":13.763000000000002,\"longitude\":84.956}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "171",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 13.763, 88.093",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":13.763000000000002,\"longitude\":88.093}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "170",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 13.763, 91.230",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":13.763000000000002,\"longitude\":91.23}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "169",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 13.763, 94.367",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":13.763000000000002,\"longitude\":94.367}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "168",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 16.476, 69.271",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":16.476000000000003,\"longitude\":69.271}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "167",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 16.476, 72.408",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":16.476000000000003,\"longitude\":72.408}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "166",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 16.476, 75.545",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Bilgi\",\"names\":[\"bilgi\",\"jamkhandi\",\"mudhol\",\"bagalkot\",\"vijayapura\",\"rabkavi-banhatti\",\"rabkavi\",\"basavana bagevadi\",\"mahalingpur\"]}}",
+   "request": "{\"latitude\":16.476000000000003,\"longitude\":75.545}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "165",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 16.476, 78.682",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Achampet\",\"names\":[\"achampet\",\"kalwakurti\",\"devarkonda\",\"nagar karnul\",\"srisailain\",\"srisailam project rfc township\"]}}",
+   "request": "{\"latitude\":16.476000000000003,\"longitude\":78.682}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "164",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 16.476, 81.819",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Palakollu\",\"names\":[\"palakollu\",\"narasapur\",\"narasapuram\",\"penugonda\",\"amalapuram\",\"bhimavaram\",\"attili\",\"tanuku\",\"mandapeta\",\"ramachandrapuram\",\"akividu\",\"tadepalligudem\"]}}",
+   "request": "{\"latitude\":16.476000000000003,\"longitude\":81.819}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "163",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 16.476, 84.956",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":16.476000000000003,\"longitude\":84.956}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "162",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 16.476, 88.093",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":16.476000000000003,\"longitude\":88.093}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "161",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 16.476, 91.230",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":16.476000000000003,\"longitude\":91.23}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "160",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 16.476, 94.367",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":16.476000000000003,\"longitude\":94.367}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "159",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 19.189, 69.271",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":19.189000000000004,\"longitude\":69.271}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "158",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 19.189, 72.408",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Gorai\",\"names\":[\"gorai\",\"goregaon\",\"andheri\",\"vile parle\",\"bandra\",\"borivli\",\"borivali\",\"mira road\",\"bhayandar\",\"sopara\",\"vasai\",\"vasai-virar\",\"vasai virar\",\"dadar\"]}}",
+   "request": "{\"latitude\":19.189000000000004,\"longitude\":72.408}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "157",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 19.189, 75.545",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Gevrai\",\"names\":[\"gevrai\",\"beed\",\"paithan\",\"pathardi\"]}}",
+   "request": "{\"latitude\":19.189000000000004,\"longitude\":75.545}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "156",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 19.189, 78.682",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Utnur\",\"names\":[\"utnur\",\"nirmal\",\"metpalle\",\"koratla\"]}}",
+   "request": "{\"latitude\":19.189000000000004,\"longitude\":78.682}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "155",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 19.189, 81.819",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Jagdalpur\",\"names\":[\"jagdalpur\",\"kondagaon\"]}}",
+   "request": "{\"latitude\":19.189000000000004,\"longitude\":81.819}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "154",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 19.189, 84.956",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Chhatrapur\",\"names\":[\"chhatrapur\",\"brahmapur\",\"lochapada\",\"ichchapuram\",\"purushottampur\",\"hinjilicut\",\"sompeta\",\"kavisuryanagar\"]}}",
+   "request": "{\"latitude\":19.189000000000004,\"longitude\":84.956}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "153",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 19.189, 88.093",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":19.189000000000004,\"longitude\":88.093}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "152",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 19.189, 91.230",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":19.189000000000004,\"longitude\":91.23}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "151",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 19.189, 94.367",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":19.189000000000004,\"longitude\":94.367}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "150",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 21.902, 69.271",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Raval\",\"names\":[\"raval\",\"khapat\",\"porbandar\",\"chhaya\",\"dwarka\"]}}",
+   "request": "{\"latitude\":21.902000000000005,\"longitude\":69.271}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "149",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 21.902, 72.408",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Bhavnagar\",\"names\":[\"bhavnagar\",\"jambusar\",\"amod\"]}}",
+   "request": "{\"latitude\":21.902000000000005,\"longitude\":72.408}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "148",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 21.902, 75.545",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Khargone\",\"names\":[\"khargone\",\"kasrawad\",\"maheshwar\",\"dharampuri\",\"dhamnod\",\"rajpur\",\"bhikangaon\"]}}",
+   "request": "{\"latitude\":21.902000000000005,\"longitude\":75.545}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "147",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 21.902, 78.682",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Sausar\",\"names\":[\"sausar\",\"chhindwara\",\"chandameta\",\"parasia\",\"jamai\",\"pandhurna\",\"damua\",\"multai\"]}}",
+   "request": "{\"latitude\":21.902000000000005,\"longitude\":78.682}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "146",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 21.902, 81.819",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Bhatapara\",\"names\":[\"bhatapara\",\"mungeli\",\"takhatpur\",\"simga\",\"bodri\",\"bemetara\",\"tifra\",\"sirgitti\",\"tilda newra\",\"bilaspur\",\"lingiadih\",\"lormi\",\"baloda bazar\"]}}",
+   "request": "{\"latitude\":21.902000000000005,\"longitude\":81.819}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "145",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 21.902, 84.956",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Jalda\",\"names\":[\"jalda\",\"raurkela industrial township\",\"rourkela\",\"deogarh\",\"barbil\",\"joda\"]}}",
+   "request": "{\"latitude\":21.902000000000005,\"longitude\":84.956}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "144",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 21.902, 88.093",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Kakdwip\",\"names\":[\"kakdwip\",\"haldia\",\"monoharpur\",\"mahishadal\",\"diamond harbour\",\"contai\",\"jaynagar majilpur\",\"jaynagar\",\"joynagar\",\"jaynagar mazilpur\",\"jaynagar mojilpur\",\"jaynagar mozilpur\",\"joynagar majilpur\",\"joynagar mazilpur\",\"joynagar mojilpur\",\"joynagar mozilpur\",\"majilpur\",\"majilpur jaynagar\",\"majilpur joynagar\",\"mazilpur\",\"mazilpur jaynagar\",\"mazilpur joynagar\",\"mojilpur\",\"mojilpur jaynagar\",\"mojilpur joynagar\",\"mozilpur\",\"mozilpur jaynagar\",\"mozilpur joynagar\",\"tamluk\"]}}",
+   "request": "{\"latitude\":21.902000000000005,\"longitude\":88.093}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "143",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 21.902, 91.230",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":21.902000000000005,\"longitude\":91.23}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "142",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 21.902, 94.367",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":21.902000000000005,\"longitude\":94.367}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "141",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 24.615, 69.271",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":24.615000000000006,\"longitude\":69.271}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "140",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 24.615, 72.408",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Abu\",\"names\":[\"abu\",\"mount abu\",\"dhanera\",\"abu road\",\"bhinmal\",\"deesa\",\"palanpur\"]}}",
+   "request": "{\"latitude\":24.615000000000006,\"longitude\":72.408}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "139",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 24.615, 75.545",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Rampura\",\"names\":[\"bhanpura\",\"garot\",\"rawatbhata\",\"bhawani mandi\",\"ramganj mandi\",\"manasa\",\"satalkheri\",\"shamgarh\",\"sunel\"]}}",
+   "request": "{\"latitude\":24.615000000000006,\"longitude\":75.545}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "138",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 24.615, 78.682",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Tikamgarh\",\"names\":[\"tikamgarh\",\"lalitpur\"]}}",
+   "request": "{\"latitude\":24.615000000000006,\"longitude\":78.682}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "137",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 24.615, 81.819",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Mauganj\",\"names\":[\"mauganj\",\"sidhi\",\"hanumana\",\"teonthar\"]}}",
+   "request": "{\"latitude\":24.615000000000006,\"longitude\":81.819}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "136",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 24.615, 84.956",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Bodh Gaya\",\"names\":[\"bodh gaya\",\"sherghati\",\"gaya\",\"tekari\",\"rafiganj\",\"chatra\"]}}",
+   "request": "{\"latitude\":24.615000000000006,\"longitude\":84.956}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "135",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 24.615, 88.093",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Dhulian\",\"names\":[\"dhulian\",\"jangipur\",\"pakur\",\"lalgola\",\"farakka\",\"malda\",\"english bazar\",\"nalhati\"]}}",
+   "request": "{\"latitude\":24.615000000000006,\"longitude\":88.093}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "134",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 24.615, 91.230",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":24.615000000000006,\"longitude\":91.23}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "133",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 24.615, 94.367",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Kamjong\",\"names\":[\"kamjong\",\"tengnoupal\",\"thoubal\",\"moreh\",\"keirao bitra\",\"kakching\",\"imphal\",\"samurou\",\"mayang imphal\",\"chandel\"]}}",
+   "request": "{\"latitude\":24.615000000000006,\"longitude\":94.367}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "132",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 27.328, 69.271",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":27.328000000000007,\"longitude\":69.271}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "131",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 27.328, 72.408",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Phalodi\",\"names\":[\"phalodi\"]}}",
+   "request": "{\"latitude\":27.328000000000007,\"longitude\":72.408}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "130",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 27.328, 75.545",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Reengus\",\"names\":[\"reengus\",\"sri madhopur\",\"chaumu\",\"renwal\",\"ajeetgarh\",\"khandela\",\"danta\",\"manoharpur\",\"shahpura\",\"udaipurwati\"]}}",
+   "request": "{\"latitude\":27.328000000000007,\"longitude\":75.545}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "129",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 27.328, 78.682",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Etah\",\"names\":[\"etah\",\"shikohabad\",\"sirsaganj\",\"firozabad\",\"mainpuri\",\"jalesar\",\"karhal\",\"tundla\",\"marahra\",\"etmadpur\",\"bhongaon\",\"sikandra rao\"]}}",
+   "request": "{\"latitude\":27.328000000000007,\"longitude\":78.682}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "128",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 27.328, 81.819",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Colonelganj\",\"names\":[\"colonelganj\",\"gonda city\",\"jarwal\",\"bahraigh\",\"bahraich\",\"balrampur\",\"bhinga\"]}}",
+   "request": "{\"latitude\":27.328000000000007,\"longitude\":81.819}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "127",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 27.328, 84.956",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Raxaul\",\"names\":[\"raxaul\"]}}",
+   "request": "{\"latitude\":27.328000000000007,\"longitude\":84.956}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "126",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 27.328, 88.093",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Gyalshing\",\"names\":[\"gyalshing\",\"darjiling\",\"darjeeling\",\"kalimpong, kruketi\"]}}",
+   "request": "{\"latitude\":27.328000000000007,\"longitude\":88.093}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "125",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 27.328, 91.230",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":27.328000000000007,\"longitude\":91.23}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "124",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 27.328, 94.367",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"North Lakhimpur\",\"names\":[\"north lakhimpur\",\"silapathar\",\"garamur\",\"sibsagar\"]}}",
+   "request": "{\"latitude\":27.328000000000007,\"longitude\":94.367}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "123",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 30.041, 69.271",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":30.041000000000007,\"longitude\":69.271}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "122",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 30.041, 72.408",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":30.041000000000007,\"longitude\":72.408}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "121",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 30.041, 75.545",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Bhikhi\",\"names\":[\"bhikhi\",\"budhlada\",\"mansa\",\"laungowal\",\"longowal\",\"bareta\",\"sunam\",\"dhanaula\",\"lehragaga\",\"maur\",\"tapa\",\"sangrur\",\"barnala\",\"rampura\",\"rampura phul\",\"ratia\",\"moonak\",\"dirba\",\"talwandi sabo\",\"dhuri\",\"sardulgarh\",\"patran\"]}}",
+   "request": "{\"latitude\":30.041000000000007,\"longitude\":75.545}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "120",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 30.041, 78.682",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Pauri\",\"names\":[\"pauri\",\"kotdwara\",\"rishikesh\",\"tehri\"]}}",
+   "request": "{\"latitude\":30.041000000000007,\"longitude\":78.682}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "119",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 30.041, 81.819",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":30.041000000000007,\"longitude\":81.819}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "118",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 30.041, 84.956",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":30.041000000000007,\"longitude\":84.956}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "117",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 30.041, 88.093",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":30.041000000000007,\"longitude\":88.093}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "116",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 30.041, 91.230",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":30.041000000000007,\"longitude\":91.23}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "115",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 30.041, 94.367",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":30.041000000000007,\"longitude\":94.367}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "114",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 32.754, 69.271",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":32.754000000000005,\"longitude\":69.271}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "113",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 32.754, 72.408",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":32.754000000000005,\"longitude\":72.408}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "112",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 32.754, 75.545",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":\"Udhampur\",\"names\":[\"udhampur\",\"kathua\",\"doda\",\"jugial\",\"samba\",\"sujanpur\"]}}",
+   "request": "{\"latitude\":32.754000000000005,\"longitude\":75.545}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "111",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 32.754, 78.682",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":32.754000000000005,\"longitude\":78.682}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "110",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 32.754, 81.819",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":32.754000000000005,\"longitude\":81.819}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "109",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 32.754, 84.956",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":32.754000000000005,\"longitude\":84.956}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "108",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 32.754, 88.093",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":32.754000000000005,\"longitude\":88.093}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "107",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 32.754, 91.230",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":32.754000000000005,\"longitude\":91.23}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "106",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
+  },
+  {
+   "name": "grid 32.754, 94.367",
+   "actor": "admin",
+   "method": "POST",
+   "path": "/api/auth/nearby-place",
+   "userType": "admin",
+   "body": "{\"success\":true,\"data\":{\"town\":null,\"names\":[]}}",
+   "request": "{\"latitude\":32.754000000000005,\"longitude\":94.367}",
+   "status": 200,
+   "setCookie": [],
+   "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "ratelimit-limit": "200",
+    "ratelimit-policy": "200;w=900",
+    "ratelimit-remaining": "105",
+    "ratelimit-reset": "900"
+   },
+   "db": {}
   },
   {
    "name": "missing",
@@ -797,7 +2449,7 @@
     "content-type": "application/json; charset=utf-8",
     "ratelimit-limit": "200",
     "ratelimit-policy": "200;w=900",
-    "ratelimit-remaining": "193",
+    "ratelimit-remaining": "104",
     "ratelimit-reset": "900"
    },
    "db": {}
@@ -816,7 +2468,7 @@
     "content-type": "application/json; charset=utf-8",
     "ratelimit-limit": "200",
     "ratelimit-policy": "200;w=900",
-    "ratelimit-remaining": "192",
+    "ratelimit-remaining": "103",
     "ratelimit-reset": "900"
    },
    "db": {}
@@ -835,7 +2487,7 @@
     "content-type": "application/json; charset=utf-8",
     "ratelimit-limit": "200",
     "ratelimit-policy": "200;w=900",
-    "ratelimit-remaining": "191",
+    "ratelimit-remaining": "102",
     "ratelimit-reset": "900"
    },
    "db": {}
@@ -854,7 +2506,7 @@
     "content-type": "application/json; charset=utf-8",
     "ratelimit-limit": "200",
     "ratelimit-policy": "200;w=900",
-    "ratelimit-remaining": "190",
+    "ratelimit-remaining": "101",
     "ratelimit-reset": "900"
    },
    "db": {}

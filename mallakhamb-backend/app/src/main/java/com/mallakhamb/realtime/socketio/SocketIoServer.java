@@ -150,6 +150,7 @@ public class SocketIoServer implements SmartLifecycle, com.mallakhamb.realtime.a
         on(s, "score_update", this::scoreUpdate);
         on(s, "scores_saved", this::scoresSaved);
         on(s, "time_record", this::timeRecord);
+        on(s, "time_received", this::timeReceived);
         on(s, "join_competition_room", this::joinCompetitionRoom);
         on(s, "leave_competition_room", this::leaveCompetitionRoom);
         s.start();
@@ -620,9 +621,38 @@ public class SocketIoServer implements SmartLifecycle, com.mallakhamb.realtime.a
         payload.put("recordedBy", userId(client));
         payload.put("timestamp", now());
         bothForms(room, r -> toRoomExcept(client, r, "time_recorded", payload));
+        // only for a page opened before time_received existed: relaying is not receiving
         Map<String, Object> ack = new LinkedHashMap<>(payload);
         ack.put("ack", true);
         client.sendEvent("time_recorded", ack);
+    }
+
+    /** The Scorer's sheet took a time: tell the Time Keeper's screen. */
+    private void timeReceived(SocketIOClient client, Map<?, ?> data) {
+        Object roomId = data.get("roomId");
+        Object playerId = data.get("playerId");
+        if (!JsValues.truthy(roomId)
+                || !JsValues.string(roomId).startsWith(Rooms.SCORING_PREFIX)
+                || !JsValues.truthy(playerId)
+                || !(data.get("seconds") instanceof Number seconds)
+                || Double.isInfinite(seconds.doubleValue())
+                || seconds.doubleValue() != Math.rint(seconds.doubleValue())) {
+            throw new Refusal("Missing required fields: roomId, playerId, seconds");
+        }
+        String room = JsValues.string(roomId);
+        Set<Object> types = cache(client).judgeTypesByRoom().get(room);
+        if (!"judge".equals(userType(client))
+                || !judgeAuthorized(client, room)
+                || types == null
+                || !types.contains("Scorer")) {
+            throw new Refusal("Only the Scorer of this category can confirm a time");
+        }
+        Map<String, Object> payload = new LinkedHashMap<>();
+        payload.put("playerId", playerId);
+        payload.put("teamId", JsValues.truthy(data.get("teamId")) ? data.get("teamId") : null);
+        payload.put("apparatus", JsValues.truthy(data.get("apparatus")) ? data.get("apparatus") : null);
+        payload.put("seconds", seconds);
+        bothForms(room, r -> toRoomExcept(client, r, "time_received", payload));
     }
 
     private void scoresSaved(SocketIOClient client, Map<?, ?> data) {

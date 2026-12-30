@@ -32,5 +32,6 @@ event	team_player_removed	OUTBOUND	services/team/team.service.js	-
 event	team_rejected	OUTBOUND	services/user/admin.service.js	-
 event	team_update	OUTBOUND	socket/handlers/notification.handler.js	-
 event	team_updated	OUTBOUND	services/team/team.service.js	-
+event	time_received	BOTH	socket/handlers/scoring.handler.js,socket/handlers/scoring.handler.js	web
 event	time_record	INBOUND	socket/handlers/scoring.handler.js	web
 event	time_recorded	OUTBOUND	socket/handlers/scoring.handler.js	web

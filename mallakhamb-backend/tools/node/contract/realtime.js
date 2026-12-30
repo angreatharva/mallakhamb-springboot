@@ -3,7 +3,7 @@
 /**
  * Realtime oracle (Stage 5, RT1): Node's real server in production (contract/login.js's settings) answering Socket.IO
  * clients (socket.io-client 4.8, the React app's): the handshake (token from auth or the role cookie, refusals), the
- * judge's auto-join, the scoring and competition rooms, and the client events (score_update, time_record,
+ * judge's auto-join, the scoring and competition rooms, and the client events (score_update, time_record, time_received,
  * scores_saved) with what every socket receives: contract/realtime.json.
  *
  *   node contract/realtime.js [--check]
@@ -18,6 +18,7 @@ const OUT = path.join(__dirname, '..', '..', '..', 'contract', 'realtime.json');
 const COMP = '64c000000000000000000009';
 const NIA = '64a0000000000000000000b2';
 const TIA = '64a0000000000000000000b6';
+const SIA = '64a0000000000000000000b7';
 const DAY = 864e5;
 const ROOM = 'scoring_Male_Under14_competition_1';
 const ROOM_DISPLAY = 'scoring_Male_Under14_Competition I';
@@ -29,6 +30,7 @@ function seed() {
   const s = L.accounts();
   const at = (ms) => ({ createdAt: L.date(L.NOW - ms), updatedAt: L.date(L.NOW - ms), __v: 0 });
   s.judges.push({ _id: L.oid(TIA), firstName: 'Tia', lastName: 'Timer', email: 'timer@x.test', password: L.hash('Judge-Pass-6'), isActive: true, ...at(DAY) });
+  s.judges.push({ _id: L.oid(SIA), firstName: 'Sia', lastName: 'Scorer', email: 'scorer@x.test', password: L.hash('Judge-Pass-7'), isActive: true, ...at(DAY) });
   s.competitions = [...s.competitions, {
     _id: L.oid(COMP), name: 'Admin Meet', level: 'district', place: 'Pune', year: 2026, status: 'ongoing',
     startDate: L.date(L.NOW - DAY), endDate: L.date(L.NOW + 6 * DAY), competitionTypes: ['competition_1', 'competition_2'],
@@ -42,6 +44,7 @@ function seed() {
     seat(4, NIA, 'Judge 3', { ageGroup: undefined, competitionTypes: ['competition_1'] }), // no age group: no room, the rest still joined
     seat(1, NIA, 'Judge 1', { competitionTypes: ['competition_1', 'competition_2'] }),
     seat(2, TIA, 'Time Keeper', { competitionTypes: [] }),
+    seat(5, SIA, 'Scorer', { competitionTypes: ['competition_1'] }),
     seat(3, NIA, 'Judge 2', { ageGroup: 'Under12', competitionTypes: ['competition_1'], isActive: false }), // an old seat: not a room
   );
   return s;
@@ -57,6 +60,7 @@ const STEPS = [
   login('super', L.P.superadmin, { email: 'super@x.test', password: 'Super-Pass-1' }),
   login('nia', L.P.judge, { email: 'nopanel@x.test', password: 'Judge-Pass-2' }),
   login('tia', L.P.judge, { email: 'timer@x.test', password: 'Judge-Pass-6' }),
+  login('sia', L.P.judge, { email: 'scorer@x.test', password: 'Judge-Pass-7' }),
   login('coach', L.P.coach, { email: 'coach@x.test', password: 'Coach-Pass-1' }),
   // ---- the handshake
   connect('no token', 'none', 'anon', { auth: {} }),
@@ -96,6 +100,18 @@ const STEPS = [
   emit('Time Keeper: a fractional time', 'tia', 'time_record', { roomId: ROOM, playerId: 'p1', seconds: 75.5 }),
   emit('Time Keeper: not a scoring room', 'tia', 'time_record', { roomId: 'lobby', playerId: 'p1', seconds: 10 }),
   emit('judge: not the Time Keeper', 'nia', 'time_record', { roomId: ROOM, playerId: 'p1', seconds: 10 }),
+  // ---- the Scorer's sheet took the time
+  connect('Scorer: auto-joins', 'sia', 'sia'),
+  emit('Scorer: took a time (relayed, nothing back)', 'sia', 'time_received', { roomId: ROOM, playerId: 'p1', teamId: 't1', apparatus: 'Pole Mallakhamb', seconds: 75, notes: 'x' }),
+  emit('Scorer: the display form, no team or apparatus', 'sia', 'time_received', { roomId: ROOM_DISPLAY, playerId: 'p1', seconds: 0 }),
+  emit('Scorer: seconds as text', 'sia', 'time_received', { roomId: ROOM, playerId: 'p1', seconds: '75' }),
+  emit('Scorer: a fractional time', 'sia', 'time_received', { roomId: ROOM, playerId: 'p1', seconds: 75.5 }),
+  emit('Scorer: no player', 'sia', 'time_received', { roomId: ROOM, seconds: 75 }),
+  emit('Scorer: not a scoring room', 'sia', 'time_received', { roomId: 'lobby', playerId: 'p1', seconds: 75 }),
+  emit('Scorer: a category not its own', 'sia', 'time_received', { roomId: 'scoring_Female_Under12_competition_1', playerId: 'p1', seconds: 75 }),
+  emit('Time Keeper: cannot confirm its own time', 'tia', 'time_received', { roomId: ROOM, playerId: 'p1', seconds: 75 }),
+  emit('admin: cannot confirm a time', 'adm', 'time_received', { roomId: ROOM, playerId: 'p1', seconds: 75 }),
+  { name: 'Scorer: disconnects', socket: 'disconnect', as: 'sia' },
   // ---- saved scores
   emit('admin: scores saved (to the room and its other form)', 'adm', 'scores_saved', { roomId: ROOM, playerId: 'p1', scores: { finalScore: 9 } }),
   emit('admin: missing scores', 'adm', 'scores_saved', { roomId: ROOM, playerId: 'p1' }),

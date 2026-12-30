@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * Node: {@code config.}.
  */
-public record AppProperties(Server server, Database database, Jwt jwt, Email email, Security security, Razorpay razorpay, Payments payments, Cache cache, Features features, Certificates certificates, Redis redis, Ocr ocr, Geocoding geocoding, Observability observability) {
+public record AppProperties(Server server, Database database, Jwt jwt, Email email, Security security, Razorpay razorpay, Payments payments, Cache cache, Features features, Certificates certificates, Redis redis, Ocr ocr, Observability observability) {
 
     /**
      * Node: {@code config.server}.
@@ -212,15 +212,6 @@ public record AppProperties(Server server, Database database, Jwt jwt, Email ema
      * </ul>
      */
     public static record Ocr(String url, String token, int timeoutMs) {}
-
-    /**
-     * Node: {@code config.geocoding}.
-     *
-     * <ul>
-     * <li>{@code apiKey}: {@code GOOGLE_GEOCODING_API_KEY}
-     * </ul>
-     */
-    public static record Geocoding(String apiKey) {}
 
     /**
      * Node: {@code config.observability}.

@@ -156,7 +156,9 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 - [x] Sync the Node reference to `f54329c`; port its three payment fixes (K169)
 - [ ] Re-record the season corpus on `f54329c` (it predates `paymentOrders`) (K169)
 - [x] F57, F58, F59 fixed in the old repo (`72be347`), re-synced and ported (K170)
-- [ ] Re-sync to old-repo `bd3aa85`: nearby competitions from the India town list (K171)
+- [x] Sync the Node reference to `d76d6eb`; port the India town list and `time_received` (K171)
+- [x] Backend CI on GitHub: fix what stopped it (K172)
+- [ ] A `mongod` in the CI job, so the contract replays run there too (K172)
 - [ ] Put a war built from this `master` on the standby before its e2e or users meet the new routes (the one there, `4252f3a`, answers 404) (owner)
 - [ ] Planned role switch so Java serves the staging hosts; memory under e2e + live API (owner)
 - [x] Stage 7 security, local: 17 Node suites mapped and ported, PII scan, filter order test, dependency scan + Tomcat fix (K161)
@@ -168,6 +170,7 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 
 | Date | Task | Note |
 |---|---|---|
+| 2026-12-30 | Re-sync to d76d6eb; CI fixed | Nearby towns from our own list and the Scorer's `time_received` match Node (K171). 102 oracles up to date; 470 tests, 0 failures. CI's first run failed on setup only (K172). |
 | 2026-12-29 | F57–F59 fixed in both | Capture before paid, withdrawn teams' money kept for review, one payment per team; fixed in the old repo first (`72be347`). Gate 169 suites, 470 tests, 0 failures; 102 oracles up to date. (K170) |
 | 2026-12-29 | Re-sync to f54329c, payment fixes ported | Webhook, team payments and paid add-player match Node (webhook 39 + 3 steps, add-player 54); races and rollback tested. Season replay: Java and the new Node differ from the old recording in the same 3,955 places, all the new `paymentOrders` field; 469 tests, 0 failures. (K169) |
 | 2026-12-29 | Re-sync to 46781c7, two features ported | nearby-place (12 steps) and competition requests (83 steps) match Node; unknown competition types now refused on create and update too. Season replay on Java 0 diffs; 466 tests, 0 failures. (K168) |

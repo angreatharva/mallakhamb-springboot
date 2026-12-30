@@ -7,24 +7,24 @@
 
 | Line | Node's message |
 |---|---|
-| 242 | MONGODB_URI is required |
-| 246 | JWT_SECRET is required |
-| 251 | JWT_SECRET must be at least 32 characters long |
-| 256 | PORT must be between 1 and 65535 |
-| 261 | DB_POOL_MIN must be non-negative |
-| 265 | DB_POOL_MAX must be greater than or equal to DB_POOL_MIN |
-| 270 | DB_CONNECT_TIMEOUT must be at least 1000ms |
-| 274 | DB_SOCKET_TIMEOUT must be at least 1000ms |
-| 279 | BCRYPT_ROUNDS should be between 10 and 15 for security and performance |
-| 284 | OTP_LENGTH should be between 4 and 8 |
-| 288 | OTP_EXPIRY_MINUTES must be at least 1 |
-| 296 | EMAIL_USER and EMAIL_PASS are required when using nodemailer provider |
-| 302 | RESEND_API_KEY is required when using resend provider |
-| 309 | GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN and EMAIL_USER are required when using gmail-api provider |
-| 314 | EMAIL_CAPTURE=true is only for EMAIL_PROVIDER=none (the lifecycle check); it would copy real mail into the database |
-| 325 | EMAIL_PROVIDER=none is only allowed on a throw-away database (name ending in "_e2e"); this one is "${dbName \|\| '(none in MONGODB_URI)'}" |
-| 336 | DISCOUNT_CODE must be set when DISCOUNT_CODE_ENABLED is true |
-| 342 | CORS_ORIGINS must be configured in production |
+| 238 | MONGODB_URI is required |
+| 242 | JWT_SECRET is required |
+| 247 | JWT_SECRET must be at least 32 characters long |
+| 252 | PORT must be between 1 and 65535 |
+| 257 | DB_POOL_MIN must be non-negative |
+| 261 | DB_POOL_MAX must be greater than or equal to DB_POOL_MIN |
+| 266 | DB_CONNECT_TIMEOUT must be at least 1000ms |
+| 270 | DB_SOCKET_TIMEOUT must be at least 1000ms |
+| 275 | BCRYPT_ROUNDS should be between 10 and 15 for security and performance |
+| 280 | OTP_LENGTH should be between 4 and 8 |
+| 284 | OTP_EXPIRY_MINUTES must be at least 1 |
+| 292 | EMAIL_USER and EMAIL_PASS are required when using nodemailer provider |
+| 298 | RESEND_API_KEY is required when using resend provider |
+| 305 | GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN and EMAIL_USER are required when using gmail-api provider |
+| 310 | EMAIL_CAPTURE=true is only for EMAIL_PROVIDER=none (the lifecycle check); it would copy real mail into the database |
+| 321 | EMAIL_PROVIDER=none is only allowed on a throw-away database (name ending in "_e2e"); this one is "${dbName \|\| '(none in MONGODB_URI)'}" |
+| 332 | DISCOUNT_CODE must be set when DISCOUNT_CODE_ENABLED is true |
+| 338 | CORS_ORIGINS must be configured in production |
 
 ## Variables read outside config-manager (`process.env.X`): decide each at port time
 

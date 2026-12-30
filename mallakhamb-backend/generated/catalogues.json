@@ -42,11 +42,11 @@
       {
         "code": "AUTH_RATE_LIMIT_EXCEEDED",
         "where": [
-          "src/middleware/security.middleware.js:410",
-          "src/middleware/security.middleware.js:426",
-          "src/middleware/security.middleware.js:488",
-          "src/middleware/security.middleware.js:505",
-          "src/middleware/security.middleware.js:566"
+          "src/middleware/security.middleware.js:413",
+          "src/middleware/security.middleware.js:429",
+          "src/middleware/security.middleware.js:491",
+          "src/middleware/security.middleware.js:508",
+          "src/middleware/security.middleware.js:569"
         ]
       },
       {
@@ -77,7 +77,7 @@
       {
         "code": "EDIT_LIMIT_REACHED",
         "where": [
-          "src/services/scoring/scoring.service.js:1824"
+          "src/services/scoring/scoring.service.js:1920"
         ]
       },
       {
@@ -86,13 +86,13 @@
           "src/controllers/admin.controller.js:492",
           "src/controllers/admin.controller.js:513",
           "src/controllers/admin.controller.js:546",
-          "src/controllers/admin.controller.js:602"
+          "src/controllers/admin.controller.js:613"
         ]
       },
       {
         "code": "GUARDIAN_CONSENT",
         "where": [
-          "src/services/walk-in/walk-in.service.js:1108"
+          "src/services/walk-in/walk-in.service.js:1617"
         ]
       },
       {
@@ -104,8 +104,8 @@
       {
         "code": "NO_REFRESH_TOKEN",
         "where": [
-          "src/controllers/auth.controller.js:219",
-          "src/controllers/auth.controller.js:240"
+          "src/controllers/auth.controller.js:225",
+          "src/controllers/auth.controller.js:246"
         ]
       },
       {
@@ -124,7 +124,7 @@
         "code": "NOT_SUBMITTED",
         "where": [
           "src/services/registration/team-reopen.service.js:53",
-          "src/services/walk-in/walk-in.service.js:365"
+          "src/services/walk-in/walk-in.service.js:378"
         ]
       },
       {
@@ -141,17 +141,26 @@
         ]
       },
       {
+        "code": "PREVIEW_CHANGED",
+        "where": [
+          "src/services/walk-in/walk-in.service.js:876"
+        ]
+      },
+      {
         "code": "RATE_LIMIT_EXCEEDED",
         "where": [
-          "src/middleware/security.middleware.js:226",
-          "src/middleware/security.middleware.js:242",
-          "src/middleware/security.middleware.js:382"
+          "src/middleware/security.middleware.js:229",
+          "src/middleware/security.middleware.js:245",
+          "src/middleware/security.middleware.js:385",
+          "src/routes/certificates.routes.js:223",
+          "src/routes/competition-request.routes.js:25",
+          "src/routes/password-helpdesk.routes.js:62"
         ]
       },
       {
         "code": "ROWS_INVALID",
         "where": [
-          "src/services/walk-in/walk-in.service.js:1111"
+          "src/services/walk-in/walk-in.service.js:1620"
         ]
       },
       {
@@ -182,18 +191,22 @@
       {
         "code": "USER_RATE_LIMIT_EXCEEDED",
         "where": [
-          "src/middleware/security.middleware.js:331",
-          "src/middleware/security.middleware.js:353"
+          "src/middleware/security.middleware.js:334",
+          "src/middleware/security.middleware.js:356"
         ]
       }
     ],
     "literalAlsoDefined": [
       {
         "code": "VALIDATION_ERROR",
-        "uses": 9
+        "uses": 10
       },
       {
         "code": "INSUFFICIENT_PERMISSIONS",
+        "uses": 1
+      },
+      {
+        "code": "NOT_FOUND",
         "uses": 1
       }
     ],
@@ -254,14 +267,22 @@
       "team_rejected",
       "team_update",
       "team_updated",
+      "time_received",
       "time_record",
       "time_recorded"
     ],
     "serverLiteralNotInRegistry": [
       {
+        "event": "warning",
+        "where": [
+          "src/services/certificates/certificate.service.js:738",
+          "src/services/export/entries-lots-export.service.js:248"
+        ]
+      },
+      {
         "event": "edits_restored",
         "where": [
-          "src/services/scoring/scoring.service.js:1265"
+          "src/services/scoring/scoring.service.js:1301"
         ]
       }
     ],
@@ -271,13 +292,13 @@
         "where": [
           "src/pages/admin/AdminScoring.jsx:189",
           "src/pages/admin/AdminScoring.jsx:194",
-          "src/pages/judge/useJudgePanelData.js:634"
+          "src/pages/judge/useJudgePanelData.js:640"
         ]
       },
       {
         "event": "edits_restored",
         "where": [
-          "src/pages/judge/useJudgePanelData.js:628"
+          "src/pages/judge/useJudgePanelData.js:634"
         ]
       }
     ],
@@ -290,6 +311,7 @@
       "scores_saved",
       "scores_saved_error",
       "scores_saved_notification",
+      "time_received",
       "time_record",
       "time_recorded"
     ],

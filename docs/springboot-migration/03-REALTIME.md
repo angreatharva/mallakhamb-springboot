@@ -168,6 +168,7 @@ normalising timestamps and ids), not from this table.
 | `score_update` | `{ roomId, playerId, teamId, score, breakdown, apparatus, judgeType? }` | relay only, **never persists**; re-checks the competition lock; Senior Judge override of another judge's slip refused | `ScoringEventHandler.onScoreUpdate` | None |
 | `scores_saved` | `{ roomId, teamId, playerId?, scores?, isLocked? }` | permission check, then `scores_saved_notification` to both room forms | `ScoringEventHandler.onScoresSaved` | None |
 | `time_record` | `{ roomId, playerId, teamId, apparatus, seconds }` | Time Keeper seat in that room only; lock re-check; relay only | `TimeRecordHandler.onTimeRecord` | None |
+| `time_received` | `{ roomId, playerId, teamId, apparatus, seconds }` | Scorer seat in that room only; relay only: the open sheet took the time (K171) | `SocketIoServer.timeReceived` | None |
 | `join_competition_room` | `{ competitionId }` | admin/superadmin any; others only their own token's competition | `CompetitionRoomHandler.onJoin` | None |
 | `leave_competition_room` | `{ competitionId }` | | `CompetitionRoomHandler.onLeave` | None |
 
@@ -182,6 +183,7 @@ normalising timestamps and ids), not from this table.
 | `scores_saved_notification` | `{ playerId, scores, savedBy, savedByType, timestamp }` (+ unlock / correction variants) | handler; `scoring.service` (unlock, restore); `score-correction.service` | room + alt room | `ScoringEventHandler`, scoring use cases |
 | `edits_restored` | `{ … }` | `scoring.service` | room(s) | scoring use case |
 | `time_recorded` | `{ roomId, playerId, teamId, apparatus, seconds, timeKeeperName, recordedBy, timestamp }`; `ack: true` copy to the sender | `scoring.handler` | room + alt room except sender; sender | `TimeRecordHandler` |
+| `time_received` | `{ playerId, teamId, apparatus, seconds }`: the Time Keeper's "Sent" tick | `scoring.handler` | room + alt room except sender | `SocketIoServer.timeReceived` |
 | `performance_order_updated` | `{ kind: lots_drawn \| team_order \| player_order, …, actor, teamId? }` | `performance-order.service` via `emitToRooms` (**once per socket**) | both scoring room forms | `RunningOrderService` via `toRooms` |
 | `scores_saved_error` | `{ message }` | (listened for by 2 screens) | the socket | **Confirmed 2026-11-24 (gen-catalogues): Node never emits it.** Java doesn't either; the Web listeners are dead code |
 | `error` | `{ message, … }` | manager catch-all, join failure | the socket | `SocketIoLifecycle` exception listener |

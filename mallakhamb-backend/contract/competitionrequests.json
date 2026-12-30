@@ -3268,25 +3268,6 @@
    }
   },
   {
-   "name": "nearby place: no key",
-   "actor": "admin",
-   "method": "POST",
-   "path": "/api/auth/nearby-place",
-   "userType": "admin",
-   "body": "{\"success\":false,\"error\":{\"message\":\"An internal server error occurred\",\"code\":\"PLACE_LOOKUP_UNAVAILABLE\",\"correlationId\":\"<correlation>\"}}",
-   "request": "{\"latitude\":18.5,\"longitude\":73.8}",
-   "status": 503,
-   "setCookie": [],
-   "headers": {
-    "content-type": "application/json; charset=utf-8",
-    "ratelimit-limit": "200",
-    "ratelimit-policy": "200;w=900",
-    "ratelimit-remaining": "199",
-    "ratelimit-reset": "900"
-   },
-   "db": {}
-  },
-  {
    "name": "form: empty",
    "actor": "visitor",
    "method": "POST",

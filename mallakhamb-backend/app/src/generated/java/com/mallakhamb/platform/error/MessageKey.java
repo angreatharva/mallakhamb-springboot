@@ -3,7 +3,7 @@
 package com.mallakhamb.platform.error;
 
 /**
- * Every message text Node can send to a client, deduplicated (675 texts). The text is in
+ * Every message text Node can send to a client, deduplicated (677 texts). The text is in
  * messages/messages.properties; {@link #args()} is how many {0}, {1}, ... placeholders it has.
  */
 public enum MessageKey {
@@ -314,6 +314,7 @@ public enum MessageKey {
     MISSING_REQUIRED_FIELDS_ROOMID_PLAYERID(0),
     MISSING_REQUIRED_FIELDS_ROOMID_PLAYERID_JUDGETYPE_SCORE(0),
     MISSING_REQUIRED_FIELDS_ROOMID_PLAYERID_SCORES(0),
+    MISSING_REQUIRED_FIELDS_ROOMID_PLAYERID_SECONDS(0),
     MISSING_REQUIRED_PAYMENT_DETAILS(0),
     MUST_BE_A_BOOLEAN(1),
     MUST_BE_A_NON_EMPTY_ARRAY(1),
@@ -363,6 +364,7 @@ public enum MessageKey {
     ONLY_THE_COMPETITION_OFFICE_CAN_IMPORT_TEAMS(0),
     ONLY_THE_COMPETITION_OFFICE_CAN_UNLOCK_A(0),
     ONLY_THE_PLAYER_S_COACH_OR_A(0),
+    ONLY_THE_SCORER_OF_THIS_CATEGORY_CAN(0),
     ONLY_THE_SENIOR_JUDGE_CAN_FINAL_SUBMIT(0),
     ONLY_THE_SENIOR_JUDGE_OF_THIS_PANEL(0),
     ONLY_THE_SENIOR_JUDGE_OR_SCORER_ASSIGNED(0),

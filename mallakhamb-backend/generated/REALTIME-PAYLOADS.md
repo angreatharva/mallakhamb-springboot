@@ -18,22 +18,22 @@
 | `player_status_updated` | playerId, playerName, status | services/user/admin.service.js:1461 |
 | `player_update` | playerId, ...update, timestamp | socket/handlers/notification.handler.js:186 |
 | `room_joined` | roomId, message | socket/handlers/notification.handler.js:76 |
-| `room_joined` | roomId, message | socket/handlers/scoring.handler.js:184 |
+| `room_joined` | roomId, message | socket/handlers/scoring.handler.js:190 |
 | `room_joined` | roomId, message, assignment | socket/socket.manager.js:412 |
 | `room_left` | roomId, message | socket/handlers/notification.handler.js:98 |
-| `room_left` | roomId, message | socket/handlers/scoring.handler.js:206 |
+| `room_left` | roomId, message | socket/handlers/scoring.handler.js:212 |
 | `score_deleted` | scoreId, competitionId, teamId, timestamp | services/scoring/scoring.service.js:333 |
-| `score_saved` | playerId, teamId, score, broadcast | socket/handlers/scoring.handler.js:301 |
+| `score_saved` | playerId, teamId, score, broadcast | socket/handlers/scoring.handler.js:307 |
 | `score_submitted` | scoreId, competitionId, teamId, playerScores, timestamp | services/scoring/scoring.service.js:199 |
 | `score_updated` | scoreId, competitionId, teamId, updates, timestamp | services/scoring/scoring.service.js:275 |
 | `score_updated` | playerId, playerName, judgeType, score, breakdown, teamId, gender, ageGroup, apparatus, isFinalSubmit, isLocked, timestamp | services/scoring/scoring.service.js:2294 |
-| `score_updated` | (payload) | socket/handlers/scoring.handler.js:294 |
-| `score_updated` | (payload) | socket/handlers/scoring.handler.js:298 |
+| `score_updated` | (payload) | socket/handlers/scoring.handler.js:300 |
+| `score_updated` | (payload) | socket/handlers/scoring.handler.js:304 |
 | `scores_locked` | ageGroup | services/scoring/scoring.service.js:1419 |
 | `scores_saved_notification` | playerId, playerName, teamId, apparatus, isFinalized, isLocked, unlocked, timestamp | services/scoring/scoring.service.js:1330 |
 | `scores_saved_notification` | playerId, playerName, teamId, finalScore, isAbsent, apparatus, isFinalized, isLocked, timestamp | services/scoring/scoring.service.js:2317 |
-| `scores_saved_notification` | (payload) | socket/handlers/scoring.handler.js:455 |
-| `scores_saved_notification` | (payload) | socket/handlers/scoring.handler.js:459 |
+| `scores_saved_notification` | (payload) | socket/handlers/scoring.handler.js:486 |
+| `scores_saved_notification` | (payload) | socket/handlers/scoring.handler.js:490 |
 | `scores_unlocked` | ageGroup | services/scoring/scoring.service.js:1374 |
 | `team_approved` | teamId, teamName | services/user/admin.service.js:1282 |
 | `team_created` | teamId, name, coachId, timestamp | services/team/team.service.js:98 |
@@ -42,6 +42,8 @@
 | `team_rejected` | teamId, teamName, reason | services/user/admin.service.js:1328 |
 | `team_update` | teamId, ...update, timestamp | socket/handlers/notification.handler.js:168 |
 | `team_updated` | teamId, updates, timestamp | services/team/team.service.js:185 |
-| `time_recorded` | (payload) | socket/handlers/scoring.handler.js:398 |
-| `time_recorded` | (payload) | socket/handlers/scoring.handler.js:401 |
-| `time_recorded` | ...payload, ack | socket/handlers/scoring.handler.js:404 |
+| `time_received` | (payload) | socket/handlers/scoring.handler.js:435 |
+| `time_received` | (payload) | socket/handlers/scoring.handler.js:438 |
+| `time_recorded` | (payload) | socket/handlers/scoring.handler.js:404 |
+| `time_recorded` | (payload) | socket/handlers/scoring.handler.js:407 |
+| `time_recorded` | ...payload, ack | socket/handlers/scoring.handler.js:411 |
