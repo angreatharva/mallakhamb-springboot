@@ -154,7 +154,8 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 - [x] **Owner:** old repo pushed (`origin/master` = `46781c7`, 2026-12-29) (K166)
 - [x] Sync the Node reference to `46781c7`; port nearby-place and the competition request workflow (K167, K168)
 - [x] Sync the Node reference to `f54329c`; port its three payment fixes (K169)
-- [ ] Re-record the season corpus on `f54329c` (it predates `paymentOrders`) (K169)
+- [x] Re-record the season corpus (on `d76d6eb`) and replay it: 0 diffs on Java and Node (K173)
+- [ ] Merge `fix/f60-f61-test-and-lock` in the old repo; pushing its `master` deploys to Render (owner) (K173)
 - [x] F57, F58, F59 fixed in the old repo (`72be347`), re-synced and ported (K170)
 - [x] Sync the Node reference to `d76d6eb`; port the India town list and `time_received` (K171)
 - [x] Backend CI on GitHub: fix what stopped it (K172)
@@ -169,6 +170,7 @@ Old repo `master` moved 38 commits past `1ccade8` (to `decb4c0`): participation 
 
 | Date | Task | Note |
 |---|---|---|
+| 2026-12-30 | Season re-recorded and replayed | 25,379 exchanges on Node `d76d6eb`: 0 diffs on Java, 0 on Node. 102 of 102 oracles up to date. F60 and F61 fixed on an old-repo branch. (K173) |
 | 2026-12-30 | Re-sync to d76d6eb; CI fixed | Nearby towns from our own list and the Scorer's `time_received` match Node (K171). 102 oracles up to date; 470 tests, 0 failures. CI's first run failed on setup only (K172). |
 | 2026-12-29 | F57–F59 fixed in both | Capture before paid, withdrawn teams' money kept for review, one payment per team; fixed in the old repo first (`72be347`). Gate 169 suites, 470 tests, 0 failures; 102 oracles up to date. (K170) |
 | 2026-12-29 | Re-sync to f54329c, payment fixes ported | Webhook, team payments and paid add-player match Node (webhook 39 + 3 steps, add-player 54); races and rollback tested. Season replay: Java and the new Node differ from the old recording in the same 3,955 places, all the new `paymentOrders` field; 469 tests, 0 failures. (K169) |

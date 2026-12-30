@@ -30,6 +30,7 @@
     "twin:replay:java": "node --max-old-space-size=8192 twinrun/replay.js --side=java",
     "contract": "node contract/capture.js",
     "contract:check": "node contract/capture.js --check",
+    "contract:check:all": "node contract/check-all.js",
     "contract:indexes": "node contract/indexes.js",
     "twin:trace": "node --max-old-space-size=8192 twinrun/record.js --name=season-trace --trace",
     "trace:report": "node trace/report.js --name=season-trace",

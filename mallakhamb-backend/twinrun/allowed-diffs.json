@@ -3,28 +3,6 @@
   "allowed": [
     {
       "side": "java",
-      "seqs": [
-        702
-      ],
-      "method": "POST",
-      "route": "^/api/coaches/login$",
-      "where": "^body\\.data\\.user\\.team$",
-      "finding": "K79: the coach's team comes from POST /api/coaches/team, not ported (team module)"
-    },
-    {
-      "side": "java",
-      "seqs": [
-        707,
-        708,
-        729,
-        730
-      ],
-      "route": "^/api/players/(login|profile)$",
-      "where": "^(status|headers|body|db)$",
-      "finding": "K79: these players were registered by their coach (POST /api/coaches/players, not ported: team module), so Java has no such account"
-    },
-    {
-      "side": "java",
       "route": ".*",
       "where": "^db\\.auditlogs\\.doc\\.(details\\.ip|ipAddress)$",
       "finding": "K149: Node's local dual-stack listener reports ::ffff:127.0.0.1, Java 127.0.0.1; in production both read X-Forwarded-For from Caddy (plain IPv4)"
