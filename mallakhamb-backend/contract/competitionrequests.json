@@ -5374,6 +5374,7 @@
    "method": "GET",
    "path": "/api/superadmin/competition-requests",
    "userType": "superadmin",
+   "settleTies": "decidedAt",
    "request": null,
    "status": 200,
    "setCookie": [],

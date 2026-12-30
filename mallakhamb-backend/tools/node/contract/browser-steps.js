@@ -5,7 +5,8 @@
  * own cookie jars (cookie paths honoured, cleared cookies dropped). A step is { name, actor, method, path, sortKeys (key names whose object value is put in alphabetical key order), userType
  * (X-User-Type), sendHeaders (more request headers), body, bearer (the actor's last login token as Authorization), keepHeaders (more reply headers to
  * record, lower-case), settleData (fields of the reply's `data` an upsert orders as mongod pleases: put in this order, as
- * settleFields does for a dump), server (another server calls, as Razorpay does: no cookies, no CSRF token), metrics (a /metrics scrape: compared as
+ * settleFields does for a dump), settleTies (the key a `data` list is sorted by: neighbours with the same value, which mongod
+ * returns in any order, are put in _id order), server (another server calls, as Razorpay does: no cookies, no CSRF token), metrics (a /metrics scrape: compared as
  * lib/metrics-text.js normalises it), prep }. A socket step is { name, socket: 'connect' | 'emit' | 'disconnect', as (the
  * socket's label), actor (whose login token or cookies it uses), auth ({ token: '<token>' } for the actor's token, a raw
  * token, or { userType } for the cookie), cookie (send the actor's cookies), origin, event, data }; from the first one on,
@@ -301,6 +302,16 @@ async function recordSteps({ label, script, out, mongoPort, nodePort, db: dbName
         if (step.settleData) {
           const parsed = JSON.parse(body);
           if (parsed.data && typeof parsed.data === 'object') parsed.data = settleFields(parsed.data, step.settleData);
+          body = JSON.stringify(parsed);
+        }
+        if (step.settleTies) {
+          const parsed = JSON.parse(body);
+          const key = step.settleTies;
+          for (let i = 1; i < parsed.data.length; i++) {
+            for (let j = i; j > 0 && parsed.data[j][key] && parsed.data[j][key] === parsed.data[j - 1][key] && parsed.data[j]._id < parsed.data[j - 1]._id; j--) {
+              [parsed.data[j - 1], parsed.data[j]] = [parsed.data[j], parsed.data[j - 1]];
+            }
+          }
           body = JSON.stringify(parsed);
         }
         try { repliesByName.set(step.name, JSON.parse(body)); } catch { /* not JSON */ }

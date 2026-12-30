@@ -422,6 +422,35 @@ public abstract class StepsContractTestBase extends LoginContractTestBase {
                     step.get("sortKeys").forEach(k -> names.add(k.asString()));
                     text = JSON.writeValueAsString(sortKeysUnder(JSON.readTree(text), names));
                 }
+                if (step.has("settleTies")) {
+                    // browser-steps.js settleTies: neighbours with the same sort value in _id order
+                    tools.jackson.databind.node.ObjectNode parsed =
+                            (tools.jackson.databind.node.ObjectNode) JSON.readTree(text);
+                    tools.jackson.databind.node.ArrayNode list =
+                            (tools.jackson.databind.node.ArrayNode) parsed.get("data");
+                    String key = step.get("settleTies").asString();
+                    for (int i = 1; i < list.size(); i++) {
+                        for (int j = i;
+                                j > 0
+                                        && !list.get(j).path(key).asString("").isEmpty()
+                                        && list.get(j)
+                                                .get(key)
+                                                .equals(list.get(j - 1).get(key))
+                                        && list.get(j)
+                                                        .get("_id")
+                                                        .asString()
+                                                        .compareTo(list.get(j - 1)
+                                                                .get("_id")
+                                                                .asString())
+                                                < 0;
+                                j--) {
+                            var previous = list.get(j - 1);
+                            list.set(j - 1, list.get(j));
+                            list.set(j, previous);
+                        }
+                    }
+                    text = JSON.writeValueAsString(parsed);
+                }
                 if (step.has("settleData")) {
                     // browser-steps.js settleData: an upsert's identity fields in the oracle's order, in the slots they
                     // hold
