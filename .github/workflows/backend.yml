@@ -17,6 +17,13 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
+      - name: MongoDB for the contract replays (a private mongod per test class, no service)
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSLo mongo.tgz https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2404-8.2.1.tgz
+          echo "2fe1633de4f17b19a5b2bb5b80f00a85cea7249c16905c90ae17f8272588f7ce  mongo.tgz" | sha256sum -c
+          mkdir mongo && tar -xzf mongo.tgz -C mongo --strip-components=1
+          echo "TWINRUN_MONGOD=$PWD/mongo/bin/mongod" >> "$GITHUB_ENV"
       - name: Build, test, ArchUnit, golden vectors, war
         run: ./gradlew --no-daemon clean check :app:bootWar
       - name: War hash
