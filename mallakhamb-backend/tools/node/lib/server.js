@@ -8,6 +8,7 @@
  * tools must never read it (CLAUDE.md). Mongoose is refused too unless the
  * caller asks for it (schema introspection only; the kit never connects).
  */
+const fs = require('node:fs');
 const path = require('node:path');
 const Module = require('node:module');
 
@@ -35,4 +36,10 @@ function requireServer(relative, { allowMongoose = false } = {}) {
 /** A logger that discards everything (CalculationService takes one). */
 const silentLogger = Object.freeze({ debug() {}, info() {}, warn() {}, error() {} });
 
-module.exports = { SERVER, requireServer, silentLogger };
+/** A directory's entries in one order on every machine (Windows lists them so; Linux in no order). */
+const listDir = (dir) => {
+  const key = (e) => e.name.toUpperCase();
+  return fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => (key(a) < key(b) ? -1 : 1));
+};
+
+module.exports = { SERVER, listDir, requireServer, silentLogger };

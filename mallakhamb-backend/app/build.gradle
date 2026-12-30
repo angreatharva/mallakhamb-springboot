@@ -72,6 +72,8 @@ tasks.named('test') {
     def contract = rootProject.file('contract')
     inputs.dir(contract).withPropertyName('nodeContract')
     systemProperty 'contract.dir', contract.absolutePath
+    // few contexts are shared between classes: keeping Spring's default 32 alive ran the test JVM out of heap
+    systemProperty 'spring.test.context.cache.maxSize', '8'
 }
 
 // D11: one smoke test that the war deploys to a plain, throwaway Tomcat 11 (not a deployment target: production runs

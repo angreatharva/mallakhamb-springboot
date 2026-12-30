@@ -14,7 +14,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { runInSandbox } = require('../lib/sandbox');
-const { SERVER } = require('../lib/server');
+const { listDir, SERVER } = require('../lib/server');
 const { BACKEND, writeOrCheck } = require('./output');
 const { DERIVED_DEFAULTS } = require('./config-spec');
 
@@ -43,7 +43,7 @@ function javaLiteral(kind, value) {
 function strayReads() {
   const out = [];
   const walk = (dir) => {
-    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    for (const e of listDir(dir)) {
       const p = path.join(dir, e.name);
       if (e.isDirectory()) walk(p);
       else if (p.endsWith('.js') && !p.endsWith('config-manager.js')) {
